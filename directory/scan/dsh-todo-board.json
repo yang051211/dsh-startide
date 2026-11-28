@@ -1,35 +1,25 @@
 {
   "name": "dsh-todo-board",
-  "version": "0.13.5",
-  "scannedAt": "2026-10-26T10:05:01.058Z",
+  "version": "1.0.0",
+  "scannedAt": "2026-11-28T21:37:52.760Z",
   "icon": null,
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "client/client.js",
-        "line": 827,
-        "text": "? await fetch(ROUTE, { headers: { accept: 'application/json' } })"
+        "line": 2004,
+        "text": "? await fetch(ROUTE, { headers: { accept: 'application/json' }, cache: 'no-store' })"
       },
       {
         "file": "client/client.js",
-        "line": 828,
+        "line": 2005,
         "text": ": await fetch(ROUTE, {"
       },
       {
         "file": "client/client.js",
-        "line": 863,
+        "line": 2019,
         "text": "fetch(ROUTE + '?logs=1&since=' + encodeURIComponent(String(since)), {"
-      },
-      {
-        "file": "tools/capture-fixture.mjs",
-        "line": 454,
-        "text": "const res = await fetch(`http://127.0.0.1:${PORT}${path}`)"
-      },
-      {
-        "file": "tools/capture-fixture.mjs",
-        "line": 486,
-        "text": "const ws = new WebSocket(url)"
       }
     ]
   },
@@ -37,28 +27,28 @@
     "hit": true,
     "evidence": [
       {
-        "file": "lib/index.js",
-        "line": 21,
-        "text": "} from 'node:fs'"
+        "file": "lib/logger.js",
+        "line": 7,
+        "text": "import { appendFileSync, existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'"
       },
       {
-        "file": "lib/index.js",
-        "line": 827,
+        "file": "lib/logger.js",
+        "line": 159,
         "text": "const lines = readFileSync(file, 'utf8').split('\\n').filter((line) => line !== '')"
       },
       {
-        "file": "lib/index.js",
-        "line": 834,
+        "file": "lib/logger.js",
+        "line": 166,
         "text": "writeFileSync(file, kept.join(''), { encoding: 'utf8', mode: 0o600 })"
       },
       {
-        "file": "lib/index.js",
-        "line": 849,
+        "file": "lib/logger.js",
+        "line": 174,
         "text": "mkdirSync(dirname(file), { recursive: true })"
       },
       {
-        "file": "lib/index.js",
-        "line": 853,
+        "file": "lib/logger.js",
+        "line": 176,
         "text": "appendFileSync(file, line, { encoding: 'utf8', mode: 0o600 })"
       }
     ]
@@ -67,61 +57,15 @@
     "hit": true,
     "evidence": [
       {
-        "file": "lib/index.js",
-        "line": 546,
-        "text": "*     `dsh-mcp-client` union case, which dumps the whole config including"
-      },
-      {
-        "file": "lib/index.js",
-        "line": 608,
-        "text": "//     dump behind it is swallowed and `dsh-mcp-client`'s union failure —"
-      },
-      {
-        "file": "lib/index.js",
-        "line": 3166,
-        "text": "ctx.effect(() => tools.register(definition), 'dsh-todo-board: todo_board tool')"
-      },
-      {
-        "file": "tools/check-browser.mjs",
-        "line": 225,
-        "text": "<span class=\"body\">other plugin failed<span class=\"src\">  ← dsh-mcp-client</span></span>"
-      },
-      {
-        "file": "tools/client-smoke.mjs",
-        "line": 392,
-        "text": "{ sn: 40, ts: 1700000003000, level: 'error', source: 'dsh-mcp-client', logger: 'dsh-mcp-client', detail: 'other plugin failed' },"
+        "file": "lib/tool.js",
+        "line": 751,
+        "text": "toolsCtx.effect(() => tools.register(definition), 'dsh-todo-board: model tool')"
       }
     ]
   },
   "childProcess": {
-    "hit": true,
-    "evidence": [
-      {
-        "file": "tools/capture-fixture.mjs",
-        "line": 33,
-        "text": "import { spawn } from 'node:child_process'"
-      },
-      {
-        "file": "tools/capture-fixture.mjs",
-        "line": 627,
-        "text": "const chrome = spawn("
-      },
-      {
-        "file": "tools/capture-screenshots.mjs",
-        "line": 20,
-        "text": "import { spawn } from 'node:child_process'"
-      },
-      {
-        "file": "tools/capture-screenshots.mjs",
-        "line": 147,
-        "text": "const chrome = spawn("
-      },
-      {
-        "file": "tools/check-approval-guard.mjs",
-        "line": 12,
-        "text": "import { execFileSync } from 'node:child_process';"
-      }
-    ]
+    "hit": false,
+    "evidence": []
   },
   "installScripts": {
     "hit": false,

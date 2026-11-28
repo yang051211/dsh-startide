@@ -1,7 +1,7 @@
 {
   "name": "dsh-whale-care",
-  "version": "0.7.1",
-  "scannedAt": "2026-11-17T22:17:05.666Z",
+  "version": "0.7.2",
+  "scannedAt": "2026-11-28T21:37:55.659Z",
   "icon": "dsh-whale-care.svg",
   "network": {
     "hit": true,
@@ -9,7 +9,7 @@
       {
         "file": "lib/openmeteo.js",
         "line": 48,
-        "text": "res = await fetch(url, { signal: AbortSignal.timeout(15000) });"
+        "text": "res = await fetch(url, { signal: timeoutSignal(15000, signal) });"
       },
       {
         "file": "lib/openmeteo.js",
@@ -23,12 +23,12 @@
       },
       {
         "file": "lib/weather.js",
-        "line": 59,
+        "line": 82,
         "text": "const res = await fetch("
       },
       {
         "file": "lib/weather.js",
-        "line": 87,
+        "line": 110,
         "text": "const res = await fetch(`https://wttr.in/${target}?format=j1&lang=zh`, {"
       }
     ]
@@ -37,29 +37,29 @@
     "hit": true,
     "evidence": [
       {
-        "file": "lib/alerts.js",
-        "line": 7,
-        "text": "import { readFile, writeFile, mkdir } from 'node:fs/promises';"
+        "file": "lib/card.js",
+        "line": 9,
+        "text": "import { readdir, stat, unlink } from 'node:fs/promises';"
       },
       {
-        "file": "lib/alerts.js",
-        "line": 147,
-        "text": "const parsed = JSON.parse(await readFile(alertsStatePath(), 'utf8'));"
+        "file": "lib/card.js",
+        "line": 39,
+        "text": "await unlink(file);"
       },
       {
-        "file": "lib/alerts.js",
-        "line": 156,
-        "text": "await mkdir(path.dirname(file), { recursive: true });"
+        "file": "lib/providers.js",
+        "line": 23,
+        "text": "import { readFile, realpath } from 'node:fs/promises';"
       },
       {
-        "file": "lib/alerts.js",
-        "line": 159,
-        "text": "await writeFile(file, JSON.stringify(kept, null, 2) + '\\n', { encoding: 'utf8', mode: 0o600 });"
+        "file": "lib/providers.js",
+        "line": 61,
+        "text": "fileCfg = JSON.parse(await readFile(providersConfigPath(), 'utf8')) || {};"
       },
       {
-        "file": "lib/geo.js",
-        "line": 15,
-        "text": "import { mkdir, readFile, writeFile } from 'node:fs/promises';"
+        "file": "lib/store.js",
+        "line": 14,
+        "text": "import { copyFile, mkdir, open, readFile, rename, rm } from 'node:fs/promises';"
       }
     ]
   },
@@ -78,7 +78,7 @@
       },
       {
         "file": "lib/tools/card.js",
-        "line": 38,
+        "line": 42,
         "text": "ctx.tools.register(defineTool({"
       },
       {

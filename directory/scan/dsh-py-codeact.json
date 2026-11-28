@@ -1,7 +1,7 @@
 {
   "name": "dsh-py-codeact",
-  "version": "0.6.4",
-  "scannedAt": "2026-11-16T23:37:26.341Z",
+  "version": "0.7.0",
+  "scannedAt": "2026-11-28T21:37:55.848Z",
   "icon": null,
   "network": {
     "hit": false,
@@ -42,28 +42,28 @@
     "evidence": [
       {
         "file": "lib/index.js",
-        "line": 728,
+        "line": 727,
         "text": "export const inject = ['tools', 'systemPrompt', 'sandboxPolicy', 'subprocess']"
       },
       {
         "file": "lib/index.js",
         "line": 806,
-        "text": "t visibleSchemas = (scope, toolSet) => (ctx.tools.sdkSchemas ? ctx.tools.sdkSchemas(scope) : ctx.tools.definitions(scope, toolSet).map((definition) => ({ ...too"
+        "text": "const rootHost = typeof ctx.tools.setRoot === 'function'"
       },
       {
         "file": "lib/index.js",
-        "line": 814,
-        "text": "dispatch: async (exec) => ({ result: await ctx.tools.execute(exec) }),"
+        "line": 818,
+        "text": "const definitionsOf = (scope, step) => !rootHost ? ctx.tools.definitions(scope, step) : exclusive ? root.list(scope) : ctx.tools.getAll(scope)"
       },
       {
         "file": "lib/index.js",
-        "line": 856,
-        "text": "ctx.effect(() => ctx.tools.setExecutor({"
+        "line": 819,
+        "text": "onst visibleSchemas = (scope, step) => (ctx.tools.sdkSchemas && !rootHost ? ctx.tools.sdkSchemas(scope) : definitionsOf(scope, step).map((definition) => ({ ...t"
       },
       {
         "file": "lib/index.js",
-        "line": 879,
-        "text": "ctx.effect(() => ctx.tools.guard((execution) => {"
+        "line": 822,
+        "text": "? new pipelineApi.ToolExecutionPipeline(ctx, { get: (name, scope) => ctx.tools.get(name, scope) })"
       }
     ]
   },

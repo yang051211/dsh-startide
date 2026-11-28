@@ -1,0 +1,87 @@
+{
+  "name": "dsh-memory-huixiang",
+  "version": "0.2.0",
+  "scannedAt": "2026-11-28T21:37:45.433Z",
+  "icon": null,
+  "network": {
+    "hit": false,
+    "evidence": []
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 22,
+        "text": "import { appendFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs'"
+      },
+      {
+        "file": "index.js",
+        "line": 26,
+        "text": "const PKG_VERSION = (() => { try { return JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8')).version } catch { return 'unknown' } })()"
+      },
+      {
+        "file": "index.js",
+        "line": 235,
+        "text": "    appendFileSync(join(dataDir, 'load.log'), `${new Date().toISOString()} loaded v${PKG_VERSION} cards=${store.all().length} dataDir=${dataDir} pid=${process.p"
+      },
+      {
+        "file": "index.js",
+        "line": 248,
+        "text": "const lines = existsSync(HEALTH_LOG) ? readFileSync(HEALTH_LOG, 'utf8').split('\\n').filter((l) => l.trim()) : []"
+      },
+      {
+        "file": "index.js",
+        "line": 298,
+        "text": "const tail = existsSync(OPS_PATH) ? readFileSync(OPS_PATH, 'utf8').split('\\n').filter(Boolean).slice(-500) : []"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 29,
+        "text": "export const inject = ['tools']"
+      },
+      {
+        "file": "index.js",
+        "line": 1024,
+        "text": "for (const def of definitions) ctx.effect(() => ctx.tools.register(def), `cyber-hippocampus: ${def.name}`)"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 21,
+        "text": "import { execFile } from 'node:child_process'"
+      },
+      {
+        "file": "index.js",
+        "line": 252,
+        "text": "execFile('bash', [HEALTH_SCRIPT], { timeout: 180_000 }, (err, stdout) => {"
+      },
+      {
+        "file": "lib/store.js",
+        "line": 6,
+        "text": "import { execFileSync } from 'node:child_process'"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

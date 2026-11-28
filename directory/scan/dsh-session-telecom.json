@@ -1,7 +1,7 @@
 {
   "name": "dsh-session-telecom",
-  "version": "1.3.3",
-  "scannedAt": "2026-11-08T14:57:27.898Z",
+  "version": "1.5.0",
+  "scannedAt": "2026-11-28T21:37:54.457Z",
   "icon": null,
   "network": {
     "hit": true,
@@ -28,8 +28,23 @@
       },
       {
         "file": "lib/index.js",
-        "line": 391,
+        "line": 422,
         "text": "const pkg = JSON.parse(readFileSync(join(here, '..', 'package.json'), 'utf8'));"
+      },
+      {
+        "file": "lib/restart.js",
+        "line": 2,
+        "text": "import { existsSync, linkSync, mkdirSync, readFileSync, renameSync, unlinkSync, writeFileSync } from 'node:fs';"
+      },
+      {
+        "file": "lib/restart.js",
+        "line": 19,
+        "text": "writeFileSync(temp, JSON.stringify(value), { flag: 'wx', mode: 0o600, flush: true });"
+      },
+      {
+        "file": "lib/restart.js",
+        "line": 23,
+        "text": "if (existsSync(temp)) unlinkSync(temp);"
       }
     ]
   },
@@ -38,19 +53,35 @@
     "evidence": [
       {
         "file": "lib/tool.js",
-        "line": 108,
+        "line": 135,
         "text": "* @returns {object} 可直接 `ctx.tools.register(...)` 的工具定义。"
       },
       {
         "file": "lib/tool.js",
-        "line": 464,
+        "line": 492,
         "text": "dispose = tools.register(tool);"
+      },
+      {
+        "file": "lib/tool.js",
+        "line": 493,
+        "text": "if (toolkit?.restart) disposeRestart = tools.register(createRestartTool(factory, toolkit.restart));"
       }
     ]
   },
   "childProcess": {
-    "hit": false,
-    "evidence": []
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/restart-windows.js",
+        "line": 1,
+        "text": "import { execFile } from 'node:child_process';"
+      },
+      {
+        "file": "lib/restart-windows.js",
+        "line": 41,
+        "text": "const child = execFile(powershell(), ["
+      }
+    ]
   },
   "installScripts": {
     "hit": false,

@@ -1,0 +1,123 @@
+{
+  "name": "@mokuyoaxis/dsh-iris",
+  "version": "0.3.3",
+  "scannedAt": "2026-11-28T21:37:48.855Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "bin/dsh-iris.js",
+        "line": 481,
+        "text": "const response = await fetch(origin + '/api/v0/workbench/login-link', { method: 'POST',"
+      },
+      {
+        "file": "lib/chromium-browser.js",
+        "line": 4,
+        "text": "import http from 'node:http';"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 32,
+        "text": "Promise.resolve(window.fetch('/iris/api/host-client', {"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 573,
+        "text": "fetch('/iris/api/state')"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 726,
+        "text": "fetch('/iris/api/state', { signal: controller.signal }).then(function (r) {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "bin/dsh-iris.js",
+        "line": 2,
+        "text": "import fs from 'node:fs';"
+      },
+      {
+        "file": "bin/dsh-iris.js",
+        "line": 399,
+        "text": "const manifest = JSON.parse(fs.readFileSync(new URL('../package.json', import.meta.url), 'utf8'));"
+      },
+      {
+        "file": "bin/dsh-iris.js",
+        "line": 478,
+        "text": "token = fs.readFileSync(fd, 'utf8').trim();"
+      },
+      {
+        "file": "bin/dsh-iris.js",
+        "line": 786,
+        "text": "if (options.output) fs.writeFileSync(path.resolve(options.output), rendered, { flag: 'wx', mode: 0o600 });"
+      },
+      {
+        "file": "bin/dsh-iris.js",
+        "line": 787,
+        "text": "if (options['sheet-output']) fs.writeFileSync(path.resolve(options['sheet-output']), completed.sheetBuffer, { flag: 'wx', mode: 0o600 });"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/dsh-service-bridge.js",
+        "line": 23,
+        "text": "const remove = tools.register({ name: tool.name, description: tool.description, parameters: tool.parameters,"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 204,
+        "text": "export const inject = ['tools'];"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/chromium-browser.js",
+        "line": 6,
+        "text": "import { spawn } from 'node:child_process';"
+      },
+      {
+        "file": "lib/chromium-browser.js",
+        "line": 64,
+        "text": "child = spawn(executable, args, { detached: true, stdio: ['ignore', 'ignore', 'ignore', 'pipe', 'pipe'] });"
+      },
+      {
+        "file": "lib/doctor.js",
+        "line": 7,
+        "text": "import { spawnSync } from 'node:child_process';"
+      },
+      {
+        "file": "lib/doctor.js",
+        "line": 222,
+        "text": "const runner = options.commandRunner || ((command, args) => spawnSync(command, args, { stdio: 'ignore', shell: false }));"
+      },
+      {
+        "file": "lib/media-probe.js",
+        "line": 15,
+        "text": "import { spawnSync, spawn } from 'node:child_process';"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 4,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

@@ -1,34 +1,34 @@
 {
   "name": "dsh-skill-browser",
-  "version": "2.2.49",
-  "scannedAt": "2026-11-25T10:09:28.008Z",
+  "version": "2.2.54",
+  "scannedAt": "2026-11-28T21:37:49.913Z",
   "icon": "dsh-skill-browser.svg",
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "lib/client.js",
-        "line": 583,
+        "line": 600,
         "text": "fetch(url, { cache: \"no-store\" })"
       },
       {
         "file": "lib/client.js",
-        "line": 646,
+        "line": 663,
         "text": "fetch(apiBase() + \"/groups\", { cache: \"no-store\" })"
       },
       {
         "file": "lib/client.js",
-        "line": 754,
+        "line": 771,
         "text": "fetch(apiBase() + \"/groups\", {"
       },
       {
         "file": "lib/client.js",
-        "line": 1140,
+        "line": 1157,
         "text": "fetch(apiBase() + \"/ledger\" + (_notify ? \"?refresh=1\" : \"\"))"
       },
       {
         "file": "lib/client.js",
-        "line": 1177,
+        "line": 1194,
         "text": "fetch(apiBase() + \"/ledger/stats?\" + qs.join(\"&\"))"
       }
     ]
@@ -68,7 +68,7 @@
     "evidence": [
       {
         "file": "lib/client.js",
-        "line": 2445,
+        "line": 2462,
         "text": "h += '<div class=\"dsb-mcp-empty\">当前没有挂载任何 MCP 服务器<br><span style=\"font-size:11px\">可在 profile 的 cordis.patch.yml 里以 @deepseek-ai/dsh-mcp-client 挂载</span></div>';"
       },
       {
@@ -99,22 +99,27 @@
       {
         "file": "lib/index.js",
         "line": 13,
-        "text": "import { spawn } from \"node:child_process\";"
+        "text": "import { spawn, execFileSync } from \"node:child_process\";"
       },
       {
         "file": "lib/index.js",
-        "line": 199,
+        "line": 152,
+        "text": "// 背景：官方桌面端起内核时是 spawn(process.execPath, [...], { env: desktopNodeEnvironment(...) })"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 463,
+        "text": "var child = spawn(\"powershell.exe\", [\"-NoProfile\", \"-NonInteractive\", \"-ExecutionPolicy\", \"Bypass\", \"-WindowStyle\", \"Hidden\", \"-Command\", launcher], {"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 626,
         "text": "child = spawn(\"powershell.exe\", [\"-NoProfile\", \"-STA\", \"-WindowStyle\", \"Hidden\", \"-ExecutionPolicy\", \"Bypass\", \"-File\", script], {"
       },
       {
         "file": "lib/selfupdate.js",
         "line": 32,
         "text": "import { execFile } from \"node:child_process\";"
-      },
-      {
-        "file": "lib/selfupdate.js",
-        "line": 290,
-        "text": "execFile(cmd, args, {"
       }
     ]
   },

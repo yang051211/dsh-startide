@@ -1,0 +1,91 @@
+{
+  "name": "dsh-agent-control-center",
+  "version": "0.2.0",
+  "scannedAt": "2026-11-28T21:37:57.245Z",
+  "icon": "dsh-agent-control-center.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 132,
+        "text": "response = await fetch(url, {"
+      },
+      {
+        "file": "client.js",
+        "line": 160,
+        "text": "const response = await fetch(url, { credentials: 'same-origin', headers: { Accept: 'application/json' }, signal: options && options.signal })"
+      },
+      {
+        "file": "src/client/kernel.js",
+        "line": 122,
+        "text": "response = await fetch(url, {"
+      },
+      {
+        "file": "src/client/kernel.js",
+        "line": 150,
+        "text": "const response = await fetch(url, { credentials: 'same-origin', headers: { Accept: 'application/json' }, signal: options && options.signal })"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/core/atomic.js",
+        "line": 7,
+        "text": "import { open, mkdir, readFile, readdir, realpath, rename, rm, stat, unlink } from 'node:fs/promises'"
+      },
+      {
+        "file": "lib/core/atomic.js",
+        "line": 13,
+        "text": "await mkdir(dir, { recursive: true, mode })"
+      },
+      {
+        "file": "lib/core/atomic.js",
+        "line": 33,
+        "text": "await handle.writeFile(data)"
+      },
+      {
+        "file": "lib/core/atomic.js",
+        "line": 41,
+        "text": "await unlink(tmp).catch(() => {})"
+      },
+      {
+        "file": "lib/core/atomic.js",
+        "line": 81,
+        "text": "const [buffer, info] = await Promise.all([readFile(file), stat(file)])"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/modules/b-tools.js",
+        "line": 224,
+        "text": "basis: '名称前缀 mcp__<server>__（dsh-mcp-client 公开命名约定，tools.ts:92）',"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "scripts/release.mjs",
+        "line": 15,
+        "text": "import { execFileSync } from 'node:child_process'"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [],
+  "setupHints": [],
+  "skippedEntries": []
+}

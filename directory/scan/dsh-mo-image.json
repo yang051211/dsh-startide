@@ -1,19 +1,19 @@
 {
   "name": "dsh-mo-image",
-  "version": "1.0.5",
-  "scannedAt": "2026-11-26T09:54:54.147Z",
+  "version": "1.0.6",
+  "scannedAt": "2026-11-28T21:37:45.114Z",
   "icon": "dsh-mo-image.png",
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "lib/client.js",
-        "line": 1714,
+        "line": 1671,
         "text": "const response = await fetch(url, { ...options, signal });"
       },
       {
         "file": "lib/client.js",
-        "line": 11168,
+        "line": 11151,
         "text": "return fetch('/api/mo-image/update', {"
       },
       {
@@ -73,23 +73,23 @@
       },
       {
         "file": "lib/index.js",
-        "line": 848,
+        "line": 779,
+        "text": "const available = settingsRegistered && (typeof ctx.tools.get !== 'function'"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 780,
+        "text": "|| !!ctx.tools.get('mo_image_settings', context?.scope ?? context?.agent, context?.toolSet));"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 854,
         "text": "export const inject = ['webServer', 'tools'];"
       },
       {
         "file": "lib/index.js",
-        "line": 1110,
+        "line": 1116,
         "text": "if (ctx.tools && typeof ctx.tools.guard === 'function') {"
-      },
-      {
-        "file": "lib/index.js",
-        "line": 1111,
-        "text": "ctx.effect(() => ctx.tools.guard((execution) => configWriteReason(execution && execution.arguments, execution && execution.name)), 'mo-image: config guard');"
-      },
-      {
-        "file": "lib/index.js",
-        "line": 1751,
-        "text": "ctx.tools.register({"
       }
     ]
   },
@@ -102,14 +102,24 @@
         "text": "import { execFile } from 'node:child_process';"
       },
       {
-        "file": "scripts/release.mjs",
-        "line": 18,
+        "file": "scripts/release-checks.mjs",
+        "line": 1,
         "text": "import { spawnSync } from 'node:child_process';"
       },
       {
-        "file": "scripts/release.mjs",
-        "line": 147,
-        "text": "const result = spawnSync(command, args, {"
+        "file": "scripts/release-checks.mjs",
+        "line": 10,
+        "text": "return spawnSync('git', args, { cwd: root, encoding: 'utf8', maxBuffer: 8 * 1024 * 1024, ...options });"
+      },
+      {
+        "file": "scripts/release-checks.mjs",
+        "line": 70,
+        "text": "const tested = spawnSync(process.execPath, ['--test'], { cwd: root, stdio: 'inherit', env });"
+      },
+      {
+        "file": "scripts/release-checks.mjs",
+        "line": 85,
+        "text": "if (cli) return spawnSync(process.execPath, [cli, ...args], options);"
       }
     ]
   },

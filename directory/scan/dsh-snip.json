@@ -1,0 +1,87 @@
+{
+  "name": "dsh-snip",
+  "version": "0.4.0",
+  "scannedAt": "2026-11-28T21:37:46.529Z",
+  "icon": null,
+  "network": {
+    "hit": false,
+    "evidence": []
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/capture.js",
+        "line": 12,
+        "text": "import { existsSync } from 'node:fs'"
+      },
+      {
+        "file": "lib/ledger.js",
+        "line": 8,
+        "text": "import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs'"
+      },
+      {
+        "file": "lib/ledger.js",
+        "line": 473,
+        "text": "const raw = readFileSync(this.#stateFile, 'utf8').trim()"
+      },
+      {
+        "file": "lib/ledger.js",
+        "line": 517,
+        "text": "mkdirSync(dirname(this.#stateFile), { recursive: true, mode: 0o700 })"
+      },
+      {
+        "file": "lib/ledger.js",
+        "line": 518,
+        "text": "writeFileSync(temp, payload, { mode: 0o600 })"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 30,
+        "text": "export const inject = ['tools']"
+      },
+      {
+        "file": "index.js",
+        "line": 226,
+        "text": "if (ctx.tools && typeof ctx.tools.register === 'function') {"
+      },
+      {
+        "file": "index.js",
+        "line": 227,
+        "text": "for (const definition of makeTools(service)) ctx.tools.register(definition)"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/capture.js",
+        "line": 10,
+        "text": "import { spawnSync } from 'node:child_process'"
+      },
+      {
+        "file": "lib/capture.js",
+        "line": 116,
+        "text": "const result = spawnSync(command, args, {"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

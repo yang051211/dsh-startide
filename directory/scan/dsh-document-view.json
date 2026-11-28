@@ -1,0 +1,75 @@
+{
+  "name": "dsh-document-view",
+  "version": "1.2.4",
+  "scannedAt": "2026-11-28T21:37:47.554Z",
+  "icon": "dsh-document-view.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "scripts/verify.mjs",
+        "line": 208,
+        "text": "check('client.js makes no network request', !/https?:\\/\\//.test(client) && !/\\b(XMLHttpRequest|WebSocket|EventSource)\\s*\\(/.test(client));"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "scripts/build.mjs",
+        "line": 3,
+        "text": "import { readFileSync, writeFileSync } from 'node:fs';"
+      },
+      {
+        "file": "scripts/build.mjs",
+        "line": 9,
+        "text": "const strip = p => readFileSync(root + p, 'utf8').replace(/^export /gm, '');"
+      },
+      {
+        "file": "scripts/build.mjs",
+        "line": 36,
+        "text": "writeFileSync(root + 'client.js', client);"
+      },
+      {
+        "file": "scripts/publish-npm.mjs",
+        "line": 5,
+        "text": "import { readFileSync } from 'node:fs';"
+      },
+      {
+        "file": "scripts/publish-npm.mjs",
+        "line": 9,
+        "text": "const pkg = JSON.parse(readFileSync(root + 'package.json', 'utf8'));"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": false,
+    "evidence": []
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "scripts/publish-npm.mjs",
+        "line": 4,
+        "text": "import { execFileSync } from 'node:child_process';"
+      },
+      {
+        "file": "scripts/verify.mjs",
+        "line": 4,
+        "text": "import { execFileSync } from 'node:child_process';"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [],
+  "setupHints": [],
+  "skippedEntries": []
+}

@@ -1,15 +1,25 @@
 {
   "name": "plantomics-hub",
-  "version": "0.2.2",
-  "scannedAt": "2026-11-16T08:06:33.126Z",
+  "version": "0.3.0",
+  "scannedAt": "2026-11-28T21:37:56.589Z",
   "icon": null,
   "network": {
     "hit": true,
     "evidence": [
       {
+        "file": "dist/client/panel.js",
+        "line": 1,
+        "text": "ftp.storage.googleapis.com\\\"`（页面因证书过期以 `curl -k` 读取，仅用于读出该常量；数据请求仍走有效证书），它是同一 bucket 的公开后端；不关闭 TLS 校验、不伪造端点\",\"**一行是一组 (pathway, reaction, protein, gene) 元组，不是一个"
+      },
+      {
         "file": "dist/core/http.js",
-        "line": 160,
+        "line": 161,
         "text": "fetchImpl = (...args) => globalThis.fetch(...args)) {"
+      },
+      {
+        "file": "dist/download/index.js",
+        "line": 6,
+        "text": "* 这里不手写分块、续传、多连接：断点继续由 `curl -C -` / `aria2c --continue` 负责，"
       },
       {
         "file": "dist/service/http.js",
@@ -19,16 +29,6 @@
       {
         "file": "dist/sources/ensemblplants/bulk.js",
         "line": 568,
-        "text": "fetch: options.fetchImpl ?? ((...args) => globalThis.fetch(...args)),"
-      },
-      {
-        "file": "dist/sources/ic4r/bulk.js",
-        "line": 625,
-        "text": "fetch: options.fetchImpl ?? ((...args) => globalThis.fetch(...args)),"
-      },
-      {
-        "file": "dist/sources/interpro/tools.js",
-        "line": 414,
         "text": "fetch: options.fetchImpl ?? ((...args) => globalThis.fetch(...args)),"
       }
     ]
@@ -47,19 +47,19 @@
         "text": "text = readFileSync(url, 'utf8');"
       },
       {
-        "file": "dist/service/evidence.js",
-        "line": 15,
-        "text": "import { appendFileSync } from 'node:fs';"
+        "file": "dist/download/cli.js",
+        "line": 8,
+        "text": "import { readFile } from 'node:fs/promises';"
       },
       {
-        "file": "dist/service/evidence.js",
-        "line": 23,
-        "text": "appendFileSync(file, `${JSON.stringify({ at: new Date().toISOString(), ...event })}\\n`, { mode: 0o600 });"
+        "file": "dist/download/cli.js",
+        "line": 187,
+        "text": "text = await readFile(parsed.checksumsFile, 'utf8');"
       },
       {
-        "file": "dist/service/http.js",
-        "line": 24,
-        "text": "import { readFileSync } from 'node:fs';"
+        "file": "dist/download/index.js",
+        "line": 13,
+        "text": "import { createReadStream } from 'node:fs';"
       }
     ]
   },
@@ -72,15 +72,56 @@
         "text": "name: '@deepseek-ai/dsh-mcp-client'"
       },
       {
-        "file": "dist/dsh/index.js",
-        "line": 5,
-        "text": "* 通过本包 `cordis.patch.yml` 里那条 `@deepseek-ai/dsh-mcp-client` 条目接入。"
+        "file": "dist/download/index.js",
+        "line": 554,
+        "text": "tool: ctx.tools.effective,"
+      },
+      {
+        "file": "dist/download/index.js",
+        "line": 555,
+        "text": "tool_version: ctx.tools.effective === 'aria2c' ? (ctx.tools.aria2c?.version ?? '') : ctx.tools.curl.version,"
+      },
+      {
+        "file": "dist/download/index.js",
+        "line": 570,
+        "text": "const probe = await probeRemote(req.url, ctx.tools.curl.bin, ctx.env, ctx.signal);"
+      },
+      {
+        "file": "dist/download/index.js",
+        "line": 599,
+        "text": "const isAria2c = ctx.tools.effective === 'aria2c';"
       }
     ]
   },
   "childProcess": {
-    "hit": false,
-    "evidence": []
+    "hit": true,
+    "evidence": [
+      {
+        "file": "dist/download/index.js",
+        "line": 11,
+        "text": "import { spawn, spawnSync } from 'node:child_process';"
+      },
+      {
+        "file": "dist/download/index.js",
+        "line": 61,
+        "text": "const res = spawnSync(bin, ['--version'], { env, encoding: 'utf8', timeout: 10_000 });"
+      },
+      {
+        "file": "dist/download/index.js",
+        "line": 67,
+        "text": "const res = spawnSync(bin, args, { env, encoding: 'utf8', timeout: 10_000 });"
+      },
+      {
+        "file": "dist/download/index.js",
+        "line": 124,
+        "text": "const child = spawn(bin, args, {"
+      },
+      {
+        "file": "dist/sources/onekg/index-build.js",
+        "line": 1,
+        "text": "import { spawnSync } from 'node:child_process';"
+      }
+    ]
   },
   "installScripts": {
     "hit": false,

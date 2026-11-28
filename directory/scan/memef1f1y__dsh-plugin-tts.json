@@ -1,35 +1,35 @@
 {
   "name": "@memef1f1y/dsh-plugin-tts",
-  "version": "0.8.0",
-  "scannedAt": "2026-11-24T23:54:20.226Z",
+  "version": "0.11.0",
+  "scannedAt": "2026-11-28T21:37:43.668Z",
   "icon": null,
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "lib/client.js",
-        "line": 1668,
+        "line": 2324,
         "text": "fetch(\"/dsh-tts-api/rvc-config-save\", {"
       },
       {
         "file": "lib/client.js",
-        "line": 1677,
+        "line": 2333,
         "text": "fetch(\"/dsh-tts-api/index-config-save\", {"
       },
       {
         "file": "lib/client.js",
-        "line": 1686,
+        "line": 2342,
         "text": "fetch(\"/dsh-tts-api/cosy-config-save\", {"
       },
       {
         "file": "lib/client.js",
-        "line": 1698,
-        "text": "fetch(\"/dsh-tts-api/cloud-config-save\", {"
+        "line": 2351,
+        "text": "fetch(\"/dsh-tts-api/breeze-config-save\", {"
       },
       {
         "file": "lib/client.js",
-        "line": 1707,
-        "text": "fetch(\"/dsh-tts-api/cloud-config\")"
+        "line": 2363,
+        "text": "fetch(\"/dsh-tts-api/cloud-config-save\", {"
       }
     ]
   },
@@ -37,29 +37,29 @@
     "hit": true,
     "evidence": [
       {
-        "file": "lib/index.mjs",
-        "line": 16,
-        "text": "import { readFileSync, writeFileSync, existsSync, mkdirSync, rmSync, readdirSync, statSync, renameSync } from 'node:fs';"
+        "file": "lib/client.js",
+        "line": 7222,
+        "text": "if (targets.indexOf(\"fs\") >= 0 && !store.roots.length) {"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 7633,
+        "text": "btn(t(\"disc.scanQuick\"), () => startScan([\"fs\"], \"quick\")),"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 7634,
+        "text": "btn(t(\"disc.scanDeep\"), () => startScan([\"fs\"], \"deep\")),"
       },
       {
         "file": "lib/index.mjs",
-        "line": 30,
+        "line": 19,
+        "text": "import { readFileSync, writeFileSync, existsSync, mkdirSync, rmSync, readdirSync, statSync, renameSync, openSync, readSync, closeSync } from 'node:fs';"
+      },
+      {
+        "file": "lib/index.mjs",
+        "line": 35,
         "text": "const fs = require('node:fs');"
-      },
-      {
-        "file": "lib/index.mjs",
-        "line": 115,
-        "text": "fs.writeFileSync(outPath, buf);"
-      },
-      {
-        "file": "lib/index.mjs",
-        "line": 479,
-        "text": "const audioBytes = readFileSync(mp3Path);"
-      },
-      {
-        "file": "lib/index.mjs",
-        "line": 501,
-        "text": "writeFileSync(wavPath, wavBytes);"
       }
     ]
   },
@@ -72,18 +72,28 @@
     "evidence": [
       {
         "file": "lib/index.mjs",
-        "line": 15,
-        "text": "import { spawn } from 'node:child_process';"
+        "line": 18,
+        "text": "import { spawn, execFile } from 'node:child_process';"
       },
       {
         "file": "lib/index.mjs",
-        "line": 230,
+        "line": 237,
         "text": "const child = spawn(process.execPath, argv, {"
       },
       {
         "file": "lib/index.mjs",
-        "line": 564,
+        "line": 573,
         "text": "const p = spawn(cfg.binary, ['--model', cfg.model, '--output_file', wavPath], {"
+      },
+      {
+        "file": "lib/index.mjs",
+        "line": 1750,
+        "text": "const child = spawn(cmd, args, { detached: true, stdio: 'ignore', windowsHide: false });"
+      },
+      {
+        "file": "lib/index.mjs",
+        "line": 2431,
+        "text": "execFile('powershell.exe', ['-NoProfile', '-NonInteractive', '-Command', script], { windowsHide: true, timeout: 5000 }, (err, stdout) => {"
       }
     ]
   },

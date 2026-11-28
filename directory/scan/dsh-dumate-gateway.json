@@ -1,0 +1,112 @@
+{
+  "name": "dsh-dumate-gateway",
+  "version": "0.0.6",
+  "scannedAt": "2026-11-28T21:37:55.557Z",
+  "icon": "dsh-dumate-gateway.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 642,
+        "text": "const response = await fetch(STATUS, { headers: { accept: 'application/json' } })"
+      },
+      {
+        "file": "client.js",
+        "line": 652,
+        "text": "const healthResponse = await fetch(`${GATEWAY}/health`)"
+      },
+      {
+        "file": "client.js",
+        "line": 656,
+        "text": "const modelsResponse = await fetch(`${GATEWAY}/v1/models`)"
+      },
+      {
+        "file": "client.js",
+        "line": 728,
+        "text": "const response = await fetch(TRY, {"
+      },
+      {
+        "file": "client.js",
+        "line": 780,
+        "text": "const response = await fetch(TRY, {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 2,
+        "text": "import { readFileSync } from 'node:fs'"
+      },
+      {
+        "file": "index.js",
+        "line": 18,
+        "text": "const VERSION = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8')).version"
+      },
+      {
+        "file": "src/upstream/discovery.js",
+        "line": 9,
+        "text": "import { readdirSync, readFileSync, statSync } from 'node:fs'"
+      },
+      {
+        "file": "src/upstream/discovery.js",
+        "line": 117,
+        "text": "json = JSON.parse(readFileSync(configPath, 'utf8'))"
+      },
+      {
+        "file": "src/upstream/headless.js",
+        "line": 30,
+        "text": "import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": false,
+    "evidence": []
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "src/upstream/headless.js",
+        "line": 28,
+        "text": "import { spawn as spawnChild, spawnSync } from 'node:child_process'"
+      },
+      {
+        "file": "src/upstream/headless.js",
+        "line": 220,
+        "text": "const created = spawnSync('powershell.exe', ["
+      },
+      {
+        "file": "src/upstream/headless.js",
+        "line": 233,
+        "text": "const child = spawn('cmd', ['/c', wrapper], { detached: true, windowsHide: true, stdio: 'ignore' })"
+      },
+      {
+        "file": "src/upstream/headless.js",
+        "line": 474,
+        "text": "const probe = spawnSync('netstat', ['-ano', '-p', 'TCP'], { encoding: 'utf8', timeout: 10_000, windowsHide: true })"
+      },
+      {
+        "file": "src/upstream/headless.js",
+        "line": 499,
+        "text": "spawnSync('taskkill', ['/PID', String(pid), '/T', '/F'], { stdio: 'ignore', windowsHide: true })"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "llm"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

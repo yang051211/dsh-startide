@@ -1,7 +1,7 @@
 {
   "name": "dsh-botgroup",
-  "version": "0.7.4",
-  "scannedAt": "2026-11-24T23:54:28.967Z",
+  "version": "0.7.5",
+  "scannedAt": "2026-11-28T21:37:50.296Z",
   "icon": "dsh-botgroup.svg",
   "network": {
     "hit": true,
@@ -17,6 +17,16 @@
     "hit": true,
     "evidence": [
       {
+        "file": "lib/client.js",
+        "line": 22,
+        "text": ",o),JSON.stringify(r))}catch{}}function rm(e,t,o){if(!e)return;let r=rb(t,\"legacy-migrated\");try{if(e.getItem(r)===\"true\")return;let i=JSON.parse(e.getItem(\"dsh"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 47,
+        "text": "ded===!1||r&&c.loaded===!1)return;let O=rm(w.storage,w.path,JSON.parse(_));O&&P($=>$??O),R($=>$+1)},[_,t.snapshot?.loaded,r,c.loaded,w]);let G=o===\"bots\"?U.filt"
+      },
+      {
         "file": "lib/host/capabilities/service.js",
         "line": 3,
         "text": "import { readdir, writeFile, unlink, rename } from 'node:fs/promises';"
@@ -30,16 +40,6 @@
         "file": "lib/host/capabilities/service.js",
         "line": 131,
         "text": "await writeFile(temporary, r.content, { flag: 'wx', mode: 0o600 });"
-      },
-      {
-        "file": "lib/host/capabilities/service.js",
-        "line": 137,
-        "text": "await unlink(temporary).catch(() => { });"
-      },
-      {
-        "file": "lib/host/composer.js",
-        "line": 1,
-        "text": "import { mkdir } from 'node:fs/promises';"
       }
     ]
   },
@@ -53,23 +53,23 @@
       },
       {
         "file": "lib/host/bot-context.js",
-        "line": 215,
-        "text": "releases.push(agent.ctx.tools.restrict({ deny }));"
+        "line": 217,
+        "text": "releases.push(agent.ctx.tools.restrict({ deny: inheritedDeny }));"
       },
       {
         "file": "lib/host/bot-context.js",
-        "line": 219,
+        "line": 221,
+        "text": "releases.push(agent.ctx.tools.guard(exec => denied.has(exec.name) && agent.ctx.tools.get(exec.name, agent) !== undefined"
+      },
+      {
+        "file": "lib/host/bot-context.js",
+        "line": 224,
+        "text": "if (denied.has(exec.name) && agent.ctx.tools.get(exec.name, agent) !== undefined)"
+      },
+      {
+        "file": "lib/host/bot-context.js",
+        "line": 238,
         "text": "releases.push(agent.ctx.tools.restrict({ allow: [] }));"
-      },
-      {
-        "file": "lib/host/capabilities/service.js",
-        "line": 98,
-        "text": "ownSkills, tools: online && agent ? agent.ctx.tools.schemas(agent).map(tool => tool.name) : [], extraDirs: bot.skills.extraDirs });"
-      },
-      {
-        "file": "lib/host/connectors/service.js",
-        "line": 4,
-        "text": "import * as mcp from '@deepseek-ai/dsh-mcp-client';"
       }
     ]
   },

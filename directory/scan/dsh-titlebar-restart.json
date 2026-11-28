@@ -1,0 +1,77 @@
+{
+  "name": "dsh-titlebar-restart",
+  "version": "0.1.0",
+  "scannedAt": "2026-11-28T21:37:55.249Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/client.js",
+        "line": 69,
+        "text": "fetch('/api/titlebar-restart', { method: 'POST', credentials: 'same-origin', cache: 'no-store' })"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 20,
+        "text": "import { appendFileSync, mkdirSync, writeFileSync } from 'node:fs'"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 38,
+        "text": "mkdirSync(WORK_DIR, { recursive: true })"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 39,
+        "text": "appendFileSync(LOG_PATH, `${new Date().toISOString()} ${line}\\n`)"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 121,
+        "text": "mkdirSync(WORK_DIR, { recursive: true })"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 123,
+        "text": "writeFileSync(SCRIPT_PATH, buildScript(process.ppid, process.pid, executable, port), 'utf8')"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": false,
+    "evidence": []
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 19,
+        "text": "import { spawn } from 'node:child_process'"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 138,
+        "text": "const child = spawn("
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "connection"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

@@ -1,7 +1,7 @@
 {
   "name": "dsh-delete-guard",
-  "version": "2.4.4",
-  "scannedAt": "2026-11-27T22:44:58.049Z",
+  "version": "2.5.0",
+  "scannedAt": "2026-11-28T21:37:50.025Z",
   "icon": null,
   "network": {
     "hit": false,
@@ -12,13 +12,18 @@
     "evidence": [
       {
         "file": "lib/guard.js",
-        "line": 451,
+        "line": 570,
         "text": "* `require('fs').rmSync(...)` never contains the text `fs.rmSync`, so a"
       },
       {
         "file": "lib/guard.js",
-        "line": 1427,
+        "line": 1735,
         "text": "//    `node -e \"fs.rmSync(...)\"`, `python -c \"shutil.rmtree(...)\"`."
+      },
+      {
+        "file": "lib/guard.js",
+        "line": 1744,
+        "text": "// The same masking applies: a here-string can quote `fs.rmSync(…)` in prose without"
       },
       {
         "file": "lib/index.js",
@@ -29,11 +34,6 @@
         "file": "lib/recycle.js",
         "line": 20,
         "text": "import { existsSync } from 'node:fs';"
-      },
-      {
-        "file": "lib/staging.js",
-        "line": 48,
-        "text": "import { cp, lstat, mkdir, readdir, rm, statfs } from 'node:fs/promises';"
       }
     ]
   },
@@ -52,17 +52,17 @@
       },
       {
         "file": "lib/index.js",
-        "line": 218,
+        "line": 230,
         "text": "* because that is what the model should send; the host does not validate it (`ctx.tools."
       },
       {
         "file": "lib/index.js",
-        "line": 461,
+        "line": 498,
         "text": "ctx.tools.register({"
       },
       {
         "file": "lib/index.js",
-        "line": 467,
+        "line": 504,
         "text": "// `ctx.tools.register` passes parameters through verbatim (only `defineTool`"
       }
     ]
@@ -72,28 +72,28 @@
     "evidence": [
       {
         "file": "lib/guard.js",
-        "line": 177,
+        "line": 190,
         "text": "* `const { execSync } = require('child_process')`. Measured 2026-11-24: this shape"
       },
       {
         "file": "lib/guard.js",
-        "line": 178,
+        "line": 191,
         "text": "* then calls a bare `execSync(...)`, which {@link SPAWN_CALL} did not catch (every"
       },
       {
         "file": "lib/guard.js",
-        "line": 179,
+        "line": 192,
         "text": "* branch required a leading dot), so `execSync('shred -u x')` was allowed."
       },
       {
         "file": "lib/guard.js",
-        "line": 1006,
+        "line": 1259,
         "text": "// A destructured child_process import makes the call site a bare `execSync(...)`,"
       },
       {
-        "file": "lib/recycle.js",
-        "line": 19,
-        "text": "import { spawn } from 'node:child_process';"
+        "file": "lib/guard.js",
+        "line": 1751,
+        "text": "//     `node -e \"execSync('Remove-Item x')\"` and `python -c \"os.system(<delete>)\")` are"
       }
     ]
   },
