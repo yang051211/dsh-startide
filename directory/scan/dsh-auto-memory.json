@@ -1,35 +1,35 @@
 {
   "name": "dsh-auto-memory",
-  "version": "1.11.0",
-  "scannedAt": "2026-11-19T21:28:12.168Z",
+  "version": "1.12.0",
+  "scannedAt": "2026-11-29T21:59:14.799Z",
   "icon": null,
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "lib/client.js",
-        "line": 3731,
+        "line": 4943,
         "text": "const response = await fetch(`${BASE}/groups.list${query}`, { headers: { \"cache-control\": \"no-store\" } });"
       },
       {
         "file": "lib/client.js",
-        "line": 3741,
-        "text": "const response = await fetch(`${BASE}/memory.read?${params}`);"
+        "line": 4947,
+        "text": "adoptLegacy: (cwd, slug) => fetch(`${BASE}/project.legacy.adopt`, {"
       },
       {
         "file": "lib/client.js",
-        "line": 3745,
-        "text": "write: (payload) => fetch(`${BASE}/memory.write`, {"
+        "line": 4965,
+        "text": "const response = await fetch(`${BASE}/project.worktree-reference?${new URLSearchParams({ sessionId })}`, {"
       },
       {
         "file": "lib/client.js",
-        "line": 3750,
-        "text": "del: (payload) => fetch(`${BASE}/memory.delete`, {"
+        "line": 4972,
+        "text": "setWorktreeReference: (sessionId, source) => fetch(`${BASE}/project.worktree-reference?${new URLSearchParams({ sessionId })}`, {"
       },
       {
         "file": "lib/client.js",
-        "line": 3756,
-        "text": "const response = await fetch(`${BASE}/import.claude.scan`, { headers: { \"cache-control\": \"no-store\" } });"
+        "line": 4978,
+        "text": "const response = await fetch(`${BASE}/session.memory-mode?${new URLSearchParams({ sessionId })}`, {"
       }
     ]
   },
@@ -39,27 +39,27 @@
       {
         "file": "lib/index.js",
         "line": 4,
-        "text": "import { lstatSync, promises, readFileSync, readdirSync } from \"node:fs\";"
+        "text": "import { lstatSync, mkdirSync, promises, readFileSync, readdirSync, renameSync, rmSync, writeFileSync } from \"node:fs\";"
       },
       {
         "file": "lib/index.js",
-        "line": 10,
+        "line": 12,
         "text": "import { open } from \"node:fs/promises\";"
       },
       {
         "file": "lib/index.js",
-        "line": 259,
+        "line": 422,
+        "text": "const info = JSON.parse(await promises.readFile(file, \"utf8\"));"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 466,
         "text": "const pidRaw = await promises.readFile(lockPath, \"utf8\").catch(() => null);"
       },
       {
         "file": "lib/index.js",
-        "line": 271,
+        "line": 478,
         "text": "await promises.rm(lockPath, { force: true });"
-      },
-      {
-        "file": "lib/index.js",
-        "line": 658,
-        "text": "const raw = await promises.readFile(file, \"utf8\").catch(() => null);"
       }
     ]
   },
@@ -68,34 +68,25 @@
     "evidence": [
       {
         "file": "lib/index.js",
-        "line": 1221,
-        "text": "ctx.tools.register(defineTool({"
+        "line": 2784,
+        "text": "ctx.tools.register(definition, options.sessionMode === void 0 ? void 0 : { when: ({ agent }) => options.sessionMode?.(agent.session) !== \"off\" });"
       },
       {
         "file": "lib/index.js",
-        "line": 1355,
-        "text": "ctx.tools.register(defineTool({"
-      },
-      {
-        "file": "lib/index.js",
-        "line": 1472,
-        "text": "ctx.tools.register(defineTool({"
-      },
-      {
-        "file": "lib/index.js",
-        "line": 1556,
-        "text": "ctx.tools.register(defineTool({"
-      },
-      {
-        "file": "lib/index.js",
-        "line": 1655,
-        "text": "ctx.tools.register(defineTool({"
+        "line": 5865,
+        "text": "const inject = [\"tools\", \"systemPrompt\"];"
       }
     ]
   },
   "childProcess": {
-    "hit": false,
-    "evidence": []
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 10,
+        "text": "import { execFile } from \"node:child_process\";"
+      }
+    ]
   },
   "installScripts": {
     "hit": true,

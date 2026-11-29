@@ -1,7 +1,7 @@
 {
   "name": "dsh-mobile-plugin",
-  "version": "0.5.141",
-  "scannedAt": "2026-11-29T08:59:30.870Z",
+  "version": "0.5.144",
+  "scannedAt": "2026-11-29T21:59:13.867Z",
   "icon": "dsh-mobile-plugin.png",
   "network": {
     "hit": true,
@@ -38,22 +38,22 @@
     "evidence": [
       {
         "file": "dsh-mobile-credentials/lib/credentials.js",
-        "line": 37,
+        "line": 38,
         "text": "const fs = require('node:fs');"
       },
       {
         "file": "dsh-mobile-credentials/lib/credentials.js",
-        "line": 97,
+        "line": 98,
         "text": "const data = JSON.parse(fs.readFileSync(FILE, 'utf8'));"
       },
       {
         "file": "dsh-mobile-credentials/lib/credentials.js",
-        "line": 122,
+        "line": 123,
         "text": "fs.mkdirSync(path.dirname(FILE), { recursive: true });"
       },
       {
         "file": "dsh-mobile-credentials/lib/credentials.js",
-        "line": 124,
+        "line": 125,
         "text": "fs.writeFileSync(tmp, JSON.stringify(records, null, 2), { mode: 0o600 });"
       },
       {
@@ -73,22 +73,22 @@
       },
       {
         "file": "lib/mobile/feedback.js",
-        "line": 4,
+        "line": 5,
         "text": "// 注册走调用方的注入作用域（`ctx.tools`），记在那一代 fiber 名下，热重载换代时随旧代卸掉。"
       },
       {
         "file": "lib/mobile/feedback.js",
-        "line": 295,
+        "line": 310,
         "text": "// 但优先用 `ctx.tools`：它把注册记在当前 fiber 名下，换代时随旧代一起卸；直接拿服务对象"
       },
       {
         "file": "lib/mobile/feedback.js",
-        "line": 299,
+        "line": 314,
         "text": "tools = ctx.tools ?? null;"
       },
       {
         "file": "lib/mobile/feedback.js",
-        "line": 305,
+        "line": 320,
         "text": "return tools.register(defineTool({"
       }
     ]
@@ -97,8 +97,13 @@
     "hit": true,
     "evidence": [
       {
+        "file": "lib/cloudflared-named/runner.cjs",
+        "line": 8,
+        "text": "const { spawn } = require('node:child_process');"
+      },
+      {
         "file": "lib/cloudflared/provision.cjs",
-        "line": 209,
+        "line": 210,
         "text": "require('node:child_process').execFileSync('xattr', ['-d', 'com.apple.quarantine', target], { stdio: 'ignore' });"
       },
       {
@@ -115,11 +120,6 @@
         "file": "lib/git/exec.js",
         "line": 21,
         "text": "const { execFile } = require('node:child_process');"
-      },
-      {
-        "file": "lib/git/exec.js",
-        "line": 68,
-        "text": "execFile('git', args, {"
       }
     ]
   },

@@ -1,0 +1,112 @@
+{
+  "name": "dsh-silkline",
+  "version": "0.3.0",
+  "scannedAt": "2026-11-29T21:59:28.071Z",
+  "icon": "dsh-silkline.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "packages/core/dist/client.js",
+        "line": 163,
+        "text": "const resp = await fetch(url, {"
+      },
+      {
+        "file": "packages/core/dist/transports/server.js",
+        "line": 2,
+        "text": "import http from 'node:http'"
+      },
+      {
+        "file": "packages/core/dist/transports/server.js",
+        "line": 3,
+        "text": "import https from 'node:https'"
+      },
+      {
+        "file": "packages/mobile-web/dist/app.js",
+        "line": 280,
+        "text": "const resp = await fetch(path, { ...options, method, headers, body: fetchBody })"
+      },
+      {
+        "file": "packages/mobile-web/dist/app.js",
+        "line": 717,
+        "text": "const resp = await fetch(url, {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "packages/core/dist/adapters/dsh-v02.js",
+        "line": 3,
+        "text": "import fs from 'node:fs'"
+      },
+      {
+        "file": "packages/core/dist/security/auth.js",
+        "line": 2,
+        "text": "import fs from 'node:fs'"
+      },
+      {
+        "file": "packages/core/dist/security/auth.js",
+        "line": 47,
+        "text": "const parsed = JSON.parse(fs.readFileSync(storePath, 'utf8'))"
+      },
+      {
+        "file": "packages/core/dist/security/auth.js",
+        "line": 60,
+        "text": "fs.mkdirSync(stateDir, { recursive: true, mode: 0o700 })"
+      },
+      {
+        "file": "packages/core/dist/security/auth.js",
+        "line": 62,
+        "text": "fs.writeFileSync(storePath, payload, { encoding: 'utf8', mode: 0o600 })"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": false,
+    "evidence": []
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "packages/core/dist/adapters/dsh-v02.js",
+        "line": 1,
+        "text": "import { execFile } from 'node:child_process'"
+      },
+      {
+        "file": "packages/core/dist/adapters/dsh-v02.js",
+        "line": 888,
+        "text": "execFile('git', args, { cwd, timeout: 4000, maxBuffer: 512 * 1024 }, (err, stdout) => {"
+      },
+      {
+        "file": "packages/core/dist/transports/tunnel.js",
+        "line": 1,
+        "text": "import { execFile, spawn } from 'node:child_process'"
+      },
+      {
+        "file": "packages/core/dist/transports/tunnel.js",
+        "line": 121,
+        "text": "proc = spawn('cloudflared', args, { stdio: ['ignore', 'pipe', 'pipe'] })"
+      },
+      {
+        "file": "packages/core/dist/transports/tunnel.js",
+        "line": 297,
+        "text": "execFile(cmd, args, { timeout: 2500 }, (err, stdout) => {"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "silklineBridge"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

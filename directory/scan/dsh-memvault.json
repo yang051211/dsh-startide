@@ -1,34 +1,34 @@
 {
   "name": "dsh-memvault",
-  "version": "0.10.1",
-  "scannedAt": "2026-11-27T22:45:03.983Z",
+  "version": "0.11.0",
+  "scannedAt": "2026-11-29T21:59:24.119Z",
   "icon": "dsh-memvault.svg",
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "lib/client.js",
-        "line": 161,
+        "line": 165,
         "text": "const res = await fetch(url, {"
       },
       {
         "file": "lib/client.js",
-        "line": 322,
+        "line": 326,
         "text": "fetch(`${MEMORY_URL}?id=${encodeURIComponent(id)}`)"
       },
       {
         "file": "lib/client.js",
-        "line": 387,
+        "line": 392,
         "text": "fetch(REVIEW_URL)"
       },
       {
         "file": "lib/client.js",
-        "line": 426,
+        "line": 431,
         "text": "const res = await fetch(FLAG_URL, {"
       },
       {
         "file": "lib/client.js",
-        "line": 449,
+        "line": 454,
         "text": "const res = await fetch(REPLAY_URL, {"
       }
     ]
@@ -67,14 +67,29 @@
     "hit": true,
     "evidence": [
       {
+        "file": "cordis.patch.yml",
+        "line": 74,
+        "text": "# gate：包里声明的「开工前置条件」用 ctx.tools.guard() 硬拦。"
+      },
+      {
+        "file": "lib/config.js",
+        "line": 443,
+        "text": "description: 'Gates: preconditions a pack declares for action tools, enforced with ctx.tools.guard(). '"
+      },
+      {
         "file": "lib/core/tools.js",
         "line": 17,
         "text": "* Registration is `ctx.tools.register(tool)`; the returned disposer belongs to"
       },
       {
         "file": "lib/core/tools.js",
-        "line": 167,
-        "text": "const disposers = buildMemoryTools(store, { embedder, adjudicator }).map((tool) => tools.register(tool))"
+        "line": 318,
+        "text": "const disposers = buildMemoryTools(store, { embedder, adjudicator, injectedText }).map((tool) => tools.register(tool))"
+      },
+      {
+        "file": "lib/domain-host.js",
+        "line": 484,
+        "text": "const disposers = buildDomainTools(options).map((tool) => tools.register(tool))"
       }
     ]
   },

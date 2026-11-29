@@ -1,14 +1,14 @@
 {
   "name": "dsh-semantic-drift",
-  "version": "0.2.1",
-  "scannedAt": "2026-11-12T21:20:40.224Z",
+  "version": "0.3.1",
+  "scannedAt": "2026-11-29T21:59:26.081Z",
   "icon": "dsh-semantic-drift.svg",
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "lib/client.js",
-        "line": 57,
+        "line": 58,
         "text": "response = await fetch(`${BASE}/${path}`, {"
       }
     ]
@@ -17,29 +17,29 @@
     "hit": true,
     "evidence": [
       {
-        "file": "lib/index.js",
-        "line": 94,
-        "text": "import { readFileSync, statSync } from \"node:fs\";"
+        "file": "lib/cli.js",
+        "line": 5,
+        "text": "import { readFileSync, realpathSync, statSync } from \"node:fs\";"
       },
       {
-        "file": "lib/index.js",
-        "line": 99,
-        "text": "import { realpathSync } from \"node:fs\";"
+        "file": "lib/cli.js",
+        "line": 61,
+        "text": "import { mkdir, readFile, rename, stat, writeFile } from \"node:fs/promises\";"
       },
       {
-        "file": "lib/index.js",
-        "line": 100,
-        "text": "import { realpath, stat } from \"node:fs/promises\";"
+        "file": "lib/cli.js",
+        "line": 636,
+        "text": "text = await readFile(file, \"utf8\");"
       },
       {
-        "file": "lib/index.js",
-        "line": 256,
-        "text": "text = readFileSync(file, \"utf8\");"
+        "file": "lib/cli.js",
+        "line": 670,
+        "text": "import { readFile as readFile2, stat as stat3 } from \"node:fs/promises\";"
       },
       {
-        "file": "lib/index.js",
-        "line": 359,
-        "text": "import { mkdir, readFile, rename, stat as stat2, writeFile } from \"node:fs/promises\";"
+        "file": "lib/cli.js",
+        "line": 1745,
+        "text": "import { readdir, stat as stat2 } from \"node:fs/promises\";"
       }
     ]
   },
@@ -48,19 +48,25 @@
     "evidence": [
       {
         "file": "lib/index.js",
-        "line": 3296,
+        "line": 3552,
         "text": "var inject = [\"tools\", \"systemPrompt\", \"webServer\"];"
       },
       {
         "file": "lib/index.js",
-        "line": 3334,
-        "text": "disposers = buildSemanticTools({ service, resolveForSession: (id) => workspace.resolveForSession(id) }).map((tool) => ctx.tools.register(tool));"
+        "line": 3590,
+        "text": "disposers = buildSemanticTools({ service, resolveForSession: (id, cwd) => workspace2.resolveForSession(id, cwd) }).map((tool) => ctx.tools.register(tool));"
       }
     ]
   },
   "childProcess": {
-    "hit": false,
-    "evidence": []
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/cli.js",
+        "line": 4,
+        "text": "import { execFileSync } from \"node:child_process\";"
+      }
+    ]
   },
   "installScripts": {
     "hit": false,

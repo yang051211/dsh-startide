@@ -1,0 +1,107 @@
+{
+  "name": "dsh-session-slice",
+  "version": "0.3.0",
+  "scannedAt": "2026-11-29T21:59:27.964Z",
+  "icon": null,
+  "network": {
+    "hit": false,
+    "evidence": []
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 14,
+        "text": "import fs from 'node:fs';"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 108,
+        "text": "fs.mkdirSync(path.dirname(path.resolve(file)), { recursive: true });"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 109,
+        "text": "fs.writeFileSync(file, result.html, 'utf8');"
+      },
+      {
+        "file": "lib/share.mjs",
+        "line": 13,
+        "text": "import fs from 'node:fs';"
+      },
+      {
+        "file": "lib/share.mjs",
+        "line": 262,
+        "text": "const events = decompressAll(fs.readFileSync(target.file)).toString('utf8')"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 7,
+        "text": "*   工具在 Web / TUI / headless 三种 profile 里走同一条注册路径（`inject: ['tools']`），"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 21,
+        "text": "export const inject = ['tools'];"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 52,
+        "text": "const tools = typeof ctx.get === 'function' ? ctx.get('tools') : ctx.tools;"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 59,
+        "text": "const disposeShare = tools.register({"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 124,
+        "text": "const disposeRead = tools.register({"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 17,
+        "text": "import { execFile } from 'node:child_process';"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 32,
+        "text": "execFile(cmd, args, { windowsHide: true }, () => {});"
+      },
+      {
+        "file": "lib/share.mjs",
+        "line": 18,
+        "text": "import { execFile, execFileSync } from 'node:child_process';"
+      },
+      {
+        "file": "lib/share.mjs",
+        "line": 802,
+        "text": "if (opts.open) execFile('cmd', ['/c', 'start', '', outFile]);"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

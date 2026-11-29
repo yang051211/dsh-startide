@@ -1,0 +1,108 @@
+{
+  "name": "dsh-buzbuzz",
+  "version": "0.2.1",
+  "scannedAt": "2026-11-29T21:59:27.832Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/client.js",
+        "line": 92,
+        "text": "const res = await fetch(STATE_PATH, { cache: \"no-store\" });"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 122,
+        "text": "const res = await fetch(ACTION_PATH, {"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 177,
+        "text": "const res = await fetch(QQ_PATH, { cache: \"no-store\" });"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 199,
+        "text": "const res = await fetch(QQ_PATH, {"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 458,
+        "text": "const s = (await (await fetch(SETTINGS_PATH, { cache: \"no-store\" })).json()).settings ?? DEFAULT_SETTINGS;"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/buzbuzz/qq-migrate.js",
+        "line": 14,
+        "text": "import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';"
+      },
+      {
+        "file": "lib/buzbuzz/qq-migrate.js",
+        "line": 36,
+        "text": "raw = JSON.parse(readFileSync(file, 'utf8'));"
+      },
+      {
+        "file": "lib/buzbuzz/qq-migrate.js",
+        "line": 108,
+        "text": "const text = decompressFrames(readFileSync(file), decompress).toString('utf8');"
+      },
+      {
+        "file": "lib/buzbuzz/store.js",
+        "line": 10,
+        "text": "import { chmodSync, existsSync, mkdirSync, readFileSync, renameSync, unlinkSync, writeFileSync } from 'node:fs';"
+      },
+      {
+        "file": "lib/buzbuzz/store.js",
+        "line": 55,
+        "text": "unlinkSync(this.credentialsPath);"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/media/send-file-tool.js",
+        "line": 119,
+        "text": "tools.register(definition);"
+      },
+      {
+        "file": "lib/media/vision-tool.js",
+        "line": 285,
+        "text": "tools.register(definition);"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/setup/presenters.js",
+        "line": 8,
+        "text": "import { spawn } from 'node:child_process';"
+      },
+      {
+        "file": "lib/setup/presenters.js",
+        "line": 74,
+        "text": "const child = spawn(command, args, { detached: true, stdio: 'ignore', windowsHide: true });"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 4,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "agents"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

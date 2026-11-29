@@ -1,0 +1,86 @@
+{
+  "name": "dsh-zotero-bridge",
+  "version": "0.1.2",
+  "scannedAt": "2026-11-29T21:59:24.279Z",
+  "icon": null,
+  "network": {
+    "hit": false,
+    "evidence": []
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/runtime.js",
+        "line": 5,
+        "text": "import { mkdir, writeFile } from 'node:fs/promises';"
+      },
+      {
+        "file": "lib/runtime.js",
+        "line": 120,
+        "text": "await mkdir(directory, { recursive: true });"
+      },
+      {
+        "file": "lib/runtime.js",
+        "line": 122,
+        "text": "await writeFile(file, bytes, 'utf8');"
+      },
+      {
+        "file": "lib/sqlite.js",
+        "line": 10,
+        "text": "import { copyFile, mkdtemp, rm } from 'node:fs/promises';"
+      },
+      {
+        "file": "lib/sqlite.js",
+        "line": 11,
+        "text": "import { existsSync } from 'node:fs';"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 16,
+        "text": "export const inject = ['tools'];"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 39,
+        "text": "ctx.effect(() => ctx.tools.register(makeZoteroStatusTool(runtime)), 'zotero-bridge: zotero_status tool');"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 40,
+        "text": "ctx.effect(() => ctx.tools.register(makeZoteroSearchTool(runtime)), 'zotero-bridge: zotero_search tool');"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 41,
+        "text": "ctx.effect(() => ctx.tools.register(makeZoteroItemTool(runtime)), 'zotero-bridge: zotero_item tool');"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 42,
+        "text": "ctx.effect(() => ctx.tools.register(makeZoteroToRepTool(runtime)), 'zotero-bridge: zotero_to_rep tool');"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": false,
+    "evidence": []
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

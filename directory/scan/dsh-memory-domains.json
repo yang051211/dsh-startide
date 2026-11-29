@@ -1,0 +1,89 @@
+{
+  "name": "dsh-memory-domains",
+  "version": "0.2.12",
+  "scannedAt": "2026-11-29T21:59:25.936Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 144,
+        "text": "return fetch(path, opts).then(function (r) {"
+      },
+      {
+        "file": "lib/github.js",
+        "line": 61,
+        "text": "const res = await fetch(url, {"
+      },
+      {
+        "file": "lib/llm.js",
+        "line": 30,
+        "text": "const res = await fetch(`${cfg.baseUrl.replace(/\\/+$/, '')}/chat/completions`, {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 13,
+        "text": "import fs from 'node:fs'"
+      },
+      {
+        "file": "index.js",
+        "line": 58,
+        "text": "if (fs.existsSync(p)) return JSON.parse(fs.readFileSync(p, 'utf8'))"
+      },
+      {
+        "file": "index.js",
+        "line": 95,
+        "text": "try { fs.mkdirSync(path.dirname(LOG_FILE), { recursive: true }) } catch { /* ok */ }"
+      },
+      {
+        "file": "index.js",
+        "line": 99,
+        "text": "fs.appendFileSync(LOG_FILE, new Date().toISOString() + ' ' + msg + '\\n')"
+      },
+      {
+        "file": "index.js",
+        "line": 108,
+        "text": "try { for (const [k, v] of Object.entries(JSON.parse(fs.readFileSync(metaFile(), 'utf8')))) metaCache.set(k, v) } catch { /* 无缓存 */ }"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 26,
+        "text": "export const inject = ['tools', 'webServer', 'systemPrompt']"
+      },
+      {
+        "file": "index.js",
+        "line": 555,
+        "text": "const dispose = ctx.tools.register(TOOL)"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": false,
+    "evidence": []
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "systemPrompt",
+    "tools",
+    "webServer"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

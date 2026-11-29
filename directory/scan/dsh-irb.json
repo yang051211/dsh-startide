@@ -1,0 +1,86 @@
+{
+  "name": "dsh-irb",
+  "version": "0.1.4",
+  "scannedAt": "2026-11-29T21:59:23.918Z",
+  "icon": "dsh-irb.png",
+  "network": {
+    "hit": false,
+    "evidence": []
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/runtime.js",
+        "line": 5,
+        "text": "import { mkdir, readFile, realpath, stat, writeFile } from 'node:fs/promises';"
+      },
+      {
+        "file": "lib/runtime.js",
+        "line": 97,
+        "text": "text = await readFile(file.absolute, 'utf8');"
+      },
+      {
+        "file": "lib/runtime.js",
+        "line": 141,
+        "text": "await mkdir(directory, { recursive: true });"
+      },
+      {
+        "file": "lib/runtime.js",
+        "line": 143,
+        "text": "await writeFile(recordPath, `${JSON.stringify(record, null, 2)}\\n`, 'utf8');"
+      },
+      {
+        "file": "src/runtime.ts",
+        "line": 6,
+        "text": "import { mkdir, readFile, realpath, stat, writeFile } from 'node:fs/promises'"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 18,
+        "text": "export const inject = ['tools'];"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 45,
+        "text": "ctx.effect(() => ctx.tools.register(makeIrbCheckTool(runtime)), 'irb: irb_check tool');"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 46,
+        "text": "ctx.effect(() => ctx.tools.register(makeIrbRiskTool(runtime)), 'irb: irb_risk tool');"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 47,
+        "text": "ctx.effect(() => ctx.tools.register(makeIrbExportTool(runtime)), 'irb: irb_export tool');"
+      },
+      {
+        "file": "src/index.ts",
+        "line": 22,
+        "text": "export const inject = ['tools']"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": false,
+    "evidence": []
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

@@ -1,0 +1,137 @@
+{
+  "name": "@aeroscis/dsh-run-deck",
+  "version": "0.1.5",
+  "scannedAt": "2026-11-29T21:59:26.640Z",
+  "icon": "aeroscis__dsh-run-deck.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client/client.js",
+        "line": 8,
+        "text": "* 通过 fetch(\"/dsh-run-deck/api/*\") 与 host half 通信。"
+      },
+      {
+        "file": "client/client.js",
+        "line": 39,
+        "text": "* 与 host 的唯一数据通道是 `fetch(\"/dsh-run-deck/api/*\")`，见 src/routes.ts。"
+      },
+      {
+        "file": "client/client.js",
+        "line": 753,
+        "text": "const response = await fetch(`${API}${path}`, {"
+      },
+      {
+        "file": "scripts/build-client.mjs",
+        "line": 97,
+        "text": "* 通过 fetch(\"/dsh-run-deck/api/*\") 与 host half 通信。"
+      },
+      {
+        "file": "src/client.tsx",
+        "line": 22,
+        "text": "* 与 host 的唯一数据通道是 `fetch(\"/dsh-run-deck/api/*\")`，见 src/routes.ts。"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/detect.js",
+        "line": 15,
+        "text": "import { readFile, access } from 'node:fs/promises';"
+      },
+      {
+        "file": "lib/detect.js",
+        "line": 40,
+        "text": "text = await readFile(file, 'utf8');"
+      },
+      {
+        "file": "lib/exec.js",
+        "line": 42,
+        "text": "import { mkdir, rm, writeFile } from 'node:fs/promises';"
+      },
+      {
+        "file": "lib/exec.js",
+        "line": 188,
+        "text": "await mkdir(dir, { recursive: true });"
+      },
+      {
+        "file": "lib/exec.js",
+        "line": 193,
+        "text": "await writeFile(script, body, 'utf8');"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/tool.js",
+        "line": 336,
+        "text": "* 单独导出是为了可测：注册过程要 `ctx.tools` + 动态 import，离线跑不了；"
+      },
+      {
+        "file": "lib/tool.js",
+        "line": 393,
+        "text": "* 抽成独立函数是为了可测：注册过程要 `ctx.tools` + 动态 import，离线跑不了；"
+      },
+      {
+        "file": "lib/tool.js",
+        "line": 891,
+        "text": "const dispose = tools.register(tool);"
+      },
+      {
+        "file": "src/tool.ts",
+        "line": 384,
+        "text": "* 单独导出是为了可测：注册过程要 `ctx.tools` + 动态 import，离线跑不了；"
+      },
+      {
+        "file": "src/tool.ts",
+        "line": 448,
+        "text": "* 抽成独立函数是为了可测：注册过程要 `ctx.tools` + 动态 import，离线跑不了；"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "scripts/prepare.mjs",
+        "line": 8,
+        "text": "import { spawnSync } from 'node:child_process';"
+      },
+      {
+        "file": "scripts/prepare.mjs",
+        "line": 32,
+        "text": "const result = spawnSync(process.execPath, [bin, ...args], { cwd: root, stdio: 'inherit' });"
+      },
+      {
+        "file": "scripts/prepare.mjs",
+        "line": 35,
+        "text": "const wrap = spawnSync(process.execPath, [join(root, 'scripts', 'build-client.mjs')], {"
+      },
+      {
+        "file": "scripts/preview-settings.mjs",
+        "line": 10,
+        "text": "import { execFileSync } from 'node:child_process';"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "package.json",
+        "line": 0,
+        "text": "scripts.prepare: node scripts/prepare.mjs"
+      }
+    ]
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [],
+  "setupHints": [],
+  "skippedEntries": []
+}

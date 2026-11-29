@@ -1,7 +1,7 @@
 {
   "name": "dsh-macro-memory",
-  "version": "0.9.1",
-  "scannedAt": "2026-11-27T22:44:46.825Z",
+  "version": "0.22.3",
+  "scannedAt": "2026-11-29T21:59:14.654Z",
   "icon": null,
   "network": {
     "hit": true,
@@ -38,13 +38,18 @@
     "evidence": [
       {
         "file": "bin/macro-memory.mjs",
-        "line": 20,
+        "line": 29,
         "text": "import fs from 'node:fs'"
       },
       {
         "file": "bin/macro-memory.mjs",
-        "line": 31,
+        "line": 43,
         "text": "const pkg = JSON.parse(fs.readFileSync(path.join(PKG_ROOT, 'package.json'), 'utf8'))"
+      },
+      {
+        "file": "bin/macro-memory.mjs",
+        "line": 218,
+        "text": "const { existsSync } = await import('node:fs')"
       },
       {
         "file": "lib/core/agents-file.js",
@@ -55,11 +60,6 @@
         "file": "lib/core/agents-file.js",
         "line": 35,
         "text": "const raw = fs.readFileSync(p, 'utf8')"
-      },
-      {
-        "file": "lib/core/agents-file.js",
-        "line": 44,
-        "text": "fs.mkdirSync(path.dirname(p), { recursive: true })"
       }
     ]
   },
@@ -73,12 +73,12 @@
       },
       {
         "file": "lib/index.js",
-        "line": 38,
+        "line": 40,
         "text": "export const inject = ['tools']"
       },
       {
         "file": "lib/index.js",
-        "line": 444,
+        "line": 538,
         "text": "const dispose = ctx.tools.register(withCost(def.name, def))"
       },
       {
@@ -94,8 +94,34 @@
     ]
   },
   "childProcess": {
-    "hit": false,
-    "evidence": []
+    "hit": true,
+    "evidence": [
+      {
+        "file": "bin/macro-memory.mjs",
+        "line": 1166,
+        "text": "const { spawn } = await import('node:child_process')"
+      },
+      {
+        "file": "bin/macro-memory.mjs",
+        "line": 1169,
+        "text": "spawn(spec.command, spec.args, { detached: true, stdio: 'ignore' }).unref()"
+      },
+      {
+        "file": "lib/core/daemon.js",
+        "line": 14,
+        "text": "import { spawnSync } from 'node:child_process'"
+      },
+      {
+        "file": "lib/core/daemon.js",
+        "line": 221,
+        "text": "return spawnSync(cmd, args, { encoding: 'utf8', timeout: 15000, windowsHide: true })"
+      },
+      {
+        "file": "lib/macro/platform.js",
+        "line": 86,
+        "text": "* 调用方只管 `spawn(spec.command, spec.args)`，不在别处再写 `cmd /c start`。"
+      }
+    ]
   },
   "installScripts": {
     "hit": false,

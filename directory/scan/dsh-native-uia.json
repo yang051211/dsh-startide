@@ -1,15 +1,30 @@
 {
   "name": "dsh-native-uia",
-  "version": "0.2.0",
-  "scannedAt": "2026-11-26T23:01:26.039Z",
+  "version": "0.4.0",
+  "scannedAt": "2026-11-29T21:59:26.096Z",
   "icon": "dsh-native-uia.svg",
   "network": {
     "hit": true,
     "evidence": [
       {
+        "file": "client/client.js",
+        "line": 77,
+        "text": "const res = await fetch(`${SERVICE}/api/summary`, { cache: 'no-store' });"
+      },
+      {
+        "file": "client/client.js",
+        "line": 116,
+        "text": "const res = await fetch(`${SERVICE}/api/action`, {"
+      },
+      {
+        "file": "scripts/verify-live-style.mjs",
+        "line": 9,
+        "text": "const res = await fetch(`${BASE}${path}`, options);"
+      },
+      {
         "file": "scripts/verify-live.mjs",
         "line": 7,
-        "text": "import { get, request } from 'node:http';"
+        "text": "import { request } from 'node:http';"
       },
       {
         "file": "src/dashboard.js",
@@ -53,12 +68,12 @@
     "evidence": [
       {
         "file": "src/index.js",
-        "line": 12,
+        "line": 17,
         "text": "export const inject = ['tools', 'systemPrompt'];"
       },
       {
-        "file": "src/tools.js",
-        "line": 509,
+        "file": "src/tools/index.js",
+        "line": 92,
         "text": "return ctx.tools.register(definition);"
       }
     ]
@@ -73,8 +88,13 @@
       },
       {
         "file": "scripts/verify.mjs",
-        "line": 10,
+        "line": 11,
         "text": "import { execFileSync } from 'node:child_process';"
+      },
+      {
+        "file": "scripts/verify.mjs",
+        "line": 610,
+        "text": "// session gates sit before the lazy spawn (a refused action must not pay a powershell spawn),"
       },
       {
         "file": "src/worker-client.js",
@@ -83,7 +103,7 @@
       },
       {
         "file": "src/worker-client.js",
-        "line": 100,
+        "line": 110,
         "text": "const proc = spawn(POWERSHELL, ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', this.scriptPath], {"
       }
     ]
