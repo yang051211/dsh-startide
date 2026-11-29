@@ -1,34 +1,34 @@
 {
   "name": "@aiwayds/dsh-model-sync",
-  "version": "0.11.0",
-  "scannedAt": "2026-11-25T10:09:29.615Z",
+  "version": "0.15.0",
+  "scannedAt": "2026-11-29T08:59:37.294Z",
   "icon": "aiwayds__dsh-model-sync.svg",
   "network": {
     "hit": true,
     "evidence": [
       {
-        "file": "lib/index.js",
-        "line": 871,
-        "text": "// available; deriving ids from them keeps `migrate plan` zero-fetch (V16)."
-      },
-      {
-        "file": "lib/index.js",
-        "line": 889,
-        "text": "// fetch (D4: no identity ⇒ zero outbound requests, zero writes)."
-      },
-      {
-        "file": "lib/opencode-go-sync.js",
-        "line": 72,
-        "text": "`opencode-go: settings changed during the /v1/models fetch (llm-pi-ai revision ${beforeRevision} -> ${afterRevision}); discarding this round`,"
-      },
-      {
-        "file": "lib/opencode-go-sync.js",
-        "line": 174,
-        "text": "// short-circuits BEFORE the source fetch (zero side effects, explicit report)."
+        "file": "lib/provider-native.js",
+        "line": 59,
+        "text": "* fetch (the pi.dev result stands) rather than fail the round."
       },
       {
         "file": "lib/provider-native.js",
-        "line": 59,
+        "line": 134,
+        "text": "* @param fetchImpl Injectable fetch (tests); defaults to the global fetch."
+      },
+      {
+        "file": "lib/remote-catalog.js",
+        "line": 590,
+        "text": "const response = await fetch(url, {"
+      },
+      {
+        "file": "src/opencode-go-source.ts",
+        "line": 95,
+        "text": "/** Plugin-lifetime signal: aborting it aborts the in-flight fetch (design §6.3 卸载). */"
+      },
+      {
+        "file": "src/provider-native.ts",
+        "line": 104,
         "text": "* fetch (the pi.dev result stands) rather than fail the round."
       }
     ]
@@ -37,29 +37,29 @@
     "hit": true,
     "evidence": [
       {
-        "file": "lib/index.js",
-        "line": 41,
-        "text": "import { mkdir, open, readFile, readdir, rename, stat as statFd, unlink, writeFile } from 'node:fs/promises';"
+        "file": "lib/legacy-import.js",
+        "line": 33,
+        "text": "import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';"
       },
       {
-        "file": "lib/index.js",
-        "line": 42,
-        "text": "import { readFileSync, statSync, writeFileSync } from 'node:fs';"
+        "file": "lib/legacy-import.js",
+        "line": 191,
+        "text": "const section = parseFlatSection(readFileSync(source, 'utf8'), LEGACY_SECTION);"
       },
       {
-        "file": "lib/index.js",
-        "line": 1002,
-        "text": "readFile: (path) => readFile(path, 'utf8'),"
+        "file": "lib/legacy-import.js",
+        "line": 252,
+        "text": "mkdirSync(join(path, '..'), { recursive: true });"
       },
       {
-        "file": "lib/index.js",
-        "line": 1003,
-        "text": "writeFile: (path, data, mode) => (mode === undefined ? writeFile(path, data) : writeFile(path, data, { mode })),"
+        "file": "lib/legacy-import.js",
+        "line": 253,
+        "text": "writeFileSync(path, `${JSON.stringify(marker, null, 2)}\\n`);"
       },
       {
-        "file": "lib/index.js",
-        "line": 1005,
-        "text": "unlink: async (path) => { await unlink(path); },"
+        "file": "lib/live-catalog.js",
+        "line": 29,
+        "text": "import { existsSync, readFileSync, realpathSync } from 'node:fs';"
       }
     ]
   },

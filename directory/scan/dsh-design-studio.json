@@ -1,7 +1,7 @@
 {
   "name": "dsh-design-studio",
-  "version": "1.5.0",
-  "scannedAt": "2026-11-25T23:07:10.737Z",
+  "version": "2.0.0",
+  "scannedAt": "2026-11-29T08:59:32.582Z",
   "icon": "dsh-design-studio.svg",
   "network": {
     "hit": true,
@@ -13,22 +13,22 @@
       },
       {
         "file": "lib/client.js",
-        "line": 4935,
+        "line": 6257,
         "text": "            const r = await fetch(`${API}state?session=${encodeURIComponent(sid)}${anSig ? `&an=${encodeURIComponent(anSig)}` : ''}`, { credentials: 'same-origi"
       },
       {
         "file": "lib/client.js",
-        "line": 4997,
+        "line": 6319,
         "text": "const r = await fetch(API + path, {"
       },
       {
         "file": "lib/client.js",
-        "line": 7748,
+        "line": 9328,
         "text": "fetch(url, { credentials: 'same-origin', cache: 'no-cache' })"
       },
       {
         "file": "lib/client.js",
-        "line": 9787,
+        "line": 11726,
         "text": "const r = await fetch(API + path, { credentials: 'same-origin' })"
       }
     ]
@@ -78,18 +78,18 @@
       },
       {
         "file": "lib/tool.js",
-        "line": 13,
-        "text": "ctx.tools.register({ ...checkTool, execute: (args, exec) => checkTool.execute(args, exec, ctx) })"
+        "line": 12,
+        "text": "ctx.tools.register({ ...readDesignChangesTool })"
       },
       {
         "file": "lib/tool.js",
         "line": 14,
-        "text": "ctx.tools.register({ ...lookTool, execute: (args, exec) => lookTool.execute(args, exec, ctx) })"
+        "text": "ctx.tools.register({ ...checkTool, execute: (args, exec) => checkTool.execute(args, exec, ctx) })"
       },
       {
         "file": "lib/tool.js",
         "line": 15,
-        "text": "ctx.tools.register({ ...systemTool, execute: (args, exec) => systemTool.execute(args, exec, ctx) })"
+        "text": "ctx.tools.register({ ...lookTool, execute: (args, exec) => lookTool.execute(args, exec, ctx) })"
       }
     ]
   },
@@ -107,19 +107,19 @@
         "text": "execFile('taskkill', ['/pid', String(p.pid), '/T', '/F'], (err) => {"
       },
       {
-        "file": "lib/gallery/routes.js",
-        "line": 20,
-        "text": "import { execFile } from 'node:child_process'"
+        "file": "lib/embedded-shot.js",
+        "line": 14,
+        "text": "import { execFile, spawnSync } from 'node:child_process'"
       },
       {
-        "file": "lib/gallery/routes.js",
-        "line": 163,
-        "text": "execFile(cmd, args, (e) => { if (e && process.platform !== 'win32') log(e) })"
+        "file": "lib/embedded-shot.js",
+        "line": 35,
+        "text": "execFile(bin, args, { cwd, timeout, env, maxBuffer: 8 * 1024 * 1024, windowsHide: true, killSignal: 'SIGKILL' }, (err, stdout, stderr) => {"
       },
       {
-        "file": "lib/index.js",
-        "line": 53,
-        "text": "import { execFile } from 'node:child_process'"
+        "file": "lib/embedded-shot.js",
+        "line": 64,
+        "text": "const r = spawnSync(bin, ['--version'], { timeout: 10000, encoding: 'utf8', windowsHide: true })"
       }
     ]
   },

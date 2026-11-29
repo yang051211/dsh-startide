@@ -1,7 +1,7 @@
 {
   "name": "dsh-astro-plan",
-  "version": "0.4.18",
-  "scannedAt": "2026-11-28T21:37:44.657Z",
+  "version": "0.4.22",
+  "scannedAt": "2026-11-29T08:59:33.890Z",
   "icon": null,
   "network": {
     "hit": true,
@@ -13,23 +13,23 @@
       },
       {
         "file": "lib/client.js",
-        "line": 547,
+        "line": 563,
         "text": "fetch('/astro-plan/api/geo').then(function (r) { return r.json() }).then(function (d) {"
       },
       {
         "file": "lib/client.js",
-        "line": 725,
+        "line": 741,
         "text": "fetch('/astro-plan/api/bortle?lat=' + Number(lat).toFixed(6) + '&lon=' + Number(lon).toFixed(6))"
       },
       {
         "file": "lib/client.js",
-        "line": 2389,
-        "text": "fetch('/astro-plan/api/meta').then(function (r) { return r.json() }).then(function (m) {"
+        "line": 786,
+        "text": "fetch('/astro-plan/api/geocode?q=' + encodeURIComponent(q))"
       },
       {
         "file": "lib/client.js",
-        "line": 2453,
-        "text": "fetch('/astro-plan/api/search?' + qs.toString()).then(function (r) { return r.json() }).then(function (d) {"
+        "line": 2488,
+        "text": "fetch('/astro-plan/api/meta').then(function (r) { return r.json() }).then(function (m) {"
       }
     ]
   },
@@ -38,8 +38,18 @@
     "evidence": [
       {
         "file": "lib/api.js",
-        "line": 60,
+        "line": 17,
+        "text": "import { readFileSync } from 'node:fs'"
+      },
+      {
+        "file": "lib/api.js",
+        "line": 65,
         "text": "geoCache = JSON.parse(readFileSync(file, 'utf8'))"
+      },
+      {
+        "file": "lib/api.js",
+        "line": 83,
+        "text": "try { html = readFileSync(GUIDE_FILE, 'utf8') } catch { html = '<!doctype html><meta charset=\"utf-8\"><p>手册尚未生成，请运行 node tools/build-guide-html.mjs</p>' }"
       },
       {
         "file": "lib/catalog.js",
@@ -50,16 +60,6 @@
         "file": "lib/catalog.js",
         "line": 16,
         "text": "return JSON.parse(readFileSync(join(DATA, name), 'utf8'))"
-      },
-      {
-        "file": "lib/catalog.js",
-        "line": 64,
-        "text": "userSites = JSON.parse(readFileSync(join(DATA, 'sites.user.json'), 'utf8')).rows.map(expand)"
-      },
-      {
-        "file": "lib/comets.js",
-        "line": 14,
-        "text": "import { readFileSync } from 'node:fs'"
       }
     ]
   },

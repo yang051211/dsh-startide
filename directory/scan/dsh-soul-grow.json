@@ -1,0 +1,140 @@
+{
+  "name": "dsh-soul-grow",
+  "version": "2.2.4",
+  "scannedAt": "2026-11-29T08:59:40.001Z",
+  "icon": "dsh-soul-grow.png",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 12,
+        "text": "get: () => fetch('/soul-grow/api/state', { credentials: 'same-origin' }).then((r) => r.json()),"
+      },
+      {
+        "file": "client.js",
+        "line": 14,
+        "text": "fetch('/soul-grow/api/action', {"
+      },
+      {
+        "file": "client.js",
+        "line": 21,
+        "text": "fetch('/soul-grow/api/pick-folder', { method: 'POST', credentials: 'same-origin' }).then((r) => r.json()),"
+      },
+      {
+        "file": "client.js",
+        "line": 666,
+        "text": "fetch('/soul-grow/api/search?q=' + encodeURIComponent(searchQ), { credentials: 'same-origin' })"
+      },
+      {
+        "file": "client.js",
+        "line": 709,
+        "text": "fetch('/soul-grow/api/rank?top=15&bottom=5', { credentials: 'same-origin' })"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 9,
+        "text": "import { mkdirSync, readFileSync } from 'node:fs'"
+      },
+      {
+        "file": "index.js",
+        "line": 279,
+        "text": "return JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8'))"
+      },
+      {
+        "file": "index.js",
+        "line": 980,
+        "text": "const raw = JSON.parse(readFileSync(join(home, 'storages', 'workspace.json'), 'utf8'))"
+      },
+      {
+        "file": "index.js",
+        "line": 1096,
+        "text": "mkdirSync(dir, { recursive: true })"
+      },
+      {
+        "file": "memory-files.js",
+        "line": 10,
+        "text": "import { mkdirSync, readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs'"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 15,
+        "text": "export const inject = ['systemPrompt', 'tools', 'webServer']"
+      },
+      {
+        "file": "index.js",
+        "line": 793,
+        "text": "const canTools = !!(ctx.tools && typeof ctx.tools.register === 'function')"
+      },
+      {
+        "file": "index.js",
+        "line": 806,
+        "text": "canTools && ctx.tools.register({"
+      },
+      {
+        "file": "index.js",
+        "line": 865,
+        "text": "canTools && ctx.tools.register({"
+      },
+      {
+        "file": "index.js",
+        "line": 900,
+        "text": "canTools && ctx.tools.register({"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 10,
+        "text": "import { execFile } from 'node:child_process'"
+      },
+      {
+        "file": "index.js",
+        "line": 1110,
+        "text": "const { spawn } = await import('node:child_process')"
+      },
+      {
+        "file": "index.js",
+        "line": 1111,
+        "text": "const child = spawn('cmd.exe', ['/c', 'start', '', dir], { detached: true, stdio: 'ignore', windowsHide: true })"
+      },
+      {
+        "file": "index.js",
+        "line": 1116,
+        "text": "execFile('explorer.exe', [dir], () => {})"
+      },
+      {
+        "file": "index.js",
+        "line": 1134,
+        "text": "execFile("
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "systemPrompt",
+    "tools",
+    "webServer"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

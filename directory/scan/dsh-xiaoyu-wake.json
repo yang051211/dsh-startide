@@ -1,0 +1,119 @@
+{
+  "name": "dsh-xiaoyu-wake",
+  "version": "0.0.11",
+  "scannedAt": "2026-11-29T08:59:35.235Z",
+  "icon": "dsh-xiaoyu-wake.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 455,
+        "text": "const res = await fetch(candidate + (candidate.includes('?') ? '&' : '?') + 't=' + Date.now(), { cache: 'no-store' })"
+      },
+      {
+        "file": "client.js",
+        "line": 496,
+        "text": "const res = await fetch('/xiaoyu-wake/api/' + path, {"
+      },
+      {
+        "file": "index.js",
+        "line": 20,
+        "text": "import { request as httpsRequest } from 'node:https'"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 15,
+        "text": "istsSync, mkdirSync, readdirSync, readFileSync, writeFileSync, appendFileSync, copyFileSync, cpSync, statSync, renameSync, rmSync, realpathSync } from 'node:fs'"
+      },
+      {
+        "file": "index.js",
+        "line": 33,
+        "text": "const raw = readFileSync(join(dirname(fileURLToPath(import.meta.url)), 'package.json'), 'utf8')"
+      },
+      {
+        "file": "index.js",
+        "line": 49,
+        "text": "const o = JSON.parse(readFileSync(path, 'utf8').replace(/^\\uFEFF/, ''))"
+      },
+      {
+        "file": "index.js",
+        "line": 105,
+        "text": "return String(readFileSync(cfg.handbookFile, 'utf8')).trim()"
+      },
+      {
+        "file": "index.js",
+        "line": 396,
+        "text": "const text = readFileSync(p, 'utf8')"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 136,
+        "text": "export const inject = ['systemPrompt', 'tools']"
+      },
+      {
+        "file": "index.js",
+        "line": 4205,
+        "text": "ctx.tools.register({"
+      },
+      {
+        "file": "index.js",
+        "line": 4208,
+        "text": "// ctx.tools.register 收的是已编译的 ToolDefinition：parameters 必须是标准 JSON Schema。"
+      },
+      {
+        "file": "index.js",
+        "line": 4345,
+        "text": "ctx.tools.register({"
+      },
+      {
+        "file": "index.js",
+        "line": 4450,
+        "text": "ctx.tools.register({"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 21,
+        "text": "import { execFile } from 'node:child_process'"
+      },
+      {
+        "file": "tools/selftest/run-all.mjs",
+        "line": 3,
+        "text": "import { spawnSync } from 'node:child_process'"
+      },
+      {
+        "file": "tools/selftest/run-all.mjs",
+        "line": 15,
+        "text": "const r = spawnSync(process.execPath, [join(here, file)], { encoding: 'utf8', timeout: 120000 })"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "systemPrompt",
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

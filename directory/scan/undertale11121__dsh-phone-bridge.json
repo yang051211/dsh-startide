@@ -1,0 +1,136 @@
+{
+  "name": "@undertale11121/dsh-phone-bridge",
+  "version": "0.6.20",
+  "scannedAt": "2026-11-29T08:59:35.318Z",
+  "icon": "undertale11121__dsh-phone-bridge.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "bridge.mjs",
+        "line": 191,
+        "text": "const res = await fetch(config.url.replace(/\\/+$/, '') + '/health', { signal: AbortSignal.timeout(5000) })"
+      },
+      {
+        "file": "bridge.mjs",
+        "line": 301,
+        "text": "const res = await fetch(phoneConfig.url.replace(/\\/+$/, '') + '/health', {"
+      },
+      {
+        "file": "bridge.mjs",
+        "line": 320,
+        "text": "const health = await fetch(`http://127.0.0.1:${config.port}/health`, { signal: AbortSignal.timeout(3000) }).catch("
+      },
+      {
+        "file": "dsh-go-plugin/local-phone-bridge/lib/index.js",
+        "line": 21,
+        "text": "const res = await fetch(SETUP + pathname, {"
+      },
+      {
+        "file": "scripts/self-check.mjs",
+        "line": 9,
+        "text": "import http from 'node:http'"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "bin/dsh.mjs",
+        "line": 9,
+        "text": "import fs from 'node:fs'"
+      },
+      {
+        "file": "bin/make-headless-patch.mjs",
+        "line": 3,
+        "text": "import fs from 'node:fs'"
+      },
+      {
+        "file": "bin/make-headless-patch.mjs",
+        "line": 8,
+        "text": "const lines = fs.readFileSync(source, 'utf8').split(/\\r?\\n/)"
+      },
+      {
+        "file": "bin/make-headless-patch.mjs",
+        "line": 45,
+        "text": "fs.writeFileSync(target, text, 'utf8')"
+      },
+      {
+        "file": "bridge.mjs",
+        "line": 11,
+        "text": "import fs from 'node:fs'"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "bridge.mjs",
+        "line": 255,
+        "text": "console.log(`      name: '@deepseek-ai/dsh-mcp-client'`)"
+      },
+      {
+        "file": "cordis.patch.yml",
+        "line": 6,
+        "text": "# 引擎半（bridge.mjs 以 stdio 挂给 @deepseek-ai/dsh-mcp-client）不能写在这里："
+      },
+      {
+        "file": "src/phone.mjs",
+        "line": 1479,
+        "text": "name: '@deepseek-ai/dsh-mcp-client'"
+      },
+      {
+        "file": "src/threadpatch.mjs",
+        "line": 22,
+        "text": "name: '@deepseek-ai/dsh-mcp-client'"
+      },
+      {
+        "file": "web/index.js",
+        "line": 2413,
+        "text": "// bridge.mjs 要以 stdio 挂给 @deepseek-ai/dsh-mcp-client，而那一行的 args 必须"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "bin/dsh.mjs",
+        "line": 8,
+        "text": "import { spawn } from 'node:child_process'"
+      },
+      {
+        "file": "bin/dsh.mjs",
+        "line": 36,
+        "text": "const child = spawn(ELECTRON, [ASAR_BIN, ...process.argv.slice(2)], {"
+      },
+      {
+        "file": "scripts/pack.mjs",
+        "line": 5,
+        "text": "import { execFileSync } from 'node:child_process'"
+      },
+      {
+        "file": "src/agent-run.mjs",
+        "line": 10,
+        "text": "import { spawn } from 'node:child_process'"
+      },
+      {
+        "file": "src/agent-run.mjs",
+        "line": 84,
+        "text": "const child = spawn(asScript ? process.execPath : bin, asScript ? [bin, ...cliArgs] : cliArgs, {"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [],
+  "setupHints": [],
+  "skippedEntries": []
+}

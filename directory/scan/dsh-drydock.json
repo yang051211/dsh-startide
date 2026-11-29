@@ -1,7 +1,7 @@
 {
   "name": "dsh-drydock",
-  "version": "1.0.4",
-  "scannedAt": "2026-11-27T10:06:23.779Z",
+  "version": "1.1.0",
+  "scannedAt": "2026-11-29T08:59:36.089Z",
   "icon": null,
   "network": {
     "hit": true,
@@ -13,22 +13,22 @@
       },
       {
         "file": "bin/open-boot.mjs",
-        "line": 455,
+        "line": 559,
         "text": "const res = await fetch(url, { redirect: \"manual\", signal: AbortSignal.timeout(2500) });"
       },
       {
         "file": "bin/open-boot.mjs",
-        "line": 1581,
+        "line": 1759,
         "text": "const r = await fetch(\"/api/boot\", { method: \"POST\", headers: { \"X-DSH-PM-Token\": TOKEN } }).then((x) => x.json());"
       },
       {
         "file": "bin/open-boot.mjs",
-        "line": 2263,
+        "line": 2603,
         "text": "rrorActionPreference='Stop'; try { $r = Invoke-WebRequest -UseBasicParsing -TimeoutSec 3 ('http://127.0.0.1:' + '%PORT%' + '/api/status'); if ($r.Content -match"
       },
       {
         "file": "bin/open-boot.mjs",
-        "line": 2578,
+        "line": 2923,
         "text": "var x = await fetch(path, opt);"
       }
     ]
@@ -37,29 +37,29 @@
     "hit": true,
     "evidence": [
       {
-        "file": "bin/dsh-boot.mjs",
+        "file": "bin/drydock-doctor.mjs",
         "line": 27,
+        "text": "import { realpathSync, writeFileSync } from \"node:fs\";"
+      },
+      {
+        "file": "bin/drydock-doctor.mjs",
+        "line": 265,
+        "text": "writeFileSync(target, text.endsWith(\"\\n\") ? text : `${text}\\n`, \"utf8\");"
+      },
+      {
+        "file": "bin/drydock-update.mjs",
+        "line": 26,
+        "text": "import { existsSync, readFileSync } from \"node:fs\";"
+      },
+      {
+        "file": "bin/drydock-update.mjs",
+        "line": 122,
+        "text": "const v = JSON.parse(readFileSync(file, \"utf8\")).version;"
+      },
+      {
+        "file": "bin/dsh-boot.mjs",
+        "line": 37,
         "text": "import { realpathSync } from \"node:fs\";"
-      },
-      {
-        "file": "bin/open-boot.mjs",
-        "line": 71,
-        "text": "closeSync, existsSync, mkdirSync, openSync, readFileSync, readSync, readdirSync, realpathSync, renameSync, statSync, unlinkSync, writeFileSync } from \"node:fs\";"
-      },
-      {
-        "file": "bin/open-boot.mjs",
-        "line": 117,
-        "text": "try { return JSON.parse(readFileSync(join(dirname(SELF), \"..\", \"package.json\"), \"utf8\")).version || null; }"
-      },
-      {
-        "file": "bin/open-boot.mjs",
-        "line": 414,
-        "text": "try { appendFileSync(join(args.profile, SUP_LOG), line + \"\\n\", \"utf8\"); } catch { /* 日志失败不影响主流程 */ }"
-      },
-      {
-        "file": "bin/open-boot.mjs",
-        "line": 418,
-        "text": "try { appendFileSync(join(args.profile, SUP_LOG), `${line}\\n`, \"utf8\"); } catch { /* ignore */ }"
       }
     ]
   },
@@ -77,22 +77,22 @@
       },
       {
         "file": "bin/open-boot.mjs",
-        "line": 800,
+        "line": 959,
         "text": "const child = spawn(process.execPath, [SELF, \"--profile\", args.profile, \"--port\", String(args.port), \"--dsh\", args.dsh], {"
       },
       {
         "file": "bin/open-boot.mjs",
-        "line": 1015,
+        "line": 1193,
         "text": "const out = spawnSync(\"reg\", [\"query\", RUN_KEY, \"/v\", name], { windowsHide: true, encoding: \"utf8\" });"
       },
       {
         "file": "bin/open-boot.mjs",
-        "line": 1024,
+        "line": 1202,
         "text": "const out = spawnSync(\"reg\", [\"query\", RUN_KEY], { windowsHide: true, encoding: \"utf8\", timeout: 10000 });"
       },
       {
         "file": "bin/open-boot.mjs",
-        "line": 1099,
+        "line": 1277,
         "text": "const out = spawnSync(\"reg\", [\"export\", RUN_KEY, file, \"/y\"], { windowsHide: true, encoding: \"utf8\", timeout: timeoutMs });"
       }
     ]
