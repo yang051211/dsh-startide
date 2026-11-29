@@ -1,11 +1,11 @@
 {
   "name": "@leiyi-works/dsh-cloud-sync",
-  "latest": "0.15.15",
-  "published": 1795873162,
+  "latest": "0.15.17",
+  "published": 1795925394,
   "created": 1794651866,
-  "modified": "2026-11-28T13:39:23.152Z",
+  "modified": "2026-11-29T04:09:54.500Z",
   "displayName": null,
-  "description": "云端同步 0.15.15：手动点「立即同步」成功且没有 deferred 文件时，顺手清掉“一轮结束待同步”标记——静默期到点不会再空跑一次事件同步；有 deferred 时保留标记交给补传链继续追。0.15.14：修复恢复/回滚后把“从备份恢复出来的旧归档状态”误记成用户新归档（会让机队把已取消归档的会话又归档回去）：①归档捕获保护窗口对 archive/unarchive 两个方向都生效；②恢复 workspace.json 后自动给捕获加 2 分钟保护期；③窗口内看到的归档状态先延迟记录（2 分钟内",
+  "description": "云端同步 0.15.17：① 插件记录结构加固——升级插件时不再覆盖 add/remove 记录（保留 presence，版本时间记 versionAt），修复「全机队都升级过之后该插件失去 presence、后续版本升级不再传播」；② 自动修复旧记录：本机已装插件若记录里没有 add/remove 依据，补一条 add@0 种子（别的机器更新的 remove 仍能压过它）；③ 恢复/挂载改为「墓碑优先」——有删除记录的会话不再被自动挂回工作区/布局，恢复时只有云端正文明显变长（>10% 且多 1KB）才",
   "author": "leiyi-works",
   "keywords": [
     "dsh-plugin",
@@ -21,6 +21,16 @@
   "isBundle": true,
   "deprecated": false,
   "versions": [
+    {
+      "version": "0.15.17",
+      "publishTimestamp": 1795925394,
+      "enginesDsh": null
+    },
+    {
+      "version": "0.15.16",
+      "publishTimestamp": 1795923173,
+      "enginesDsh": null
+    },
     {
       "version": "0.15.15",
       "publishTimestamp": 1795873162,
@@ -159,16 +169,6 @@
     {
       "version": "0.12.0",
       "publishTimestamp": 1795515633,
-      "enginesDsh": null
-    },
-    {
-      "version": "0.11.99",
-      "publishTimestamp": 1795360322,
-      "enginesDsh": null
-    },
-    {
-      "version": "0.11.98",
-      "publishTimestamp": 1795359801,
       "enginesDsh": null
     }
   ]
