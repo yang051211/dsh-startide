@@ -1,35 +1,35 @@
 {
   "name": "dsh-buzbuzz",
-  "version": "0.2.1",
-  "scannedAt": "2026-11-29T21:59:27.832Z",
+  "version": "0.3.2",
+  "scannedAt": "2026-11-30T10:01:06.977Z",
   "icon": null,
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "lib/client.js",
-        "line": 92,
+        "line": 252,
         "text": "const res = await fetch(STATE_PATH, { cache: \"no-store\" });"
       },
       {
         "file": "lib/client.js",
-        "line": 122,
+        "line": 282,
         "text": "const res = await fetch(ACTION_PATH, {"
       },
       {
         "file": "lib/client.js",
-        "line": 177,
-        "text": "const res = await fetch(QQ_PATH, { cache: \"no-store\" });"
+        "line": 368,
+        "text": "const res = await fetch(IMPORT_PATH, {"
       },
       {
         "file": "lib/client.js",
-        "line": 199,
-        "text": "const res = await fetch(QQ_PATH, {"
-      },
-      {
-        "file": "lib/client.js",
-        "line": 458,
+        "line": 619,
         "text": "const s = (await (await fetch(SETTINGS_PATH, { cache: \"no-store\" })).json()).settings ?? DEFAULT_SETTINGS;"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 647,
+        "text": "const res = await fetch(SETTINGS_PATH, {"
       }
     ]
   },
@@ -37,29 +37,29 @@
     "hit": true,
     "evidence": [
       {
-        "file": "lib/buzbuzz/qq-migrate.js",
-        "line": 14,
-        "text": "import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';"
-      },
-      {
-        "file": "lib/buzbuzz/qq-migrate.js",
-        "line": 36,
-        "text": "raw = JSON.parse(readFileSync(file, 'utf8'));"
-      },
-      {
-        "file": "lib/buzbuzz/qq-migrate.js",
-        "line": 108,
-        "text": "const text = decompressFrames(readFileSync(file), decompress).toString('utf8');"
-      },
-      {
         "file": "lib/buzbuzz/store.js",
-        "line": 10,
+        "line": 11,
         "text": "import { chmodSync, existsSync, mkdirSync, readFileSync, renameSync, unlinkSync, writeFileSync } from 'node:fs';"
       },
       {
         "file": "lib/buzbuzz/store.js",
-        "line": 55,
+        "line": 57,
         "text": "unlinkSync(this.credentialsPath);"
+      },
+      {
+        "file": "lib/buzbuzz/store.js",
+        "line": 68,
+        "text": "const stat = existsSync(this.settingsPath) ? readFileSync(this.settingsPath) : null;"
+      },
+      {
+        "file": "lib/buzbuzz/store.js",
+        "line": 90,
+        "text": "return JSON.parse(readFileSync(path, 'utf8'));"
+      },
+      {
+        "file": "lib/buzbuzz/store.js",
+        "line": 110,
+        "text": "mkdirSync(this.home, { recursive: true });"
       }
     ]
   },

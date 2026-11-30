@@ -1,0 +1,140 @@
+{
+  "name": "dsh-plugin-m10-mold-personal",
+  "version": "0.2.20",
+  "scannedAt": "2026-11-30T10:00:56.612Z",
+  "icon": "dsh-plugin-m10-mold-personal.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 438,
+        "text": "\\\";async function Ye(e,t){const n=await fetch(`${qa}${e}`,{headers:{\\\"content-type\\\":\\\"application/json; charset=utf-8\\\"},...t});if(!n.ok)throw new Error(`${e} "
+      },
+      {
+        "file": "server/index.js",
+        "line": 13,
+        "text": "import { createServer } from 'node:http'"
+      },
+      {
+        "file": "server/index.js",
+        "line": 65,
+        "text": "const r = await fetch(u, { signal: AbortSignal.timeout(6000), headers: { 'cache-control': 'no-cache' } })"
+      },
+      {
+        "file": "server/index.js",
+        "line": 89,
+        "text": "    const r = await fetch(u, { signal: AbortSignal.timeout(8000), headers: { 'cache-control': 'no-cache', 'user-agent': 'm10-update', accept: 'application/vnd.g"
+      },
+      {
+        "file": "server/index.js",
+        "line": 105,
+        "text": "const jr = await fetch(ju, { signal: AbortSignal.timeout(8000), headers: { 'cache-control': 'no-cache' } })"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "server/index.js",
+        "line": 9,
+        "text": "import { readFileSync, mkdirSync, writeFileSync, existsSync, rmSync } from 'node:fs'"
+      },
+      {
+        "file": "server/index.js",
+        "line": 28,
+        "text": "const PKG = JSON.parse(readFileSync(join(HERE, '..', 'package.json'), 'utf8'))"
+      },
+      {
+        "file": "server/index.js",
+        "line": 32,
+        "text": "try { return String(JSON.parse(readFileSync(join(HERE, '..', 'package.json'), 'utf8')).version || PKG.version) } catch { return String(PKG.version) }"
+      },
+      {
+        "file": "server/index.js",
+        "line": 460,
+        "text": "const j = JSON.parse(readFileSync(p, 'utf8').replace(/^\\uFEFF/, ''))"
+      },
+      {
+        "file": "server/index.js",
+        "line": 564,
+        "text": "mkdirSync(dirname(p), { recursive: true })"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "server/index.js",
+        "line": 2,
+        "text": "// Host 契约与企业版逐字同构：export name / inject=['tools'] / apply(ctx, config)，"
+      },
+      {
+        "file": "server/index.js",
+        "line": 276,
+        "text": "export const inject = ['tools']"
+      },
+      {
+        "file": "server/sqlite/personal.tools.js",
+        "line": 53,
+        "text": "ctx.effect(() => ctx.tools.register({"
+      },
+      {
+        "file": "server/sqlite/personal.tools.js",
+        "line": 75,
+        "text": "ctx.effect(() => ctx.tools.register({"
+      },
+      {
+        "file": "server/sqlite/personal.tools.js",
+        "line": 109,
+        "text": "ctx.effect(() => ctx.tools.register({"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "server/index.js",
+        "line": 15,
+        "text": "import { spawn, execFile, execFileSync } from 'node:child_process'"
+      },
+      {
+        "file": "server/index.js",
+        "line": 123,
+        "text": "const p = spawn(gitExe, ['ls-remote', UPDATE_REPO_URL, 'refs/heads/master'], { windowsHide: true })"
+      },
+      {
+        "file": "server/index.js",
+        "line": 591,
+        "text": "const child = spawn('powershell', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-Command', cmd], { detached: true, stdio: 'ignore', windowsHide: true })"
+      },
+      {
+        "file": "server/index.js",
+        "line": 1010,
+        "text": "        execFile('powershell', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', script, 'stop'], { windowsHide: true, timeout: 20000 }, (err, stdout) => re"
+      },
+      {
+        "file": "server/promo/deviceFingerprint.js",
+        "line": 11,
+        "text": "import { execFileSync } from 'node:child_process'"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [
+    "client.js"
+  ],
+  "binaryFiles": [],
+  "requiredServices": [
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

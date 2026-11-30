@@ -1,19 +1,19 @@
 {
   "name": "lunheng-article-pipeline",
-  "version": "19.27.22",
-  "scannedAt": "2026-11-25T10:09:21.629Z",
+  "version": "19.27.24",
+  "scannedAt": "2026-11-30T10:00:55.009Z",
   "icon": "lunheng-article-pipeline.svg",
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "lib/client.js",
-        "line": 876,
+        "line": 892,
         "text": "return fetch(API + path + qs, { headers: { accept: 'application/json' } }).then(function (r) {"
       },
       {
         "file": "lib/client.js",
-        "line": 1983,
+        "line": 1999,
         "text": "fetch(API + '/plugin-info', { headers: { accept: 'application/json' } })"
       },
       {
@@ -43,12 +43,12 @@
       },
       {
         "file": "lib/commands.js",
-        "line": 202,
+        "line": 203,
         "text": "parts.push('— 主人版进展（最新在文件末尾）—', ...firstLines(readFileSync(progressPath, 'utf8'), 12, { skipHeadings: false }))"
       },
       {
         "file": "lib/commands.js",
-        "line": 208,
+        "line": 209,
         "text": "parts.push('— 状态机（status.md 前几行）—', ...firstLines(readFileSync(statusPath, 'utf8'), 10))"
       },
       {
@@ -68,22 +68,22 @@
     "evidence": [
       {
         "file": "lib/tools.js",
-        "line": 330,
+        "line": 333,
         "text": "disposers.push(tools.register(defineTool({"
       },
       {
         "file": "lib/tools.js",
-        "line": 480,
+        "line": 486,
         "text": "disposers.push(tools.register(defineTool({"
       },
       {
         "file": "lib/tools.js",
-        "line": 567,
+        "line": 574,
         "text": "disposers.push(tools.register(defineTool({"
       },
       {
         "file": "lib/tools.js",
-        "line": 687,
+        "line": 695,
         "text": "disposers.push(tools.register(defineTool({"
       }
     ]
@@ -98,8 +98,8 @@
       },
       {
         "file": "lib/commands.js",
-        "line": 36,
-        "text": "child = spawn(process.execPath, [script, ...args], { cwd, stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true })"
+        "line": 37,
+        "text": "child = spawn(process.execPath, [script, ...args], { cwd, stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true, env: scriptEnv() })"
       },
       {
         "file": "lib/kill-tree.mjs",
@@ -112,9 +112,9 @@
         "text": "const p = spawn('taskkill', ['/PID', String(child.pid), '/T', '/F'], { stdio: 'ignore', windowsHide: true })"
       },
       {
-        "file": "lib/tools.js",
-        "line": 28,
-        "text": "import { spawn } from 'node:child_process'"
+        "file": "lib/script-env.mjs",
+        "line": 4,
+        "text": "* 为什么需要：本包用 `spawn(process.execPath, …)` 跑随包脚本，旧实现**不传 `env`** →"
       }
     ]
   },

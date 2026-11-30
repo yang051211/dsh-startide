@@ -1,35 +1,35 @@
 {
   "name": "dsh-learning-coach",
-  "version": "0.6.2",
-  "scannedAt": "2026-11-29T21:59:23.862Z",
+  "version": "0.11.0",
+  "scannedAt": "2026-11-30T10:01:01.236Z",
   "icon": "dsh-learning-coach.svg",
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "lib/client.js",
-        "line": 478,
+        "line": 617,
         "text": "fetch(TTS_CONFIG_ROUTE, { headers: { accept: 'application/json' }, credentials: 'same-origin' })"
       },
       {
         "file": "lib/client.js",
-        "line": 501,
+        "line": 635,
         "text": "const response = await fetch(TTS_CONFIG_ROUTE, {"
       },
       {
         "file": "lib/client.js",
-        "line": 616,
-        "text": "const response = await fetch(url, { headers: { accept: 'application/json' }, credentials: 'same-origin' });"
+        "line": 694,
+        "text": "fetch(MODEL_ROUTE, { headers: { accept: 'application/json' }, credentials: 'same-origin' })"
       },
       {
         "file": "lib/client.js",
-        "line": 641,
-        "text": "const response = await fetch(url, { headers: { accept: 'application/json' }, credentials: 'same-origin' });"
+        "line": 737,
+        "text": "const response = await fetch(MODEL_ROUTE, {"
       },
       {
         "file": "lib/client.js",
-        "line": 690,
-        "text": "fetch(TTS_CONFIG_ROUTE, { headers: { accept: 'application/json' }, credentials: 'same-origin' })"
+        "line": 814,
+        "text": "const response = await fetch(DATA_DIR_ROUTE, { headers: { accept: 'application/json' }, credentials: 'same-origin' });"
       }
     ]
   },
@@ -37,29 +37,29 @@
     "hit": true,
     "evidence": [
       {
-        "file": "lib/index.js",
-        "line": 11,
-        "text": "import { readFileSync } from 'node:fs'"
-      },
-      {
-        "file": "lib/index.js",
-        "line": 12,
+        "file": "lib/data-dir.js",
+        "line": 13,
         "text": "import { promises as fs } from 'node:fs'"
       },
       {
-        "file": "lib/index.js",
-        "line": 1248,
-        "text": "const content = readFileSync(skillFile, 'utf8').trim()"
+        "file": "lib/data-dir.js",
+        "line": 159,
+        "text": "await fs.mkdir(parent, { recursive: true })"
       },
       {
-        "file": "lib/lecture.js",
-        "line": 10,
-        "text": "import { promises as fs } from 'node:fs'"
+        "file": "lib/data-dir.js",
+        "line": 169,
+        "text": "await fs.mkdir(target, { recursive: true })"
       },
       {
-        "file": "lib/lecture.js",
-        "line": 150,
-        "text": "raw = await fs.readFile(file, 'utf8')"
+        "file": "lib/data-dir.js",
+        "line": 188,
+        "text": "await fs.rm(target, { recursive: true, force: true }).catch(() => {})"
+      },
+      {
+        "file": "lib/data-dir.js",
+        "line": 253,
+        "text": "await fs.mkdir(target, { recursive: true })"
       }
     ]
   },
@@ -68,27 +68,27 @@
     "evidence": [
       {
         "file": "lib/index.js",
-        "line": 61,
-        "text": "export const inject = ['tools', 'skills']"
+        "line": 67,
+        "text": "export const inject = ['tools', 'skills', 'llm', 'agentDefaultModel']"
       },
       {
         "file": "lib/index.js",
-        "line": 476,
+        "line": 517,
         "text": "ctx.tools.register({"
       },
       {
         "file": "lib/index.js",
-        "line": 502,
+        "line": 543,
         "text": "ctx.tools.register({"
       },
       {
         "file": "lib/index.js",
-        "line": 651,
+        "line": 634,
         "text": "ctx.tools.register({"
       },
       {
         "file": "lib/index.js",
-        "line": 718,
+        "line": 803,
         "text": "ctx.tools.register({"
       }
     ]
@@ -126,6 +126,8 @@
   "minifiedFiles": [],
   "binaryFiles": [],
   "requiredServices": [
+    "agentDefaultModel",
+    "llm",
     "skills",
     "tools"
   ],

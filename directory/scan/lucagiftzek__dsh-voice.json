@@ -1,0 +1,100 @@
+{
+  "name": "@lucagiftzek/dsh-voice",
+  "version": "2.0.0",
+  "scannedAt": "2026-11-30T10:01:06.917Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/client.js",
+        "line": 566,
+        "text": "configPromise = fetch(\"/api/voice/config\").then((r) => r.ok ? r.json() : null).then((c) => {"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 622,
+        "text": "const p = fetch(\"/api/voice/quota\").then((r) => r.ok ? r.json() : null).then((j) => {"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 910,
+        "text": "const r = await fetch(\"/api/voice/tts\", {"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 927,
+        "text": "const r = await fetch(\"/api/voice/tts\" + (wantAlignment ? \"?alignment=1\" : \"\"), {"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 1689,
+        "text": "const r = await fetch(\"/api/voice/detect\", {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/dual-settings.js",
+        "line": 30,
+        "text": "import { existsSync, realpathSync } from 'node:fs'"
+      },
+      {
+        "file": "lib/dual-settings.js",
+        "line": 31,
+        "text": "import { readFile } from 'node:fs/promises'"
+      },
+      {
+        "file": "lib/dual-settings.js",
+        "line": 138,
+        "text": "try { text = await readFile(join(home, file), 'utf8') } catch { continue }"
+      },
+      {
+        "file": "lib/plugin-errors.js",
+        "line": 146,
+        "text": "const { realpathSync, readFileSync, existsSync } = await import('node:fs')"
+      },
+      {
+        "file": "lib/plugin-errors.js",
+        "line": 152,
+        "text": "const pkg = JSON.parse(readFileSync(p, 'utf8'))"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": false,
+    "evidence": []
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/server/http.js",
+        "line": 7,
+        "text": "import { spawn } from 'node:child_process'"
+      },
+      {
+        "file": "lib/server/http.js",
+        "line": 155,
+        "text": "const ff = spawn('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-i', 'pipe:0', '-ac', '1', '-ar', '16000', '-f', 'wav', 'pipe:1'])"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [
+    "lib/client.js"
+  ],
+  "binaryFiles": [],
+  "requiredServices": [
+    "settings",
+    "webServer"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

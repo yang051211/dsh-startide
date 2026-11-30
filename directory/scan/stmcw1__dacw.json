@@ -1,7 +1,7 @@
 {
   "name": "@stmcw1/dacw",
-  "version": "1.1.2",
-  "scannedAt": "2026-11-25T23:07:33.539Z",
+  "version": "2.0.0",
+  "scannedAt": "2026-11-30T10:01:03.822Z",
   "icon": "stmcw1__dacw.png",
   "network": {
     "hit": false,
@@ -11,29 +11,29 @@
     "hit": true,
     "evidence": [
       {
-        "file": "dist/index.js",
+        "file": "dist/core/lock.js",
+        "line": 1,
+        "text": "import * as fs from 'fs';"
+      },
+      {
+        "file": "dist/core/lock.js",
+        "line": 15,
+        "text": "fs.mkdirSync(path.dirname(this.lockPath), {"
+      },
+      {
+        "file": "dist/core/lock.js",
+        "line": 41,
+        "text": "fs.unlinkSync(this.lockPath);"
+      },
+      {
+        "file": "dist/core/lock.js",
+        "line": 53,
+        "text": "fs.unlinkSync(this.lockPath);"
+      },
+      {
+        "file": "dist/core/runner.js",
         "line": 3,
-        "text": "import * as fs from 'fs/promises';"
-      },
-      {
-        "file": "dist/index.js",
-        "line": 4,
         "text": "import * as fsSync from 'fs';"
-      },
-      {
-        "file": "dist/index.js",
-        "line": 301,
-        "text": "await fs.mkdir(parentDir, {"
-      },
-      {
-        "file": "dist/index.js",
-        "line": 316,
-        "text": "await fs.writeFile(targetPath, content, 'utf-8');"
-      },
-      {
-        "file": "dist/index.js",
-        "line": 324,
-        "text": "return fs.readFile(realTarget, 'utf-8');"
       }
     ]
   },
@@ -42,27 +42,27 @@
     "evidence": [
       {
         "file": "dist/plugin.js",
-        "line": 453,
+        "line": 454,
         "text": "if (!agent || !agent.ctx || !agent.ctx.tools || typeof agent.ctx.tools.restrict !== 'function') {"
       },
       {
         "file": "dist/plugin.js",
-        "line": 461,
+        "line": 462,
         "text": "dispose = agent.ctx.tools.restrict({"
       },
       {
         "file": "dist/plugin.js",
-        "line": 467,
+        "line": 468,
         "text": "if (typeof ctx.tools.schemas !== 'function') fail('无法枚举宿主全局工具（ctx.tools.schemas 缺失），无法安全回退');"
       },
       {
         "file": "dist/plugin.js",
-        "line": 470,
+        "line": 471,
         "text": "names = ctx.tools.schemas().map((schema)=>schema && schema.name).filter((name)=>typeof name === 'string' && name);"
       },
       {
         "file": "dist/plugin.js",
-        "line": 478,
+        "line": 479,
         "text": "dispose = agent.ctx.tools.restrict({"
       }
     ]
@@ -71,29 +71,29 @@
     "hit": true,
     "evidence": [
       {
-        "file": "dist/index.js",
-        "line": 6,
-        "text": "import { execFile } from 'child_process';"
-      },
-      {
-        "file": "dist/runner.js",
+        "file": "dist/core/runner.js",
         "line": 1,
         "text": "import { spawn, ChildProcess } from 'child_process';"
       },
       {
-        "file": "dist/runner.js",
-        "line": 217,
+        "file": "dist/core/runner.js",
+        "line": 280,
         "text": "spawn(dockerRes.absPath, ["
       },
       {
-        "file": "dist/runner.js",
-        "line": 240,
+        "file": "dist/core/runner.js",
+        "line": 303,
         "text": "child = spawn(opts.file, opts.args, {"
       },
       {
-        "file": "dist/runner.js",
-        "line": 305,
+        "file": "dist/core/runner.js",
+        "line": 368,
         "text": "const tk = spawn('taskkill', ["
+      },
+      {
+        "file": "dist/infra/sandbox.js",
+        "line": 1,
+        "text": "import { spawn } from 'child_process';"
       }
     ]
   },

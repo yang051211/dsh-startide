@@ -1,0 +1,91 @@
+{
+  "name": "dsh-task-suite",
+  "version": "1.2.1",
+  "scannedAt": "2026-11-30T10:00:59.698Z",
+  "icon": "dsh-task-suite.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 200,
+        "text": "const response = await fetch(url, { cache: 'no-store' })"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 1,
+        "text": "import { readFileSync } from 'node:fs'"
+      },
+      {
+        "file": "index.js",
+        "line": 83,
+        "text": "const content = readFileSync(join(SKILLS_DIR, descriptor.file), 'utf8')"
+      },
+      {
+        "file": "lib/filesnapshot.js",
+        "line": 2,
+        "text": "import { createReadStream } from 'node:fs'"
+      },
+      {
+        "file": "lib/filesnapshot.js",
+        "line": 3,
+        "text": "import { access, chmod, copyFile, lstat, mkdir, mkdtemp, readdir, readFile, readlink, rm, symlink, writeFile } from 'node:fs/promises'"
+      },
+      {
+        "file": "lib/filesnapshot.js",
+        "line": 62,
+        "text": "const text = await readFile(path, 'utf8')"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 43,
+        "text": "export const inject = ['tools', 'skills', 'systemPrompt', 'workingDirectory']"
+      },
+      {
+        "file": "index.js",
+        "line": 79,
+        "text": "ctx.effect(() => ctx.tools.register(definition), `dsh-task-suite: tool ${definition.name}`)"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/util.js",
+        "line": 1,
+        "text": "import { spawn } from 'node:child_process'"
+      },
+      {
+        "file": "lib/util.js",
+        "line": 86,
+        "text": "child = spawn(command, args, {"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "skills",
+    "systemPrompt",
+    "tools",
+    "workingDirectory"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

@@ -1,34 +1,34 @@
 {
   "name": "dsh-pet-plugin",
-  "version": "1.28.0",
-  "scannedAt": "2026-11-13T21:10:53.565Z",
+  "version": "1.29.0",
+  "scannedAt": "2026-11-30T10:01:03.095Z",
   "icon": "dsh-pet-plugin.svg",
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "client.js",
-        "line": 1640,
+        "line": 1703,
         "text": "return fetch(stateEndpoint(), {"
       },
       {
         "file": "client.js",
-        "line": 2223,
+        "line": 2290,
         "text": "fetch(base + '/dsh-pet/tts/status')"
       },
       {
         "file": "client.js",
-        "line": 2266,
+        "line": 2333,
         "text": "const res = await fetch(base + '/dsh-pet/tts', {"
       },
       {
         "file": "client.js",
-        "line": 2480,
+        "line": 2547,
         "text": "const res = await fetch(warmBase + '/dsh-pet/tts/warm', {"
       },
       {
         "file": "client.js",
-        "line": 3463,
+        "line": 3532,
         "text": "const res = await fetch(url, {"
       }
     ]
@@ -68,13 +68,8 @@
     "evidence": [
       {
         "file": "index.js",
-        "line": 1270,
-        "text": "if (ctx.tools && typeof ctx.tools.register === 'function') {"
-      },
-      {
-        "file": "index.js",
-        "line": 1272,
-        "text": "ctx.tools.register({"
+        "line": 1410,
+        "text": "// R9：可选服务统一走 ctx.get；不要直接读 ctx.tools 属性（未 inject 时会抛，"
       }
     ]
   },
@@ -82,28 +77,28 @@
     "hit": true,
     "evidence": [
       {
-        "file": "build.mjs",
-        "line": 13,
-        "text": "import { execFileSync } from 'node:child_process'"
-      },
-      {
         "file": "lib/tts.js",
         "line": 9,
         "text": "import { spawn } from 'node:child_process'"
       },
       {
         "file": "lib/tts.js",
-        "line": 221,
+        "line": 217,
         "text": "child = spawn(py, ['-c', code], {"
       },
       {
         "file": "lib/tts.js",
-        "line": 350,
+        "line": 349,
         "text": "const child = spawn(py, [TTS_WORKER], { stdio: ['pipe', 'pipe', 'pipe'], windowsHide: true, env })"
       },
       {
         "file": "tests/browser.mjs",
         "line": 16,
+        "text": "import { execFileSync } from 'node:child_process'"
+      },
+      {
+        "file": "tests/push-api.test.mjs",
+        "line": 11,
         "text": "import { execFileSync } from 'node:child_process'"
       }
     ]
@@ -123,7 +118,7 @@
   "setupHints": [
     {
       "file": "README.md",
-      "line": 83,
+      "line": 87,
       "text": "pip install edge-tts                     # any python the host can find"
     }
   ],

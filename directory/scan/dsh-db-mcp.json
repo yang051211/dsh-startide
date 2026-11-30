@@ -1,19 +1,19 @@
 {
   "name": "dsh-db-mcp",
-  "version": "1.0.0",
-  "scannedAt": "2026-11-19T21:28:15.420Z",
+  "version": "2.0.0",
+  "scannedAt": "2026-11-30T10:01:02.067Z",
   "icon": "dsh-db-mcp.svg",
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "client.js",
-        "line": 2898,
+        "line": 4677,
         "text": "const response = await fetch(API + path, { credentials: 'same-origin', headers: { accept: 'application/json' } })"
       },
       {
         "file": "client.js",
-        "line": 2911,
+        "line": 4690,
         "text": "const response = await fetch(API + path, {"
       }
     ]
@@ -22,29 +22,29 @@
     "hit": true,
     "evidence": [
       {
-        "file": "src/host.js",
-        "line": 30,
-        "text": "} from \"node:fs/promises\";"
+        "file": "src/cli.js",
+        "line": 15,
+        "text": "import { existsSync, mkdirSync, realpathSync, writeFileSync } from \"node:fs\";"
+      },
+      {
+        "file": "src/cli.js",
+        "line": 815,
+        "text": "mkdirSync(dirname(pointer), { recursive: true });"
+      },
+      {
+        "file": "src/cli.js",
+        "line": 816,
+        "text": "writeFileSync(pointer, `${JSON.stringify(record, null, 2)}\\n`, {"
       },
       {
         "file": "src/host.js",
         "line": 31,
-        "text": "import { existsSync } from \"node:fs\";"
+        "text": "} from \"node:fs/promises\";"
       },
       {
         "file": "src/host.js",
-        "line": 126,
-        "text": "raw = await readFile(file, \"utf8\");"
-      },
-      {
-        "file": "src/host.js",
-        "line": 148,
-        "text": "await mkdir(join(file, \"..\"), { recursive: true });"
-      },
-      {
-        "file": "src/host.js",
-        "line": 150,
-        "text": "await writeFile(temp, `${JSON.stringify(value, null, 2)}\\n`, {"
+        "line": 32,
+        "text": "import { existsSync, readFileSync } from \"node:fs\";"
       }
     ]
   },
@@ -58,7 +58,7 @@
       },
       {
         "file": "src/tools.js",
-        "line": 197,
+        "line": 473,
         "text": "return ctx.tools;"
       }
     ]
@@ -67,29 +67,29 @@
     "hit": true,
     "evidence": [
       {
-        "file": "src/host.js",
-        "line": 21,
-        "text": "import { execFile } from \"node:child_process\";"
+        "file": "src/cli.js",
+        "line": 16,
+        "text": "import { execSync, spawn } from \"node:child_process\";"
+      },
+      {
+        "file": "src/cli.js",
+        "line": 708,
+        "text": "const child = spawn(interpreter, [entry, \"--stdio\"], {"
+      },
+      {
+        "file": "src/cli.js",
+        "line": 770,
+        "text": "const out = execSync(\"npm root -g\", {"
       },
       {
         "file": "src/host.js",
-        "line": 603,
-        "text": "execFile("
+        "line": 22,
+        "text": "import { execFile, spawn } from \"node:child_process\";"
       },
       {
-        "file": "src/mcp.js",
-        "line": 14,
-        "text": "import { spawn } from 'node:child_process';"
-      },
-      {
-        "file": "src/mcp.js",
-        "line": 106,
-        "text": "const child = spawn(this.command, this.args, {"
-      },
-      {
-        "file": "src/tools.js",
-        "line": 11,
-        "text": "import { spawn } from 'node:child_process';"
+        "file": "src/host.js",
+        "line": 121,
+        "text": "`import { execSync, spawn } from \"node:child_process\";\\n` +"
       }
     ]
   },
@@ -110,9 +110,19 @@
       "text": "- **Do not prepare a Python environment.** No venv to create, no `pip install` to"
     },
     {
+      "file": "README.md",
+      "line": 90,
+      "text": "npm install -g dsh-db-mcp"
+    },
+    {
       "file": "README.zh.md",
       "line": 18,
       "text": "- **不用手工准备 Python 环境。** 不用自己建 venv、不用手跑 `pip install`：面板会找解释器、建 `.venv`、装驱动包，入口在 **运行时诊断 → 安装 / 修复依赖**。"
+    },
+    {
+      "file": "README.zh.md",
+      "line": 60,
+      "text": "npm install -g dsh-db-mcp"
     }
   ],
   "skippedEntries": []

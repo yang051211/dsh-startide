@@ -1,0 +1,92 @@
+{
+  "name": "dsh-disk-space",
+  "version": "1.1.0",
+  "scannedAt": "2026-11-30T10:01:06.189Z",
+  "icon": null,
+  "network": {
+    "hit": false,
+    "evidence": []
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 12,
+        "text": "import { mkdir, readFile, rm, stat, writeFile } from 'node:fs/promises'"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 67,
+        "text": "await mkdir(WORK_DIR, { recursive: true })"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 119,
+        "text": "await writeFile(scanPath, raw, 'utf8')"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 134,
+        "text": "const raw = await readFile(args.scanPath, 'utf8')"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 189,
+        "text": "await rm(urlFile, { force: true })"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "cordis.patch.yml",
+        "line": 2,
+        "text": "# One host plugin entry. Tools are registered in-process via ctx.tools."
+      },
+      {
+        "file": "lib/index.js",
+        "line": 19,
+        "text": "export const inject = ['tools']"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 233,
+        "text": "for (const tool of [scanTool, inspectTool, reportTool, cleanTool]) ctx.tools.register(tool)"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 11,
+        "text": "import { spawn } from 'node:child_process'"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 38,
+        "text": "const child = spawn(pythonBin(), [script, ...args], {"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 192,
+        "text": "const child = spawn(pythonBin(), argv, {"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}
