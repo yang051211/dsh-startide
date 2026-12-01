@@ -1,35 +1,35 @@
 {
   "name": "@chenkai114/dsh-daemon",
-  "version": "0.1.35",
-  "scannedAt": "2026-11-24T01:02:38.109Z",
+  "version": "0.1.37",
+  "scannedAt": "2026-12-01T03:57:27.822Z",
   "icon": null,
   "network": {
     "hit": true,
     "evidence": [
       {
+        "file": "lib/client.js",
+        "line": 99,
+        "text": "const doFetch = h.fetch || function (url, options) { return fetch(url, options); };"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 152,
+        "text": "fetch(ACTIVITY_URL, { cache: 'no-store' })"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 166,
+        "text": "return fetch(RESTART_URL, { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: '{}' })"
+      },
+      {
         "file": "lib/index.js",
-        "line": 1088,
+        "line": 1780,
         "text": "'    try { res = await fetch(HEALTH_URL, { signal: ctrl.signal }); } finally { clearTimeout(t); }\\n' +"
       },
       {
         "file": "lib/index.js",
-        "line": 1116,
+        "line": 1808,
         "text": "'      try { res = await fetch(base + p, { signal: ctrl.signal }); } finally { clearTimeout(t); }\\n' +"
-      },
-      {
-        "file": "lib/index.js",
-        "line": 1632,
-        "text": "'    const res = await fetch(NPM_REGISTRY + \\'/\\' + PACKAGE_NAME + \\'/latest\\', { signal: ctrl.signal, headers: { accept: \\'application/json\\' } });\\n' +"
-      },
-      {
-        "file": "lib/index.js",
-        "line": 1706,
-        "text": "'    const res = await fetch(ACTIVITY_URL, { signal: ctrl.signal });\\n' +"
-      },
-      {
-        "file": "lib/index.js",
-        "line": 2413,
-        "text": "'    out=$(curl -s -X POST -H \"Content-Type: application/json\" -d \"$body\" \"http://127.0.0.1:${PORT}/dsh-daemon/command\")\\n' +"
       }
     ]
   },
@@ -48,18 +48,18 @@
       },
       {
         "file": "lib/index.js",
-        "line": 355,
-        "text": "async function writeFile(absPath, content) {"
+        "line": 468,
+        "text": "const raw = FS.readFileSync(lockFile, 'utf8').trim();"
       },
       {
         "file": "lib/index.js",
-        "line": 632,
-        "text": "const fsMod = typeof require === 'function' ? require('node:fs') : null;"
+        "line": 487,
+        "text": "try { FS.unlinkSync(lockFile); }"
       },
       {
         "file": "lib/index.js",
-        "line": 636,
-        "text": "const pkg = JSON.parse(fsMod.readFileSync(pkgPath, 'utf8'));"
+        "line": 503,
+        "text": "try { return FS.readFileSync(lockFile, 'utf8').trim() === token; } catch (e) { return false; }"
       }
     ]
   },
@@ -68,12 +68,12 @@
     "evidence": [
       {
         "file": "lib/index.js",
-        "line": 231,
+        "line": 529,
         "text": "registerTool = function (def) { return ctx.tools.register(def); };"
       },
       {
         "file": "lib/index.js",
-        "line": 3546,
+        "line": 5511,
         "text": "inject: [\"tools\", \"shell\", \"fs\", \"timer\", \"webServer\", \"agents\", \"jobs\"],"
       }
     ]
@@ -83,27 +83,27 @@
     "evidence": [
       {
         "file": "lib/index.js",
-        "line": 1237,
+        "line": 1929,
         "text": "        '    const wrapper = CP.spawn(\\'powershell.exe\\', [\\'-NoProfile\\', \\'-NonInteractive\\', \\'-Command\\', ps], { cwd: WEB_CWD, stdio: fd >= 0 ? [\\'ignore\\',"
       },
       {
         "file": "lib/index.js",
-        "line": 1249,
+        "line": 1941,
         "text": "        '    const child = CP.spawn(process.execPath, args, { cwd: WEB_CWD, detached: true, stdio: fd >= 0 ? [\\'ignore\\', fd, fd] : \\'ignore\\', env: env, window"
       },
       {
         "file": "lib/index.js",
-        "line": 1592,
+        "line": 2284,
         "text": "'      const c = CP.spawn(\\'powershell.exe\\', [\\'-NoProfile\\', \\'-NonInteractive\\', \\'-Command\\', cmd], { stdio: \\'ignore\\', windowsHide: true });\\n' +"
       },
       {
         "file": "lib/index.js",
-        "line": 1602,
+        "line": 2294,
         "text": "'    const c = CP.spawn(opener, [url], { detached: true, stdio: \\'ignore\\', windowsHide: true });\\n' +"
       },
       {
         "file": "lib/index.js",
-        "line": 1690,
+        "line": 2578,
         "text": "'    const child = CP.spawn(bin.cmd, args, { cwd: PROFILE_DIR, stdio: [\\'ignore\\', \\'pipe\\', \\'pipe\\'], shell: bin.shell, env: env, windowsHide: true });\\n' +"
       }
     ]
@@ -116,6 +116,17 @@
   "minifiedFiles": [],
   "binaryFiles": [],
   "requiredServices": [],
-  "setupHints": [],
+  "setupHints": [
+    {
+      "file": "README.en.md",
+      "line": 669,
+      "text": "(`npm i -g --prefix ~/.local`) was not found; `download` mode reverted to `restart` after a plugin upgrade; and a"
+    },
+    {
+      "file": "README.md",
+      "line": 536,
+      "text": "加 `update FAILED: … version mismatch`；用户前缀安装（`npm i -g --prefix ~/.local`）的 dsh 找不到；"
+    }
+  ],
   "skippedEntries": []
 }

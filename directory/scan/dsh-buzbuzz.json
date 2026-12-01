@@ -1,35 +1,35 @@
 {
   "name": "dsh-buzbuzz",
-  "version": "0.3.2",
-  "scannedAt": "2026-11-30T10:01:06.977Z",
+  "version": "0.3.7",
+  "scannedAt": "2026-12-01T03:57:38.603Z",
   "icon": null,
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "lib/client.js",
-        "line": 252,
+        "line": 234,
         "text": "const res = await fetch(STATE_PATH, { cache: \"no-store\" });"
       },
       {
         "file": "lib/client.js",
-        "line": 282,
+        "line": 264,
         "text": "const res = await fetch(ACTION_PATH, {"
       },
       {
         "file": "lib/client.js",
-        "line": 368,
+        "line": 309,
+        "text": "const load = () => fetch(UPDATE_PATH, { cache: \"no-store\" }).then((r) => r.ok ? r.json() : null).then((v) => {"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 326,
+        "text": "const r = await fetch(UPDATE_PATH, {"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 394,
         "text": "const res = await fetch(IMPORT_PATH, {"
-      },
-      {
-        "file": "lib/client.js",
-        "line": 619,
-        "text": "const s = (await (await fetch(SETTINGS_PATH, { cache: \"no-store\" })).json()).settings ?? DEFAULT_SETTINGS;"
-      },
-      {
-        "file": "lib/client.js",
-        "line": 647,
-        "text": "const res = await fetch(SETTINGS_PATH, {"
       }
     ]
   },
@@ -81,6 +81,16 @@
   "childProcess": {
     "hit": true,
     "evidence": [
+      {
+        "file": "lib/buzbuzz/updater.js",
+        "line": 10,
+        "text": "import { spawn } from 'node:child_process';"
+      },
+      {
+        "file": "lib/buzbuzz/updater.js",
+        "line": 131,
+        "text": "child = spawn(win ? `\"${cmd}\"` : cmd, args, { env, shell: win, windowsHide: true });"
+      },
       {
         "file": "lib/setup/presenters.js",
         "line": 8,

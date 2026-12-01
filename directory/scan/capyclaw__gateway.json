@@ -1,0 +1,85 @@
+{
+  "name": "@capyclaw/gateway",
+  "version": "0.1.7",
+  "scannedAt": "2026-12-01T03:57:33.089Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.mjs",
+        "line": 11,
+        "text": "import http from 'node:http'"
+      },
+      {
+        "file": "lib/index.mjs",
+        "line": 12,
+        "text": "import https from 'node:https'"
+      },
+      {
+        "file": "lib/upstream.mjs",
+        "line": 104,
+        "text": "const res = await fetch(`${origin}/healthz`, { signal: controller.signal, redirect: 'manual' })"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/http.mjs",
+        "line": 10,
+        "text": "import fs from 'node:fs'"
+      },
+      {
+        "file": "lib/http.mjs",
+        "line": 86,
+        "text": "const existing = fs.readFileSync(file, 'utf8').trim()"
+      },
+      {
+        "file": "lib/http.mjs",
+        "line": 91,
+        "text": "fs.mkdirSync(path.dirname(file), { recursive: true })"
+      },
+      {
+        "file": "lib/http.mjs",
+        "line": 92,
+        "text": "fs.writeFileSync(file, `${token}\\n`, { mode: 0o600 })"
+      },
+      {
+        "file": "lib/index.mjs",
+        "line": 10,
+        "text": "import fs from 'node:fs'"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "plugin.mjs",
+        "line": 47,
+        "text": "inject: ['webServer', 'tools'],"
+      },
+      {
+        "file": "plugin.mjs",
+        "line": 101,
+        "text": "disposers.push(tools.register(tool))"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": false,
+    "evidence": []
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 2,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [],
+  "setupHints": [],
+  "skippedEntries": []
+}

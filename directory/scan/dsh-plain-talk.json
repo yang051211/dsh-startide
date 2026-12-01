@@ -1,7 +1,7 @@
 {
   "name": "dsh-plain-talk",
-  "version": "0.1.14",
-  "scannedAt": "2026-11-20T21:47:37.156Z",
+  "version": "0.1.20",
+  "scannedAt": "2026-12-01T03:57:42.869Z",
   "icon": "dsh-plain-talk.png",
   "network": {
     "hit": true,
@@ -15,21 +15,6 @@
         "file": "lib/client.js",
         "line": 38,
         "text": "return fetch(ROUTE_STATE, {"
-      },
-      {
-        "file": "test/bench.mjs",
-        "line": 69,
-        "text": "const res = await fetch(ENDPOINT, {"
-      },
-      {
-        "file": "test/determinism.mjs",
-        "line": 7,
-        "text": "const res = await fetch(ENDPOINT, {"
-      },
-      {
-        "file": "test/noise.mjs",
-        "line": 27,
-        "text": "const res = await fetch('http://127.0.0.1:3425/v1/chat/completions', {"
       }
     ]
   },
@@ -38,28 +23,28 @@
     "evidence": [
       {
         "file": "dsh/index.js",
-        "line": 19,
-        "text": "import { readFileSync, mkdirSync, renameSync, writeFileSync } from 'node:fs'"
+        "line": 2,
+        "text": "import fs from 'node:fs'"
       },
       {
         "file": "dsh/index.js",
-        "line": 79,
-        "text": "const parsed = JSON.parse(readFileSync(statePath(), 'utf8'))"
+        "line": 73,
+        "text": "const data = JSON.parse(fs.readFileSync(file, 'utf8'))"
       },
       {
         "file": "dsh/index.js",
-        "line": 100,
-        "text": "mkdirSync(dirname(file), { recursive: true })"
+        "line": 87,
+        "text": "fs.mkdirSync(path.dirname(file), { recursive: true })"
       },
       {
         "file": "dsh/index.js",
-        "line": 102,
-        "text": "writeFileSync(tmp, `${JSON.stringify(value, null, 2)}\\n`, 'utf8')"
+        "line": 89,
+        "text": "fs.writeFileSync(tmp, JSON.stringify({ version: 1, sessions: state.sessions ?? {} }, null, 2) + '\\n')"
       },
       {
-        "file": "dsh/vocab.js",
-        "line": 20,
-        "text": "import { mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs'"
+        "file": "dsh/vocab-cli.js",
+        "line": 2,
+        "text": "import fs from 'node:fs'"
       }
     ]
   },
@@ -68,30 +53,24 @@
     "evidence": [
       {
         "file": "dsh/index.js",
-        "line": 44,
+        "line": 36,
         "text": "export const inject = ['systemPrompt', 'tools']"
       },
       {
         "file": "dsh/index.js",
-        "line": 309,
+        "line": 260,
         "text": "ctx.effect(() => ctx.tools.register({"
       },
       {
         "file": "dsh/index.js",
-        "line": 370,
+        "line": 282,
         "text": "ctx.effect(() => ctx.tools.register({"
       }
     ]
   },
   "childProcess": {
-    "hit": true,
-    "evidence": [
-      {
-        "file": "test/bench.mjs",
-        "line": 11,
-        "text": "import { execFileSync } from 'node:child_process';"
-      }
-    ]
+    "hit": false,
+    "evidence": []
   },
   "installScripts": {
     "hit": false,

@@ -1,39 +1,45 @@
 {
   "name": "dsh-astryx",
-  "version": "0.2.0",
-  "scannedAt": "2026-11-27T22:45:06.820Z",
+  "version": "0.3.1",
+  "scannedAt": "2026-12-01T03:57:43.244Z",
   "icon": "dsh-astryx.svg",
   "network": {
-    "hit": false,
-    "evidence": []
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 93,
+        "text": "const response = await fetch(`${BASE}/${action}`, {"
+      }
+    ]
   },
   "fileSystem": {
     "hit": true,
     "evidence": [
       {
-        "file": "src/cache.js",
-        "line": 1,
-        "text": "import { mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs'"
+        "file": "scripts/sync-skill.mjs",
+        "line": 5,
+        "text": "import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'"
       },
       {
-        "file": "src/cache.js",
-        "line": 14,
-        "text": "const payload = JSON.parse(readFileSync(this.path, 'utf8'))"
+        "file": "scripts/sync-skill.mjs",
+        "line": 17,
+        "text": "return createHash('sha256').update(readFileSync(path)).digest('hex')"
       },
       {
-        "file": "src/cache.js",
-        "line": 27,
-        "text": "mkdirSync(this.dir, { recursive: true })"
+        "file": "scripts/sync-skill.mjs",
+        "line": 21,
+        "text": "const lock = JSON.parse(readFileSync(LOCK, 'utf8'))"
       },
       {
-        "file": "src/cache.js",
-        "line": 29,
-        "text": "writeFileSync(temporary, `${JSON.stringify(payload, null, 2)}\\n`)"
+        "file": "scripts/sync-skill.mjs",
+        "line": 36,
+        "text": "mkdirSync(dirname(VENDORED), { recursive: true })"
       },
       {
-        "file": "src/contract.js",
-        "line": 1,
-        "text": "import { readFileSync } from 'node:fs'"
+        "file": "scripts/sync-skill.mjs",
+        "line": 39,
+        "text": "writeFileSync(LOCK, `${JSON.stringify({"
       }
     ]
   },
@@ -42,13 +48,13 @@
     "evidence": [
       {
         "file": "index.js",
-        "line": 31,
-        "text": "ctx.effect(() => tools.register(statusTool(status, settings)), 'astryx status tool')"
+        "line": 51,
+        "text": "ctx.effect(() => tools.register(tool), `dsh-astryx ${tool.name}`)"
       },
       {
         "file": "index.js",
-        "line": 32,
-        "text": "ctx.effect(() => tools.register(selfCheckTool(selfCheck, settings)), 'astryx self-check tool')"
+        "line": 54,
+        "text": "log('ctx.tools is unavailable; the Astryx reports were not registered')"
       },
       {
         "file": "src/patchScan.js",
@@ -80,6 +86,12 @@
   "minifiedFiles": [],
   "binaryFiles": [],
   "requiredServices": [],
-  "setupHints": [],
+  "setupHints": [
+    {
+      "file": "README.md",
+      "line": 63,
+      "text": "src/setup.js        project readiness"
+    }
+  ],
   "skippedEntries": []
 }

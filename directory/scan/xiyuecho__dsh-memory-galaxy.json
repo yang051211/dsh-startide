@@ -1,0 +1,80 @@
+{
+  "name": "@xiyuecho/dsh-memory-galaxy",
+  "version": "0.1.7",
+  "scannedAt": "2026-12-01T03:57:28.526Z",
+  "icon": "xiyuecho__dsh-memory-galaxy.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 237,
+        "text": "try { fetch(url, { mode: 'no-cors' }).catch(() => {}); } catch (e) { /* ignore */ }"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 396,
+        "text": "key: 'fs',"
+      },
+      {
+        "file": "index.js",
+        "line": 11,
+        "text": "import fs from \"node:fs\";"
+      },
+      {
+        "file": "index.js",
+        "line": 33,
+        "text": "cfg = JSON.parse(fs.readFileSync(cfgPath, \"utf8\"));"
+      },
+      {
+        "file": "index.js",
+        "line": 380,
+        "text": "try { fs.unlinkSync(from); } catch { /* 原文件可能已被移走 */ }"
+      },
+      {
+        "file": "index.js",
+        "line": 643,
+        "text": "const raw = fs.readFileSync(p, \"utf8\");"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 24,
+        "text": "export const inject = [\"tools\", \"systemPrompt\"];"
+      },
+      {
+        "file": "index.js",
+        "line": 687,
+        "text": "ctx.effect(() => ctx.tools.register(t), `memory-galaxy:tool.${t.name}`);"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": false,
+    "evidence": []
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [
+    "client.js"
+  ],
+  "binaryFiles": [],
+  "requiredServices": [
+    "systemPrompt",
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

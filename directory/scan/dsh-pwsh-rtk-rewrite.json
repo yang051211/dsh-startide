@@ -1,18 +1,29 @@
 {
   "name": "dsh-pwsh-rtk-rewrite",
-  "version": "1.1.14",
-  "scannedAt": "2026-11-19T21:28:23.333Z",
+  "version": "1.2.0",
+  "scannedAt": "2026-12-01T03:57:40.739Z",
   "icon": null,
   "network": {
-    "hit": false,
-    "evidence": []
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client/client.js",
+        "line": 130,
+        "text": "const res = await fetch(`${API}/summary${query}`, {"
+      }
+    ]
   },
   "fileSystem": {
     "hit": true,
     "evidence": [
       {
         "file": "index.js",
-        "line": 45,
+        "line": 61,
+        "text": "import { existsSync } from 'node:fs';"
+      },
+      {
+        "file": "lib/stats.js",
+        "line": 28,
         "text": "import { existsSync } from 'node:fs';"
       }
     ]
@@ -26,13 +37,28 @@
     "evidence": [
       {
         "file": "index.js",
-        "line": 42,
+        "line": 58,
         "text": "import { execFile } from 'node:child_process';"
       },
       {
         "file": "index.js",
-        "line": 311,
+        "line": 337,
         "text": "execFile("
+      },
+      {
+        "file": "lib/spawn-rewrite.js",
+        "line": 8,
+        "text": "* `subprocess.spawn({ argv: [...], cwd, stdio, env, ... })`，不经过 `ctx.shell`，"
+      },
+      {
+        "file": "lib/spawn-rewrite.js",
+        "line": 40,
+        "text": "import { execFileSync } from 'node:child_process';"
+      },
+      {
+        "file": "lib/spawn-rewrite.js",
+        "line": 125,
+        "text": "const patched = function spawn(spec) {"
       }
     ]
   },

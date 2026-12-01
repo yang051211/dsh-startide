@@ -1,0 +1,119 @@
+{
+  "name": "@linlveo/dsh-perf",
+  "version": "0.2.5",
+  "scannedAt": "2026-12-01T03:57:29.413Z",
+  "icon": "linlveo__dsh-perf.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 116,
+        "text": "const res = await fetch('/perf/snapshot?topN=1&slowN=1&turnWindow=1', {"
+      },
+      {
+        "file": "client.js",
+        "line": 148,
+        "text": "const res = await fetch('/perf/update?force=true', {"
+      },
+      {
+        "file": "diagnose.ps1",
+        "line": 287,
+        "text": "$r = Invoke-WebRequest -Uri ($base + \"/perf/diag\") -UseBasicParsing -TimeoutSec 8"
+      },
+      {
+        "file": "host.js",
+        "line": 23,
+        "text": "import https from 'node:https'"
+      },
+      {
+        "file": "host.js",
+        "line": 197,
+        "text": "const req = https.get(url, {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "host.js",
+        "line": 21,
+        "text": "import fs from 'node:fs'"
+      },
+      {
+        "file": "host.js",
+        "line": 102,
+        "text": "const doc = JSON.parse(fs.readFileSync(path.join(PLUGIN_DIR, 'package.json'), 'utf8'))"
+      },
+      {
+        "file": "host.js",
+        "line": 230,
+        "text": "const cached = JSON.parse(fs.readFileSync(UPDATE_CACHE_FILE, 'utf8'))"
+      },
+      {
+        "file": "host.js",
+        "line": 285,
+        "text": "fs.mkdirSync(TMP_DIR, { recursive: true })"
+      },
+      {
+        "file": "host.js",
+        "line": 286,
+        "text": "fs.writeFileSync(UPDATE_CACHE_FILE, JSON.stringify({ checkedAt: Date.now(), value }, null, 2), 'utf8')"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "host.js",
+        "line": 2951,
+        "text": "const dispose = toolCtx.tools.register({"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "host.js",
+        "line": 25,
+        "text": "import { spawn, execFileSync } from 'node:child_process'"
+      },
+      {
+        "file": "host.js",
+        "line": 144,
+        "text": "child = spawn(ENGINE_EXE, [], { cwd: ENGINE_DIR, windowsHide: true })"
+      },
+      {
+        "file": "host.js",
+        "line": 1330,
+        "text": "const child = spawn(ENGINE_EXE, [], { cwd: ENGINE_DIR, windowsHide: true })"
+      },
+      {
+        "file": "lib/engine-health.js",
+        "line": 63,
+        "text": "const result = typeof d.spawn === 'function' ? String(d.spawn(policy.force)) : 'failed:no-spawn'"
+      },
+      {
+        "file": "lib/winring0.js",
+        "line": 17,
+        "text": "import { execFileSync } from 'node:child_process'"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [
+    "engine/HwBridge.dll",
+    "engine/perfcore.exe"
+  ],
+  "requiredServices": [],
+  "setupHints": [],
+  "skippedEntries": []
+}

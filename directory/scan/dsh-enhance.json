@@ -1,31 +1,57 @@
 {
   "name": "dsh-enhance",
-  "version": "0.3.14",
-  "scannedAt": "2026-11-24T01:02:43.655Z",
+  "version": "0.4.0",
+  "scannedAt": "2026-12-01T03:57:33.246Z",
   "icon": null,
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "lib/client.js",
-        "line": 5634,
+        "line": 5750,
         "text": "fetch(url, {"
       },
       {
         "file": "lib/client.js",
-        "line": 6022,
+        "line": 6139,
         "text": "const response = await fetch(url);"
       },
       {
         "file": "lib/client.js",
-        "line": 6261,
+        "line": 6399,
+        "text": "const response = await win.fetch(url, deps.webTarget ? { credentials: \"omit\" } : void 0);"
+      },
+      {
+        "file": "lib/ds-bot.js",
+        "line": 4174,
         "text": "const response = await fetch(url);"
+      },
+      {
+        "file": "lib/ds-bot.js",
+        "line": 4434,
+        "text": "const response = await win.fetch(url, deps.webTarget ? { credentials: \"omit\" } : void 0);"
       }
     ]
   },
   "fileSystem": {
-    "hit": false,
-    "evidence": []
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/client.js",
+        "line": 6255,
+        "text": "const result = await (deps.readFile ? deps.readFile(target, purpose) : fetchFile(target.path));"
+      },
+      {
+        "file": "lib/ds-bot.js",
+        "line": 4290,
+        "text": "const result = await (deps.readFile ? deps.readFile(target, purpose) : fetchFile(target.path));"
+      },
+      {
+        "file": "lib/ds-bot.js",
+        "line": 5975,
+        "text": "async readFile(file, purpose) {"
+      }
+    ]
   },
   "agentTools": {
     "hit": false,
@@ -36,12 +62,12 @@
     "evidence": [
       {
         "file": "lib/client.js",
-        "line": 3908,
+        "line": 3934,
         "text": "function spawn(root, whale) {"
       },
       {
         "file": "lib/client.js",
-        "line": 3935,
+        "line": 3961,
         "text": "const bubble = spawn(root, whale);"
       }
     ]

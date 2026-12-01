@@ -1,15 +1,35 @@
 {
   "name": "dsh-document-view",
-  "version": "1.2.4",
-  "scannedAt": "2026-11-28T21:37:47.554Z",
+  "version": "1.4.0",
+  "scannedAt": "2026-12-01T03:57:42.404Z",
   "icon": "dsh-document-view.svg",
   "network": {
     "hit": true,
     "evidence": [
       {
-        "file": "scripts/verify.mjs",
-        "line": 208,
-        "text": "check('client.js makes no network request', !/https?:\\/\\//.test(client) && !/\\b(XMLHttpRequest|WebSocket|EventSource)\\s*\\(/.test(client));"
+        "file": "assets/milkdown-crepe.js",
+        "line": 349,
+        "text": "ndGroup(),t.gullet.beginGroup();var n=t.fetch().text;if(n===\"&\"||n===\"\\\\\\\\\")t.consume();else if(n===\"\\\\end\"){e[e.length-1].length===0&&e.pop();break}else throw "
+      },
+      {
+        "file": "assets/milkdown-crepe.js",
+        "line": 353,
+        "text": "}expect(e,n){if(n===void 0&&(n=!0),this.fetch().text!==e)throw new ke(\"Expected '\"+e+\"', got '\"+this.fetch().text+\"'\",this.fetch());n&&this.consume()}consume(){"
+      },
+      {
+        "file": "client.js",
+        "line": 682,
+        "text": "const response = await fetch(MARKDOWN_SAVE_ROUTE, {"
+      },
+      {
+        "file": "client.js",
+        "line": 717,
+        "text": "fetch(MILKDOWN_JS, { credentials: 'same-origin' }),"
+      },
+      {
+        "file": "client.js",
+        "line": 718,
+        "text": "fetch(MILKDOWN_CSS, { credentials: 'same-origin' })"
       }
     ]
   },
@@ -17,29 +37,29 @@
     "hit": true,
     "evidence": [
       {
-        "file": "scripts/build.mjs",
-        "line": 3,
-        "text": "import { readFileSync, writeFileSync } from 'node:fs';"
+        "file": "assets/milkdown-crepe.js",
+        "line": 38,
+        "text": "()}return n&&(i.tokenize=n),t}}function rm(t){return function(e,n){for(;!e.eol();)e.next();return n.tokenize=ts,t}}function ts(t,e){function n(o){return e.token"
       },
       {
-        "file": "scripts/build.mjs",
-        "line": 9,
-        "text": "const strip = p => readFileSync(root + p, 'utf8').replace(/^export /gm, '');"
+        "file": "index.js",
+        "line": 11,
+        "text": "import { promises as fsp } from 'node:fs';"
       },
       {
-        "file": "scripts/build.mjs",
-        "line": 36,
-        "text": "writeFileSync(root + 'client.js', client);"
+        "file": "index.js",
+        "line": 108,
+        "text": "await handle.writeFile(bytes);"
       },
       {
-        "file": "scripts/publish-npm.mjs",
-        "line": 5,
-        "text": "import { readFileSync } from 'node:fs';"
+        "file": "index.js",
+        "line": 116,
+        "text": "await fsp.rm(temporary, { force: true }).catch(() => {});"
       },
       {
-        "file": "scripts/publish-npm.mjs",
-        "line": 9,
-        "text": "const pkg = JSON.parse(readFileSync(root + 'package.json', 'utf8'));"
+        "file": "index.js",
+        "line": 373,
+        "text": "ctx.inject(['connection', 'fs', 'sandboxPolicy', 'sessions'], scope => {"
       }
     ]
   },
@@ -66,8 +86,10 @@
     "hit": false,
     "evidence": []
   },
-  "dependencies": 0,
-  "minifiedFiles": [],
+  "dependencies": 2,
+  "minifiedFiles": [
+    "assets/milkdown-crepe.js"
+  ],
   "binaryFiles": [],
   "requiredServices": [],
   "setupHints": [],
