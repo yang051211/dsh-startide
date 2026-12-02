@@ -1,41 +1,56 @@
 {
   "name": "@yangfan1998/dsh-qqbot-plus",
-  "version": "0.1.1",
-  "scannedAt": "2026-11-02T23:01:22.326Z",
+  "version": "0.2.0",
+  "scannedAt": "2026-12-02T04:26:44.882Z",
   "icon": null,
   "network": {
     "hit": true,
     "evidence": [
       {
-        "file": "tools/bilibili.js",
-        "line": 47,
-        "text": "const res = await fetch('https://www.bilibili.com/', { headers: headers(), redirect: 'follow', signal: AbortSignal.timeout(timeoutMs) })"
+        "file": "extensions/tools/bili_share.mjs",
+        "line": 16,
+        "text": "const res = await fetch('https://api.bilibili.com/x/frontend/finger/spi', {"
       },
       {
-        "file": "tools/bilibili.js",
-        "line": 56,
-        "text": "const res = await fetch(url, { headers: headers(), redirect: 'follow', signal: AbortSignal.timeout(timeoutMs) })"
+        "file": "extensions/tools/bili_share.mjs",
+        "line": 46,
+        "text": "const res = await fetch(url, {"
       },
       {
-        "file": "tools/bilibili.js",
-        "line": 66,
-        "text": "const res = await fetch(url, { headers: headers({ accept: 'application/xml,text/xml,*/*' }), redirect: 'follow', signal: AbortSignal.timeout(timeoutMs) })"
+        "file": "extensions/tools/bing_search.mjs",
+        "line": 175,
+        "text": "const res = await fetch(url, {"
       },
       {
-        "file": "tools/bilibili.js",
-        "line": 99,
-        "text": "const res = await fetch(short, { headers: headers(), redirect: 'follow', signal: AbortSignal.timeout(timeoutMs) })"
+        "file": "plugins/qqbot-paper-tool/index.mjs",
+        "line": 67,
+        "text": "const res = await fetch(url, {"
       },
       {
-        "file": "tools/bilibili.js",
-        "line": 225,
-        "text": "const res = await fetch(url, { headers: headers({ accept: 'application/json,*/*' }), redirect: 'follow', signal: AbortSignal.timeout(timeoutMs) })"
+        "file": "plugins/qqbot-paper-tool/index.mjs",
+        "line": 77,
+        "text": "const res = await fetch(url, {"
       }
     ]
   },
   "fileSystem": {
     "hit": true,
     "evidence": [
+      {
+        "file": "bin/install-extensions.mjs",
+        "line": 12,
+        "text": "import { cp, mkdir, readdir, stat, writeFile } from 'node:fs/promises'"
+      },
+      {
+        "file": "bin/install-extensions.mjs",
+        "line": 40,
+        "text": "await mkdir(dst, { recursive: true })"
+      },
+      {
+        "file": "bin/install-extensions.mjs",
+        "line": 63,
+        "text": "await writeFile(join(dstRoot, 'tools', 'skland-kit-path.txt'), entry + '\\n', { mode: 0o644 })"
+      },
       {
         "file": "extensions/inbound/bili-card-url.mjs",
         "line": 9,
@@ -45,21 +60,6 @@
         "file": "extensions/inbound/bili-card-url.mjs",
         "line": 38,
         "text": "appendFileSync(join(root, 'bili-card-diag.log'), new Date().toISOString() + ' ' + JSON.stringify(payload) + '\\n')"
-      },
-      {
-        "file": "tools/tts.js",
-        "line": 6,
-        "text": "import { mkdir, stat } from 'node:fs/promises'"
-      },
-      {
-        "file": "tools/tts.js",
-        "line": 81,
-        "text": "await mkdir(cfg.outDir, { recursive: true })"
-      },
-      {
-        "file": "tools/vision.js",
-        "line": 7,
-        "text": "import { readFile, stat } from 'node:fs/promises'"
       }
     ]
   },
@@ -68,28 +68,28 @@
     "evidence": [
       {
         "file": "index.js",
+        "line": 24,
+        "text": "export const inject = ['tools', 'llm', 'agents']"
+      },
+      {
+        "file": "plugins/qqbot-paper-tool/index.mjs",
         "line": 18,
         "text": "export const inject = ['tools']"
       },
       {
-        "file": "tools/bilibili.js",
-        "line": 11,
-        "text": "export const inject = ['tools']"
+        "file": "plugins/qqbot-paper-tool/index.mjs",
+        "line": 321,
+        "text": "tools.register(searchTool)"
       },
       {
-        "file": "tools/bilibili.js",
-        "line": 464,
+        "file": "plugins/qqbot-paper-tool/index.mjs",
+        "line": 322,
         "text": "tools.register(readTool)"
       },
       {
-        "file": "tools/bilibili.js",
-        "line": 465,
-        "text": "if (canVision) tools.register(framesTool)"
-      },
-      {
-        "file": "tools/bilibili.js",
-        "line": 466,
-        "text": "tools.register(searchTool)"
+        "file": "plugins/qqbot-qqmusic-tool/index.mjs",
+        "line": 11,
+        "text": "export const inject = ['tools']"
       }
     ]
   },
@@ -97,14 +97,29 @@
     "hit": true,
     "evidence": [
       {
-        "file": "tools/tts.js",
-        "line": 5,
+        "file": "plugins/qqbot-paper-tool/index.mjs",
+        "line": 11,
         "text": "import { execFile } from 'node:child_process'"
       },
       {
-        "file": "tools/tts.js",
-        "line": 17,
-        "text": "execFile(cmd, args, { timeout: timeoutMs, maxBuffer: 1024 * 1024 }, (error, stdout, stderr) => {"
+        "file": "plugins/qqbot-paper-tool/index.mjs",
+        "line": 94,
+        "text": "execFile(cmd, args, { timeout: timeoutMs, maxBuffer: 4 * 1024 * 1024 }, (error, stdout, stderr) => {"
+      },
+      {
+        "file": "plugins/qqbot-video-tool/index.mjs",
+        "line": 8,
+        "text": "import { execFile } from 'node:child_process'"
+      },
+      {
+        "file": "plugins/qqbot-video-tool/index.mjs",
+        "line": 141,
+        "text": "execFile(cmd, args, { timeout: timeoutMs, maxBuffer: 8 * 1024 * 1024 }, (err, stdout, stderr) => {"
+      },
+      {
+        "file": "scripts/mix-audio.mjs",
+        "line": 3,
+        "text": "import { spawn } from 'node:child_process'"
       }
     ]
   },
@@ -112,16 +127,18 @@
     "hit": false,
     "evidence": []
   },
-  "dependencies": 1,
+  "dependencies": 2,
   "minifiedFiles": [],
   "binaryFiles": [],
   "requiredServices": [
+    "agents",
+    "llm",
     "tools"
   ],
   "setupHints": [
     {
       "file": "README.md",
-      "line": 151,
+      "line": 193,
       "text": "python3 -m pip install edge-tts"
     }
   ],

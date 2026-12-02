@@ -1,0 +1,118 @@
+{
+  "name": "dsh-opencode-client",
+  "version": "2.2.1",
+  "scannedAt": "2026-12-02T04:26:32.775Z",
+  "icon": "dsh-opencode-client.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/client.js",
+        "line": 207,
+        "text": "fetch(\"/api/opencode-client/about\" + (force ? \"?refresh=1\" : \"\"), { headers: { accept: \"application/json\" } })"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 880,
+        "text": "return fetch(\"/api/opencode-client/delegations?limit=\" + DELEGATION_ROWS, { headers: { accept: \"application/json\" } })"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 973,
+        "text": "return fetch(\"/api/opencode-client/board\" + suffix, { headers: { accept: \"application/json\" } })"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 1182,
+        "text": "return fetch(\"/api/opencode-client/usage?from=\" + midnight.getTime(), { headers: { accept: \"application/json\" } })"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 1196,
+        "text": "return fetch(\"/api/opencode-client/usage?group=directory&from=\" + (Date.now() - 7 * 86400000), { headers: { accept: \"application/json\" } })"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/about.js",
+        "line": 21,
+        "text": "import { readFileSync } from 'node:fs'"
+      },
+      {
+        "file": "lib/about.js",
+        "line": 33,
+        "text": "const manifest = JSON.parse(readFileSync(source, 'utf8'))"
+      },
+      {
+        "file": "scripts/check.mjs",
+        "line": 5,
+        "text": "import { existsSync, readFileSync, readdirSync } from 'node:fs'"
+      },
+      {
+        "file": "scripts/check.mjs",
+        "line": 38,
+        "text": "const clientSource = readFileSync(new URL('../lib/client.js', import.meta.url), 'utf8')"
+      },
+      {
+        "file": "scripts/check.mjs",
+        "line": 213,
+        "text": "const indexSource = readFileSync(new URL('../lib/index.js', import.meta.url), 'utf8')"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/tools.js",
+        "line": 110,
+        "text": "const dispose = tools.register(dshTools.defineTool({"
+      },
+      {
+        "file": "lib/tools.js",
+        "line": 134,
+        "text": "const dispose = tools.register(dshTools.defineTool({"
+      },
+      {
+        "file": "lib/tools.js",
+        "line": 159,
+        "text": "const dispose = tools.register(dshTools.defineTool({"
+      },
+      {
+        "file": "lib/tools.js",
+        "line": 219,
+        "text": "const dispose = tools.register(dshTools.defineTool({"
+      },
+      {
+        "file": "lib/tools.js",
+        "line": 294,
+        "text": "const dispose = tools.register(dshTools.defineTool({"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "scripts/check.mjs",
+        "line": 4,
+        "text": "import { execFileSync } from 'node:child_process'"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 1,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "connection"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

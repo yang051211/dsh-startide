@@ -1,0 +1,99 @@
+{
+  "name": "dsh-xuyi-memory",
+  "version": "1.0.4",
+  "scannedAt": "2026-12-02T04:26:51.775Z",
+  "icon": "dsh-xuyi-memory.png",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 124,
+        "text": "return fetch(path, { cache: \"no-store\" }).then(function (res) {"
+      },
+      {
+        "file": "logic.js",
+        "line": 3,
+        "text": "import { request as httpRequest } from 'node:http';"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 6,
+        "text": "import { appendFileSync, copyFileSync, existsSync, rmSync, statSync } from 'node:fs';"
+      },
+      {
+        "file": "index.js",
+        "line": 158,
+        "text": "try { appendFileSync(join(runtime.dataDir, 'hot-reload.log'), `${new Date().toISOString()} ${line}\\n`); } catch { /* 诊断不能拖垮聊天 */ }"
+      },
+      {
+        "file": "logic.js",
+        "line": 4,
+        "text": "import { appendFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync } from 'node:fs';"
+      },
+      {
+        "file": "logic.js",
+        "line": 107,
+        "text": "const mapping = JSON.parse(readFileSync(file, 'utf8')).sessionIds;"
+      },
+      {
+        "file": "logic.js",
+        "line": 123,
+        "text": "const mapping = JSON.parse(readFileSync(file, 'utf8')).sessionIds;"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 17,
+        "text": "export const inject = ['tools', 'systemPrompt'];"
+      },
+      {
+        "file": "index.js",
+        "line": 235,
+        "text": "ctx.tools.register({"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "logic.js",
+        "line": 2,
+        "text": "import { execFile, spawn } from 'node:child_process';"
+      },
+      {
+        "file": "logic.js",
+        "line": 344,
+        "text": "const child = execFile(python, ['-m', 'xuyi', '--db', dbPath, ...args],"
+      },
+      {
+        "file": "logic.js",
+        "line": 661,
+        "text": "child = spawn(python, ['-m', 'xuyi', '--db', dbPath, 'board', '--announce',"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "systemPrompt",
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

@@ -1,0 +1,121 @@
+{
+  "name": "dsh-reading-inbox",
+  "version": "0.84.0",
+  "scannedAt": "2026-12-02T04:26:29.213Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "src/fetch.js",
+        "line": 3,
+        "text": "import { Agent, ProxyAgent, fetch as undiciFetch } from 'undici'"
+      },
+      {
+        "file": "web/app.js",
+        "line": 263,
+        "text": "const response = await fetch(`./api${path}`, {"
+      },
+      {
+        "file": "web/app.js",
+        "line": 1160,
+        "text": "const response = await fetch(`./api/export?format=${encodeURIComponent(format)}&ids=${encodeURIComponent(ids.join(','))}`)"
+      },
+      {
+        "file": "web/app.js",
+        "line": 2450,
+        "text": "const response = await fetch('./api/export?format=epub')"
+      },
+      {
+        "file": "web/app.js",
+        "line": 2558,
+        "text": "const response = await fetch('./api/export?format=zip')"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "src/routes.js",
+        "line": 1,
+        "text": "import { readFile } from 'node:fs/promises'"
+      },
+      {
+        "file": "src/routes.js",
+        "line": 111,
+        "text": "const body = await readFile(join(webDir, name))"
+      },
+      {
+        "file": "src/store.js",
+        "line": 2,
+        "text": "import { mkdir, readdir, readFile, rename, rm, stat, writeFile } from 'node:fs/promises'"
+      },
+      {
+        "file": "src/store.js",
+        "line": 331,
+        "text": "await writeFile(temporary, `${JSON.stringify(value, null, 2)}\\n`, 'utf8')"
+      },
+      {
+        "file": "src/store.js",
+        "line": 387,
+        "text": "await mkdir(this.clipsDir, { recursive: true })"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 10,
+        "text": "export const inject = ['webServer', 'tools', 'commands', 'systemPrompt']"
+      },
+      {
+        "file": "src/tools.js",
+        "line": 170,
+        "text": "ctx.tools.register({"
+      },
+      {
+        "file": "src/tools.js",
+        "line": 228,
+        "text": "ctx.tools.register({"
+      },
+      {
+        "file": "src/tools.js",
+        "line": 275,
+        "text": "ctx.tools.register({"
+      },
+      {
+        "file": "src/tools.js",
+        "line": 330,
+        "text": "ctx.tools.register({"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": false,
+    "evidence": []
+  },
+  "installScripts": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "package.json",
+        "line": 0,
+        "text": "scripts.prepare: node scripts/build-client.mjs"
+      }
+    ]
+  },
+  "dependencies": 11,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "commands",
+    "systemPrompt",
+    "tools",
+    "webServer"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

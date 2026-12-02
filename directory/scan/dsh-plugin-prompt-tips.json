@@ -1,0 +1,88 @@
+{
+  "name": "dsh-plugin-prompt-tips",
+  "version": "0.2.2",
+  "scannedAt": "2026-12-02T04:26:59.687Z",
+  "icon": "dsh-plugin-prompt-tips.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 164,
+        "text": "const res = await fetch(url, { headers: { accept: 'application/json' } });"
+      },
+      {
+        "file": "client.js",
+        "line": 169,
+        "text": "const res = await fetch(url, {"
+      },
+      {
+        "file": "index.js",
+        "line": 382,
+        "text": "return await fetch(url, { signal: controller.signal, headers: { accept: 'application/json' } });"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 22,
+        "text": "import { readFile, writeFile, rename, mkdir, stat } from 'node:fs/promises';"
+      },
+      {
+        "file": "index.js",
+        "line": 23,
+        "text": "import { readFileSync, statSync } from 'node:fs';"
+      },
+      {
+        "file": "index.js",
+        "line": 445,
+        "text": "const entries = extractLlmPatchEntries(await readFile(source, 'utf8'));"
+      },
+      {
+        "file": "index.js",
+        "line": 459,
+        "text": "try { existing = await readFile(target, 'utf8'); } catch { /* absent */ }"
+      },
+      {
+        "file": "index.js",
+        "line": 461,
+        "text": "await mkdir(dirname(target), { recursive: true });"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": false,
+    "evidence": []
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 24,
+        "text": "import { spawn } from 'node:child_process';"
+      },
+      {
+        "file": "index.js",
+        "line": 811,
+        "text": "proc = spawn(cfg.dshBin, args, {"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "connection",
+    "timer"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

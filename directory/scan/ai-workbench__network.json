@@ -1,7 +1,7 @@
 {
   "name": "@ai-workbench/network",
-  "version": "0.4.16",
-  "scannedAt": "2026-11-29T21:59:27.390Z",
+  "version": "0.4.17",
+  "scannedAt": "2026-12-02T04:26:41.930Z",
   "icon": null,
   "network": {
     "hit": true,
@@ -18,8 +18,18 @@
       },
       {
         "file": "lib/control.js",
-        "line": 8,
+        "line": 11,
         "text": "        const req = http.request({ socketPath: socket, method, path, agent: false, signal, maxHeaderSize: maxHeaderBytes }, res => { req.setTimeout(0); resolve("
+      },
+      {
+        "file": "lib/scheduled-task.js",
+        "line": 2,
+        "text": "import http from 'node:http';"
+      },
+      {
+        "file": "lib/scheduled-task.js",
+        "line": 40,
+        "text": "        const req = http.request({ socketPath: endpoint, method: 'POST', path: '/v1/shutdown', agent: false }, res => { res.resume(); res.on('end', () => resolv"
       }
     ]
   },
@@ -79,6 +89,11 @@
         "file": "lib/network.js",
         "line": 400,
         "text": "child = spawn(executable.path, ['forget', '--controlResponseMaxBytes', String(settings.controlResponseMaxBytes)], { stdio: ['pipe', 'pipe', 'ignore'] });"
+      },
+      {
+        "file": "lib/scheduled-task.js",
+        "line": 1,
+        "text": "import { spawn, execFile } from 'node:child_process';"
       }
     ]
   },
@@ -90,7 +105,8 @@
   "minifiedFiles": [],
   "binaryFiles": [
     "helpers/darwin-arm64/bin/aw-net",
-    "helpers/darwin-x64/bin/aw-net"
+    "helpers/darwin-x64/bin/aw-net",
+    "helpers/win32-x64/bin/aw-net.exe"
   ],
   "requiredServices": [],
   "setupHints": [],

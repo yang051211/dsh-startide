@@ -1,0 +1,79 @@
+{
+  "name": "dsh-session-lineage",
+  "version": "1.2.3",
+  "scannedAt": "2026-12-02T04:26:35.427Z",
+  "icon": "dsh-session-lineage.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/client.js",
+        "line": 303,
+        "text": "const response = await fetch(`${TREE_PATH}?${params.toString()}`, {"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 337,
+        "text": "const response = await fetch(STATE_PATH, { credentials: 'same-origin' })"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 359,
+        "text": "const response = await fetch(STATE_PATH, {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/fingerprint-store.js",
+        "line": 13,
+        "text": "import { mkdir, readFile, rename, writeFile } from 'node:fs/promises'"
+      },
+      {
+        "file": "lib/fingerprint-store.js",
+        "line": 111,
+        "text": "const raw = await readFile(cacheFile(), 'utf8')"
+      },
+      {
+        "file": "lib/fingerprint-store.js",
+        "line": 153,
+        "text": "await mkdir(dirname(cacheFile()), { recursive: true })"
+      },
+      {
+        "file": "lib/fingerprint-store.js",
+        "line": 155,
+        "text": "await writeFile(temporary, body, 'utf8')"
+      },
+      {
+        "file": "lib/state-store.js",
+        "line": 10,
+        "text": "import { copyFile, mkdir, readFile, rename, writeFile } from 'node:fs/promises'"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": false,
+    "evidence": []
+  },
+  "childProcess": {
+    "hit": false,
+    "evidence": []
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "connection",
+    "sessionQuery",
+    "sessions",
+    "workspaceRegistry"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

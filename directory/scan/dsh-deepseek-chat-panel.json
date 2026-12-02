@@ -1,0 +1,105 @@
+{
+  "name": "dsh-deepseek-chat-panel",
+  "version": "0.2.0",
+  "scannedAt": "2026-12-02T04:26:52.551Z",
+  "icon": "dsh-deepseek-chat-panel.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 15,
+        "text": "eturn cause && (cause.name === \"TypeError\" || /failed to fetch/i.test(String(cause.message))) ? `Failed to fetch (${origin})` : String(cause?.message ?? cause);"
+      },
+      {
+        "file": "client.js",
+        "line": 478,
+        "text": "const api = createClientApi((...args) => fetch(...args));"
+      },
+      {
+        "file": "src/client/api.js",
+        "line": 33,
+        "text": "? `Failed to fetch (${origin})`"
+      },
+      {
+        "file": "src/client/plugin.js",
+        "line": 19,
+        "text": "const api = createClientApi((...args) => fetch(...args));"
+      },
+      {
+        "file": "src/forward.js",
+        "line": 2,
+        "text": "import https from 'node:https';"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "scripts/build-client.mjs",
+        "line": 2,
+        "text": "import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';"
+      },
+      {
+        "file": "scripts/build-client.mjs",
+        "line": 56,
+        "text": "const contents = await readFile(temporaryOutput, 'utf8');"
+      },
+      {
+        "file": "scripts/build-client.mjs",
+        "line": 57,
+        "text": "const previous = await readFile(outputPath, 'utf8').catch((error) => {"
+      },
+      {
+        "file": "scripts/build-client.mjs",
+        "line": 65,
+        "text": "if (!check && changed) await writeFile(outputPath, contents, 'utf8');"
+      },
+      {
+        "file": "scripts/build-client.mjs",
+        "line": 73,
+        "text": "await rm(resolvedDirectory, { recursive: true, force: true });"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": false,
+    "evidence": []
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "scripts/build-client.mjs",
+        "line": 1,
+        "text": "import { spawn } from 'node:child_process';"
+      },
+      {
+        "file": "scripts/build-client.mjs",
+        "line": 34,
+        "text": "const child = spawn(command, args, { cwd: projectRoot, stdio: 'inherit' });"
+      },
+      {
+        "file": "scripts/check.mjs",
+        "line": 5,
+        "text": "import { spawnSync } from 'node:child_process';"
+      },
+      {
+        "file": "scripts/check.mjs",
+        "line": 32,
+        "text": "const result = spawnSync(process.execPath, ['--check', file], { stdio: 'inherit' });"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [],
+  "setupHints": [],
+  "skippedEntries": []
+}

@@ -1,0 +1,133 @@
+{
+  "name": "dsh-chaoxing-assistant",
+  "version": "2.4.2",
+  "scannedAt": "2026-12-02T04:26:33.108Z",
+  "icon": "dsh-chaoxing-assistant.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 63,
+        "text": "const r = await fetch(b + path, Object.assign({ cache: 'no-store' }, init || {}, { signal: w.signal }));"
+      },
+      {
+        "file": "lib/cdp.mjs",
+        "line": 5,
+        "text": "import http from 'node:http';"
+      },
+      {
+        "file": "lib/cdp.mjs",
+        "line": 46,
+        "text": "const req = http.request("
+      },
+      {
+        "file": "lib/stemimg.mjs",
+        "line": 6,
+        "text": "import http from 'node:http';"
+      },
+      {
+        "file": "lib/stemimg.mjs",
+        "line": 7,
+        "text": "import https from 'node:https';"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/browser.mjs",
+        "line": 2,
+        "text": "import fs from 'node:fs';"
+      },
+      {
+        "file": "lib/chaoxing.mjs",
+        "line": 3,
+        "text": "import fs from 'node:fs';"
+      },
+      {
+        "file": "lib/chaoxing.mjs",
+        "line": 458,
+        "text": "fs.writeFileSync(file, Buffer.from(b64, 'base64'));"
+      },
+      {
+        "file": "lib/chaoxing.mjs",
+        "line": 511,
+        "text": "if (!fs.existsSync(ttf)) fs.writeFileSync(ttf, buf);"
+      },
+      {
+        "file": "lib/cleanup.mjs",
+        "line": 4,
+        "text": "import fs from 'node:fs';"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 17,
+        "text": "export const inject = ['tools'];"
+      },
+      {
+        "file": "index.js",
+        "line": 97,
+        "text": "disposers.push(ctx.tools.register(tool));"
+      },
+      {
+        "file": "lib/cu.mjs",
+        "line": 4,
+        "text": "// 背景：那个插件只注册 agent 工具（ctx.tools.register），没有对外暴露宿主服务；"
+      },
+      {
+        "file": "lib/cu.mjs",
+        "line": 128,
+        "text": "const t = this.ctx && (typeof this.ctx.get === 'function' ? this.ctx.get('tools') : this.ctx.tools);"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/cu.mjs",
+        "line": 8,
+        "text": "import { spawnSync } from 'node:child_process';"
+      },
+      {
+        "file": "lib/cu.mjs",
+        "line": 255,
+        "text": "const r = spawnSync('powershell', ['-NoProfile', '-NonInteractive', '-Command', ps], { encoding: 'utf8', windowsHide: true, timeout: 15000 });"
+      },
+      {
+        "file": "lib/desktop.mjs",
+        "line": 3,
+        "text": "import { spawn, spawnSync } from 'node:child_process';"
+      },
+      {
+        "file": "lib/desktop.mjs",
+        "line": 63,
+        "text": "const r = spawnSync(PS, argv, { encoding: 'utf8', windowsHide: true, timeout: timeoutMs, env: cleanEnv(), maxBuffer: 32 * 1024 * 1024 });"
+      },
+      {
+        "file": "lib/desktop.mjs",
+        "line": 87,
+        "text": "const child = spawn(this.appPath, [UI_FLAG], { cwd: path.dirname(this.appPath), detached: true, stdio: 'ignore', env: cleanEnv() });"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

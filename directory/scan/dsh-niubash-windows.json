@@ -1,0 +1,99 @@
+{
+  "name": "dsh-niubash-windows",
+  "version": "0.3.2",
+  "scannedAt": "2026-12-02T04:26:46.675Z",
+  "icon": "dsh-niubash-windows.svg",
+  "network": {
+    "hit": false,
+    "evidence": []
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/capture.js",
+        "line": 14,
+        "text": "import { closeSync, openSync, writeSync } from 'node:fs'"
+      },
+      {
+        "file": "lib/niu.js",
+        "line": 13,
+        "text": "import { accessSync, constants, statSync } from 'node:fs'"
+      },
+      {
+        "file": "lib/skill.js",
+        "line": 20,
+        "text": "import { readFile } from 'node:fs/promises'"
+      },
+      {
+        "file": "lib/skill.js",
+        "line": 87,
+        "text": "raw = await readFile(skillPath, { encoding: 'utf8', signal })"
+      },
+      {
+        "file": "lib/util.js",
+        "line": 8,
+        "text": "import { statSync } from 'node:fs'"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 37,
+        "text": "export const inject = ['tools', 'systemPrompt', 'workingDirectory']"
+      },
+      {
+        "file": "index.js",
+        "line": 116,
+        "text": "disposeTool = ctx.tools.register(definition)"
+      },
+      {
+        "file": "index.js",
+        "line": 122,
+        "text": "disposeTool = ctx.tools.register(lastDefinition)"
+      },
+      {
+        "file": "index.js",
+        "line": 175,
+        "text": "// tools.register() owns its disposer in the tools service's effect, not in"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/process.js",
+        "line": 11,
+        "text": "import { spawn } from 'node:child_process'"
+      },
+      {
+        "file": "lib/process.js",
+        "line": 66,
+        "text": "const child = spawn(program, args, {"
+      },
+      {
+        "file": "lib/process.js",
+        "line": 116,
+        "text": "const taskkill = spawn('taskkill', ['/F', '/T', '/PID', String(child.pid)], {"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "systemPrompt",
+    "tools",
+    "workingDirectory"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

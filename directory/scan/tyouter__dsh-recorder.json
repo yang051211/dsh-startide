@@ -1,0 +1,108 @@
+{
+  "name": "@tyouter/dsh-recorder",
+  "version": "0.1.1",
+  "scannedAt": "2026-12-02T04:26:58.514Z",
+  "icon": "tyouter__dsh-recorder.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 110,
+        "text": "const response = await fetch(path, { cache: 'no-store', headers: { accept: 'application/json' } })"
+      },
+      {
+        "file": "client.js",
+        "line": 116,
+        "text": "const response = await fetch(path, {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/api.js",
+        "line": 18,
+        "text": "import { chmodSync, createReadStream, readdirSync, rmSync, statSync } from 'node:fs'"
+      },
+      {
+        "file": "lib/api.js",
+        "line": 155,
+        "text": "rmSync(resolved, { recursive: true, force: true, maxRetries: 6, retryDelay: 120 })"
+      },
+      {
+        "file": "lib/capture.js",
+        "line": 17,
+        "text": "import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, statSync, unlinkSync, writeFileSync } from 'node:fs'"
+      },
+      {
+        "file": "lib/capture.js",
+        "line": 47,
+        "text": "return JSON.parse(readFileSync(path, 'utf8'))"
+      },
+      {
+        "file": "lib/capture.js",
+        "line": 54,
+        "text": "writeFileSync(path, JSON.stringify(value, null, 2), 'utf8')"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 17,
+        "text": "export const inject = ['tools']"
+      },
+      {
+        "file": "lib/tools.js",
+        "line": 90,
+        "text": "const tools = ctx.tools ?? ctx.get?.('tools')"
+      },
+      {
+        "file": "lib/tools.js",
+        "line": 98,
+        "text": "disposers.push(tools.register(definition))"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/capture.js",
+        "line": 16,
+        "text": "import { spawn } from 'node:child_process'"
+      },
+      {
+        "file": "lib/capture.js",
+        "line": 207,
+        "text": "child = spawn(this.python, [SCRIPT, ...args], { windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'] })"
+      },
+      {
+        "file": "lib/python.js",
+        "line": 8,
+        "text": "import { spawn } from 'node:child_process'"
+      },
+      {
+        "file": "lib/python.js",
+        "line": 52,
+        "text": "child = spawn(python, [SCRIPT, ...args], { windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'] })"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

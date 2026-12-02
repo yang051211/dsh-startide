@@ -1,0 +1,99 @@
+{
+  "name": "dsh-llm-detector",
+  "version": "1.2.1",
+  "scannedAt": "2026-12-02T04:26:38.886Z",
+  "icon": "dsh-llm-detector.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 368,
+        "text": "const response = await fetch(API + path, {"
+      },
+      {
+        "file": "lib/proxy.js",
+        "line": 62,
+        "text": "dirs.push(join(modules, 'undici'))"
+      },
+      {
+        "file": "lib/proxy.js",
+        "line": 66,
+        "text": "dirs.push(join(modules, entry.name, 'node_modules', 'undici'))"
+      },
+      {
+        "file": "lib/proxy.js",
+        "line": 186,
+        "text": "const response = await globalThis.fetch(parsed.href, {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/data.js",
+        "line": 6,
+        "text": "import { readFile } from 'node:fs/promises'"
+      },
+      {
+        "file": "lib/data.js",
+        "line": 20,
+        "text": "readFile(join(dataDir, 'detector.bin')),"
+      },
+      {
+        "file": "lib/data.js",
+        "line": 21,
+        "text": "readFile(join(dataDir, 'models.json'), 'utf8'),"
+      },
+      {
+        "file": "lib/history.js",
+        "line": 8,
+        "text": "import { mkdir, readFile, rename, unlink, writeFile } from 'node:fs/promises'"
+      },
+      {
+        "file": "lib/history.js",
+        "line": 84,
+        "text": "const raw = await readFile(filePath, 'utf8')"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 20,
+        "text": "export const inject = ['tools', 'llm']"
+      },
+      {
+        "file": "index.js",
+        "line": 344,
+        "text": "ctx.tools.register(tool)"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/proxy.js",
+        "line": 9,
+        "text": "import { execFile } from 'node:child_process'"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "llm",
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

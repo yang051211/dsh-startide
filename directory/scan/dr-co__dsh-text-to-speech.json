@@ -1,0 +1,109 @@
+{
+  "name": "@dr-co/dsh-text-to-speech",
+  "version": "0.3.10",
+  "scannedAt": "2026-12-02T04:27:01.255Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/client.js",
+        "line": 76,
+        "text": "const response = await fetch(`${BASE}${path}`, {"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 102,
+        "text": "const response = await fetch(`${BASE}/preview`, {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.mjs",
+        "line": 25,
+        "text": "import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'"
+      },
+      {
+        "file": "index.mjs",
+        "line": 1215,
+        "text": "writeFileSync(wavPath, speech.audio)"
+      },
+      {
+        "file": "index.mjs",
+        "line": 1218,
+        "text": "audio: readFileSync(oggPath),"
+      },
+      {
+        "file": "index.mjs",
+        "line": 1233,
+        "text": "rmSync(directory, { recursive: true, force: true })"
+      },
+      {
+        "file": "sherpa.mjs",
+        "line": 21,
+        "text": "import { readdirSync, statSync } from 'node:fs'"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "tool.mjs",
+        "line": 35,
+        "text": "export const inject = ['textToSpeech', 'tools']"
+      },
+      {
+        "file": "tool.mjs",
+        "line": 218,
+        "text": "* @returns a tool definition for `ctx.tools.register`."
+      },
+      {
+        "file": "tool.mjs",
+        "line": 342,
+        "text": "const dispose = ctx.tools.register(tool)"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "audio.mjs",
+        "line": 11,
+        "text": "import { spawn } from 'node:child_process'"
+      },
+      {
+        "file": "audio.mjs",
+        "line": 22,
+        "text": "const child = spawn(command, args, { stdio: ['ignore', 'ignore', 'pipe'] })"
+      },
+      {
+        "file": "silero.mjs",
+        "line": 15,
+        "text": "import { spawn, spawnSync } from 'node:child_process'"
+      },
+      {
+        "file": "silero.mjs",
+        "line": 344,
+        "text": "const failure = new Error(`silero worker failed to spawn (${python}): ${error.message}`)"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 2,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "textToSpeech",
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

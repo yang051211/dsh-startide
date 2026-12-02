@@ -1,0 +1,140 @@
+{
+  "name": "dsh-fish-voice",
+  "version": "0.5.39-rc.34",
+  "scannedAt": "2026-12-02T04:27:00.755Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "voice-qwen-loopback.mjs",
+        "line": 3,
+        "text": "import { request } from 'node:http'"
+      },
+      {
+        "file": "voice-sensevoice-asr.mjs",
+        "line": 3,
+        "text": "import { createServer } from 'node:http'"
+      },
+      {
+        "file": "voice-tts-custom.mjs",
+        "line": 2,
+        "text": "import { request as httpRequest } from 'node:http'"
+      },
+      {
+        "file": "voice-tts-custom.mjs",
+        "line": 113,
+        "text": "response = await (url.startsWith('http:') ? requestLoopback(url, options) : fetch(url, options))"
+      },
+      {
+        "file": "voice-wake-spotter.mjs",
+        "line": 3,
+        "text": "import { createServer } from 'node:http'"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.mjs",
+        "line": 30,
+        "text": "import { appendFileSync, existsSync, mkdirSync, readFileSync, statSync } from 'node:fs'"
+      },
+      {
+        "file": "index.mjs",
+        "line": 58,
+        "text": "const VERSION = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8')).version"
+      },
+      {
+        "file": "index.mjs",
+        "line": 158,
+        "text": "mkdirSync(dirname(path), { recursive: true })"
+      },
+      {
+        "file": "index.mjs",
+        "line": 159,
+        "text": "appendFileSync(path, `${new Date().toISOString()} ${msg}\\n`, 'utf8')"
+      },
+      {
+        "file": "index.mjs",
+        "line": 169,
+        "text": "return JSON.parse(readFileSync(path, 'utf8').replace(/^\\uFEFF/, ''))"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.mjs",
+        "line": 20,
+        "text": "// 独立性：通过 ctx.tools.register 注册原始 ToolDefinition，不依赖安装位置解析 dsh-tools，"
+      },
+      {
+        "file": "index.mjs",
+        "line": 64,
+        "text": "export const inject = ['tools', 'agents', 'sessions']"
+      },
+      {
+        "file": "index.mjs",
+        "line": 2775,
+        "text": "log('ctx.tools 不可用，语音工具没有注册（插件其余部分照常）')"
+      },
+      {
+        "file": "index.mjs",
+        "line": 2812,
+        "text": "const dispose = ctx.tools.register(definition)"
+      },
+      {
+        "file": "voice-handoff-compat.mjs",
+        "line": 163,
+        "text": "    disposers.push(tools.register({ name: 'voice_task_get', description: 'Read this voice root’s latest persistent handoff task. Notes and worker messages are n"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.mjs",
+        "line": 29,
+        "text": "import { spawn } from 'node:child_process'"
+      },
+      {
+        "file": "index.mjs",
+        "line": 1515,
+        "text": "child = spawn(python, [script], {"
+      },
+      {
+        "file": "voice-path-picker.mjs",
+        "line": 2,
+        "text": "import { execFile } from 'node:child_process'"
+      },
+      {
+        "file": "voice-pcm-stream.mjs",
+        "line": 3,
+        "text": "import { spawn } from 'node:child_process'"
+      },
+      {
+        "file": "voice-python-runtime.mjs",
+        "line": 2,
+        "text": "import { spawn } from 'node:child_process'"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [
+    "lib/client.js",
+    "ui/conversation-contract.mjs",
+    "voice-update-semver.mjs"
+  ],
+  "binaryFiles": [],
+  "requiredServices": [],
+  "setupHints": [],
+  "skippedEntries": []
+}

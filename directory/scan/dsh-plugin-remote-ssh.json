@@ -1,0 +1,147 @@
+{
+  "name": "dsh-plugin-remote-ssh",
+  "version": "1.2.0",
+  "scannedAt": "2026-12-02T04:27:00.951Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/client.js",
+        "line": 67,
+        "text": "return fetch('/api/remote-ssh' + route, { credentials: 'same-origin', cache: 'no-store', ...opts })"
+      },
+      {
+        "file": "vendor/ssh2/lib/http-agents.js",
+        "line": 3,
+        "text": "const { Agent: HttpAgent } = require('http');"
+      },
+      {
+        "file": "vendor/ssh2/lib/http-agents.js",
+        "line": 4,
+        "text": "const { Agent: HttpsAgent } = require('https');"
+      },
+      {
+        "file": "vendor/ssh2/lib/protocol/crypto/poly1305.js",
+        "line": 12,
+        "text": "/\")+1):B=\"\",C=function(a){try{var c=new XMLHttpRequest;c.open(\"GET\",a,!1);c.send(null);return c.responseText}catch(f){if(a=H(a)){c=[];for(var d=0;d<a.length;d++"
+      },
+      {
+        "file": "vendor/ssh2/lib/protocol/crypto/poly1305.js",
+        "line": 13,
+        "text": "ow f;}},y&&(E=function(a){try{var c=new XMLHttpRequest;c.open(\"GET\",a,!1);c.responseType=\"arraybuffer\";c.send(null);return new Uint8Array(c.response)}catch(d){i"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "dist/connection.js",
+        "line": 1,
+        "text": "import fs from 'node:fs';"
+      },
+      {
+        "file": "dist/connection.js",
+        "line": 85,
+        "text": "const key = fs.readFileSync(file);"
+      },
+      {
+        "file": "dist/http-api.js",
+        "line": 7,
+        "text": "import fs from 'node:fs';"
+      },
+      {
+        "file": "dist/http-api.js",
+        "line": 25,
+        "text": "const manifest = JSON.parse(fs.readFileSync(new URL('../package.json', import.meta.url), 'utf8'));"
+      },
+      {
+        "file": "dist/index.js",
+        "line": 18,
+        "text": "export const inject = ['fs', 'shell', 'tools', 'workingDirectory', 'systemPrompt', 'webServer', 'connection'];"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "dist/index.js",
+        "line": 18,
+        "text": "export const inject = ['fs', 'shell', 'tools', 'workingDirectory', 'systemPrompt', 'webServer', 'connection'];"
+      },
+      {
+        "file": "dist/remote-search.js",
+        "line": 342,
+        "text": "const tools = ctx.tools;"
+      },
+      {
+        "file": "dist/tools.js",
+        "line": 61,
+        "text": "ctx.tools.register(definition);"
+      },
+      {
+        "file": "dist/tools.js",
+        "line": 500,
+        "text": "ctx.tools.register({"
+      },
+      {
+        "file": "dist/tools.js",
+        "line": 734,
+        "text": "const restrict = agent.ctx && agent.ctx.tools && agent.ctx.tools.restrict;"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "dist/index.js",
+        "line": 140,
+        "text": "ctx.logger.warn('remote-ssh: native Git subprocess router unavailable (no subprocess service or spawn()); ' +"
+      },
+      {
+        "file": "dist/proxy-command.js",
+        "line": 1,
+        "text": "import { spawn } from 'node:child_process';"
+      },
+      {
+        "file": "dist/proxy-command.js",
+        "line": 22,
+        "text": "const child = spawn(exe, ['access', 'ssh', '--hostname', expanded], {"
+      },
+      {
+        "file": "vendor/ssh2/lib/agent.js",
+        "line": 7,
+        "text": "const { execFile, spawn } = require('child_process');"
+      },
+      {
+        "file": "vendor/ssh2/lib/agent.js",
+        "line": 218,
+        "text": "const proc = this.proc = spawn(EXEPATH, [ data.length ]);"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 8,
+  "minifiedFiles": [
+    "lib/client.js",
+    "vendor/ssh2/lib/protocol/crypto/poly1305.js"
+  ],
+  "binaryFiles": [],
+  "requiredServices": [
+    "connection",
+    "fs",
+    "shell",
+    "systemPrompt",
+    "tools",
+    "webServer",
+    "workingDirectory"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

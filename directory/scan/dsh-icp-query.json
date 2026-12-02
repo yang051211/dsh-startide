@@ -1,0 +1,67 @@
+{
+  "name": "dsh-icp-query",
+  "version": "2.0.2",
+  "scannedAt": "2026-12-02T04:26:52.774Z",
+  "icon": "dsh-icp-query.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/miit.js",
+        "line": 316,
+        "text": "const response = await fetch(`${ICP_ENDPOINT}${path}`, {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "test/client.mjs",
+        "line": 9,
+        "text": "import { readFileSync } from 'node:fs';"
+      },
+      {
+        "file": "test/client.mjs",
+        "line": 12,
+        "text": "const source = readFileSync(new URL('../client.js', import.meta.url), 'utf8');"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 446,
+        "text": "export const inject = ['tools'];"
+      },
+      {
+        "file": "index.js",
+        "line": 457,
+        "text": "ctx.effect(() => ctx.tools.register(queryTool), 'dsh-icp: icp_query');"
+      },
+      {
+        "file": "index.js",
+        "line": 458,
+        "text": "ctx.effect(() => ctx.tools.register(typesTool), 'dsh-icp: icp_query_types');"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": false,
+    "evidence": []
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

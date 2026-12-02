@@ -1,16 +1,11 @@
 {
   "name": "dsh-bundle-antigravity-acp",
-  "version": "1.2.3",
-  "scannedAt": "2026-12-01T03:57:21.976Z",
+  "version": "1.3.0",
+  "scannedAt": "2026-12-02T04:26:25.224Z",
   "icon": "dsh-bundle-antigravity-acp.svg",
   "network": {
     "hit": true,
     "evidence": [
-      {
-        "file": "dist/auth/oauth-client.js",
-        "line": 11,
-        "text": "import { createServer } from 'node:http';"
-      },
       {
         "file": "dist/bridge/mcp-bridge.js",
         "line": 11,
@@ -30,6 +25,11 @@
         "file": "dist/runtime/proxy.js",
         "line": 181,
         "text": ".then(() => route.fetch(input, init))"
+      },
+      {
+        "file": "dist/runtime/proxy.js",
+        "line": 203,
+        "text": "const fallback = deps.fallback ?? ((input, init) => globalThis.fetch(input, init));"
       }
     ]
   },
@@ -37,29 +37,29 @@
     "hit": true,
     "evidence": [
       {
-        "file": "dist/accounts/manager.js",
-        "line": 7,
-        "text": "import { existsSync, readdirSync, rmSync, statSync } from 'node:fs';"
+        "file": "dist/accounts/agy-auth-driver.js",
+        "line": 10,
+        "text": "import { mkdtempSync, readFileSync, rmSync } from 'node:fs';"
       },
       {
-        "file": "dist/accounts/manager.js",
-        "line": 8,
-        "text": "import { mkdir, rename, rm } from 'node:fs/promises';"
+        "file": "dist/accounts/agy-auth-driver.js",
+        "line": 24,
+        "text": "const text = readFileSync(logFile, 'utf8');"
       },
       {
-        "file": "dist/accounts/manager.js",
-        "line": 339,
-        "text": "await mkdir(join(tokenHome, '.gemini'), { recursive: true });"
+        "file": "dist/accounts/agy-auth-driver.js",
+        "line": 122,
+        "text": "rmSync(tmpDir, { recursive: true, force: true });"
       },
       {
-        "file": "dist/accounts/manager.js",
-        "line": 342,
-        "text": "await rm(target.home, { recursive: true, force: true }).catch(() => undefined);"
+        "file": "dist/accounts/agy-auth-driver.js",
+        "line": 181,
+        "text": "rmSync(tmpDir, { recursive: true, force: true });"
       },
       {
-        "file": "dist/accounts/manager.js",
-        "line": 343,
-        "text": "await mkdir(this.baseDir, { recursive: true });"
+        "file": "dist/accounts/isolation.js",
+        "line": 13,
+        "text": "import { lstatSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';"
       }
     ]
   },
@@ -71,9 +71,14 @@
     "hit": true,
     "evidence": [
       {
-        "file": "dist/auth/token-store.js",
-        "line": 136,
-        "text": "const handle = subprocess.spawn({"
+        "file": "dist/accounts/agy-auth-driver.js",
+        "line": 72,
+        "text": "handle = options.subprocess.spawn({"
+      },
+      {
+        "file": "dist/accounts/agy-auth-driver.js",
+        "line": 140,
+        "text": "const handle = options.subprocess.spawn({"
       },
       {
         "file": "dist/index.js",
@@ -82,18 +87,13 @@
       },
       {
         "file": "dist/protocol/agent-link.js",
-        "line": 658,
+        "line": 663,
         "text": "return subprocess.spawn({"
       },
       {
         "file": "dist/runtime/acp-runtime.js",
-        "line": 313,
+        "line": 300,
         "text": "const handle = this.#options.subprocess.spawn({"
-      },
-      {
-        "file": "dist/runtime/agy-cli.js",
-        "line": 293,
-        "text": "handle = subprocess.spawn({"
       }
     ]
   },
@@ -101,7 +101,7 @@
     "hit": false,
     "evidence": []
   },
-  "dependencies": 5,
+  "dependencies": 4,
   "minifiedFiles": [],
   "binaryFiles": [],
   "requiredServices": [

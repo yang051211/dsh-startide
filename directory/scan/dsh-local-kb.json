@@ -1,0 +1,119 @@
+{
+  "name": "dsh-local-kb",
+  "version": "0.6.7",
+  "scannedAt": "2026-12-02T04:26:51.693Z",
+  "icon": "dsh-local-kb.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 162,
+        "text": "return fetch(url, { cache: 'no-store' }).then(function (r) { return r.json() })"
+      },
+      {
+        "file": "client.js",
+        "line": 168,
+        "text": "return fetch(url, {"
+      },
+      {
+        "file": "client.js",
+        "line": 222,
+        "text": "fetch('open-in-app/open', {"
+      },
+      {
+        "file": "index.js",
+        "line": 22,
+        "text": "import http from 'node:http'"
+      },
+      {
+        "file": "index.js",
+        "line": 23,
+        "text": "import https from 'node:https'"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 18,
+        "text": "import { constants as FS, existsSync, mkdirSync, readdirSync, readFileSync, realpathSync, statSync, writeFileSync } from 'node:fs'"
+      },
+      {
+        "file": "index.js",
+        "line": 19,
+        "text": "import { access, cp, mkdir, readFile, readdir, rename, rm, stat, writeFile } from 'node:fs/promises'"
+      },
+      {
+        "file": "index.js",
+        "line": 245,
+        "text": "* PTC 模式下 AI 常用 `fs.writeFileSync('…/.local-kb/…')` 直写，绕过 write/edit 工具，"
+      },
+      {
+        "file": "index.js",
+        "line": 292,
+        "text": "const text = readFileSync(file, 'utf8')"
+      },
+      {
+        "file": "index.js",
+        "line": 459,
+        "text": "const raw = JSON.parse(readFileSync(join(dshHome, 'local-kb', SETTINGS_FILENAME), 'utf8'))"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 48,
+        "text": "export const inject = ['tools']"
+      },
+      {
+        "file": "index.js",
+        "line": 1173,
+        "text": "// ---- 记忆索引硬上限：ctx.tools.guard（同步、单调拒绝） ----"
+      },
+      {
+        "file": "index.js",
+        "line": 1176,
+        "text": "if (typeof ctx.tools?.guard === 'function') {"
+      },
+      {
+        "file": "index.js",
+        "line": 1177,
+        "text": "ctx.tools.guard(kbGuard(currentRoot, { indexCap: FIXED.indexCap }))"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 20,
+        "text": "import { execFile, spawn } from 'node:child_process'"
+      },
+      {
+        "file": "index.js",
+        "line": 1378,
+        "text": "const child = spawn(python, [script, kbRoot, ...extraArgs], { timeout: 60000 })"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "remote",
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

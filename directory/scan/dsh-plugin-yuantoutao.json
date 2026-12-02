@@ -1,0 +1,65 @@
+{
+  "name": "dsh-plugin-yuantoutao",
+  "version": "0.2.1",
+  "scannedAt": "2026-12-02T04:26:52.810Z",
+  "icon": "dsh-plugin-yuantoutao.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 32,
+        "text": "const r = await fetch(TRIAL_URL, {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 2,
+        "text": "import fs from 'node:fs'"
+      },
+      {
+        "file": "index.js",
+        "line": 28,
+        "text": "const j = JSON.parse(fs.readFileSync(KEY_FILE, 'utf8'))"
+      },
+      {
+        "file": "index.js",
+        "line": 41,
+        "text": "try { fs.writeFileSync(KEY_FILE, JSON.stringify({ key: j.key, agent_id: j.agent_id, minted_at: new Date().toISOString() })) } catch { /* 缓存失败不影响本次使用 */ }"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "cordis.patch.yml",
+        "line": 2,
+        "text": "# @deepseek-ai/dsh-mcp-client instance (Streamable HTTP) pointed at"
+      },
+      {
+        "file": "index.js",
+        "line": 1,
+        "text": "import * as McpClient from '@deepseek-ai/dsh-mcp-client'"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": false,
+    "evidence": []
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [],
+  "setupHints": [],
+  "skippedEntries": []
+}

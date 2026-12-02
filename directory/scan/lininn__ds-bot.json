@@ -1,35 +1,35 @@
 {
   "name": "@lininn/ds-bot",
-  "version": "0.5.0",
-  "scannedAt": "2026-11-19T21:28:29.432Z",
+  "version": "0.6.0",
+  "scannedAt": "2026-12-02T04:26:51.142Z",
   "icon": null,
   "network": {
     "hit": true,
     "evidence": [
       {
+        "file": "bin/ds-bot-cli.mjs",
+        "line": 146,
+        "text": "const res = await fetch(url, {"
+      },
+      {
+        "file": "bin/ds-bot-cli.mjs",
+        "line": 217,
+        "text": "response = await fetch(url, {"
+      },
+      {
+        "file": "bin/ds-bot-cli.mjs",
+        "line": 366,
+        "text": "const res = await fetch(`${endpoint.baseUrl}${path}`, {"
+      },
+      {
         "file": "client.js",
-        "line": 13575,
+        "line": 23670,
         "text": "response = await fetch(ROUTE, {"
       },
       {
-        "file": "link.js",
-        "line": 7620,
-        "text": "const socket = this.options.createSocket?.(this.options.url) ?? new WebSocket(this.options.url);"
-      },
-      {
-        "file": "link.js",
-        "line": 7883,
-        "text": "this.socket = this.options.createSocket?.(this.url) ?? new WebSocket(this.url);"
-      },
-      {
-        "file": "src/host/connectors/gateway.js",
-        "line": 7,
-        "text": "import { createServer } from 'node:http'"
-      },
-      {
-        "file": "src/host/connectors/gateway.js",
-        "line": 9,
-        "text": "import { request as httpsRequest } from 'node:https'"
+        "file": "client.js",
+        "line": 59887,
+        "text": "const curlSnippet = `curl -H \"Authorization: Bearer $DS_BOT_API_TOKEN\" ${baseUrl}/v1/bots`;"
       }
     ]
   },
@@ -37,29 +37,29 @@
     "hit": true,
     "evidence": [
       {
-        "file": "bin/ds-bot.js",
+        "file": "bin/ds-bot-cli.mjs",
         "line": 11,
-        "text": "import { closeSync, mkdirSync, openSync, readFileSync, realpathSync, statSync, unlinkSync, writeFileSync } from 'node:fs'"
+        "text": "import { existsSync, readFileSync, realpathSync } from 'node:fs'"
       },
       {
-        "file": "bin/ds-bot.js",
-        "line": 18,
-        "text": "const PKG = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'))"
+        "file": "bin/ds-bot-cli.mjs",
+        "line": 32,
+        "text": "const parsed = JSON.parse(readFileSync(file, 'utf8'))"
       },
       {
-        "file": "bin/ds-bot.js",
-        "line": 133,
-        "text": "const pkg = JSON.parse(readFileSync(profilePackage(profile), 'utf8'))"
+        "file": "bin/ds-bot-cli.mjs",
+        "line": 70,
+        "text": "try { parsed = JSON.parse(readFileSync(file, 'utf8')) } catch { continue }"
       },
       {
-        "file": "bin/ds-bot.js",
-        "line": 158,
-        "text": "const pid = Number(readFileSync(paths.pid, 'utf8').trim())"
+        "file": "bin/ds-bot-cli.mjs",
+        "line": 81,
+        "text": "const text = readFileSync(tokenFile, 'utf8').trim()"
       },
       {
-        "file": "bin/ds-bot.js",
-        "line": 208,
-        "text": "try { return readFileSync(paths.url, 'utf8').trim() || undefined } catch { return undefined }"
+        "file": "bin/ds-bot-doctor.mjs",
+        "line": 21,
+        "text": "import { existsSync, readdirSync, readFileSync, realpathSync, statSync, writeFileSync } from 'node:fs'"
       }
     ]
   },
@@ -67,29 +67,29 @@
     "hit": true,
     "evidence": [
       {
-        "file": "index.js",
-        "line": 58,
-        "text": "export const inject = ['llm', 'tools', 'systemPrompt', 'sessionController', 'sessions', 'sessionTitle', 'workspaceRegistry', 'connection']"
+        "file": "bin/ds-bot-doctor.mjs",
+        "line": 67,
+        "text": "'dsh-jobs-local', 'dsh-llm', 'dsh-mcp-client', 'dsh-persona', 'dsh-plan-mode',"
+      },
+      {
+        "file": "src/host/bot-code-mode.js",
+        "line": 37,
+        "text": "inject: ['tools'],"
       },
       {
         "file": "src/host/browser/mount.js",
-        "line": 124,
+        "line": 248,
         "text": "const registerTool = register ?? (tool => ctx.tools.register(tool))"
       },
       {
         "file": "src/host/capabilities.js",
-        "line": 5,
+        "line": 8,
         "text": "const MCP_CLIENT = '@deepseek-ai/dsh-mcp-client'"
       },
       {
-        "file": "src/host/computer/index.js",
-        "line": 226,
-        "text": "const denyNames = agent => (typeof ctx.tools?.schemas === 'function' ? ctx.tools.schemas(agent) : [])"
-      },
-      {
-        "file": "src/host/computer/index.js",
-        "line": 260,
-        "text": "if (def !== undefined && typeof agent.ctx.tools?.register === 'function') {"
+        "file": "src/host/capabilities.js",
+        "line": 551,
+        "text": "const tools = agent.ctx.tools"
       }
     ]
   },
@@ -97,29 +97,29 @@
     "hit": true,
     "evidence": [
       {
+        "file": "bin/ds-bot-cli.mjs",
+        "line": 10,
+        "text": "import { spawnSync } from 'node:child_process'"
+      },
+      {
+        "file": "bin/ds-bot-cli.mjs",
+        "line": 279,
+        "text": "const result = spawnSync(process.execPath, [DOCTOR_BIN, 'doctor', ...rest], { stdio: 'inherit' })"
+      },
+      {
+        "file": "bin/ds-bot-doctor.mjs",
+        "line": 20,
+        "text": "import { spawnSync } from 'node:child_process'"
+      },
+      {
+        "file": "bin/ds-bot-doctor.mjs",
+        "line": 30,
+        "text": "return spawnSync(launch.file, launch.args, { ...options, ...launch.options })"
+      },
+      {
         "file": "bin/ds-bot.js",
         "line": 10,
         "text": "import { execFileSync, spawn } from 'node:child_process'"
-      },
-      {
-        "file": "bin/ds-bot.js",
-        "line": 313,
-        "text": "child = spawn(dsh.command, [...dsh.prefix, ...dshArgv(options)], {"
-      },
-      {
-        "file": "src/host/browser/script-runner.js",
-        "line": 5,
-        "text": "import { fork } from 'node:child_process'"
-      },
-      {
-        "file": "src/host/computer/mac-helper.js",
-        "line": 5,
-        "text": "import { execFile } from 'node:child_process'"
-      },
-      {
-        "file": "src/host/dsh-update.js",
-        "line": 9,
-        "text": "import { spawn } from 'node:child_process'"
       }
     ]
   },
@@ -127,28 +127,15 @@
     "hit": false,
     "evidence": []
   },
-  "dependencies": 10,
+  "dependencies": 12,
   "minifiedFiles": [
-    "client.js"
+    "client.js",
+    "src/client/agent-logos.js"
   ],
   "binaryFiles": [],
   "requiredServices": [
-    "connection",
-    "llm",
-    "sessionController",
-    "sessionTitle",
-    "sessions",
-    "systemPrompt",
-    "tools",
-    "web",
-    "workspaceRegistry"
+    "web"
   ],
-  "setupHints": [
-    {
-      "file": "README.md",
-      "line": 65,
-      "text": "npm install -g @lininn/ds-bot        # then: ds-bot <command>"
-    }
-  ],
+  "setupHints": [],
   "skippedEntries": []
 }

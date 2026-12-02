@@ -1,0 +1,137 @@
+{
+  "name": "dsh-project-db",
+  "version": "1.0.0",
+  "scannedAt": "2026-12-02T04:27:01.954Z",
+  "icon": "dsh-project-db.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 438,
+        "text": "const response = await fetch(`${API}${path}`, {"
+      },
+      {
+        "file": "host/feishu/docs.js",
+        "line": 82,
+        "text": "async fetch(request = {}) {"
+      },
+      {
+        "file": "host/feishu/service.js",
+        "line": 341,
+        "text": "this.docs.fetch({"
+      },
+      {
+        "file": "host/feishu/service.js",
+        "line": 416,
+        "text": "const current = await this.docs.fetch({ token: doc.token, scope: 'outline', detail: 'simple', format: 'xml', maxDepth: 1 })"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "host/audit/audit-service.js",
+        "line": 9,
+        "text": "import fs from 'node:fs'"
+      },
+      {
+        "file": "host/audit/audit-service.js",
+        "line": 93,
+        "text": "text = fs.readFileSync(file, 'utf8')"
+      },
+      {
+        "file": "host/code-analysis/file-reader.js",
+        "line": 11,
+        "text": "import fs from 'node:fs/promises'"
+      },
+      {
+        "file": "host/code-analysis/manifest.js",
+        "line": 9,
+        "text": "import fs from 'node:fs/promises'"
+      },
+      {
+        "file": "host/code-analysis/manifest.js",
+        "line": 294,
+        "text": "manifestText = await fs.readFile(manifestAbs, 'utf8')"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "host/tools/code-tools.js",
+        "line": 61,
+        "text": "ctx.tools?.register({"
+      },
+      {
+        "file": "host/tools/db-tools.js",
+        "line": 185,
+        "text": "ctx.tools?.register({"
+      },
+      {
+        "file": "host/tools/feishu-tools.js",
+        "line": 116,
+        "text": "ctx.tools?.register({ ...definition, output: TOOL_OUTPUT, execute })"
+      },
+      {
+        "file": "host/tools/git-tools.js",
+        "line": 58,
+        "text": "ctx.tools?.register({"
+      },
+      {
+        "file": "index.js",
+        "line": 44,
+        "text": "export const inject = ['webServer', 'sessions', 'tools', 'connection']"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "host/code-analysis/source-scan.js",
+        "line": 9,
+        "text": "import { spawn } from 'node:child_process'"
+      },
+      {
+        "file": "host/code-analysis/source-scan.js",
+        "line": 255,
+        "text": "child = spawn(command, args, { cwd, windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'] })"
+      },
+      {
+        "file": "host/git/process-runner.js",
+        "line": 6,
+        "text": "import { spawn } from 'node:child_process'"
+      },
+      {
+        "file": "host/git/process-runner.js",
+        "line": 17,
+        "text": "return spawn(command, args, {"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 2,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "connection",
+    "sessions",
+    "tools",
+    "webServer"
+  ],
+  "setupHints": [
+    {
+      "file": "README.md",
+      "line": 21,
+      "text": "3. 使用飞书文档需要本机安装并登录 `lark-cli`：`npm install -g @larksuite/cli`，然后 `lark-cli auth login`；插件只调用 CLI，不保存飞书 token，也不自动申请 scope（缺少 `search:docs:read` 时检索会给出可读提示）。"
+    }
+  ],
+  "skippedEntries": []
+}

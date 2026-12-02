@@ -1,0 +1,82 @@
+{
+  "name": "@lityouyou/dsh-plugin-feed-image-url",
+  "version": "0.1.3",
+  "scannedAt": "2026-12-02T04:27:01.815Z",
+  "icon": "lityouyou__dsh-plugin-feed-image-url.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/http.js",
+        "line": 10,
+        "text": "import http from 'node:http'"
+      },
+      {
+        "file": "lib/http.js",
+        "line": 11,
+        "text": "import https from 'node:https'"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 17,
+        "text": "import { readFile } from 'node:fs/promises'"
+      },
+      {
+        "file": "index.js",
+        "line": 177,
+        "text": "const bytes = await readFile(target)"
+      },
+      {
+        "file": "lib/cache.js",
+        "line": 9,
+        "text": "import { mkdir, readFile, rename, writeFile } from 'node:fs/promises'"
+      },
+      {
+        "file": "lib/cache.js",
+        "line": 52,
+        "text": "const text = await readFile(file, 'utf8')"
+      },
+      {
+        "file": "lib/cache.js",
+        "line": 114,
+        "text": "await mkdir(path.dirname(file), { recursive: true })"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 36,
+        "text": "export const inject = ['tools']"
+      },
+      {
+        "file": "index.js",
+        "line": 237,
+        "text": "toolDispose = ctx.tools.register(tool)"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": false,
+    "evidence": []
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

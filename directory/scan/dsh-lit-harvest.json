@@ -1,0 +1,86 @@
+{
+  "name": "dsh-lit-harvest",
+  "version": "0.1.2",
+  "scannedAt": "2026-12-02T04:26:54.179Z",
+  "icon": null,
+  "network": {
+    "hit": false,
+    "evidence": []
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/runtime.js",
+        "line": 12,
+        "text": "import { mkdir, writeFile } from 'node:fs/promises';"
+      },
+      {
+        "file": "lib/runtime.js",
+        "line": 257,
+        "text": "const fallback = await this.writeFile(record, bytes);"
+      },
+      {
+        "file": "lib/runtime.js",
+        "line": 265,
+        "text": "return { mode: 'file', path: await this.writeFile(record, bytes) };"
+      },
+      {
+        "file": "lib/runtime.js",
+        "line": 267,
+        "text": "async writeFile(record, bytes) {"
+      },
+      {
+        "file": "lib/runtime.js",
+        "line": 269,
+        "text": "await mkdir(directory, { recursive: true });"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 17,
+        "text": "export const inject = ['tools'];"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 41,
+        "text": "ctx.effect(() => ctx.tools.register(makeLitSearchTool(runtime)), 'lit-harvest: lit_search tool');"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 42,
+        "text": "ctx.effect(() => ctx.tools.register(makeLitResolveOaTool(runtime)), 'lit-harvest: lit_resolve_oa tool');"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 43,
+        "text": "ctx.effect(() => ctx.tools.register(makeLitSufficiencyTool()), 'lit-harvest: lit_sufficiency tool');"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 44,
+        "text": "ctx.effect(() => ctx.tools.register(makeLitHarvestRunTool(runtime)), 'lit-harvest: lit_harvest_run tool');"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": false,
+    "evidence": []
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

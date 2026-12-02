@@ -1,20 +1,35 @@
 {
   "name": "dsh-powertoys",
-  "version": "0.4.0",
-  "scannedAt": "2026-11-28T09:22:04.780Z",
+  "version": "0.5.1",
+  "scannedAt": "2026-12-02T04:26:51.009Z",
   "icon": null,
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "lib/client.js",
-        "line": 507,
+        "line": 601,
         "text": "fileManagerAppPromise = fetch('open-in-app/apps')"
       },
       {
         "file": "lib/client.js",
-        "line": 531,
+        "line": 625,
         "text": "resolveFileManagerApp().then(app => fetch('open-in-app/open', {"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 2045,
+        "text": "const response = await fetch('powertoys/shutdown', {"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 2109,
+        "text": "fetch('powertoys/shutdown')"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 2142,
+        "text": "const response = await fetch('powertoys/shutdown', {"
       }
     ]
   },
@@ -27,8 +42,19 @@
     "evidence": []
   },
   "childProcess": {
-    "hit": false,
-    "evidence": []
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 38,
+        "text": "import { spawn } from 'node:child_process'"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 139,
+        "text": "child = spawn('shutdown', args, { windowsHide: true, stdio: 'ignore' })"
+      }
+    ]
   },
   "installScripts": {
     "hit": false,

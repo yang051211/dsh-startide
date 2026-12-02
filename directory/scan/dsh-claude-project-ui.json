@@ -1,30 +1,35 @@
 {
   "name": "dsh-claude-project-ui",
-  "version": "0.4.4",
-  "scannedAt": "2026-12-01T03:57:44.293Z",
+  "version": "0.5.2",
+  "scannedAt": "2026-12-02T04:26:45.656Z",
   "icon": null,
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "src/client.js",
-        "line": 616,
+        "line": 69,
+        "text": "const response = await fetch(RPC_URL, {"
+      },
+      {
+        "file": "src/client.js",
+        "line": 4457,
+        "text": "fetch(ROUTE, { method: \"POST\", headers: { \"content-type\": \"application/json\" }, body: \"{}\" })"
+      },
+      {
+        "file": "src/client.js",
+        "line": 4470,
+        "text": "const response = await fetch(THREADS_OWNER_ROUTE, {"
+      },
+      {
+        "file": "src/client.js",
+        "line": 5425,
         "text": "return fetch(THREADS_INSTALL_ROUTE, {"
       },
       {
         "file": "src/client.js",
-        "line": 681,
+        "line": 5744,
         "text": "boardCache.pending = fetch(ROUTE, {"
-      },
-      {
-        "file": "src/client.js",
-        "line": 721,
-        "text": "return fetch(FOLDERS_ROUTE, {"
-      },
-      {
-        "file": "src/client.js",
-        "line": 735,
-        "text": "return fetch(SETTINGS_ROUTE, {"
       }
     ]
   },
@@ -32,29 +37,29 @@
     "hit": true,
     "evidence": [
       {
+        "file": "scripts/sync-client.mjs",
+        "line": 13,
+        "text": "import { readFileSync, writeFileSync } from \"node:fs\";"
+      },
+      {
+        "file": "scripts/sync-client.mjs",
+        "line": 25,
+        "text": "const source = readFileSync(UPSTREAM, \"utf8\");"
+      },
+      {
+        "file": "scripts/sync-client.mjs",
+        "line": 290,
+        "text": "const before = readFileSync(CLIENT, \"utf8\");"
+      },
+      {
+        "file": "scripts/sync-client.mjs",
+        "line": 299,
+        "text": "writeFileSync(CLIENT, after);"
+      },
+      {
         "file": "src/command.js",
         "line": 1,
         "text": "import { existsSync, statSync } from \"node:fs\";"
-      },
-      {
-        "file": "src/folders.js",
-        "line": 1,
-        "text": "import { realpathSync, statSync } from \"node:fs\";"
-      },
-      {
-        "file": "src/index.js",
-        "line": 1,
-        "text": "import { appendFileSync, existsSync, mkdirSync } from \"node:fs\";"
-      },
-      {
-        "file": "src/index.js",
-        "line": 68,
-        "text": "mkdirSync(dirname(LOAD_LOG), { recursive: true });"
-      },
-      {
-        "file": "src/index.js",
-        "line": 69,
-        "text": "appendFileSync(LOAD_LOG, new Date().toISOString() + \" \" + message + \"\\n\");"
       }
     ]
   },
@@ -63,19 +68,40 @@
     "evidence": [
       {
         "file": "src/index.js",
-        "line": 40,
+        "line": 59,
         "text": "export const inject = [\"tools\", \"agents\", \"commands\", \"webServer\", \"storageDomain\"];"
       },
       {
         "file": "src/index.js",
-        "line": 681,
+        "line": 1302,
         "text": "disposers.push(scope.tools.register(tool));"
+      },
+      {
+        "file": "vendor/dsh-threads/dist/index.js",
+        "line": 2444,
+        "text": "disposers.push(scope.tools.register(threadReportTool(manager, config.summaryMaxChars)));"
+      },
+      {
+        "file": "vendor/dsh-threads/dist/index.js",
+        "line": 2456,
+        "text": "disposers.push(scope.tools.register(threadOpenTool(ctx, manager, config.offerApproval)));"
+      },
+      {
+        "file": "vendor/dsh-threads/dist/index.js",
+        "line": 2457,
+        "text": "disposers.push(scope.tools.register(threadProposeTool(manager, config.maxProposalsPerTurn)));"
       }
     ]
   },
   "childProcess": {
-    "hit": false,
-    "evidence": []
+    "hit": true,
+    "evidence": [
+      {
+        "file": "vendor/dsh-threads/dist/index.js",
+        "line": 5,
+        "text": "import { execFile } from \"node:child_process\";"
+      }
+    ]
   },
   "installScripts": {
     "hit": false,

@@ -1,0 +1,141 @@
+{
+  "name": "dsh-fishpal",
+  "version": "0.9.28",
+  "scannedAt": "2026-12-02T04:26:31.750Z",
+  "icon": "dsh-fishpal.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "_selftest-localserver.mjs",
+        "line": 8,
+        "text": "import http from 'node:http';"
+      },
+      {
+        "file": "_selftest-localserver.mjs",
+        "line": 27,
+        "text": "const r = http.request("
+      },
+      {
+        "file": "_selftest-localserver.mjs",
+        "line": 198,
+        "text": "const r = await fetch(`${base}/ui`);"
+      },
+      {
+        "file": "_selftest-localserver.mjs",
+        "line": 209,
+        "text": "const r2 = await fetch(`${base}/ui/`);"
+      },
+      {
+        "file": "_selftest-localserver.mjs",
+        "line": 212,
+        "text": "const r3 = await fetch(`${base}/ui`, { method: 'POST' });"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "_run-selftest-v07.mjs",
+        "line": 8,
+        "text": "import { mkdtempSync, rmSync } from 'node:fs';"
+      },
+      {
+        "file": "_run-selftest-v07.mjs",
+        "line": 31,
+        "text": "rmSync(dir, { recursive: true, force: true });"
+      },
+      {
+        "file": "_run-selftest.mjs",
+        "line": 12,
+        "text": "import fs from 'node:fs';"
+      },
+      {
+        "file": "_run-selftest.mjs",
+        "line": 17,
+        "text": "fs.mkdirSync(TMP, { recursive: true });"
+      },
+      {
+        "file": "_selftest-budget.mjs",
+        "line": 10,
+        "text": "import fs from 'node:fs';"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 127,
+        "text": "export const inject = ['agents', 'tools', 'sessionController', 'workspaceRegistry'];"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 2698,
+        "text": "return ctx.tools.register(t);"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 2702,
+        "text": "tools.register(defineTool({"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 2756,
+        "text": "tools.register(defineTool({"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 2829,
+        "text": "tools.register(defineTool({"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "tests/e2e-bottle-loop.mjs",
+        "line": 11,
+        "text": "import { spawnSync } from 'node:child_process';"
+      },
+      {
+        "file": "tests/e2e-bottle-loop.mjs",
+        "line": 51,
+        "text": "const r = spawnSync(process.execPath, [file], { encoding: 'utf8', timeout: 30000 });"
+      },
+      {
+        "file": "tests/run.mjs",
+        "line": 10,
+        "text": "import { spawnSync } from 'node:child_process';"
+      },
+      {
+        "file": "tests/run.mjs",
+        "line": 46,
+        "text": "*   `spawnSync(..., { stdio: ['ignore','pipe','pipe'] })` 拿输出靠的就是管道 ——"
+      },
+      {
+        "file": "tests/run.mjs",
+        "line": 58,
+        "text": "const r = spawnSync(process.execPath, ['-e', 'process.stdout.write(\"PIPE_OK\")'], {"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 1,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "agents",
+    "sessionController",
+    "tools",
+    "workspaceRegistry"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

@@ -1,0 +1,54 @@
+{
+  "name": "dsh-nul-guard",
+  "version": "0.3.4",
+  "scannedAt": "2026-12-02T04:27:01.826Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "src/rules.js",
+        "line": 323,
+        "text": "fix: '写入正常文件名；丢弃输出时 bash 用 `curl -s URL > /dev/null`，PowerShell 用 `> $null` 或 `| Out-Null`。wget 的 -O 是正文文件，-o 是日志文件。'"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "src/sanitize.js",
+        "line": 11,
+        "text": "import { promises as nativeFs } from 'node:fs'"
+      },
+      {
+        "file": "src/sanitize.js",
+        "line": 307,
+        "text": "* @property {object} [fs] promises surface: lstat, realpath, unlink (or fs.promises)"
+      },
+      {
+        "file": "src/sanitize.js",
+        "line": 351,
+        "text": "await io(ctx, 'unlink', target, () => ctx.fs.unlink(toExtendedPath(target)), false)"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": false,
+    "evidence": []
+  },
+  "childProcess": {
+    "hit": false,
+    "evidence": []
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [],
+  "setupHints": [],
+  "skippedEntries": []
+}

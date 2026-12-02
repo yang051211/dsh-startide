@@ -1,7 +1,7 @@
 {
   "name": "dsh-aiyayi",
-  "version": "1.25.4",
-  "scannedAt": "2026-12-01T03:57:22.923Z",
+  "version": "1.26.0",
+  "scannedAt": "2026-12-02T04:26:26.904Z",
   "icon": "dsh-aiyayi.svg",
   "network": {
     "hit": true,
@@ -38,18 +38,18 @@
     "evidence": [
       {
         "file": "examples/mem_sync.js",
-        "line": 37,
-        "text": "import { existsSync, readFileSync, statSync } from 'node:fs'"
+        "line": 70,
+        "text": "const { readFileSync, readSync, openSync, closeSync, statSync, writeFileSync } = require('fs');"
       },
       {
         "file": "examples/mem_sync.js",
-        "line": 86,
-        "text": "const parsed = JSON.parse(readFileSync(pointer, 'utf8'))"
+        "line": 296,
+        "text": "try { txt = readFileSync(f, 'utf8'); } catch { txt = null; }"
       },
       {
         "file": "examples/mem_sync.js",
-        "line": 396,
-        "text": "if (statSync(target).isFile()) content = readFileSync(target, 'utf8').slice(0, 512 * 1024)"
+        "line": 795,
+        "text": "writeFileSync(path.join(ROOT, item.path), item.content, 'utf8');"
       },
       {
         "file": "lib/doc.js",
@@ -98,13 +98,18 @@
     "evidence": [
       {
         "file": "examples/mem_sync.js",
-        "line": 36,
-        "text": "import { spawnSync } from 'node:child_process'"
+        "line": 69,
+        "text": "const { spawnSync } = require('child_process');"
       },
       {
         "file": "examples/mem_sync.js",
-        "line": 113,
-        "text": "const result = spawnSync('git', ['-c', 'core.quotepath=false', ...args], {"
+        "line": 205,
+        "text": "const r = spawnSync('git', args, {"
+      },
+      {
+        "file": "examples/mem_sync.js",
+        "line": 220,
+        "text": "const r = spawnSync('git', args, {"
       },
       {
         "file": "lib/home.js",
@@ -115,11 +120,6 @@
         "file": "lib/home.js",
         "line": 564,
         "text": "child = spawn("
-      },
-      {
-        "file": "lib/net.js",
-        "line": 29,
-        "text": "import { spawn } from 'node:child_process'"
       }
     ]
   },

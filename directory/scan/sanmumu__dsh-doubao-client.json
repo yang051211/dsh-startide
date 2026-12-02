@@ -1,0 +1,106 @@
+{
+  "name": "@sanmumu/dsh-doubao-client",
+  "version": "1.8.0",
+  "scannedAt": "2026-12-02T04:26:52.913Z",
+  "icon": "sanmumu__dsh-doubao-client.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "cdp.js",
+        "line": 9,
+        "text": "const r = await fetch(new URL('/json/list',u),{signal: signal ?? AbortSignal.timeout(5000),redirect:'error'});"
+      },
+      {
+        "file": "cdp.js",
+        "line": 19,
+        "text": "const ws=new WebSocket(target.webSocketDebuggerUrl);"
+      },
+      {
+        "file": "client.js",
+        "line": 26,
+        "text": "        const response=await fetch(action==='status'?'/api/doubao-client':'/api/doubao-client/setup',{method:'POST',credentials:'same-origin',headers:{'content-"
+      },
+      {
+        "file": "index.js",
+        "line": 12,
+        "text": "ctx.connection.fetch.register({path:'/api/doubao-client',methods:['POST'],requestBody:'buffered',async fetch(request){"
+      },
+      {
+        "file": "launch-doubao.ps1",
+        "line": 6,
+        "text": "$state = Invoke-RestMethod -Uri 'http://127.0.0.1:19226/json/version' -TimeoutSec 2 -NoProxy"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "busy-lock.test.mjs",
+        "line": 3,
+        "text": "import {readFileSync} from 'node:fs';"
+      },
+      {
+        "file": "busy-lock.test.mjs",
+        "line": 4,
+        "text": "const source=readFileSync(new URL('./bridge.js',import.meta.url),'utf8');"
+      },
+      {
+        "file": "client-half.test.mjs",
+        "line": 7,
+        "text": "import fs from 'node:fs';"
+      },
+      {
+        "file": "client-half.test.mjs",
+        "line": 12,
+        "text": "const pkg = JSON.parse(fs.readFileSync(path.join(dir, 'package.json'), 'utf8'));"
+      },
+      {
+        "file": "client-half.test.mjs",
+        "line": 13,
+        "text": "const source = fs.readFileSync(path.join(dir, 'client.js'), 'utf8');"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 5,
+        "text": "export const inject=['llm','connection','tools','attachments'];"
+      },
+      {
+        "file": "index.js",
+        "line": 11,
+        "text": "  ctx.tools.register({name:'doubao_client_status',description:'只读查询豆包桌面客户端连接、实际订阅额度或本插件最近 90 天内用量。额度不是 token；无服务端 token 计数时显示未知，字数估算单列。不会发聊天、登录、重启客户端或执行豆包原生工作任务"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "startup-windows.js",
+        "line": 1,
+        "text": "import { execFile, spawn } from 'node:child_process';"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "attachments",
+    "connection",
+    "llm",
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

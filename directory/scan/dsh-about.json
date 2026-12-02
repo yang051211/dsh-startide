@@ -1,35 +1,35 @@
 {
   "name": "dsh-about",
-  "version": "2.0.4",
-  "scannedAt": "2026-11-30T10:01:00.938Z",
+  "version": "2.0.5",
+  "scannedAt": "2026-12-02T04:26:33.360Z",
   "icon": null,
   "network": {
     "hit": true,
     "evidence": [
       {
+        "file": "bin/dsh-watchdog.mjs",
+        "line": 32,
+        "text": "import { get as httpGet } from \"node:http\";"
+      },
+      {
         "file": "lib/client.js",
-        "line": 66,
+        "line": 117,
         "text": "const r = await fetch(ENDPOINT + \"/describe\", { cache: \"no-store\" });"
       },
       {
         "file": "lib/client.js",
-        "line": 816,
+        "line": 890,
         "text": "fetch(ENDPOINT + \"/describe\")"
       },
       {
         "file": "lib/client.js",
-        "line": 833,
+        "line": 910,
         "text": "fetch(ENDPOINT + \"/compatibility\").then((r) => r.json()).then((d) => {"
       },
       {
         "file": "lib/client.js",
-        "line": 840,
+        "line": 918,
         "text": "fetch(ENDPOINT + \"/source\")"
-      },
-      {
-        "file": "lib/client.js",
-        "line": 860,
-        "text": "fetch(ENDPOINT + \"/auth\")"
       }
     ]
   },
@@ -38,27 +38,27 @@
     "evidence": [
       {
         "file": "bin/dsh-watchdog.mjs",
-        "line": 30,
+        "line": 29,
         "text": "import { appendFileSync, mkdirSync, openSync, writeFileSync, rmSync, readFileSync, closeSync, statSync, realpathSync } from \"node:fs\";"
       },
       {
         "file": "bin/dsh-watchdog.mjs",
-        "line": 65,
+        "line": 72,
         "text": "try { mkdirSync(path.dirname(LOG), { recursive: true }); } catch { /* 忽略 */ }"
       },
       {
         "file": "bin/dsh-watchdog.mjs",
-        "line": 66,
+        "line": 73,
         "text": "try { mkdirSync(homeDir, { recursive: true }); } catch { /* 忽略 */ }"
       },
       {
         "file": "bin/dsh-watchdog.mjs",
-        "line": 75,
+        "line": 82,
         "text": "try { appendFileSync(LOG, `${ts()} [${kind}] ${msg}\\n`); } catch { /* 写不进就静默 */ }"
       },
       {
         "file": "bin/dsh-watchdog.mjs",
-        "line": 114,
+        "line": 123,
         "text": "const stat = readFileSync(`/proc/${pidNum}/stat`, \"utf8\");"
       }
     ]
@@ -72,27 +72,27 @@
     "evidence": [
       {
         "file": "bin/dsh-watchdog.mjs",
-        "line": 29,
+        "line": 28,
         "text": "import { spawn, spawnSync } from \"node:child_process\";"
       },
       {
         "file": "bin/dsh-watchdog.mjs",
-        "line": 80,
+        "line": 87,
         "text": "if (isWin) return spawnSync(\"where\", [cmd], { stdio: \"ignore\", shell: true, windowsHide: true }).status === 0;"
       },
       {
         "file": "bin/dsh-watchdog.mjs",
-        "line": 83,
+        "line": 90,
         "text": "return spawnSync(\"sh\", [\"-c\", `command -v ${cmd} >/dev/null 2>&1`]).status === 0;"
       },
       {
         "file": "bin/dsh-watchdog.mjs",
-        "line": 126,
+        "line": 135,
         "text": "const r = spawnSync(\"ps\", [\"-o\", \"lstart=\", \"-p\", String(pidNum)], { stdio: [\"ignore\", \"pipe\", \"ignore\"], windowsHide: true });"
       },
       {
         "file": "bin/dsh-watchdog.mjs",
-        "line": 159,
+        "line": 168,
         "text": "const r = spawnSync(\"systemctl\", [\"--user\", \"is-active\", unit || UNIT], { stdio: [\"ignore\", \"pipe\", \"ignore\"] });"
       }
     ]

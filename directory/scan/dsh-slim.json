@@ -1,0 +1,100 @@
+{
+  "name": "dsh-slim",
+  "version": "1.0.7",
+  "scannedAt": "2026-12-02T04:26:32.907Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "tools/gh-sync.mjs",
+        "line": 49,
+        "text": "// 落到临时文件用 curl -d @file。"
+      },
+      {
+        "file": "tools/publish.mjs",
+        "line": 53,
+        "text": "const res = await fetch(base + path, {"
+      },
+      {
+        "file": "tools/publish.mjs",
+        "line": 75,
+        "text": "const res = await fetch(`https://gitee.com/api/v5${path}${sep}access_token=${encodeURIComponent(token)}`, {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 19,
+        "text": "import { existsSync, readFileSync, writeFileSync } from 'node:fs';"
+      },
+      {
+        "file": "index.js",
+        "line": 116,
+        "text": "const text = readFileSync(out, 'utf8');"
+      },
+      {
+        "file": "index.js",
+        "line": 277,
+        "text": "writeFileSync(pending, JSON.stringify({ sessionId: sid, request, digest, createdAt: Date.now() }, null, 2), 'utf8');"
+      },
+      {
+        "file": "tools/dsh-prune.mjs",
+        "line": 36,
+        "text": "} from \"node:fs\";"
+      },
+      {
+        "file": "tools/dsh-prune.mjs",
+        "line": 221,
+        "text": "const buf = readFileSync(logPath);"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": false,
+    "evidence": []
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 18,
+        "text": "import { spawn, spawnSync } from 'node:child_process';"
+      },
+      {
+        "file": "index.js",
+        "line": 112,
+        "text": "const run = spawnSync(NODE_EXE, [PRUNE_CLI, 'digest', String(sessionId), '--all', '--out', out], {"
+      },
+      {
+        "file": "index.js",
+        "line": 161,
+        "text": "const result = spawnSync(NODE_EXE, [PRUNE_CLI, 'prune', String(agentId), ...args, '--dry-run'], {"
+      },
+      {
+        "file": "index.js",
+        "line": 189,
+        "text": "const launched = spawnSync(POWERSHELL, ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-Command', psCmd], {"
+      },
+      {
+        "file": "index.js",
+        "line": 269,
+        "text": "const run = spawnSync(NODE_EXE, [PRUNE_CLI, 'digest', sid, '--all', '--out', digest], {"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [],
+  "setupHints": [],
+  "skippedEntries": []
+}

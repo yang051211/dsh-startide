@@ -1,0 +1,97 @@
+{
+  "name": "dsh-whale-reminder",
+  "version": "0.5.0",
+  "scannedAt": "2026-12-02T04:26:57.104Z",
+  "icon": "dsh-whale-reminder.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/client.js",
+        "line": 280,
+        "text": "await fetch(DOTS_PATH, {"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 296,
+        "text": "fetch(DOTS_PATH, { method: 'DELETE', credentials: 'same-origin', keepalive: true })?.catch?.(() => {})"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 863,
+        "text": "fetch(TEST_FLASH_PATH, { method: 'POST', credentials: 'same-origin' }).catch(() => {})"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 1110,
+        "text": "fetch(ACTIVATE_PATH, { credentials: 'same-origin', cache: 'no-store' })"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/activate-route.mjs",
+        "line": 27,
+        "text": "import { copyFileSync, existsSync, mkdirSync, writeFileSync } from 'node:fs'"
+      },
+      {
+        "file": "lib/activate-route.mjs",
+        "line": 126,
+        "text": "if (!existsSync(directory)) mkdirSync(directory, { recursive: true })"
+      },
+      {
+        "file": "lib/activate-route.mjs",
+        "line": 128,
+        "text": "writeFileSync(target, `${port}\\n`, 'utf8')"
+      },
+      {
+        "file": "lib/activate-route.mjs",
+        "line": 225,
+        "text": "if (!existsSync(directory)) mkdirSync(directory, { recursive: true })"
+      },
+      {
+        "file": "lib/toast.mjs",
+        "line": 31,
+        "text": "import { existsSync } from 'node:fs'"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": false,
+    "evidence": []
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/activate-route.mjs",
+        "line": 26,
+        "text": "import { spawnSync } from 'node:child_process'"
+      },
+      {
+        "file": "lib/activate-route.mjs",
+        "line": 266,
+        "text": "const result = spawnSync('reg.exe', ['add', ...args], { windowsHide: true, encoding: 'utf8' })"
+      },
+      {
+        "file": "lib/toast.mjs",
+        "line": 30,
+        "text": "import { spawn } from 'node:child_process'"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 2,
+  "minifiedFiles": [],
+  "binaryFiles": [
+    "assets/activate.exe"
+  ],
+  "requiredServices": [],
+  "setupHints": [],
+  "skippedEntries": []
+}

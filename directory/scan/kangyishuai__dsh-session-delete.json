@@ -1,7 +1,7 @@
 {
   "name": "@kangyishuai/dsh-session-delete",
-  "version": "0.6.2",
-  "scannedAt": "2026-11-28T21:37:56.522Z",
+  "version": "0.6.3",
+  "scannedAt": "2026-12-02T04:26:43.287Z",
   "icon": "kangyishuai__dsh-session-delete.svg",
   "network": {
     "hit": false,
@@ -13,27 +13,27 @@
       {
         "file": "lib/audit.js",
         "line": 4,
-        "text": "import { appendFile, mkdir, readFile } from \"node:fs/promises\";"
+        "text": "import { appendFile, mkdir, readFile, rename, rm, stat } from \"node:fs/promises\";"
       },
       {
         "file": "lib/audit.js",
-        "line": 55,
+        "line": 59,
         "text": "await mkdir(dirname(file), { recursive: true });"
       },
       {
         "file": "lib/audit.js",
-        "line": 56,
+        "line": 64,
+        "text": "await rm(rolled, { force: true }).catch(() => {});"
+      },
+      {
+        "file": "lib/audit.js",
+        "line": 70,
         "text": "await appendFile(file, `${line}\\n`, { encoding: \"utf8\", mode: 0o600 });"
       },
       {
         "file": "lib/audit.js",
-        "line": 74,
-        "text": "text = await readFile(file, \"utf8\");"
-      },
-      {
-        "file": "lib/journal.js",
-        "line": 5,
-        "text": "import { mkdir, readdir, readFile, rename, unlink, writeFile } from \"node:fs/promises\";"
+        "line": 92,
+        "text": "chunks.push(await readFile(target, \"utf8\"));"
       }
     ]
   },
@@ -42,12 +42,12 @@
     "evidence": [
       {
         "file": "lib/service.js",
-        "line": 173,
+        "line": 187,
         "text": "* 必须等 ctx.tools 就绪：插件构造时 tools 运行时可能还没挂载，"
       },
       {
         "file": "lib/service.js",
-        "line": 213,
+        "line": 227,
         "text": "tools.register("
       }
     ]

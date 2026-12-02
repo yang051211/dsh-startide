@@ -1,7 +1,7 @@
 {
   "name": "@kangyishuai/dsh-btw",
-  "version": "0.6.5",
-  "scannedAt": "2026-11-28T09:22:01.368Z",
+  "version": "0.6.6",
+  "scannedAt": "2026-12-02T04:26:46.199Z",
   "icon": "kangyishuai__dsh-btw.svg",
   "network": {
     "hit": false,
@@ -11,29 +11,29 @@
     "hit": true,
     "evidence": [
       {
-        "file": "lib/history.js",
-        "line": 6,
-        "text": "import { mkdir, readFile, rename, writeFile } from \"node:fs/promises\";"
+        "file": "lib/fs-atomic.js",
+        "line": 10,
+        "text": "import { chmodSync, mkdirSync, renameSync, rmSync, writeFileSync } from \"node:fs\";"
       },
       {
-        "file": "lib/history.js",
-        "line": 52,
-        "text": "raw = await readFile(file, \"utf8\");"
-      },
-      {
-        "file": "lib/history.js",
-        "line": 86,
-        "text": "await mkdir(dirname(file), { recursive: true });"
-      },
-      {
-        "file": "lib/history.js",
-        "line": 90,
-        "text": "await writeFile(temp, body, \"utf8\");"
-      },
-      {
-        "file": "lib/messages.js",
+        "file": "lib/fs-atomic.js",
         "line": 11,
-        "text": "import { readFileSync } from \"node:fs\";"
+        "text": "import * as nodeFs from \"node:fs/promises\";"
+      },
+      {
+        "file": "lib/fs-atomic.js",
+        "line": 81,
+        "text": "await io.mkdir(dirname(file), { recursive: true });"
+      },
+      {
+        "file": "lib/fs-atomic.js",
+        "line": 83,
+        "text": "await io.writeFile(temp, data);"
+      },
+      {
+        "file": "lib/fs-atomic.js",
+        "line": 88,
+        "text": "await io.rm(temp, { force: true }).catch(() => {});"
       }
     ]
   },

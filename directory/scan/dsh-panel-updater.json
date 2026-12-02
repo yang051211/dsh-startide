@@ -1,0 +1,95 @@
+{
+  "name": "dsh-panel-updater",
+  "version": "1.0.8",
+  "scannedAt": "2026-12-02T04:26:41.987Z",
+  "icon": "dsh-panel-updater.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 820,
+        "text": "const response = await fetch(url, init);"
+      },
+      {
+        "file": "client.js",
+        "line": 841,
+        "text": "return await fetch(url, init);"
+      },
+      {
+        "file": "client.js",
+        "line": 955,
+        "text": "const response = await fetch(EXPORT_URL, { headers: { accept: 'application/json' } });"
+      },
+      {
+        "file": "client.js",
+        "line": 1078,
+        "text": "`1. 网络是否可达：curl -sS -m 10 -o /dev/null -w '%{http_code}' \"${url}\"`,"
+      },
+      {
+        "file": "client.js",
+        "line": 1079,
+        "text": "`2. 返回的是不是 JSON 索引：curl -sS -m 10 \"${url}\" | head -c 300`,"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 16,
+        "text": "import { readFileSync, writeFileSync, existsSync, statSync, mkdirSync } from 'node:fs';"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 72,
+        "text": "return JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')).version ?? '0.0.0';"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 619,
+        "text": "manifest = JSON.parse(readFileSync(join(root, name, 'package.json'), 'utf8'));"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 732,
+        "text": "const manifest = JSON.parse(readFileSync(join(dir, 'package.json'), 'utf8'));"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 809,
+        "text": "stored = JSON.parse(readFileSync(settingsFile(), 'utf8'));"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": false,
+    "evidence": []
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 17,
+        "text": "import { spawn } from 'node:child_process';"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 369,
+        "text": "const child = spawn(command, args, { detached: true, stdio: 'ignore' });"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [],
+  "setupHints": [],
+  "skippedEntries": []
+}

@@ -1,0 +1,78 @@
+{
+  "name": "dsh-rtk-slim",
+  "version": "0.2.0",
+  "scannedAt": "2026-12-02T04:26:59.843Z",
+  "icon": "dsh-rtk-slim.svg",
+  "network": {
+    "hit": false,
+    "evidence": []
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/log.js",
+        "line": 11,
+        "text": "import { appendFileSync, mkdirSync } from 'node:fs';"
+      },
+      {
+        "file": "lib/log.js",
+        "line": 30,
+        "text": "mkdirSync(dirname(path), { recursive: true });"
+      },
+      {
+        "file": "lib/log.js",
+        "line": 31,
+        "text": "appendFileSync(path, `${new Date().toISOString()} ${line}\\n`);"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 24,
+        "text": "export const inject = ['tools'];"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/rtk.js",
+        "line": 8,
+        "text": "import { spawn } from 'node:child_process';"
+      },
+      {
+        "file": "lib/rtk.js",
+        "line": 24,
+        "text": "child = spawn(command, args, { detached: true, stdio: ['pipe', 'pipe', 'ignore'], signal });"
+      },
+      {
+        "file": "lib/rtk.js",
+        "line": 49,
+        "text": "spawn('taskkill', ['/pid', String(child.pid), '/t', '/f'], { stdio: 'ignore', windowsHide: true })"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "package.json",
+        "line": 0,
+        "text": "scripts.prepare: npm run build"
+      }
+    ]
+  },
+  "dependencies": 1,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

@@ -1,0 +1,102 @@
+{
+  "name": "@kongseek/dsh-magpie-connector",
+  "version": "0.8.2",
+  "scannedAt": "2026-12-02T04:27:01.293Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/client.js",
+        "line": 24,
+        "text": "const response = await fetch(`${base}${path}${search}`, {"
+      },
+      {
+        "file": "lib/client/api.js",
+        "line": 14,
+        "text": "const response = await fetch(`${base}${path}${search}`, {"
+      },
+      {
+        "file": "lib/host/transport.js",
+        "line": 1,
+        "text": "import { Agent, Dispatcher1Wrapper, fetch as directFetch } from 'undici';"
+      },
+      {
+        "file": "lib/host/web-search.js",
+        "line": 107,
+        "text": "async fetch({ url }, signal) {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/host/settings.js",
+        "line": 1,
+        "text": "import { existsSync, readFileSync, mkdirSync, writeFileSync, renameSync } from 'node:fs';"
+      },
+      {
+        "file": "lib/host/settings.js",
+        "line": 37,
+        "text": "this.value = { ...this.value, ...JSON.parse(readFileSync(path, 'utf8')) };"
+      },
+      {
+        "file": "lib/host/settings.js",
+        "line": 41,
+        "text": "mkdirSync(dirname(this.path), { recursive: true, mode: 0o700 });"
+      },
+      {
+        "file": "lib/host/settings.js",
+        "line": 43,
+        "text": "writeFileSync(tmp, JSON.stringify(value), { mode: 0o600 });"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 51,
+        "text": "child.effect(() => tools.register(createWebSearchTool(runtime), {"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": false,
+    "evidence": []
+  },
+  "installScripts": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "package.json",
+        "line": 0,
+        "text": "scripts.prepare: npm run build"
+      }
+    ]
+  },
+  "dependencies": 2,
+  "minifiedFiles": [
+    "lib/client/bird-svg.js"
+  ],
+  "binaryFiles": [],
+  "requiredServices": [
+    "credentials",
+    "llm"
+  ],
+  "setupHints": [
+    {
+      "file": "README.md",
+      "line": 50,
+      "text": "isibility and default efforts live at `$DSH_HOME/plugins/dsh-magpie-connector/settings.json` — keys and Access values are never written there or returned by the"
+    },
+    {
+      "file": "README.zh.md",
+      "line": 48,
+      "text": "p://192.168.1.20:3425/v1`，以及这条线路的 gateway key。地址、线路列表、可见性与默认 effort 保存在 `$DSH_HOME/plugins/dsh-magpie-connector/settings.json` —— key/Access 不会写入该文件，也不会被设置接口返回。"
+    }
+  ],
+  "skippedEntries": []
+}

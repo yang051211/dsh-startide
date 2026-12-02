@@ -1,8 +1,8 @@
 {
   "name": "@ddtcorex/dsh-maestro-core",
-  "version": "0.15.1",
-  "scannedAt": "2026-11-17T09:25:41.735Z",
-  "icon": null,
+  "version": "0.16.1",
+  "scannedAt": "2026-12-02T04:26:46.302Z",
+  "icon": "ddtcorex__dsh-maestro-core.svg",
   "network": {
     "hit": true,
     "evidence": [
@@ -13,22 +13,22 @@
       },
       {
         "file": "lib/client.js",
-        "line": 53,
+        "line": 43,
         "text": "const res = await fetch(\"/\", { method: \"HEAD\", cache: \"no-store\" });"
       },
       {
         "file": "lib/client.js",
-        "line": 93,
+        "line": 83,
         "text": "fetch(\"/\", { method: \"HEAD\", cache: \"no-store\" }).then((res) => {"
       },
       {
         "file": "lib/client.js",
-        "line": 120,
+        "line": 110,
         "text": "void fetch(\"/\", { method: \"HEAD\", cache: \"no-store\" }).catch(() => startPolling());"
       },
       {
         "file": "lib/debug-agent.js",
-        "line": 116,
+        "line": 117,
         "text": "$!; for i in $(seq 1 5); do sleep 1; if curl -s -o /dev/null -w \"%{http_code}\" http://127.0.0.1:${port}/ 2>&1 | grep -q 200; then echo ok; exit 0; fi; done; ech"
       }
     ]
@@ -67,11 +67,6 @@
     "hit": true,
     "evidence": [
       {
-        "file": "cordis.patch.yml",
-        "line": 26,
-        "text": "inject: ['tools', 'connection', 'webServer']"
-      },
-      {
         "file": "lib/guard/full-scan-tool.js",
         "line": 6,
         "text": "export const inject = ['tools'];"
@@ -89,6 +84,11 @@
       {
         "file": "lib/guard/status-tool.js",
         "line": 141,
+        "text": "ctx.effect(() => ctx.tools.register(defineTool({"
+      },
+      {
+        "file": "lib/guard/status-tool.js",
+        "line": 163,
         "text": "ctx.effect(() => ctx.tools.register(defineTool({"
       }
     ]
@@ -113,12 +113,12 @@
       },
       {
         "file": "lib/debug-agent.js",
-        "line": 94,
+        "line": 95,
         "text": "const { execSync } = require('node:child_process');"
       },
       {
         "file": "lib/debug-agent.js",
-        "line": 95,
+        "line": 96,
         "text": "return execSync(cmd, { encoding: 'utf-8', ...opts });"
       }
     ]

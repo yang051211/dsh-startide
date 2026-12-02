@@ -1,25 +1,25 @@
 {
   "name": "dsh-voice-scribe",
-  "version": "0.5.4",
-  "scannedAt": "2026-10-26T10:05:27.152Z",
+  "version": "0.5.5",
+  "scannedAt": "2026-12-02T04:26:43.321Z",
   "icon": null,
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "lib/client.js",
-        "line": 95,
+        "line": 98,
         "text": "const res = await fetch(API_PREFIX, {"
       },
       {
         "file": "lib/host-utils.js",
-        "line": 697,
+        "line": 711,
         "text": "const res = await runWithSignal(() => fetch(provider.url, {"
       },
       {
         "file": "lib/local-asr.js",
-        "line": 123,
-        "text": "const res = await fetch(url, { signal: AbortSignal.timeout(600_000), headers: { \"accept-encoding\": \"identity\" } });"
+        "line": 154,
+        "text": "const res = await runWithSignal(() => fetch(url, { signal: request.signal, headers }), request.signal);"
       }
     ]
   },
@@ -33,22 +33,22 @@
       },
       {
         "file": "lib/host-utils.js",
-        "line": 40,
+        "line": 41,
         "text": "const parsed = JSON.parse(readFileSync(settingsPath(), \"utf8\"));"
       },
       {
         "file": "lib/host-utils.js",
-        "line": 49,
+        "line": 50,
         "text": "mkdirSync(dirname(file), { recursive: true });"
       },
       {
         "file": "lib/host-utils.js",
-        "line": 54,
+        "line": 55,
         "text": "writeFileSync(temporary, JSON.stringify(settings, null, 2), { encoding: \"utf8\", mode: 0o600, flag: \"wx\" });"
       },
       {
         "file": "lib/host-utils.js",
-        "line": 57,
+        "line": 58,
         "text": "try { unlinkSync(temporary); } catch { /* renamed, or not created */ }"
       }
     ]

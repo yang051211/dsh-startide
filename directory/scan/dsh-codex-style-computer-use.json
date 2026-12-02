@@ -1,15 +1,35 @@
 {
   "name": "dsh-codex-style-computer-use",
-  "version": "2.3.5",
-  "scannedAt": "2026-11-25T10:09:25.065Z",
+  "version": "3.1.1",
+  "scannedAt": "2026-12-02T04:26:32.706Z",
   "icon": "dsh-codex-style-computer-use.svg",
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "client.js",
-        "line": 63,
+        "line": 92,
         "text": "const r = await fetch(url, options)"
+      },
+      {
+        "file": "client.js",
+        "line": 785,
+        "text": "const response = await fetch(base + path, { cache: 'no-store', ...options })"
+      },
+      {
+        "file": "lib/browser/approval.js",
+        "line": 75,
+        "text": "`const response=await fetch('/auth/session',{method:'POST',headers:{'Content-Type':'application/json'},` +"
+      },
+      {
+        "file": "lib/browser/bridge.js",
+        "line": 20,
+        "text": "import http from 'node:http'"
+      },
+      {
+        "file": "lib/browser/extension/background.js",
+        "line": 308,
+        "text": "const connection = new WebSocket(`ws://127.0.0.1:${port}/extension`, protocols)"
       }
     ]
   },
@@ -47,29 +67,29 @@
     "hit": true,
     "evidence": [
       {
-        "file": "lib/exposure.js",
-        "line": 13,
-        "text": "const inherited = execution.filter(d => ctx.tools.get(d.name, agent)).map(d => d.name)"
+        "file": "lib/browser/host.js",
+        "line": 325,
+        "text": "const scoped = agent.ctx && typeof agent.ctx.tools?.register === 'function' && this.scopeOwner(agent)"
       },
       {
-        "file": "lib/exposure.js",
-        "line": 14,
-        "text": "if (inherited.length) boundaries.set(agent, agent.ctx.tools.restrict({ deny: inherited }))"
+        "file": "lib/browser/host.js",
+        "line": 339,
+        "text": "for (const definition of definitions) disposers.push(agent.ctx.tools.register(definition))"
       },
       {
-        "file": "lib/exposure.js",
-        "line": 26,
-        "text": "for (const definition of execution) disposers.push(agent.ctx.tools.register(definition))"
+        "file": "lib/browser/host.js",
+        "line": 356,
+        "text": "for (const definition of this.definitions()) disposers.push(this.ctx.tools.register(definition))"
       },
       {
-        "file": "lib/exposure.js",
-        "line": 45,
-        "text": "if (!enabled || ALWAYS.has(definition.name)) globalDisposers.push(ctx.tools.register(definition))"
+        "file": "lib/browser/host.js",
+        "line": 388,
+        "text": "const inherited = BROWSER_TOOLS.filter(name => this.ctx.tools.get(name, agent))"
       },
       {
-        "file": "lib/exposure.js",
-        "line": 48,
-        "text": "globalDisposers.push(ctx.tools.register(defineTool({"
+        "file": "lib/browser/host.js",
+        "line": 389,
+        "text": "if (inherited.length) this.boundaries.set(agent, agent.ctx.tools.restrict({ deny: inherited }))"
       }
     ]
   },
@@ -93,12 +113,12 @@
       },
       {
         "file": "lib/core/index.js",
-        "line": 195,
+        "line": 203,
         "text": "this.proc = spawn(this.workerExe, [], { env, windowsHide: true, stdio: ['pipe', 'pipe', 'pipe'] })"
       },
       {
         "file": "lib/core/index.js",
-        "line": 1165,
+        "line": 1222,
         "text": "*  is exactly why this is an op and not a Node-side spawn (see worker.cs Launch). */"
       }
     ]
@@ -107,7 +127,7 @@
     "hit": false,
     "evidence": []
   },
-  "dependencies": 0,
+  "dependencies": 2,
   "minifiedFiles": [],
   "binaryFiles": [
     "lib/bin/attention-worker.exe",

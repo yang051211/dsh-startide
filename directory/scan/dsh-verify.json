@@ -1,7 +1,7 @@
 {
   "name": "dsh-verify",
-  "version": "0.10.0",
-  "scannedAt": "2026-11-30T10:01:04.049Z",
+  "version": "0.13.3",
+  "scannedAt": "2026-12-02T04:26:45.084Z",
   "icon": null,
   "network": {
     "hit": true,
@@ -22,6 +22,21 @@
     "hit": true,
     "evidence": [
       {
+        "file": "bin/check.mjs",
+        "line": 3,
+        "text": "import { mkdtemp, writeFile, rm } from 'node:fs/promises';"
+      },
+      {
+        "file": "bin/check.mjs",
+        "line": 59,
+        "text": "await writeFile(specPath, JSON.stringify(spec));"
+      },
+      {
+        "file": "bin/check.mjs",
+        "line": 69,
+        "text": "await rm(dir, { recursive: true, force: true });"
+      },
+      {
         "file": "bin/gen.mjs",
         "line": 198,
         "text": "const { writeFile } = await import('node:fs/promises');"
@@ -30,21 +45,6 @@
         "file": "bin/gen.mjs",
         "line": 199,
         "text": "await writeFile(out, JSON.stringify(spec, null, 2));"
-      },
-      {
-        "file": "bin/gen.mjs",
-        "line": 210,
-        "text": "import { realpathSync } from 'node:fs';"
-      },
-      {
-        "file": "bin/init.mjs",
-        "line": 2,
-        "text": "import { mkdir, readFile, writeFile } from \"node:fs/promises\";"
-      },
-      {
-        "file": "bin/init.mjs",
-        "line": 25,
-        "text": "const contents = await Promise.all(names.map(name => readFile(new URL(`../templates/starter/${name}`, import.meta.url))));"
       }
     ]
   },
@@ -67,6 +67,16 @@
     "hit": true,
     "evidence": [
       {
+        "file": "bin/record.mjs",
+        "line": 3,
+        "text": "import { spawn } from 'node:child_process';"
+      },
+      {
+        "file": "bin/record.mjs",
+        "line": 44,
+        "text": "const p = spawn(process.execPath, [cli, 'codegen', '--target', 'javascript', '-b', o.browser, '-o', gen, o.url], { stdio: 'inherit' });"
+      },
+      {
         "file": "dsh/plugin.mjs",
         "line": 4,
         "text": "import { spawnSync } from 'node:child_process';"
@@ -80,16 +90,6 @@
         "file": "scripts/check-buggy.mjs",
         "line": 1,
         "text": "import { spawnSync } from 'node:child_process';"
-      },
-      {
-        "file": "scripts/check-buggy.mjs",
-        "line": 27,
-        "text": "const run = spawnSync(process.execPath, [resolve(root, 'bin/verify.mjs'), '--spec', 'demo/buggy.json', '--out', '/tmp/dshv-check-buggy', '--json'], {"
-      },
-      {
-        "file": "scripts/make-hero-gif.mjs",
-        "line": 3,
-        "text": "import { spawnSync } from \"node:child_process\";"
       }
     ]
   },
@@ -106,7 +106,7 @@
   "setupHints": [
     {
       "file": "README.md",
-      "line": 117,
+      "line": 119,
       "text": "npm install -g dsh-verify          # or: npx dsh-verify"
     }
   ],

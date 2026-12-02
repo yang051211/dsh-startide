@@ -1,0 +1,93 @@
+{
+  "name": "dsh-win-proxy",
+  "version": "0.1.0",
+  "scannedAt": "2026-12-02T04:26:55.401Z",
+  "icon": "dsh-win-proxy.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 138,
+        "text": "const response = await fetch(`/api/dsh-win-proxy${path}`, options);"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/app-proxy.js",
+        "line": 11,
+        "text": "import { mkdir, readFile, writeFile } from 'node:fs/promises';"
+      },
+      {
+        "file": "lib/app-proxy.js",
+        "line": 36,
+        "text": "const text = await readFile(path, 'utf8');"
+      },
+      {
+        "file": "lib/app-proxy.js",
+        "line": 45,
+        "text": "await mkdir(dirname(path), { recursive: true });"
+      },
+      {
+        "file": "lib/app-proxy.js",
+        "line": 46,
+        "text": "await writeFile(path, text, 'utf8');"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 39,
+        "text": "export const inject = ['tools'];"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 410,
+        "text": "ctx.tools.register({"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/app-proxy.js",
+        "line": 10,
+        "text": "import { execFile } from 'node:child_process';"
+      },
+      {
+        "file": "lib/app-proxy.js",
+        "line": 158,
+        "text": "execFile("
+      },
+      {
+        "file": "lib/wininet.js",
+        "line": 12,
+        "text": "import { execFile } from 'node:child_process';"
+      },
+      {
+        "file": "lib/wininet.js",
+        "line": 18,
+        "text": "execFile("
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

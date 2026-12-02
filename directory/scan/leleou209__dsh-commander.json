@@ -1,0 +1,93 @@
+{
+  "name": "@leleou209/dsh-commander",
+  "version": "4.0.0",
+  "scannedAt": "2026-12-02T04:26:57.397Z",
+  "icon": "leleou209__dsh-commander.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/client.js",
+        "line": 49,
+        "text": "const response = await fetch(url, init)"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/docs.js",
+        "line": 11,
+        "text": "import fsp from 'node:fs/promises'"
+      },
+      {
+        "file": "lib/docs.js",
+        "line": 172,
+        "text": "await fsp.mkdir(dir, { recursive: true })"
+      },
+      {
+        "file": "lib/docs.js",
+        "line": 180,
+        "text": "await fsp.writeFile(full, scaffoldFor(file), 'utf8').catch(() => {})"
+      },
+      {
+        "file": "lib/docs.js",
+        "line": 192,
+        "text": "const original = await fsp.readFile(file, 'utf8').catch(() => undefined)"
+      },
+      {
+        "file": "lib/docs.js",
+        "line": 194,
+        "text": "await fsp.writeFile(file, `${scaffoldFor(headerOf)}\\n${entry}\\n`, 'utf8')"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 49,
+        "text": "export const inject = ['tools', 'subagents']"
+      },
+      {
+        "file": "index.js",
+        "line": 487,
+        "text": "ctx.tools.guard((exec) => {"
+      },
+      {
+        "file": "lib/commander.js",
+        "line": 314,
+        "text": "return agent.ctx.tools.restrict({ allow })"
+      },
+      {
+        "file": "lib/tools.js",
+        "line": 307,
+        "text": "const disposers = [ctx.tools.register(commanderTool), ctx.tools.register(recordTool)]"
+      },
+      {
+        "file": "test/invariants.mjs",
+        "line": 281,
+        "text": "assert.ok(!source.includes('ctx.tools.register('), '工具注册应在 tools.js')"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": false,
+    "evidence": []
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "subagents",
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

@@ -1,0 +1,106 @@
+{
+  "name": "dsh-video-clip",
+  "version": "0.1.1",
+  "scannedAt": "2026-12-02T04:26:50.837Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/clip.mjs",
+        "line": 11,
+        "text": "import { createServer } from \"node:http\";"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/clip.mjs",
+        "line": 12,
+        "text": "import fs from \"node:fs\";"
+      },
+      {
+        "file": "lib/clip.mjs",
+        "line": 13,
+        "text": "import fsp from \"node:fs/promises\";"
+      },
+      {
+        "file": "lib/clip.mjs",
+        "line": 146,
+        "text": "await fsp.mkdir(candidate, { recursive: true });"
+      },
+      {
+        "file": "lib/clip.mjs",
+        "line": 198,
+        "text": "await fsp.mkdir(local, { recursive: true });"
+      },
+      {
+        "file": "lib/clip.mjs",
+        "line": 411,
+        "text": "await fsp.mkdir(dir, { recursive: true });"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 31,
+        "text": "export const inject = [\"tools\", \"skills\", \"workingDirectory\"];"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 132,
+        "text": "ctx.tools.register(defineTool({"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 240,
+        "text": "ctx.tools.register(defineTool({"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 314,
+        "text": "ctx.tools.register(defineTool({"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/clip.mjs",
+        "line": 10,
+        "text": "import { spawn } from \"node:child_process\";"
+      },
+      {
+        "file": "lib/clip.mjs",
+        "line": 43,
+        "text": "const child = spawn(cmd, args, {"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "skills",
+    "tools",
+    "workingDirectory"
+  ],
+  "setupHints": [
+    {
+      "file": "README.md",
+      "line": 39,
+      "text": "装好后重启 DSH。插件需要 **ffmpeg / ffprobe**；yt-dlp 缺失时会自动 `pip install --target $DSH_HOME/cache/video-clip/ytdlp yt-dlp`。"
+    }
+  ],
+  "skippedEntries": []
+}
