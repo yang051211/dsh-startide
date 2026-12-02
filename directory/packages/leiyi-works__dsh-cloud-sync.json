@@ -1,11 +1,11 @@
 {
   "name": "@leiyi-works/dsh-cloud-sync",
-  "latest": "0.15.17",
-  "published": 1795925394,
+  "latest": "0.15.22",
+  "published": 1796180999,
   "created": 1794651866,
-  "modified": "2026-11-29T04:09:54.500Z",
+  "modified": "2026-12-02T03:09:59.673Z",
   "displayName": null,
-  "description": "云端同步 0.15.17：① 插件记录结构加固——升级插件时不再覆盖 add/remove 记录（保留 presence，版本时间记 versionAt），修复「全机队都升级过之后该插件失去 presence、后续版本升级不再传播」；② 自动修复旧记录：本机已装插件若记录里没有 add/remove 依据，补一条 add@0 种子（别的机器更新的 remove 仍能压过它）；③ 恢复/挂载改为「墓碑优先」——有删除记录的会话不再被自动挂回工作区/布局，恢复时只有云端正文明显变长（>10% 且多 1KB）才",
+  "description": "云端同步 0.15.22：清理一次性修复产物——`.dsh` 根目录和 `profiles/*/` 下的 `repair-backup-*` 目录以前没有任何回收逻辑（空壳永久留着、非空的还会跟着同步传给云端和其它机器）：现在每轮同步顺手清，**空目录立即删、非空目录整棵树超过 repairBackupDays（默认 30 天）自动删**；只认 `^repair-backup-` 的目录，符号链接和其它文件一概不碰。云端同步 0.15.21：① 改名遗留清理——主机名改了以后，旧名字的机队记录/视图文件（",
   "author": "leiyi-works",
   "keywords": [
     "dsh-plugin",
@@ -21,6 +21,31 @@
   "isBundle": true,
   "deprecated": false,
   "versions": [
+    {
+      "version": "0.15.22",
+      "publishTimestamp": 1796180999,
+      "enginesDsh": null
+    },
+    {
+      "version": "0.15.21",
+      "publishTimestamp": 1796179864,
+      "enginesDsh": null
+    },
+    {
+      "version": "0.15.20",
+      "publishTimestamp": 1796099907,
+      "enginesDsh": null
+    },
+    {
+      "version": "0.15.19",
+      "publishTimestamp": 1796099691,
+      "enginesDsh": null
+    },
+    {
+      "version": "0.15.18",
+      "publishTimestamp": 1796097152,
+      "enginesDsh": null
+    },
     {
       "version": "0.15.17",
       "publishTimestamp": 1795925394,
@@ -144,31 +169,6 @@
     {
       "version": "0.12.5",
       "publishTimestamp": 1795517957,
-      "enginesDsh": null
-    },
-    {
-      "version": "0.12.4",
-      "publishTimestamp": 1795517843,
-      "enginesDsh": null
-    },
-    {
-      "version": "0.12.3",
-      "publishTimestamp": 1795517576,
-      "enginesDsh": null
-    },
-    {
-      "version": "0.12.2",
-      "publishTimestamp": 1795516660,
-      "enginesDsh": null
-    },
-    {
-      "version": "0.12.1",
-      "publishTimestamp": 1795515938,
-      "enginesDsh": null
-    },
-    {
-      "version": "0.12.0",
-      "publishTimestamp": 1795515633,
       "enginesDsh": null
     }
   ]
