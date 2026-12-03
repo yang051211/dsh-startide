@@ -1,0 +1,97 @@
+{
+  "name": "maodie-pet",
+  "version": "0.3.11",
+  "scannedAt": "2026-12-03T09:11:20.211Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/live-config-patch.mjs",
+        "line": 52,
+        "text": "fetch(BASE + '/config', { cache: 'no-store' }).then(function (r) {"
+      },
+      {
+        "file": "test/run.mjs",
+        "line": 2,
+        "text": "import { createServer } from 'node:http';"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/fade-patch.mjs",
+        "line": 12,
+        "text": "import { existsSync, readFileSync, writeFileSync, copyFileSync } from 'node:fs';"
+      },
+      {
+        "file": "lib/fade-patch.mjs",
+        "line": 48,
+        "text": "writeFileSync(file, next);"
+      },
+      {
+        "file": "lib/fade-patch.mjs",
+        "line": 54,
+        "text": "const text = readFileSync(file, 'utf8');"
+      },
+      {
+        "file": "lib/fade-patch.mjs",
+        "line": 74,
+        "text": "const text = readFileSync(file, 'utf8');"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 48,
+        "text": "} from 'node:fs';"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": false,
+    "evidence": []
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "test/_runner.mjs",
+        "line": 1,
+        "text": "import { spawnSync } from 'node:child_process';"
+      },
+      {
+        "file": "test/_runner.mjs",
+        "line": 12,
+        "text": "const r = spawnSync(process.execPath, [self, 'child'], { stdio: ['ignore', 'inherit', 'inherit'] });"
+      },
+      {
+        "file": "test/run.mjs",
+        "line": 10,
+        "text": "import { spawnSync } from 'node:child_process';"
+      },
+      {
+        "file": "test/run.mjs",
+        "line": 447,
+        "text": "const r = spawnSync(process.execPath, [fileURLToPath(import.meta.url), '--only', String(i)], { stdio: ['ignore', 'inherit', 'inherit'] });"
+      },
+      {
+        "file": "tools/_runner.mjs",
+        "line": 9,
+        "text": "import { spawnSync } from 'node:child_process';"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "webServer"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

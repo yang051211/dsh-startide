@@ -1,0 +1,81 @@
+{
+  "name": "@lingda-ai/dsh-plugin-vault",
+  "version": "0.1.13",
+  "scannedAt": "2026-12-03T09:11:01.302Z",
+  "icon": "lingda-ai__dsh-plugin-vault.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/client.js",
+        "line": 202,
+        "text": "const response = await fetch(API + '?' + query, { signal, headers: { accept: 'application/json' } })"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/scope.js",
+        "line": 16,
+        "text": "import { readdirSync, statSync } from 'node:fs'"
+      },
+      {
+        "file": "lib/vault.js",
+        "line": 15,
+        "text": "} from 'node:fs'"
+      },
+      {
+        "file": "lib/vault.js",
+        "line": 75,
+        "text": "return JSON.parse(readFileSync(join(vaultDir, id, MANIFEST), 'utf8'))"
+      },
+      {
+        "file": "lib/vault.js",
+        "line": 101,
+        "text": "mkdirSync(join(dir, 'files'), { recursive: true })"
+      },
+      {
+        "file": "lib/vault.js",
+        "line": 118,
+        "text": "buffer = readFileSync(join(home, safe))"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 13,
+        "text": "*   cordis 的服务必须\"声明了依赖才能用\"。`ctx.tools` 在没 inject 的情况下直接取会抛"
+      },
+      {
+        "file": "index.js",
+        "line": 63,
+        "text": "inner.tools.register(createVaultTool({ vault }))"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": false,
+    "evidence": []
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [],
+  "setupHints": [
+    {
+      "file": "README.md",
+      "line": 41,
+      "text": "想直接用短命令 `dsh-vault`，全局装一份：`npm i -g @lingda-ai/dsh-plugin-vault`。"
+    }
+  ],
+  "skippedEntries": []
+}

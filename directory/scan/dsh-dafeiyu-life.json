@@ -1,35 +1,35 @@
 {
   "name": "dsh-dafeiyu-life",
-  "version": "2.8.2",
-  "scannedAt": "2026-11-21T20:46:08.103Z",
+  "version": "2.8.5",
+  "scannedAt": "2026-12-03T09:11:03.082Z",
   "icon": null,
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "client.js",
-        "line": 48,
-        "text": "const jget = async (p) => asJson(await fetch(API + p, { credentials: 'same-origin' }))"
+        "line": 50,
+        "text": "const jget = async (p, signal) => asJson(await fetch(API + p, { credentials: 'same-origin', referrerPolicy:'no-referrer', ...(signal?{signal}:{}) }))"
       },
       {
         "file": "client.js",
-        "line": 49,
-        "text": "const jpost = async (p, body) => asJson(await fetch(API + p, {"
+        "line": 51,
+        "text": "const jpost = async (p, body, signal) => asJson(await fetch(API + p, {"
       },
       {
         "file": "client.js",
-        "line": 365,
-        "text": "const probe = await fetch(path, {credentials: 'same-origin', redirect: 'follow'})"
+        "line": 74,
+        "text": "const response=await fetch(API+'/main-session?directory=1',{credentials:'same-origin',cache:'no-store',referrerPolicy:'no-referrer',signal:controller.signal})"
       },
       {
-        "file": "index.js",
-        "line": 3075,
-        "text": "const rr = await fetch('https://api.github.com/repos/minedalang/dsh-dafeiyu-life/releases/latest', {"
+        "file": "client.js",
+        "line": 651,
+        "text": "const probe = await fetch(path, {credentials: 'same-origin', redirect: 'manual', cache:'no-store', referrerPolicy:'no-referrer',signal:controller.signal})"
       },
       {
-        "file": "index.js",
-        "line": 5449,
-        "text": "const res=await fetch(endpoint+uid,{headers,signal:AbortSignal.timeout(2500)})"
+        "file": "client.js",
+        "line": 760,
+        "text": "        const res=await fetch('/api/'+endpoint,{method:'POST',credentials:'same-origin',redirect:'error',cache:'no-store',referrerPolicy:'no-referrer',headers:{"
       }
     ]
   },
@@ -38,27 +38,27 @@
     "evidence": [
       {
         "file": "index.js",
-        "line": 61,
-        "text": "import { appendFileSync, existsSync, mkdirSync, readdirSync, lstatSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs'"
+        "line": 73,
+        "text": "import { appendFileSync, existsSync, mkdirSync, readdirSync, lstatSync, readFileSync, renameSync, rmSync, statSync, statfsSync, writeFileSync } from 'node:fs'"
       },
       {
         "file": "index.js",
-        "line": 602,
+        "line": 653,
         "text": "try { myVer = String(JSON.parse(readFileSync(join(pluginDir, 'package.json'), 'utf8')).version || '') } catch { myVer = '' }"
       },
       {
         "file": "index.js",
-        "line": 771,
+        "line": 887,
         "text": "writeFileSync(overrideFile, JSON.stringify(cur, null, 2), 'utf8')"
       },
       {
         "file": "index.js",
-        "line": 786,
+        "line": 902,
         "text": "try { text = readFileSync(join(outDir, f), \"utf8\") } catch { continue }"
       },
       {
         "file": "index.js",
-        "line": 803,
+        "line": 919,
         "text": "mkdirSync(outDir, { recursive: true })"
       }
     ]
@@ -68,27 +68,27 @@
     "evidence": [
       {
         "file": "index.js",
-        "line": 248,
-        "text": "export const inject = ['webServer', 'tools', 'settings', 'agents', 'sessionTitle', 'systemPrompt']"
+        "line": 290,
+        "text": "export const inject = ['webServer', 'connection', 'tools', 'settings', 'agents', 'sessionTitle', 'systemPrompt']"
       },
       {
         "file": "index.js",
-        "line": 1908,
+        "line": 2268,
         "text": "const tool = (spec) => ctx.tools.register(defineTool({"
       },
       {
         "file": "index.js",
-        "line": 3633,
+        "line": 4299,
         "text": "\"      name: '@deepseek-ai/dsh-mcp-client'\","
       },
       {
         "file": "index.js",
-        "line": 3918,
+        "line": 4607,
         "text": "\"      name: '@deepseek-ai/dsh-mcp-client'\","
       },
       {
         "file": "lib/long-term-memory.mjs",
-        "line": 385,
+        "line": 658,
         "text": "const off=agent.ctx.tools?.register?.(spec);if(typeof off==='function')disposers.push(off)"
       }
     ]
@@ -98,27 +98,27 @@
     "evidence": [
       {
         "file": "index.js",
-        "line": 52,
-        "text": "import { spawn } from 'node:child_process'"
+        "line": 60,
+        "text": "import { spawn as spawnProcess, spawnSync, execFile } from 'node:child_process'"
       },
       {
         "file": "index.js",
-        "line": 3790,
+        "line": 4479,
         "text": "const child=spawn(selectedRuntime.path,pyArgs,{cwd:stateDir,shell:false,windowsHide:true,"
       },
       {
         "file": "index.js",
-        "line": 4358,
+        "line": 5094,
         "text": "try {child = spawn(dsh.command, args, {"
       },
       {
         "file": "index.js",
-        "line": 5020,
+        "line": 5824,
         "text": "      const child=spawn(dsh.command,args,{cwd:stateDir,shell:dsh.shell,windowsHide:true,stdio:['ignore','pipe','pipe'],env:uvEnv({BILI_DUTY_HOME:stateDir,...(pr"
       },
       {
         "file": "index.js",
-        "line": 5080,
+        "line": 5887,
         "text": "        const child=spawn(dsh.command,args,{cwd:stateDir,shell:dsh.shell,windowsHide:true,stdio:['ignore','pipe','pipe'],env:uvEnv({BILI_DUTY_HOME:stateDir,...("
       }
     ]
@@ -132,6 +132,7 @@
   "binaryFiles": [],
   "requiredServices": [
     "agents",
+    "connection",
     "sessionTitle",
     "settings",
     "systemPrompt",

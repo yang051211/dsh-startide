@@ -1,0 +1,124 @@
+{
+  "name": "dsh-plugin-dualtransfer",
+  "version": "0.2.6",
+  "scannedAt": "2026-12-03T09:11:13.741Z",
+  "icon": "dsh-plugin-dualtransfer.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/agent-node-provider.mjs",
+        "line": 3,
+        "text": "import http from 'node:http';"
+      },
+      {
+        "file": "lib/vendor/local-client/client.mjs",
+        "line": 2,
+        "text": "import { Agent, request as nativeRequest } from 'node:http';"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "control/agent-wake.js",
+        "line": 3,
+        "text": "const fs = require('node:fs');"
+      },
+      {
+        "file": "control/agent-wake.js",
+        "line": 77,
+        "text": "return { exists: true, value: JSON.parse(fs.readFileSync(fd, 'utf8')) };"
+      },
+      {
+        "file": "control/agent-wake.js",
+        "line": 95,
+        "text": "fs.writeFileSync(fd, text, 'utf8');"
+      },
+      {
+        "file": "control/agent-wake.js",
+        "line": 106,
+        "text": "if (created) { try { fs.unlinkSync(tmp); } catch { /* preserve primary error */ } }"
+      },
+      {
+        "file": "control/agent-wake.js",
+        "line": 117,
+        "text": "const bytes = fs.readFileSync(fd);"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/agent-host-binding.mjs",
+        "line": 772,
+        "text": "assertLive(r); const raw = r.agent.ctx.tools.register(definition);"
+      },
+      {
+        "file": "lib/agent-session-host.mjs",
+        "line": 222,
+        "text": "check(guardFor(r)); const dispose = r.agent.ctx.tools.register(definition);"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 30,
+        "text": "export const inject = ['tools', 'agents', 'sessions', 'sessionController', 'profileContext'];"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 99,
+        "text": "return ctx.tools.register(defineTool({"
+      },
+      {
+        "file": "lib/project-integration.mjs",
+        "line": 118,
+        "text": "return ctx.tools.register(defineTool({ name: 'dualtransfer_project',"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/agent-owner-directory-worker.mjs",
+        "line": 4,
+        "text": "import { spawn } from 'node:child_process';"
+      },
+      {
+        "file": "lib/agent-owner-directory-worker.mjs",
+        "line": 13,
+        "text": "const child = spawn(command, [], { cwd, env, shell: false, windowsHide: true,"
+      },
+      {
+        "file": "lib/agent-owner-file-op.mjs",
+        "line": 6,
+        "text": "import { spawnSync } from 'node:child_process';"
+      },
+      {
+        "file": "lib/agent-owner-file-op.mjs",
+        "line": 25,
+        "text": "const result = spawnSync('/bin/ls', ['-lde', name], {"
+      },
+      {
+        "file": "lib/agent-owner-platform.mjs",
+        "line": 2,
+        "text": "import { spawn, spawnSync } from 'node:child_process';"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [
+    "lib/native/owner-process-darwin-universal",
+    "lib/native/owner-windows.exe"
+  ],
+  "requiredServices": [],
+  "setupHints": [],
+  "skippedEntries": []
+}

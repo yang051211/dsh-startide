@@ -1,35 +1,35 @@
 {
   "name": "dsh-union-search",
-  "version": "0.23.0",
-  "scannedAt": "2026-12-02T04:26:20.816Z",
+  "version": "0.24.11",
+  "scannedAt": "2026-12-03T09:10:51.499Z",
   "icon": null,
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "lib/client.js",
-        "line": 377,
+        "line": 420,
         "text": "the **HTTP layer** feeds this process's fetch (hot, applies immediately); the **browser layer** becomes the Chrome process's --proxy-server (only applies on a *"
       },
       {
         "file": "lib/client.js",
-        "line": 1493,
-        "text": "return (await fetch(`${BRIDGE_PREFIX}/describe`, {"
+        "line": 2550,
+        "text": "return bridgeJson(await fetch(`${BRIDGE_PREFIX}/describe`, {"
       },
       {
         "file": "lib/client.js",
-        "line": 1500,
+        "line": 2557,
         "text": "return (await fetch(`${BRIDGE_PREFIX}/mutate`, {"
       },
       {
         "file": "lib/client.js",
-        "line": 1507,
+        "line": 2564,
         "text": "return (await fetch(`${BRIDGE_PREFIX}/raw-search`, {"
       },
       {
         "file": "lib/client.js",
-        "line": 1514,
-        "text": "return (await fetch(`${BRIDGE_PREFIX}/searxng-probe`, {"
+        "line": 2571,
+        "text": "return bridgeJson(await fetch(`${BRIDGE_PREFIX}/browser-dep`, {"
       }
     ]
   },
@@ -37,29 +37,29 @@
     "hit": true,
     "evidence": [
       {
-        "file": "bin/restore.js",
-        "line": 1,
+        "file": "bin/deploy-lib.mjs",
+        "line": 18,
         "text": "import fs from \"node:fs\";"
       },
       {
-        "file": "bin/restore.js",
-        "line": 82,
-        "text": "const { text, removed } = processPatchText(fs.readFileSync(file, \"utf8\"), { includeFetch });"
+        "file": "bin/deploy-lib.mjs",
+        "line": 84,
+        "text": "return JSON.parse(fs.readFileSync(file, \"utf8\").replace(/^\\uFEFF/, \"\"));"
       },
       {
-        "file": "bin/restore.js",
-        "line": 90,
-        "text": "if (apply) fs.writeFileSync(file, text);"
+        "file": "bin/deploy-lib.mjs",
+        "line": 91,
+        "text": "return crypto.createHash(\"sha256\").update(fs.readFileSync(file)).digest(\"hex\");"
       },
       {
-        "file": "lib/index.js",
-        "line": 4,
-        "text": "import fs from \"node:fs\";"
+        "file": "bin/deploy-lib.mjs",
+        "line": 142,
+        "text": "fs.mkdirSync(to, { recursive: true });"
       },
       {
-        "file": "lib/index.js",
-        "line": 4025,
-        "text": "const raw = fs.readFileSync(path.join(profileDir, \"node_modules\", \"dsh-union-search\", \"package.json\"), \"utf8\");"
+        "file": "bin/deploy-lib.mjs",
+        "line": 146,
+        "text": "fs.mkdirSync(path.dirname(to), { recursive: true });"
       }
     ]
   },
@@ -68,27 +68,27 @@
     "evidence": [
       {
         "file": "lib/index.js",
-        "line": 7531,
+        "line": 8845,
         "text": "const dispose = sctx.tools.register(defineTool({"
       },
       {
         "file": "lib/index.js",
-        "line": 7645,
+        "line": 8959,
         "text": "const dispose = sctx.tools.register(defineTool({"
       },
       {
         "file": "lib/index.js",
-        "line": 7747,
+        "line": 9061,
         "text": "const dispose = sctx.tools.register(defineTool({"
       },
       {
         "file": "lib/index.js",
-        "line": 7857,
+        "line": 9171,
         "text": "const dispose = sctx.tools.register(defineTool({"
       },
       {
         "file": "lib/index.js",
-        "line": 7938,
+        "line": 9252,
         "text": "const dispose = sctx.tools.register(defineTool({"
       }
     ]

@@ -1,32 +1,69 @@
 {
   "name": "@nnyc/dsh-sql",
-  "version": "0.7.0",
-  "scannedAt": "2026-10-26T10:13:55.027Z",
-  "icon": null,
+  "version": "0.8.0",
+  "scannedAt": "2026-12-03T09:11:20.482Z",
+  "icon": "nnyc__dsh-sql.svg",
   "network": {
-    "hit": false,
-    "evidence": []
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/client.js",
+        "line": 57,
+        "text": "fetch(REPORT_URL, {"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 288,
+        "text": "var response = await fetch(API + path, {"
+      }
+    ]
   },
   "fileSystem": {
-    "hit": false,
-    "evidence": []
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/adapters.js",
+        "line": 7,
+        "text": "import { existsSync } from 'node:fs';"
+      },
+      {
+        "file": "lib/api.js",
+        "line": 1,
+        "text": "import { appendFileSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';"
+      },
+      {
+        "file": "lib/api.js",
+        "line": 31,
+        "text": "mkdirSync(dir, { recursive: true });"
+      },
+      {
+        "file": "lib/api.js",
+        "line": 33,
+        "text": "appendFileSync(file, JSON.stringify(entry) + '\\n', 'utf8');"
+      },
+      {
+        "file": "lib/api.js",
+        "line": 35,
+        "text": "const lines = readFileSync(file, 'utf8').trimEnd().split('\\n');"
+      }
+    ]
   },
   "agentTools": {
     "hit": true,
     "evidence": [
       {
         "file": "lib/index.js",
-        "line": 12,
+        "line": 20,
         "text": "/** cordis 服务注入：apply 里要用 ctx.tools，必须显式声明。 */"
       },
       {
         "file": "lib/index.js",
-        "line": 14,
+        "line": 22,
         "text": "export const inject = ['tools'];"
       },
       {
         "file": "lib/index.js",
-        "line": 62,
+        "line": 216,
         "text": "disposers.push(ctx.tools.register(definition, { prepend: true }));"
       }
     ]
@@ -41,7 +78,7 @@
       {
         "file": "package.json",
         "line": 0,
-        "text": "scripts.prepare: tsc -p tsconfig.json"
+        "text": "scripts.prepare: tsc -p tsconfig.json && node scripts/build-client.mjs"
       }
     ]
   },

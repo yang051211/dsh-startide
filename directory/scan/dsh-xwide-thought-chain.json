@@ -1,35 +1,35 @@
 {
   "name": "dsh-xwide-thought-chain",
-  "version": "0.1.37",
-  "scannedAt": "2026-11-30T10:01:05.670Z",
+  "version": "0.1.48",
+  "scannedAt": "2026-12-03T09:11:12.609Z",
   "icon": null,
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "index.js",
-        "line": 841,
+        "line": 997,
         "text": "async fetch(request) {"
       },
       {
         "file": "lib/client.js",
-        "line": 137,
+        "line": 150,
         "text": "return fetch(API_PATH, {"
       },
       {
         "file": "lib/client.js",
-        "line": 479,
+        "line": 502,
         "text": "\t\t\tconst report = (body) => { try { fetch(API_PATH, { method: \"POST\", credentials: \"same-origin\", headers: { \"content-type\": \"application/json\" }, body: JSON.st"
       },
       {
         "file": "lib/client.js",
-        "line": 538,
+        "line": 580,
         "text": "\t\t\t\t\t\t\t\tfetch(\"/api/selflearn/settings\", { method: \"POST\", credentials: \"same-origin\", headers: { \"content-type\": \"application/json\" }, body: JSON.stringify({ a"
       },
       {
         "file": "lib/client.js",
-        "line": 574,
-        "text": "all = async (body) => { const r = await fetch(\"/api/selflearn/settings\", { method: \"POST\", credentials: \"same-origin\", headers: { \"content-type\": \"application/j"
+        "line": 694,
+        "text": "\t\t\t\t\t\t\tfetch(API_PATH, { method: \"POST\", credentials: \"same-origin\", headers: { \"content-type\": \"application/json\" }, body: JSON.stringify({ action: \"restart-st"
       }
     ]
   },
@@ -43,22 +43,22 @@
       },
       {
         "file": "index.js",
-        "line": 47,
+        "line": 75,
         "text": "const j = JSON.parse(fs.readFileSync(LESSONS_FILE, \"utf8\"));"
       },
       {
         "file": "index.js",
-        "line": 58,
+        "line": 86,
         "text": "let m; try { m = JSON.parse(fs.readFileSync(ENVMAP_FILE, \"utf8\")); } catch { return out; }"
       },
       {
         "file": "index.js",
-        "line": 78,
-        "text": "  try { fs.mkdirSync(DATA, { recursive: true }); fs.appendFileSync(BOOT_LOG, new Date().toISOString() + \" | v\" + version + \" | \" + msg + \"\\n\", \"utf8\"); } catch "
+        "line": 111,
+        "text": "  try { fs.mkdirSync(DATA, { recursive: true }); fs.appendFileSync(bootLogPath(), new Date().toISOString() + \" | v\" + version + \" | \" + msg + \"\\n\", \"utf8\"); } c"
       },
       {
         "file": "index.js",
-        "line": 168,
+        "line": 205,
         "text": "const disk = (() => { try { return JSON.parse(fs.readFileSync(SETTINGS_FILE, \"utf8\")); } catch { return {}; } })();"
       }
     ]
@@ -68,12 +68,12 @@
     "evidence": [
       {
         "file": "index.js",
-        "line": 37,
+        "line": 54,
         "text": "export const inject = [\"tools\", \"systemPrompt\", \"settings\"];"
       },
       {
         "file": "index.js",
-        "line": 700,
+        "line": 856,
         "text": "for (const d of defs) ctx.tools.register(d);"
       }
     ]
@@ -102,9 +102,9 @@
         "text": "const p = execFile(exe, args, { cwd, timeout: ms || 10000, windowsHide: true }, (err, stdout, stderr) => {"
       },
       {
-        "file": "lib/rules-git.mjs",
-        "line": 4,
-        "text": "import { execFileSync } from \"node:child_process\";"
+        "file": "lib/restart.mjs",
+        "line": 13,
+        "text": "import { spawn, execFileSync } from \"node:child_process\";"
       }
     ]
   },

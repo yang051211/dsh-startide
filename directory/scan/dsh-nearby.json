@@ -1,0 +1,119 @@
+{
+  "name": "dsh-nearby",
+  "version": "0.10.0",
+  "scannedAt": "2026-12-03T09:11:13.138Z",
+  "icon": "dsh-nearby.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 252,
+        "text": "res = await fetch(API + path, Object.assign({}, opts, { headers }))"
+      },
+      {
+        "file": "client.js",
+        "line": 303,
+        "text": "const xhr = new XMLHttpRequest()"
+      },
+      {
+        "file": "index.js",
+        "line": 12,
+        "text": "import { createServer } from 'node:http'"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "archive.js",
+        "line": 2,
+        "text": "import { createReadStream, createWriteStream, promises as fs } from 'node:fs'"
+      },
+      {
+        "file": "archive.js",
+        "line": 76,
+        "text": "await fs.mkdir(entry.directory ? target : dirname(target), { recursive: true, mode: 0o700 })"
+      },
+      {
+        "file": "index.js",
+        "line": 10,
+        "text": "import { createReadStream, createWriteStream, promises as fsp, readFileSync, statSync } from 'node:fs'"
+      },
+      {
+        "file": "index.js",
+        "line": 533,
+        "text": "await fsp.mkdir(join(dir, 'files'), { recursive: true })"
+      },
+      {
+        "file": "index.js",
+        "line": 534,
+        "text": "await fsp.mkdir(join(dir, 'cards'), { recursive: true })"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 3864,
+        "text": "export const inject = ['webServer', 'tools']"
+      },
+      {
+        "file": "index.js",
+        "line": 3930,
+        "text": "if (ctx.tools && typeof ctx.tools.register === 'function') {"
+      },
+      {
+        "file": "index.js",
+        "line": 3933,
+        "text": "ctx.effect(() => ctx.tools.register(def), 'dsh-nearby-tool-' + def.name)"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 9,
+        "text": "import { spawn } from 'node:child_process'"
+      },
+      {
+        "file": "index.js",
+        "line": 749,
+        "text": "const p = spawn('ssh', ['-o', 'BatchMode=yes', '-o', 'ConnectTimeout=8', cfg.sshHost, cmd], {"
+      },
+      {
+        "file": "index.js",
+        "line": 783,
+        "text": "const ssh = spawn("
+      },
+      {
+        "file": "index.js",
+        "line": 868,
+        "text": "child = spawn(cfg.cloudflared || 'cloudflared', ['tunnel', '--url', `http://127.0.0.1:${r.port}`, '--no-autoupdate'], {"
+      },
+      {
+        "file": "index.js",
+        "line": 1508,
+        "text": "const child = spawn(cmd, args, { ...opts, stdio: ['ignore', 'pipe', 'pipe'] })"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 1,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "tools",
+    "webServer"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

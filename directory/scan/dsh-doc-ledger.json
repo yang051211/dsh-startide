@@ -1,34 +1,34 @@
 {
   "name": "dsh-doc-ledger",
-  "version": "0.6.1",
-  "scannedAt": "2026-11-20T21:47:38.206Z",
+  "version": "0.8.0",
+  "scannedAt": "2026-12-03T09:11:21.566Z",
   "icon": null,
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "client.js",
-        "line": 654,
+        "line": 1053,
         "text": "if (typeof fetch === \"function\") fetch(BASE + \"/api/_clienterror\", { method: \"POST\", body: body, keepalive: true }).catch(function () {});"
       },
       {
         "file": "client.js",
-        "line": 699,
+        "line": 1098,
         "text": "return fetch(BASE + path, options).then(decodeJson);"
       },
       {
         "file": "client.js",
-        "line": 707,
+        "line": 1106,
         "text": "return fetch(BASE + path, { method: \"POST\", headers: { accept: \"application/json\" }, cache: \"no-store\" }).then(decodeJson);"
       },
       {
         "file": "client.js",
-        "line": 4715,
+        "line": 7554,
         "text": "fetch(BASE + \"/api/config\").then(function (response) {"
       },
       {
         "file": "lib/ui.client.js",
-        "line": 277,
+        "line": 325,
         "text": "fetch(API + \"/file?session=\" + encodeURIComponent(sessionId) + \"&path=\" + encodeURIComponent(path))"
       }
     ]
@@ -38,28 +38,28 @@
     "evidence": [
       {
         "file": "index.js",
-        "line": 17,
+        "line": 18,
         "text": "Sync, closeSync, existsSync, mkdirSync, openSync, readFileSync, readSync, readdirSync, renameSync, rmSync, statSync, unlinkSync, writeFileSync } from \"node:fs\";"
       },
       {
         "file": "index.js",
-        "line": 119,
+        "line": 40,
+        "text": "const PACKAGE = JSON.parse(readFileSync(new URL(\"./package.json\", import.meta.url), \"utf8\"));"
+      },
+      {
+        "file": "index.js",
+        "line": 219,
         "text": "const source = readFileSync(fileURLToPath(new URL(\"./lib/ledger.js\", import.meta.url)));"
       },
       {
         "file": "index.js",
-        "line": 206,
-        "text": "rmSync(file, { force: true });"
+        "line": 485,
+        "text": "const parsed = JSON.parse(readFileSync(file, \"utf8\"));"
       },
       {
         "file": "index.js",
-        "line": 519,
-        "text": "const parsed = JSON.parse(readFileSync(TITLE_FILE, \"utf8\"));"
-      },
-      {
-        "file": "index.js",
-        "line": 539,
-        "text": "mkdirSync(dirname(TITLE_FILE), { recursive: true });"
+        "line": 494,
+        "text": "mkdirSync(dir, { recursive: true });"
       }
     ]
   },
@@ -72,18 +72,28 @@
     "evidence": [
       {
         "file": "index.js",
-        "line": 21,
+        "line": 22,
         "text": "import { execFile, spawn } from \"node:child_process\";"
       },
       {
         "file": "index.js",
-        "line": 1615,
+        "line": 2054,
         "text": "child = spawn(command, args, { detached: true, stdio: \"ignore\", windowsHide: false, env: launchEnv() });"
       },
       {
         "file": "index.js",
-        "line": 1635,
+        "line": 2074,
         "text": "      const child = spawn(join(WINDIR, \"System32\", \"WindowsPowerShell\", \"v1.0\", \"powershell.exe\"), [\"-NoProfile\", \"-NonInteractive\", \"-WindowStyle\", \"Hidden\", \""
+      },
+      {
+        "file": "tools/acceptance-auto.mjs",
+        "line": 19,
+        "text": "import { spawnSync } from \"node:child_process\";"
+      },
+      {
+        "file": "tools/acceptance-auto.mjs",
+        "line": 32,
+        "text": "const result = spawnSync(process.execPath, [join(root, script), ...args], {"
       }
     ]
   },

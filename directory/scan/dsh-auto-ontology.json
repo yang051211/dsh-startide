@@ -1,0 +1,113 @@
+{
+  "name": "dsh-auto-ontology",
+  "version": "0.3.0",
+  "scannedAt": "2026-12-03T09:11:19.522Z",
+  "icon": null,
+  "network": {
+    "hit": false,
+    "evidence": []
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "build.mjs",
+        "line": 3,
+        "text": "import { cpSync, rmSync } from \"node:fs\";"
+      },
+      {
+        "file": "build.mjs",
+        "line": 10,
+        "text": "rmSync(path.join(here, \"scripts\"), { recursive: true, force: true });"
+      },
+      {
+        "file": "build.mjs",
+        "line": 13,
+        "text": "rmSync(path.join(here, \"scripts\", \"__pycache__\"), { recursive: true, force: true });"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 17,
+        "text": "import { existsSync, readFileSync, readdirSync, statSync } from \"node:fs\";"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 134,
+        "text": "const lines = readFileSync(out, \"utf8\").split(\"\\n\").filter(Boolean);"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "cordis.patch.yml",
+        "line": 5,
+        "text": "# on ctx.tools via @deepseek-ai/dsh-tools. The skill stays discoverable via"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 4,
+        "text": "* Registers three agent tools on `ctx.tools` via @deepseek-ai/dsh-tools:"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 23,
+        "text": "export const inject = [\"tools\"];"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 49,
+        "text": "ctx.tools.register(defineTool({"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 93,
+        "text": "ctx.tools.register(defineTool({"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "bin/auto-ontology.js",
+        "line": 10,
+        "text": "import { spawnSync } from \"node:child_process\";"
+      },
+      {
+        "file": "bin/auto-ontology.js",
+        "line": 40,
+        "text": "const r = spawnSync(\"python3\", [path.join(root, \"scripts\", script_file), ...pass], {"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 16,
+        "text": "import { spawnSync } from \"node:child_process\";"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 30,
+        "text": "const r = spawnSync(\"python3\", [path.join(ROOT, \"scripts\", \"build_ontology.py\"), ...args],"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "tools"
+  ],
+  "setupHints": [
+    {
+      "file": "README.md",
+      "line": 9,
+      "text": "npm i -g dsh-auto-ontology"
+    }
+  ],
+  "skippedEntries": []
+}

@@ -1,14 +1,14 @@
 {
   "name": "dsh-hermes-memory",
-  "version": "2.0.0",
-  "scannedAt": "2026-11-11T21:01:19.511Z",
+  "version": "2.1.0",
+  "scannedAt": "2026-12-03T09:11:16.844Z",
   "icon": "dsh-hermes-memory.svg",
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "lib/client.js",
-        "line": 51,
+        "line": 310,
         "text": "const response = await fetch(path, {"
       }
     ]
@@ -17,29 +17,29 @@
     "hit": true,
     "evidence": [
       {
-        "file": "scripts/build-host.mjs",
+        "file": "lib/guarded-storage.js",
         "line": 1,
-        "text": "import { readFile, writeFile } from 'node:fs/promises'"
+        "text": "import * as fs from 'node:fs/promises'"
       },
       {
-        "file": "scripts/build-host.mjs",
-        "line": 14,
-        "text": "const source = await readFile(resolve(root, 'lib', file + '.js'), 'utf8')"
+        "file": "lib/guarded-storage.js",
+        "line": 22,
+        "text": "const bytes = await fs.readFile(path)"
       },
       {
-        "file": "scripts/build-host.mjs",
-        "line": 18,
-        "text": "let main = await readFile(resolve(root, 'lib/index.js'), 'utf8')"
+        "file": "lib/guarded-storage.js",
+        "line": 56,
+        "text": "await fs.mkdir(root, { recursive: true, mode: 0o700 })"
       },
       {
-        "file": "scripts/build-host.mjs",
-        "line": 29,
-        "text": "const current = await readFile(target, 'utf8')"
+        "file": "lib/guarded-storage.js",
+        "line": 87,
+        "text": "return await fs.readFile(lockPath, 'utf8') === leaseText"
       },
       {
-        "file": "scripts/build-host.mjs",
-        "line": 33,
-        "text": "await writeFile(target, code)"
+        "file": "lib/guarded-storage.js",
+        "line": 111,
+        "text": "try { if (await ownsLease()) await fs.unlink(lockPath) } catch (cause) {"
       }
     ]
   },
@@ -48,27 +48,27 @@
     "evidence": [
       {
         "file": "host.js",
-        "line": 782,
+        "line": 912,
         "text": "const inject = ['tools', 'sessionProjections', 'timer']"
       },
       {
         "file": "host.js",
-        "line": 1631,
+        "line": 2020,
         "text": "inject: [...new Set([...inject.filter(key => key !== 'tools'), 'timer'])],"
       },
       {
         "file": "lib/index.js",
-        "line": 68,
+        "line": 72,
         "text": "export const inject = ['tools', 'sessionProjections', 'timer']"
       },
       {
         "file": "lib/index.js",
-        "line": 451,
+        "line": 601,
         "text": "return ctx.tools.register(defineTool({"
       },
       {
         "file": "scripts/build-host.mjs",
-        "line": 25,
+        "line": 29,
         "text": "main = main.replaceAll('ctx.tools.register(defineTool({', 'registerDynamicTool(ctx, defineTool({')"
       }
     ]

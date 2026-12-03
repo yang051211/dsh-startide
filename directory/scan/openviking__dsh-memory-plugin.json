@@ -1,7 +1,7 @@
 {
   "name": "@openviking/dsh-memory-plugin",
-  "version": "0.5.44",
-  "scannedAt": "2026-11-26T23:01:07.970Z",
+  "version": "1.0.1",
+  "scannedAt": "2026-12-03T09:10:54.075Z",
   "icon": "openviking__dsh-memory-plugin.svg",
   "network": {
     "hit": true,
@@ -52,14 +52,14 @@
         "text": "import { realpathSync } from \"node:fs\";"
       },
       {
-        "file": "shared/credentials.mjs",
-        "line": 2,
-        "text": "import { readFileSync } from \"node:fs\";"
+        "file": "shared/agent-hook-runtime.mjs",
+        "line": 3,
+        "text": "import { mkdir, readFile, rename, rm, stat, utimes, writeFile } from \"node:fs/promises\";"
       },
       {
-        "file": "shared/credentials.mjs",
-        "line": 27,
-        "text": "return JSON.parse(readFileSync(path, \"utf-8\"));"
+        "file": "shared/agent-hook-runtime.mjs",
+        "line": 165,
+        "text": "await mkdir(dirname(file), { recursive: true, mode: STATE_DIR_MODE });"
       }
     ]
   },
@@ -73,8 +73,8 @@
       },
       {
         "file": "index.mjs",
-        "line": 114,
-        "text": "skipMemory(exec.agent?.session) ? next() : fillHistorySession(ctx.tools, exec, next, ctx.sessions)"
+        "line": 96,
+        "text": "unsupported || skipMemory(exec.agent?.session) ? next() : fillHistorySession(ctx.tools, exec, next, ctx.sessions)"
       },
       {
         "file": "mcp-env.mjs",

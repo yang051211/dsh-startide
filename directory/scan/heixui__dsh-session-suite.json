@@ -1,19 +1,19 @@
 {
   "name": "@heixui/dsh-session-suite",
-  "version": "1.2.0",
-  "scannedAt": "2026-12-02T04:26:43.703Z",
+  "version": "1.5.0",
+  "scannedAt": "2026-12-03T09:11:10.412Z",
   "icon": "heixui__dsh-session-suite.svg",
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "client.js",
-        "line": 805,
+        "line": 825,
         "text": "const response = await fetch(ROUTE, {"
       },
       {
         "file": "client.js",
-        "line": 829,
+        "line": 849,
         "text": "const response = await fetch(ROUTE, {"
       },
       {
@@ -26,6 +26,16 @@
   "fileSystem": {
     "hit": true,
     "evidence": [
+      {
+        "file": "lib/api.js",
+        "line": 12,
+        "text": "import fs from 'node:fs/promises'"
+      },
+      {
+        "file": "lib/api.js",
+        "line": 143,
+        "text": "const reg = JSON.parse(await fs.readFile(path.join(process.env.DSH_HOME || path.join(os.homedir(), '.dsh'), 'storages', 'workspace.json'), 'utf8'))"
+      },
       {
         "file": "lib/checkpoints.js",
         "line": 18,
@@ -40,16 +50,6 @@
         "file": "lib/checkpoints.js",
         "line": 201,
         "text": "await fs.writeFile(target, compressed)"
-      },
-      {
-        "file": "lib/checkpoints.js",
-        "line": 287,
-        "text": "const currentBytes = await fs.readFile(abs).catch(() => undefined)"
-      },
-      {
-        "file": "lib/checkpoints.js",
-        "line": 296,
-        "text": "await fs.writeFile(abs, blob)"
       }
     ]
   },

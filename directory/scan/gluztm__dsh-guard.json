@@ -1,34 +1,34 @@
 {
   "name": "@gluztm/dsh-guard",
-  "version": "2.5.0",
-  "scannedAt": "2026-11-26T09:54:57.192Z",
+  "version": "2.6.0",
+  "scannedAt": "2026-12-03T09:11:14.992Z",
   "icon": "gluztm__dsh-guard.png",
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "lib/client.js",
-        "line": 1103,
+        "line": 1568,
         "text": "const res = await fetch(`${API_BASE}/overview`, { credentials: 'same-origin' })"
       },
       {
         "file": "lib/client.js",
-        "line": 1125,
+        "line": 1593,
         "text": "const res = await fetch(`${API_BASE}${endpoint}`, {"
       },
       {
         "file": "lib/client.js",
-        "line": 1156,
+        "line": 1631,
         "text": "const res = await fetch(`${API_BASE}/mcp/probe`, {"
       },
       {
         "file": "lib/client.js",
-        "line": 1185,
+        "line": 1660,
         "text": "const res = await fetch(`${API_BASE}${endpoint}`, { credentials: 'same-origin' })"
       },
       {
         "file": "lib/client.js",
-        "line": 1195,
+        "line": 1670,
         "text": "const res = await fetch(`${API_BASE}${endpoint}`, {"
       }
     ]
@@ -37,29 +37,29 @@
     "hit": true,
     "evidence": [
       {
-        "file": "lib/governance.mjs",
+        "file": "bin/dsh-guard.mjs",
+        "line": 2,
+        "text": "import fs from 'node:fs'"
+      },
+      {
+        "file": "bin/dsh-guard.mjs",
+        "line": 386,
+        "text": "const blueprint = JSON.parse(fs.readFileSync(path.resolve(opts.inFile), 'utf8'))"
+      },
+      {
+        "file": "lib/baseline.mjs",
         "line": 2,
         "text": "import fs from 'node:fs';"
       },
       {
-        "file": "lib/governance.mjs",
-        "line": 34,
-        "text": "fs.mkdirSync(dir, { recursive: true });"
+        "file": "lib/baseline.mjs",
+        "line": 42,
+        "text": "return fs.existsSync(filePath) ? fs.readFileSync(filePath, 'utf8') : null;"
       },
       {
-        "file": "lib/governance.mjs",
-        "line": 37,
-        "text": "fs.writeFileSync(tmpPath, content, opts);"
-      },
-      {
-        "file": "lib/governance.mjs",
-        "line": 149,
-        "text": "const raw = fs.readFileSync(path.join(options.dshHome, 'profiles', p, 'package.json'), 'utf8');"
-      },
-      {
-        "file": "lib/governance.mjs",
-        "line": 198,
-        "text": "fs.mkdirSync(path.dirname(filePath), { recursive: true });"
+        "file": "lib/baseline.mjs",
+        "line": 926,
+        "text": "fs.mkdirSync(profileDir, { recursive: true });"
       }
     ]
   },
@@ -67,8 +67,13 @@
     "hit": true,
     "evidence": [
       {
+        "file": "lib/baseline.mjs",
+        "line": 857,
+        "text": "`${i1}name: \"@deepseek-ai/dsh-mcp-client\"`,"
+      },
+      {
         "file": "lib/index.mjs",
-        "line": 969,
+        "line": 1325,
         "text": "const disposers = definitions.map((def) => toolsCtx.tools.register(def))"
       },
       {

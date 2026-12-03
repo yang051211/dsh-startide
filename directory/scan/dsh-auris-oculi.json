@@ -1,0 +1,145 @@
+{
+  "name": "dsh-auris-oculi",
+  "version": "0.28.1",
+  "scannedAt": "2026-12-03T09:11:00.253Z",
+  "icon": "dsh-auris-oculi.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 326,
+        "text": "const response = await fetch(pathname, options)"
+      },
+      {
+        "file": "index.js",
+        "line": 5933,
+        "text": "const psRes = await fetch(OLLAMA() + '/api/ps', { signal: AbortSignal.timeout(2500) })"
+      },
+      {
+        "file": "index.js",
+        "line": 5953,
+        "text": "const response = await fetch(OLLAMA() + '/api/tags', { signal: AbortSignal.timeout(2500) })"
+      },
+      {
+        "file": "index.js",
+        "line": 6538,
+        "text": "const resp = await fetch(model.url, { redirect: 'follow' })"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 16,
+        "text": "import { createWriteStream, existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, statSync, unlinkSync, writeFileSync } from 'node:fs'"
+      },
+      {
+        "file": "index.js",
+        "line": 131,
+        "text": "const d = JSON.parse(readFileSync(probePath(), 'utf8'))"
+      },
+      {
+        "file": "index.js",
+        "line": 140,
+        "text": "writeFileSync(probePath(), JSON.stringify(cache, null, 2), 'utf8')"
+      },
+      {
+        "file": "index.js",
+        "line": 172,
+        "text": "const buf = readFileSync(PROBE_SHEET)"
+      },
+      {
+        "file": "index.js",
+        "line": 659,
+        "text": "const raw = readFileSync(CONFIG_PATH, 'utf8')"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 22,
+        "text": "export const inject = ['webServer', 'tools']"
+      },
+      {
+        "file": "index.js",
+        "line": 7324,
+        "text": "let toolRegistry = ctx.tools"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 14,
+        "text": "import { spawn, spawnSync } from 'node:child_process'"
+      },
+      {
+        "file": "index.js",
+        "line": 1118,
+        "text": "const res = spawnSync(pythonPath, ['-c', 'import librosa'], {"
+      },
+      {
+        "file": "index.js",
+        "line": 1136,
+        "text": "const res = spawnSync(PYTHON, ['-c', 'import resemblyzer'], { timeout: 15000, windowsHide: true, stdio: 'ignore' })"
+      },
+      {
+        "file": "index.js",
+        "line": 1795,
+        "text": "const child = spawn(PYTHON, args, {"
+      },
+      {
+        "file": "index.js",
+        "line": 2153,
+        "text": "child = spawn(PYTHON, dlArgs, {"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "tools",
+    "webServer"
+  ],
+  "setupHints": [
+    {
+      "file": "README.en.md",
+      "line": 59,
+      "text": "npm install -g dsh-auris-oculi"
+    },
+    {
+      "file": "README.en.md",
+      "line": 104,
+      "text": "& $py -m pip install librosa soundfile scipy numpy"
+    },
+    {
+      "file": "README.en.md",
+      "line": 114,
+      "text": "& $py -m pip install sherpa-onnx"
+    },
+    {
+      "file": "README.en.md",
+      "line": 126,
+      "text": "& $py -m pip install resemblyzer webrtcvad-wheels"
+    },
+    {
+      "file": "README.en.md",
+      "line": 129,
+      "text": "& $py -m pip install sherpa-onnx"
+    }
+  ],
+  "skippedEntries": []
+}

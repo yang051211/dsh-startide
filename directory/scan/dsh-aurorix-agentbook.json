@@ -1,0 +1,127 @@
+{
+  "name": "dsh-aurorix-agentbook",
+  "version": "1.13.1",
+  "scannedAt": "2026-12-03T09:10:56.151Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/web.js",
+        "line": 206,
+        "text": "const r = await fetch('/aurorix/api/' + encodeURIComponent(name), { ...opt, credentials:'same-origin' });"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/abook.js",
+        "line": 4,
+        "text": "import { existsSync } from 'node:fs'"
+      },
+      {
+        "file": "lib/backend.js",
+        "line": 23,
+        "text": "} from 'node:fs'"
+      },
+      {
+        "file": "lib/backend.js",
+        "line": 116,
+        "text": "if (!looksExecutable(readFileSync(bin).subarray(0, 4))) return undefined"
+      },
+      {
+        "file": "lib/backend.js",
+        "line": 118,
+        "text": "const ver = existsSync(record) ? readFileSync(record, 'utf8').trim() : ''"
+      },
+      {
+        "file": "lib/backend.js",
+        "line": 129,
+        "text": "return JSON.parse(readFileSync(joinPath(PACKAGE_ROOT, 'package.json'), 'utf8')).version ?? ''"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/host.js",
+        "line": 356,
+        "text": "const recall = scope.tools.register({"
+      },
+      {
+        "file": "lib/host.js",
+        "line": 410,
+        "text": "const remember = scope.tools.register({"
+      },
+      {
+        "file": "lib/host.js",
+        "line": 470,
+        "text": "const runCmd = scope.tools.register({"
+      },
+      {
+        "file": "lib/host.js",
+        "line": 566,
+        "text": "const spec = scope.tools.register({"
+      },
+      {
+        "file": "lib/host.js",
+        "line": 608,
+        "text": "const sh = scope.tools.register({"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/abook.js",
+        "line": 3,
+        "text": "import { spawn } from 'node:child_process'"
+      },
+      {
+        "file": "lib/abook.js",
+        "line": 33,
+        "text": "try { child = spawn(bin, args, { stdio: ['pipe', 'pipe', 'pipe'] }) }"
+      },
+      {
+        "file": "lib/host.js",
+        "line": 8,
+        "text": "import { spawn } from 'node:child_process'"
+      },
+      {
+        "file": "lib/host.js",
+        "line": 661,
+        "text": "const child = spawn(SHELL.name, SHELL.build(command), { cwd, env })"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [
+    "vendor/abook-aarch64-apple-darwin",
+    "vendor/abook-aarch64-linux-android",
+    "vendor/abook-aarch64-pc-windows-gnullvm.exe",
+    "vendor/abook-aarch64-unknown-linux-musl",
+    "vendor/abook-armv7-linux-androideabi",
+    "vendor/abook-armv7-unknown-linux-musleabihf",
+    "vendor/abook-i686-linux-android",
+    "vendor/abook-i686-pc-windows-gnullvm.exe",
+    "vendor/abook-i686-unknown-linux-musl",
+    "vendor/abook-loongarch64-unknown-linux-gnu",
+    "vendor/abook-riscv64gc-unknown-linux-gnu",
+    "vendor/abook-x86_64-apple-darwin",
+    "vendor/abook-x86_64-linux-android",
+    "vendor/abook-x86_64-pc-windows-gnullvm.exe",
+    "vendor/abook-x86_64-unknown-linux-musl"
+  ],
+  "requiredServices": [],
+  "setupHints": [],
+  "skippedEntries": []
+}

@@ -1,0 +1,104 @@
+{
+  "name": "dsh-attentive",
+  "version": "0.4.0",
+  "scannedAt": "2026-12-03T09:11:22.447Z",
+  "icon": "dsh-attentive.svg",
+  "network": {
+    "hit": false,
+    "evidence": []
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "dist/connectors/feishu.js",
+        "line": 17,
+        "text": "import { existsSync, readdirSync } from 'node:fs';"
+      },
+      {
+        "file": "dist/cues.js",
+        "line": 12,
+        "text": "import { existsSync } from 'node:fs';"
+      },
+      {
+        "file": "dist/delivery.js",
+        "line": 15,
+        "text": "import { appendFile } from 'node:fs/promises';"
+      },
+      {
+        "file": "dist/delivery.js",
+        "line": 30,
+        "text": "appendFile(file, `${JSON.stringify({ at: new Date().toISOString(), event, ...fields })}\\n`).catch(() => { });"
+      },
+      {
+        "file": "dist/icons.js",
+        "line": 16,
+        "text": "import { existsSync, readdirSync } from 'node:fs';"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "dist/index.js",
+        "line": 56,
+        "text": "export const inject = ['tools', 'agents', 'systemPrompt'];"
+      },
+      {
+        "file": "dist/tool.js",
+        "line": 144,
+        "text": "ctx.effect(() => ctx.tools.register(definition), 'dsh-attentive notify tool');"
+      },
+      {
+        "file": "dist/tool.js",
+        "line": 169,
+        "text": "const tools = agent.ctx.tools;"
+      },
+      {
+        "file": "dist/tool.js",
+        "line": 197,
+        "text": "ctx.tools.guard((exec) => exec.agent !== undefined && isMember(exec.agent) && exec.name === 'notify'"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "dist/connectors/feishu.js",
+        "line": 368,
+        "text": "const work = spawn(cli, AUTH_ARGS, { stdout: PROBE_STDOUT, stderr: PROBE_STDERR }, children)"
+      },
+      {
+        "file": "dist/connectors/feishu.js",
+        "line": 406,
+        "text": "const result = await spawn(cli, sendArgs(receiver, shaped), { stdout: SEND_STDOUT, stderr: SEND_STDERR }, children);"
+      },
+      {
+        "file": "dist/platform/run.js",
+        "line": 10,
+        "text": "import { spawn } from 'node:child_process';"
+      },
+      {
+        "file": "dist/platform/run.js",
+        "line": 24,
+        "text": "child = spawn(command, [...args], {"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "agents",
+    "systemPrompt",
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

@@ -1,35 +1,35 @@
 {
   "name": "dsh-native-uia",
-  "version": "0.6.9",
-  "scannedAt": "2026-12-02T04:26:47.315Z",
+  "version": "0.7.4",
+  "scannedAt": "2026-12-03T09:11:00.178Z",
   "icon": "dsh-native-uia.svg",
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "client/client.js",
-        "line": 77,
+        "line": 84,
         "text": "const res = await fetch(`${SERVICE}/api/summary`, { cache: 'no-store' });"
       },
       {
         "file": "client/client.js",
-        "line": 116,
+        "line": 123,
         "text": "const res = await fetch(`${SERVICE}/api/action`, {"
       },
       {
-        "file": "scripts/verify-live-style.mjs",
-        "line": 9,
-        "text": "const res = await fetch(`${BASE}${path}`, options);"
+        "file": "scripts/verify-config.mjs",
+        "line": 21,
+        "text": "const response = await fetch(`${BASE}/api/summary`);"
       },
       {
-        "file": "scripts/verify-live.mjs",
-        "line": 7,
-        "text": "import { request } from 'node:http';"
+        "file": "scripts/verify-config.mjs",
+        "line": 27,
+        "text": "const response = await fetch(`${BASE}/api/action`, {"
       },
       {
-        "file": "src/dashboard.js",
-        "line": 1,
-        "text": "import { createServer } from 'node:http';"
+        "file": "scripts/verify-config.mjs",
+        "line": 84,
+        "text": "const refused = await fetch(`${BASE}/api/action`, {"
       }
     ]
   },
@@ -73,7 +73,7 @@
       },
       {
         "file": "src/tools/index.js",
-        "line": 90,
+        "line": 92,
         "text": "return ctx.tools.register(definition);"
       }
     ]
@@ -93,18 +93,18 @@
       },
       {
         "file": "scripts/verify.mjs",
-        "line": 618,
+        "line": 631,
         "text": "// session gates sit before the lazy spawn (a refused action must not pay a powershell spawn),"
+      },
+      {
+        "file": "src/index.js",
+        "line": 510,
+        "text": "// Cold-start handshakes must NOT gate activation: each pays a full powershell spawn (the UIA"
       },
       {
         "file": "src/worker-client.js",
         "line": 1,
         "text": "import { spawn } from 'node:child_process';"
-      },
-      {
-        "file": "src/worker-client.js",
-        "line": 109,
-        "text": "const proc = spawn(POWERSHELL, ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', this.scriptPath], {"
       }
     ]
   },

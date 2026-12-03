@@ -1,0 +1,82 @@
+{
+  "name": "dsh-sweeper",
+  "version": "1.5.10",
+  "scannedAt": "2026-12-03T09:11:02.700Z",
+  "icon": "dsh-sweeper.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/client.js",
+        "line": 259,
+        "text": "const post = (path, body) => fetch(API + path, {"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 268,
+        "text": "const getJSON = (path) => fetch(API + path, { cache: 'no-store' })"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/deep.js",
+        "line": 20,
+        "text": "import { lstatSync, readFileSync, statSync } from 'node:fs'"
+      },
+      {
+        "file": "lib/deep.js",
+        "line": 452,
+        "text": "const raw = JSON.parse(readFileSync(joinPath(joinPath(dshHome(), 'storages'), 'workspace.json'), 'utf8'))"
+      },
+      {
+        "file": "lib/fs-tools.js",
+        "line": 8,
+        "text": "import fs from 'node:fs'"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 18,
+        "text": "import { existsSync, lstatSync, mkdirSync, readFileSync, statSync, unlinkSync, writeFileSync } from 'node:fs'"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 861,
+        "text": "try { triggerCfg = JSON.parse(readFileSync(trigger, 'utf8')) || {} } catch (err) { triggerCfg = {} }"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": false,
+    "evidence": []
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/scan.js",
+        "line": 8,
+        "text": "import { execFile } from 'node:child_process'"
+      },
+      {
+        "file": "lib/scan.js",
+        "line": 146,
+        "text": "execFile('git', ['-C', root, 'ls-files', '--error-unmatch', '--', rel], { timeout: 3000, windowsHide: true },"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "webServer"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

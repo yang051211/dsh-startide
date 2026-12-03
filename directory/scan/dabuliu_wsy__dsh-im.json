@@ -1,0 +1,131 @@
+{
+  "name": "@dabuliu_wsy/dsh-im",
+  "version": "0.4.1",
+  "scannedAt": "2026-12-03T09:11:22.100Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/client.inner.cjs",
+        "line": 1,
+        "text": "rn L}async function R(){try{let e=await fetch(`/api/im/tool-groups`);if(!e.ok)return L;let t=await e.json().catch(()=>({}));return!Array.isArray(t.capabilities)"
+      },
+      {
+        "file": "lib/client.inner.cjs",
+        "line": 4,
+        "text": "`);try{let e=await fetch(`/api/im/native-complete`,{method:`POST`,headers:{\"content-type\":`application/json`},body:JSON.stringify({...t,sessionKey:`${t.personaI"
+      },
+      {
+        "file": "lib/client.inner.cjs",
+        "line": 32,
+        "text": ")})}async function ke(){try{let e=await fetch(`/api/im/preflight`,{method:`POST`,headers:{\"content-type\":`application/json`},body:JSON.stringify({threadId:i.id,"
+      },
+      {
+        "file": "lib/client.inner.cjs",
+        "line": 3945,
+        "text": "c()=>{try{let[e,r,s]=await Promise.all([fetch(`/api/im/workspace`).then(e=>e.json()).catch(()=>null),fetch(`/api/im/workspaces`).then(e=>e.json()).catch(()=>nul"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 6,
+        "text": "rn L}async function R(){try{let e=await fetch(`/api/im/tool-groups`);if(!e.ok)return L;let t=await e.json().catch(()=>({}));return!Array.isArray(t.capabilities)"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "dist/core/workspace-node.js",
+        "line": 1,
+        "text": "import { mkdir, readdir, readFile, stat, writeFile } from 'node:fs/promises';"
+      },
+      {
+        "file": "dist/core/workspace-node.js",
+        "line": 37,
+        "text": "await mkdir(dirname(dest), { recursive: true });"
+      },
+      {
+        "file": "dist/core/workspace-node.js",
+        "line": 38,
+        "text": "await writeFile(dest, content, 'utf8');"
+      },
+      {
+        "file": "dist/core/workspace-node.js",
+        "line": 47,
+        "text": "return parseState(await readFile(stateFile(projectRoot), 'utf8'));"
+      },
+      {
+        "file": "dist/core/workspace-node.js",
+        "line": 141,
+        "text": "await mkdir(dirname(dest), { recursive: true });"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "dist/host/agent-session.js",
+        "line": 614,
+        "text": "const dispose = await tools.register(personaToolDefinition(name, async (args) => {"
+      },
+      {
+        "file": "dist/host/index.js",
+        "line": 418,
+        "text": "const tools = typeof ctx.get === 'function' ? ctx.get('tools') : ctx.tools;"
+      },
+      {
+        "file": "dist/host/persona-tools.js",
+        "line": 207,
+        "text": "/** 交给 ctx.tools.register 的定义。参数和文案与 ctx.llm 的工具清单相同。 */"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "dist/host/run-check.js",
+        "line": 1,
+        "text": "import { spawn } from 'node:child_process';"
+      },
+      {
+        "file": "dist/host/run-check.js",
+        "line": 89,
+        "text": "const child = spawn(spec.command, spec.args, {"
+      },
+      {
+        "file": "tools/imctl.mjs",
+        "line": 24,
+        "text": "import { execFileSync } from 'node:child_process'"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "package.json",
+        "line": 0,
+        "text": "scripts.prepare: npm run build"
+      }
+    ]
+  },
+  "dependencies": 2,
+  "minifiedFiles": [
+    "dist/core/avatar-brands.js",
+    "lib/client.inner.cjs",
+    "lib/client.js"
+  ],
+  "binaryFiles": [],
+  "requiredServices": [
+    "agents",
+    "attachments",
+    "llm",
+    "workspaceRegistry"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

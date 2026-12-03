@@ -1,8 +1,8 @@
 {
   "name": "@dsh-mobile/mobile-remote",
-  "version": "3.5.1",
-  "scannedAt": "2026-12-02T04:26:27.720Z",
-  "icon": null,
+  "version": "3.6.1",
+  "scannedAt": "2026-12-03T09:10:56.719Z",
+  "icon": "dsh-mobile__mobile-remote.png",
   "network": {
     "hit": true,
     "evidence": [
@@ -23,13 +23,13 @@
       },
       {
         "file": "lib/client.js",
-        "line": 749,
-        "text": "fetch(QR_CONFIG, { headers: { accept: \"application/json\" } })"
+        "line": 787,
+        "text": "return fetch(url, {"
       },
       {
-        "file": "lib/index.js",
-        "line": 15,
-        "text": "import { createServer as createHttpServer, request as httpRequest } from \"node:http\";"
+        "file": "lib/client.js",
+        "line": 883,
+        "text": "return fetch(url, {"
       }
     ]
   },
@@ -37,29 +37,29 @@
     "hit": true,
     "evidence": [
       {
-        "file": "lib/assistant-prefs.js",
+        "file": "lib/acp/cli.js",
         "line": 14,
-        "text": "import { readFileSync, writeFileSync, renameSync, mkdirSync } from \"node:fs\";"
+        "text": "import { realpathSync } from \"node:fs\";"
       },
       {
-        "file": "lib/assistant-prefs.js",
+        "file": "lib/acp/config-cache.js",
+        "line": 6,
+        "text": "import { chmodSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from \"node:fs\";"
+      },
+      {
+        "file": "lib/acp/config-cache.js",
+        "line": 41,
+        "text": "const raw = JSON.parse(readFileSync(this.file, \"utf8\"));"
+      },
+      {
+        "file": "lib/acp/config-cache.js",
+        "line": 64,
+        "text": "mkdirSync(this.dir, { recursive: true, mode: 0o700 });"
+      },
+      {
+        "file": "lib/acp/config-cache.js",
         "line": 65,
-        "text": "raw = JSON.parse(readFileSync(file, \"utf8\"));"
-      },
-      {
-        "file": "lib/assistant-prefs.js",
-        "line": 108,
-        "text": "mkdirSync(dir, { recursive: true });"
-      },
-      {
-        "file": "lib/assistant-prefs.js",
-        "line": 111,
-        "text": "writeFileSync(tmp, JSON.stringify({ v: 3, ...next }, null, 2), \"utf8\");"
-      },
-      {
-        "file": "lib/auto-config.js",
-        "line": 16,
-        "text": "import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from \"node:fs\";"
+        "text": "writeFileSync(tmp, JSON.stringify({ v: 1, agents: Object.fromEntries(this.map) }), { mode: 0o600 });"
       }
     ]
   },
@@ -77,8 +77,18 @@
         "text": "for (const action of ACTIONS) disposers.push(tools.register(toolFor(action), options));"
       },
       {
+        "file": "lib/screen-control.js",
+        "line": 192,
+        "text": "if (typeof tools?.register !== \"function\") { try { tools = ctx.tools; } catch { tools = undefined; } }"
+      },
+      {
+        "file": "lib/screen-control.js",
+        "line": 198,
+        "text": "for (const action of SCREEN_ACTIONS) disposers.push(tools.register(toolFor(action), options));"
+      },
+      {
         "file": "lib/toolbox.js",
-        "line": 258,
+        "line": 257,
         "text": "disposer = tools.register(toolDef(), native ? { when: () => capable.active() } : undefined) ?? (() => {});"
       }
     ]
@@ -87,9 +97,29 @@
     "hit": true,
     "evidence": [
       {
-        "file": "lib/git-read-bundled-provider.js",
-        "line": 99,
-        "text": "const child = executor.spawn({"
+        "file": "lib/acp/agents.js",
+        "line": 17,
+        "text": "import { execFile } from \"node:child_process\";"
+      },
+      {
+        "file": "lib/acp/agents.js",
+        "line": 42,
+        "text": "execFile(plan.command, plan.args, { env, timeout: timeoutMs, maxBuffer: 256 * 1024, windowsHide: true, shell: plan.shell }, (err, stdout, stderr) => {"
+      },
+      {
+        "file": "lib/acp/client.js",
+        "line": 12,
+        "text": "import { spawn } from \"node:child_process\";"
+      },
+      {
+        "file": "lib/acp/client.js",
+        "line": 76,
+        "text": "spawn(\"taskkill\", [\"/pid\", String(child.pid), \"/T\", \"/F\"], { windowsHide: true, stdio: \"ignore\" }).on(\"error\", () => {});"
+      },
+      {
+        "file": "lib/acp/install.js",
+        "line": 17,
+        "text": "import { spawn } from \"node:child_process\";"
       }
     ]
   },

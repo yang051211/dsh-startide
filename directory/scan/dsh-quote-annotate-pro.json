@@ -1,7 +1,7 @@
 {
   "name": "dsh-quote-annotate-pro",
-  "version": "0.5.5",
-  "scannedAt": "2026-11-24T23:54:25.414Z",
+  "version": "0.5.6",
+  "scannedAt": "2026-12-03T09:11:13.638Z",
   "icon": "dsh-quote-annotate-pro.png",
   "network": {
     "hit": true,
@@ -17,6 +17,11 @@
         "text": "fetch(DIAG_URL + '/ping', { method: 'POST', body: 'ping' }).then(() => {"
       },
       {
+        "file": "tools/check-activity.mjs",
+        "line": 227,
+        "text": "r = await fetch(`https://registry.npmjs.org/${PKG}?t=${Date.now()}`, { signal: AbortSignal.timeout(20000) })"
+      },
+      {
         "file": "tools/diag-sink.mjs",
         "line": 19,
         "text": "import { createServer } from 'node:http'"
@@ -26,6 +31,11 @@
   "fileSystem": {
     "hit": true,
     "evidence": [
+      {
+        "file": "tools/check-activity.mjs",
+        "line": 109,
+        "text": "const fsmod = execFileSync('node', ['-p', \"require('fs').readFileSync('tools/upstreamed-forks.json','utf8')\"], { encoding: 'utf8', timeout: 15000 })"
+      },
       {
         "file": "tools/check-manifest.mjs",
         "line": 8,
@@ -45,11 +55,6 @@
         "file": "tools/check-manifest.mjs",
         "line": 53,
         "text": "const patch = readFileSync(resolve(root, patchRel), 'utf8')"
-      },
-      {
-        "file": "tools/diag-sink.mjs",
-        "line": 20,
-        "text": "import { appendFileSync, mkdirSync } from 'node:fs'"
       }
     ]
   },
@@ -58,8 +63,14 @@
     "evidence": []
   },
   "childProcess": {
-    "hit": false,
-    "evidence": []
+    "hit": true,
+    "evidence": [
+      {
+        "file": "tools/check-activity.mjs",
+        "line": 16,
+        "text": "import { execFileSync } from 'node:child_process'"
+      }
+    ]
   },
   "installScripts": {
     "hit": false,

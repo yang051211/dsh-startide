@@ -1,41 +1,47 @@
 {
   "name": "dsh-powertoys",
-  "version": "0.5.1",
-  "scannedAt": "2026-12-02T04:26:51.009Z",
+  "version": "0.5.2",
+  "scannedAt": "2026-12-03T09:11:14.368Z",
   "icon": null,
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "lib/client.js",
-        "line": 601,
+        "line": 1544,
         "text": "fileManagerAppPromise = fetch('open-in-app/apps')"
       },
       {
         "file": "lib/client.js",
-        "line": 625,
+        "line": 1568,
         "text": "resolveFileManagerApp().then(app => fetch('open-in-app/open', {"
       },
       {
         "file": "lib/client.js",
-        "line": 2045,
-        "text": "const response = await fetch('powertoys/shutdown', {"
+        "line": 1624,
+        "text": "const res = await fetch('powertoys/lifecycle')"
       },
       {
         "file": "lib/client.js",
-        "line": 2109,
-        "text": "fetch('powertoys/shutdown')"
+        "line": 1714,
+        "text": "const res = await fetch('powertoys/lifecycle', {"
       },
       {
         "file": "lib/client.js",
-        "line": 2142,
-        "text": "const response = await fetch('powertoys/shutdown', {"
+        "line": 2734,
+        "text": "const res = await fetch('powertoys/shutdown')"
       }
     ]
   },
   "fileSystem": {
-    "hit": false,
-    "evidence": []
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/host/shutdown.js",
+        "line": 6,
+        "text": "import { statSync as defaultStatSync } from 'node:fs'"
+      }
+    ]
   },
   "agentTools": {
     "hit": false,
@@ -45,14 +51,14 @@
     "hit": true,
     "evidence": [
       {
-        "file": "lib/index.js",
-        "line": 38,
-        "text": "import { spawn } from 'node:child_process'"
+        "file": "lib/host/lifecycle.js",
+        "line": 15,
+        "text": "import { spawn as defaultSpawn } from 'node:child_process'"
       },
       {
-        "file": "lib/index.js",
-        "line": 139,
-        "text": "child = spawn('shutdown', args, { windowsHide: true, stdio: 'ignore' })"
+        "file": "lib/host/shutdown.js",
+        "line": 5,
+        "text": "import { spawn as defaultSpawn } from 'node:child_process'"
       }
     ]
   },

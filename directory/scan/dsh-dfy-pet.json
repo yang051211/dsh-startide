@@ -1,0 +1,89 @@
+{
+  "name": "dsh-dfy-pet",
+  "version": "2.11.2",
+  "scannedAt": "2026-12-03T09:11:13.805Z",
+  "icon": "dsh-dfy-pet.png",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 1445,
+        "text": "const response = await fetch(routeUrl(`${OPENCODE_ROUTE}/history?limit=20`), { headers: { accept: 'application/json' } }); // 请求历史"
+      },
+      {
+        "file": "client.js",
+        "line": 1458,
+        "text": "const response = await fetch(routeUrl(`${OPENCODE_ROUTE}/status`), { headers: { accept: 'application/json' } }); // 请求状态"
+      },
+      {
+        "file": "client.js",
+        "line": 1730,
+        "text": "const response = await fetch(hostRoute(`${TOKEN_USAGE_ROUTE}?${query}`), { headers: { accept: 'application/json' } }); // 请求统计路由"
+      },
+      {
+        "file": "client.js",
+        "line": 1867,
+        "text": "const response = await fetch(hostRoute(`${OPENCODE_ANALYSIS_PATH}?${query}`), { headers: { accept: 'application/json' } }); // 请求分析路由"
+      },
+      {
+        "file": "client.js",
+        "line": 2106,
+        "text": "fetch(hostRoute(`${TOKEN_USAGE_ROUTE}?timeZone=${encodeURIComponent(zone)}&period=day`), { headers: { accept: 'application/json' } }) // 只取本日周期，序列不必传"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "monitor.js",
+        "line": 1,
+        "text": "import { promises as fs } from 'node:fs'; // 文件系统操作"
+      },
+      {
+        "file": "monitor.js",
+        "line": 332,
+        "text": "const raw = await fs.readFile(path.join(dir, file), 'utf8'); // 读取文本"
+      },
+      {
+        "file": "monitor.js",
+        "line": 347,
+        "text": "await fs.rm(path.join(dir, file), { force: true }); // 删除"
+      },
+      {
+        "file": "monitor.js",
+        "line": 352,
+        "text": "await fs.mkdir(dir, { recursive: true, mode: 0o700 }); // 创建目录"
+      },
+      {
+        "file": "monitor.js",
+        "line": 357,
+        "text": "await fs.writeFile(temp, JSON.stringify(snapshot, null, 2), { mode: 0o600 }); // 写入内容"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": false,
+    "evidence": []
+  },
+  "childProcess": {
+    "hit": false,
+    "evidence": []
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [
+    "client.js"
+  ],
+  "binaryFiles": [],
+  "requiredServices": [
+    "connection",
+    "credentials"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

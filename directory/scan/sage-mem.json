@@ -1,7 +1,7 @@
 {
   "name": "sage-mem",
-  "version": "2.27.1",
-  "scannedAt": "2026-12-02T04:26:25.772Z",
+  "version": "2.28.0",
+  "scannedAt": "2026-12-03T09:10:56.190Z",
   "icon": "sage-mem.png",
   "network": {
     "hit": true,
@@ -16,6 +16,11 @@
   "fileSystem": {
     "hit": true,
     "evidence": [
+      {
+        "file": "lib/assembly/tools-mount.js",
+        "line": 54,
+        "text": "? (name, content, writeOpts) => memory.writeFile(name, content, writeOpts)"
+      },
       {
         "file": "lib/assembly/write-gate-mount.js",
         "line": 18,
@@ -35,11 +40,6 @@
         "file": "lib/assembly/write-gate-mount.js",
         "line": 24,
         "text": "*   `ctx.inject(['fs'], sub)` 子 fiber → **0 次**"
-      },
-      {
-        "file": "lib/assembly/write-gate-mount.js",
-        "line": 29,
-        "text": "* 而我们**不需要** inject：实测不声明 inject 时，处理器**内部** `ctx.get('fs')` 照样拿得到服务"
       }
     ]
   },
@@ -53,22 +53,22 @@
       },
       {
         "file": "lib/assembly/tools-mount.js",
-        "line": 33,
+        "line": 41,
         "text": "inner.tools.register(searchMemory)"
       },
       {
         "file": "lib/assembly/tools-mount.js",
-        "line": 34,
+        "line": 42,
         "text": "inner.tools.register(readMemory)"
       },
       {
         "file": "lib/assembly/tools-mount.js",
-        "line": 37,
+        "line": 45,
         "text": "inner.tools.register(trimMemory)"
       },
       {
         "file": "lib/assembly/tools-mount.js",
-        "line": 40,
+        "line": 48,
         "text": "inner.tools.register(createSyncTool({ readSettings: readSyncSettings }))"
       }
     ]
@@ -88,7 +88,7 @@
       },
       {
         "file": "lib/sync/remote.js",
-        "line": 87,
+        "line": 132,
         "text": "execFile("
       }
     ]

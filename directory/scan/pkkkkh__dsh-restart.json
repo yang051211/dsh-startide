@@ -1,0 +1,110 @@
+{
+  "name": "@pkkkkh/dsh-restart",
+  "version": "0.2.12",
+  "scannedAt": "2026-12-03T09:11:10.958Z",
+  "icon": null,
+  "network": {
+    "hit": false,
+    "evidence": []
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/announce.js",
+        "line": 16,
+        "text": "import { existsSync, readFileSync, writeFileSync, unlinkSync, mkdirSync } from \"node:fs\";"
+      },
+      {
+        "file": "lib/announce.js",
+        "line": 32,
+        "text": "mkdirSync(dirname(file), { recursive: true });"
+      },
+      {
+        "file": "lib/announce.js",
+        "line": 39,
+        "text": "writeFileSync(file, JSON.stringify(payload, null, 2) + \"\\n\", \"utf8\");"
+      },
+      {
+        "file": "lib/announce.js",
+        "line": 53,
+        "text": "const parsed = JSON.parse(readFileSync(file, \"utf8\"));"
+      },
+      {
+        "file": "lib/announce.js",
+        "line": 81,
+        "text": "unlinkSync(file);"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 104,
+        "text": "export const inject = [\"tools\", \"commands\"];"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 433,
+        "text": "ctx.tools.register(defineTool({"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 548,
+        "text": "ctx.tools.register(defineTool({"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 591,
+        "text": "ctx.tools.register(defineTool({"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 636,
+        "text": "ctx.tools.register(defineTool({"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 24,
+        "text": "import { spawn } from \"node:child_process\";"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 163,
+        "text": "child = spawn(file, args, { windowsHide: true, stdio: [\"ignore\", \"pipe\", \"pipe\"] });"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 407,
+        "text": "const child = spawn(node.path, [watchdogScript, watchdogConfigFile], { detached: true, stdio: \"ignore\", windowsHide: true, env });"
+      },
+      {
+        "file": "scripts/dsh-watchdog.cjs",
+        "line": 7,
+        "text": "const { spawn } = require('node:child_process');"
+      },
+      {
+        "file": "scripts/dsh-watchdog.cjs",
+        "line": 50,
+        "text": "const child = spawn('powershell.exe', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', CFG.startScript], {"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [],
+  "setupHints": [],
+  "skippedEntries": []
+}
