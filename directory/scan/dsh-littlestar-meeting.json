@@ -1,7 +1,7 @@
 {
   "name": "dsh-littlestar-meeting",
-  "version": "2.17.41",
-  "scannedAt": "2026-11-01T19:08:53.058Z",
+  "version": "6.18.54",
+  "scannedAt": "2026-12-04T22:15:45.200Z",
   "icon": null,
   "network": {
     "hit": true,
@@ -17,19 +17,19 @@
         "text": "fetch(API + '/config', {"
       },
       {
-        "file": "index.js",
-        "line": 3167,
-        "text": "const res=await fetch('${ROUTE}/api/rooms').then(r=>r.json()).catch(()=>null);"
+        "file": "lib/live-client.js",
+        "line": 310,
+        "text": "const response = await fetch(roomPath, { cache: 'no-store', signal: AbortSignal.timeout(12000) });"
       },
       {
-        "file": "index.js",
-        "line": 3182,
-        "text": "const res=await fetch('${ROUTE}/api/room/'+encodeURIComponent(id)).then(r=>r.json()).catch(()=>null);"
+        "file": "lib/live-client.js",
+        "line": 324,
+        "text": "const response = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });"
       },
       {
-        "file": "lib/live.js",
-        "line": 300,
-        "text": "const res=await fetch(ROUTE+'/api/room/'+encodeURIComponent(ROOM),{cache:'no-store'})"
+        "file": "lib/rooms-page.js",
+        "line": 43,
+        "text": "fetch(route + '/api/rooms', { cache: 'no-store' }).then((r) => r.json()).then((res) => {"
       }
     ]
   },
@@ -38,28 +38,28 @@
     "evidence": [
       {
         "file": "index.js",
-        "line": 35,
-        "text": "import { existsSync, readFileSync } from 'node:fs';"
+        "line": 38,
+        "text": "import { existsSync, readFileSync, mkdirSync, copyFileSync, writeFileSync } from 'node:fs';"
       },
       {
         "file": "index.js",
-        "line": 68,
+        "line": 71,
         "text": "return JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8')).version || '0.0.0';"
       },
       {
         "file": "index.js",
-        "line": 335,
+        "line": 338,
         "text": "if (existsSync(f)) return readFileSync(f, 'utf8');"
       },
       {
-        "file": "lib/archive.js",
-        "line": 13,
-        "text": "import { existsSync, readFileSync } from 'node:fs';"
+        "file": "index.js",
+        "line": 3076,
+        "text": "mkdirSync(artDir(roomId), { recursive: true });"
       },
       {
-        "file": "lib/archive.js",
-        "line": 25,
-        "text": "const raw = JSON.parse(readFileSync(file, 'utf8'));"
+        "file": "index.js",
+        "line": 3089,
+        "text": "mkdirSync(artDir(roomId), { recursive: true });"
       }
     ]
   },
@@ -68,12 +68,12 @@
     "evidence": [
       {
         "file": "index.js",
-        "line": 59,
+        "line": 62,
         "text": "export const inject = ['tools', 'sessions', 'sessionController', 'webServer'];"
       },
       {
         "file": "index.js",
-        "line": 1166,
+        "line": 1171,
         "text": "const register = (definition) => ctx.effect(() => ctx.tools.register(definition));"
       }
     ]

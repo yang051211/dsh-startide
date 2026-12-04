@@ -1,0 +1,90 @@
+{
+  "name": "dsh-go-plugin-sync",
+  "version": "0.4.6",
+  "scannedAt": "2026-12-04T22:15:46.576Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/client.js",
+        "line": 45,
+        "text": "return fetch(`${API}/${path}`, options).then((response) => response.json())"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 19,
+        "text": "} from 'node:fs'"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 79,
+        "text": "try { return JSON.parse(readFileSync(path, 'utf8')) } catch { return undefined }"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 83,
+        "text": "mkdirSync(storeDir(), { recursive: true })"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 95,
+        "text": "writeFileSync(uiStateFile(), JSON.stringify({ clearedAt: new Date().toISOString() }) + '\\n')"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 100,
+        "text": "try { unlinkSync(uiStateFile()) } catch {}"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": false,
+    "evidence": []
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 15,
+        "text": "import { spawn } from 'node:child_process'"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 820,
+        "text": "spawn('taskkill', ['/PID', String(pid), '/T', '/F'], { stdio: 'ignore' })"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 864,
+        "text": "const child = spawn('/bin/sh', [taskScriptPath()], { detached: true, stdio: 'ignore', env: process.env })"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 905,
+        "text": "const child = spawn(process.execPath, [taskRunnerPath(), taskSpecPath()], { detached: true, stdio: 'ignore', env: process.env })"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 917,
+        "text": "const { spawn } = require('node:child_process')"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [],
+  "setupHints": [],
+  "skippedEntries": []
+}

@@ -1,0 +1,105 @@
+{
+  "name": "dsh-feishu-pilot",
+  "version": "1.2.1",
+  "scannedAt": "2026-12-04T22:15:44.119Z",
+  "icon": "dsh-feishu-pilot.png",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/feishu/channel.js",
+        "line": 65,
+        "text": "const res = await fetch(`${baseUrl}/open-apis/auth/v3/tenant_access_token/internal`, {"
+      },
+      {
+        "file": "lib/feishu/channel.js",
+        "line": 85,
+        "text": "const json = await (await fetch(`${baseUrl}/open-apis/bot/v3/info`, {"
+      },
+      {
+        "file": "lib/feishu/channel.js",
+        "line": 262,
+        "text": "const tokRes = await fetch(`${base}/open-apis/auth/v3/tenant_access_token/internal`, {"
+      },
+      {
+        "file": "lib/feishu/channel.js",
+        "line": 276,
+        "text": "const listed = await (await fetch(`${base}/open-apis/application/v7/app_slash_commands`, {"
+      },
+      {
+        "file": "lib/feishu/channel.js",
+        "line": 300,
+        "text": "const deleted = await (await fetch(`${base}/open-apis/application/v7/app_slash_commands/${item.command_id}`, {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 9,
+        "text": "import { mkdirSync, appendFileSync } from 'node:fs';"
+      },
+      {
+        "file": "index.js",
+        "line": 157,
+        "text": "mkdirSync(dir, { recursive: true });"
+      },
+      {
+        "file": "index.js",
+        "line": 158,
+        "text": "appendFileSync(join(dir, 'boot-diag.log'), `${new Date().toISOString()} ${m}\\n`);"
+      },
+      {
+        "file": "lib/commands.js",
+        "line": 20,
+        "text": "import { realpath, stat } from 'node:fs/promises';"
+      },
+      {
+        "file": "lib/core/pending-auth.js",
+        "line": 12,
+        "text": "import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 216,
+        "text": "c.tools.register(feishuWsTool(state, switcher, log));"
+      },
+      {
+        "file": "index.js",
+        "line": 238,
+        "text": "if (def) disposers.push(c.tools.register(def));"
+      },
+      {
+        "file": "lib/send-tool.js",
+        "line": 17,
+        "text": "* 构造 `feishu_send` 工具定义（交给 ctx.tools.register）。"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": false,
+    "evidence": []
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 2,
+  "minifiedFiles": [
+    "lib/client.js"
+  ],
+  "binaryFiles": [],
+  "requiredServices": [
+    "agents",
+    "workspaceRegistry"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

@@ -1,0 +1,113 @@
+{
+  "name": "dsh-safe-swarm",
+  "version": "0.2.1",
+  "scannedAt": "2026-12-04T22:15:46.723Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client/client.js",
+        "line": 1737,
+        "text": "const res = await fetch(`${apiBase}/state`, { headers: { Accept: 'application/json' } });"
+      },
+      {
+        "file": "client/client.js",
+        "line": 1777,
+        "text": "const res = await fetch(`${apiBase}/config`, { headers: { Accept: 'application/json' } });"
+      },
+      {
+        "file": "client/client.js",
+        "line": 1843,
+        "text": "const res = await fetch(`${apiBase}/config`, {"
+      },
+      {
+        "file": "client/client.js",
+        "line": 1872,
+        "text": "const res = await fetch(`${apiBase}/tasks/${encodeURIComponent(taskId)}${runQuery}`, {"
+      },
+      {
+        "file": "client/client.js",
+        "line": 1911,
+        "text": "const res = await fetch(`${apiBase}/runs/${encodeURIComponent(runId)}/abort`, {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/src/dsh/http-routes.js",
+        "line": 12,
+        "text": "import { existsSync, readFileSync } from 'node:fs';"
+      },
+      {
+        "file": "lib/src/dsh/http-routes.js",
+        "line": 631,
+        "text": "const html = readFileSync(htmlPath, 'utf8');"
+      },
+      {
+        "file": "lib/src/dsh/scheduler.js",
+        "line": 21,
+        "text": "import { existsSync, readFileSync } from 'node:fs';"
+      },
+      {
+        "file": "lib/src/dsh/scheduler.js",
+        "line": 1354,
+        "text": "const content = existsSync(absInWt) ? readFileSync(absInWt, 'utf8') : '';"
+      },
+      {
+        "file": "lib/src/dsh/tool-guard.js",
+        "line": 7,
+        "text": "import { existsSync, readFileSync, statSync } from 'node:fs';"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/src/dsh/tool-guard.js",
+        "line": 118,
+        "text": "agentGuardDisposer = agent.ctx.tools.guard((exec) => this.evaluateGuard(exec));"
+      },
+      {
+        "file": "lib/src/dsh/tool-guard.js",
+        "line": 195,
+        "text": "* Synchronous pre-check suitable for `agent.ctx.tools.guard(exec => string | undefined)`."
+      },
+      {
+        "file": "lib/src/dsh/tools.js",
+        "line": 4,
+        "text": "* Uses plain JSON Schema definitions via `ctx.tools.register(...)` (zero runtime"
+      },
+      {
+        "file": "lib/src/index.js",
+        "line": 23,
+        "text": "export const inject = ['tools'];"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/src/mvcc/worktree-isolation.js",
+        "line": 11,
+        "text": "import { execFile, execFileSync } from 'node:child_process';"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

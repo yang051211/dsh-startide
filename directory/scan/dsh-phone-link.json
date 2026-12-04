@@ -1,0 +1,81 @@
+{
+  "name": "dsh-phone-link",
+  "version": "0.2.2",
+  "scannedAt": "2026-12-04T22:15:46.754Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 18,
+        "text": "const res = await fetch('/phone-link/launch', { credentials: 'same-origin' })"
+      },
+      {
+        "file": "lib/pairing.js",
+        "line": 41,
+        "text": "const res = await fetch(api(config, '/api/v1/pairing/sessions'), {"
+      },
+      {
+        "file": "lib/pairing.js",
+        "line": 63,
+        "text": "const res = await fetch(api(config, `/api/v1/pairing/sessions/${encodeURIComponent(sessionId)}/host/confirm`), {"
+      },
+      {
+        "file": "lib/pairing.js",
+        "line": 74,
+        "text": "const res = await fetch(api(config, '/api/v1/connect/sessions'), {"
+      },
+      {
+        "file": "lib/pairing.js",
+        "line": 91,
+        "text": "const res = await fetch(api(config, '/api/v1/connect/sessions/pending'), {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/pairing.js",
+        "line": 1,
+        "text": "import { mkdir, readFile, writeFile } from 'node:fs/promises'"
+      },
+      {
+        "file": "lib/pairing.js",
+        "line": 13,
+        "text": "await mkdir(dir, { recursive: true, mode: 0o700 })"
+      },
+      {
+        "file": "lib/pairing.js",
+        "line": 17,
+        "text": "state = JSON.parse(await readFile(file, 'utf8'))"
+      },
+      {
+        "file": "lib/pairing.js",
+        "line": 32,
+        "text": "await writeFile(file, JSON.stringify(state, null, 2), { mode: 0o600, encoding: 'utf8' })"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": false,
+    "evidence": []
+  },
+  "childProcess": {
+    "hit": false,
+    "evidence": []
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 2,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "webServer"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

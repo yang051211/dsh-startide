@@ -1,7 +1,7 @@
 {
   "name": "dsh-weekly-report",
-  "version": "0.1.8",
-  "scannedAt": "2026-11-06T20:48:56.612Z",
+  "version": "0.1.9",
+  "scannedAt": "2026-12-04T22:15:45.644Z",
   "icon": null,
   "network": {
     "hit": true,
@@ -12,9 +12,24 @@
         "text": "const response = await fetch(BASE + path, options);"
       },
       {
-        "file": "scripts/save-report.mjs",
-        "line": 30,
-        "text": "const response = await fetch(new URL('/dsh-weekly-report/reports', url), {"
+        "file": "lib/core/origin.js",
+        "line": 6,
+        "text": "* A report-saving agent runs plain `node`, whose fetch() rejects that scheme"
+      },
+      {
+        "file": "lib/core/origin.js",
+        "line": 23,
+        "text": "* Only http/https work with node's fetch(), which is the whole point."
+      },
+      {
+        "file": "lib/core/prompt.js",
+        "line": 58,
+        "text": "* embedded in the command: fetch() there fails with \"unknown scheme\"."
+      },
+      {
+        "file": "lib/index.js",
+        "line": 112,
+        "text": "// plain node fetch() rejects. Cache it on disk so scripts/save-report.mjs can"
       }
     ]
   },
@@ -37,14 +52,14 @@
         "text": "import { existsSync, readdirSync } from 'node:fs';"
       },
       {
-        "file": "lib/core/reports.js",
-        "line": 7,
-        "text": "import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, statSync, writeFileSync } from 'node:fs';"
+        "file": "lib/core/origin.js",
+        "line": 12,
+        "text": "import { mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';"
       },
       {
-        "file": "lib/core/reports.js",
-        "line": 76,
-        "text": "mkdirSync(dir, { recursive: true });"
+        "file": "lib/core/origin.js",
+        "line": 46,
+        "text": "mkdirSync(join(file, '..'), { recursive: true });"
       }
     ]
   },

@@ -1,7 +1,7 @@
 {
   "name": "dsh-soul-grow",
-  "version": "2.2.4",
-  "scannedAt": "2026-11-29T08:59:40.001Z",
+  "version": "2.3.0",
+  "scannedAt": "2026-12-04T22:15:41.810Z",
   "icon": "dsh-soul-grow.png",
   "network": {
     "hit": true,
@@ -23,12 +23,12 @@
       },
       {
         "file": "client.js",
-        "line": 666,
+        "line": 747,
         "text": "fetch('/soul-grow/api/search?q=' + encodeURIComponent(searchQ), { credentials: 'same-origin' })"
       },
       {
         "file": "client.js",
-        "line": 709,
+        "line": 790,
         "text": "fetch('/soul-grow/api/rank?top=15&bottom=5', { credentials: 'same-origin' })"
       }
     ]
@@ -38,28 +38,28 @@
     "evidence": [
       {
         "file": "index.js",
-        "line": 9,
-        "text": "import { mkdirSync, readFileSync } from 'node:fs'"
+        "line": 18,
+        "text": "} from 'node:fs'"
       },
       {
         "file": "index.js",
-        "line": 279,
+        "line": 299,
         "text": "return JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8'))"
       },
       {
         "file": "index.js",
-        "line": 980,
-        "text": "const raw = JSON.parse(readFileSync(join(home, 'storages', 'workspace.json'), 'utf8'))"
+        "line": 415,
+        "text": "mkdirSync(join(root, target), { recursive: true })"
       },
       {
         "file": "index.js",
-        "line": 1096,
-        "text": "mkdirSync(dir, { recursive: true })"
+        "line": 442,
+        "text": "mkdirSync(join(root, target), { recursive: true })"
       },
       {
-        "file": "memory-files.js",
-        "line": 10,
-        "text": "import { mkdirSync, readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs'"
+        "file": "index.js",
+        "line": 557,
+        "text": "for (const line of readFileSync(join(root, '.index', 'notes.jsonl'), 'utf8').split('\\n')) {"
       }
     ]
   },
@@ -68,27 +68,27 @@
     "evidence": [
       {
         "file": "index.js",
-        "line": 15,
+        "line": 25,
         "text": "export const inject = ['systemPrompt', 'tools', 'webServer']"
       },
       {
         "file": "index.js",
-        "line": 793,
+        "line": 1221,
         "text": "const canTools = !!(ctx.tools && typeof ctx.tools.register === 'function')"
       },
       {
         "file": "index.js",
-        "line": 806,
+        "line": 1234,
         "text": "canTools && ctx.tools.register({"
       },
       {
         "file": "index.js",
-        "line": 865,
+        "line": 1293,
         "text": "canTools && ctx.tools.register({"
       },
       {
         "file": "index.js",
-        "line": 900,
+        "line": 1328,
         "text": "canTools && ctx.tools.register({"
       }
     ]
@@ -98,28 +98,28 @@
     "evidence": [
       {
         "file": "index.js",
-        "line": 10,
+        "line": 20,
         "text": "import { execFile } from 'node:child_process'"
       },
       {
         "file": "index.js",
-        "line": 1110,
+        "line": 1614,
         "text": "const { spawn } = await import('node:child_process')"
       },
       {
         "file": "index.js",
-        "line": 1111,
-        "text": "const child = spawn('cmd.exe', ['/c', 'start', '', dir], { detached: true, stdio: 'ignore', windowsHide: true })"
+        "line": 1615,
+        "text": "const child = spawn(cmd, args, { detached: true, stdio: 'ignore', windowsHide: true })"
       },
       {
         "file": "index.js",
-        "line": 1116,
-        "text": "execFile('explorer.exe', [dir], () => {})"
-      },
-      {
-        "file": "index.js",
-        "line": 1134,
+        "line": 1635,
         "text": "execFile("
+      },
+      {
+        "file": "index.js",
+        "line": 1730,
+        "text": "execFile('cmd.exe', ['/c', 'start', '', target], { windowsHide: true }, () => {})"
       }
     ]
   },

@@ -1,0 +1,98 @@
+{
+  "name": "dsh-instance-launcher",
+  "version": "0.3.12",
+  "scannedAt": "2026-12-04T22:15:46.506Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 76,
+        "text": "const res = await fetch(url, { cache: 'no-store', headers: HEADERS })"
+      },
+      {
+        "file": "client.js",
+        "line": 88,
+        "text": "const res = await fetch(url, { method: 'POST', cache: 'no-store', headers: HEADERS })"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "bin/install.mjs",
+        "line": 22,
+        "text": "import { readFileSync, writeFileSync, existsSync, copyFileSync } from 'node:fs'"
+      },
+      {
+        "file": "bin/install.mjs",
+        "line": 74,
+        "text": "pkg = JSON.parse(readFileSync(pkgPath, 'utf8'))"
+      },
+      {
+        "file": "bin/install.mjs",
+        "line": 118,
+        "text": "writeFileSync(pkgPath, out, 'utf8')"
+      },
+      {
+        "file": "bin/install.mjs",
+        "line": 127,
+        "text": "const check = JSON.parse(readFileSync(pkgPath, 'utf8'))"
+      },
+      {
+        "file": "index.js",
+        "line": 28,
+        "text": "import { openSync, closeSync, mkdirSync, existsSync, readFileSync, writeFileSync, rmSync, realpathSync } from 'node:fs'"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 34,
+        "text": "export const inject = ['tools']"
+      },
+      {
+        "file": "index.js",
+        "line": 796,
+        "text": "const dispose = ctx.tools.register(t)"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 25,
+        "text": "import { spawn, execFile } from 'node:child_process'"
+      },
+      {
+        "file": "index.js",
+        "line": 279,
+        "text": "const child = spawn(chrome, ['--no-first-run', '--no-default-browser-check', url], {"
+      },
+      {
+        "file": "index.js",
+        "line": 390,
+        "text": "const child = spawn("
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 2,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

@@ -1,0 +1,80 @@
+{
+  "name": "@twinsearth/timemachine-dsh-plugin",
+  "version": "0.2.9",
+  "scannedAt": "2026-12-04T22:15:46.244Z",
+  "icon": "twinsearth__timemachine-dsh-plugin.png",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/client.js",
+        "line": 19,
+        "text": "const response = await fetch(PREFIX + path, {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "scripts/host-menu-patch.mjs",
+        "line": 25,
+        "text": "import fs from 'node:fs';"
+      },
+      {
+        "file": "scripts/host-menu-patch.mjs",
+        "line": 89,
+        "text": "const buffer = fs.readFileSync(file);"
+      },
+      {
+        "file": "scripts/host-menu-patch.mjs",
+        "line": 254,
+        "text": "fs.writeFileSync(output, patched);"
+      },
+      {
+        "file": "scripts/host-menu-patch.mjs",
+        "line": 258,
+        "text": "try { fs.rmSync(output, { force: true }); } catch { /* ignore */ }"
+      },
+      {
+        "file": "src/archive/zstd.mjs",
+        "line": 11,
+        "text": "import fs from 'node:fs';"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": false,
+    "evidence": []
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "scripts/host-menu-patch.mjs",
+        "line": 24,
+        "text": "import { execFileSync } from 'node:child_process';"
+      },
+      {
+        "file": "src/plugins.mjs",
+        "line": 11,
+        "text": "import { spawn } from 'node:child_process';"
+      },
+      {
+        "file": "src/plugins.mjs",
+        "line": 407,
+        "text": "child = spawn(command, args, {"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [],
+  "setupHints": [],
+  "skippedEntries": []
+}

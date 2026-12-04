@@ -1,11 +1,21 @@
 {
   "name": "@lovedolove/veyra",
-  "version": "0.8.0",
-  "scannedAt": "2026-12-02T04:26:43.434Z",
+  "version": "0.8.12",
+  "scannedAt": "2026-12-04T22:15:40.791Z",
   "icon": null,
   "network": {
     "hit": true,
     "evidence": [
+      {
+        "file": "scripts/open-graph.mjs",
+        "line": 6,
+        "text": "import http from 'node:http'"
+      },
+      {
+        "file": "scripts/open-graph.mjs",
+        "line": 18,
+        "text": "const req = http.get(`http://127.0.0.1:${PORT}/veyra/workspaces`, (res) => {"
+      },
       {
         "file": "src/commands.mjs",
         "line": 422,
@@ -84,8 +94,24 @@
     ]
   },
   "childProcess": {
-    "hit": false,
-    "evidence": []
+    "hit": true,
+    "evidence": [
+      {
+        "file": "scripts/open-graph.mjs",
+        "line": 7,
+        "text": "import { spawn } from 'node:child_process'"
+      },
+      {
+        "file": "scripts/open-graph.mjs",
+        "line": 35,
+        "text": "const cp = spawn('node', [serverPath], {"
+      },
+      {
+        "file": "scripts/open-graph.mjs",
+        "line": 51,
+        "text": "spawn(opener, [URL], { detached: true, stdio: 'ignore' }).unref()"
+      }
+    ]
   },
   "installScripts": {
     "hit": false,
@@ -97,6 +123,17 @@
   "requiredServices": [
     "tools"
   ],
-  "setupHints": [],
+  "setupHints": [
+    {
+      "file": "README.md",
+      "line": 33,
+      "text": "npm install -g @lovedolove/veyra"
+    },
+    {
+      "file": "README.zh-CN.md",
+      "line": 33,
+      "text": "npm install -g @lovedolove/veyra"
+    }
+  ],
   "skippedEntries": []
 }

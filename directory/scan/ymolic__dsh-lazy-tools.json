@@ -1,0 +1,101 @@
+{
+  "name": "@ymolic/dsh-lazy-tools",
+  "version": "0.2.1",
+  "scannedAt": "2026-12-04T22:15:46.747Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/client.js",
+        "line": 54,
+        "text": "const response = await fetch(`${BRIDGE_BASE}/${endpoint}`, {"
+      },
+      {
+        "file": "src/client/index.jsx",
+        "line": 6,
+        "text": "const response = await fetch(`${BRIDGE_BASE}/${endpoint}`, {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "scripts/session-metrics.mjs",
+        "line": 9,
+        "text": "import { readFile, readdir, stat } from 'node:fs/promises'"
+      },
+      {
+        "file": "scripts/session-metrics.mjs",
+        "line": 88,
+        "text": "const rows = frames(await readFile(sessionPath))"
+      },
+      {
+        "file": "scripts/session-metrics.mjs",
+        "line": 99,
+        "text": "const config = configSchema.parse(JSON.parse(await readFile(resolve(configPath), 'utf8')))"
+      },
+      {
+        "file": "src/discovery.mjs",
+        "line": 5,
+        "text": "import { mkdir, readFile, readdir, rename, stat, writeFile } from 'node:fs/promises'"
+      },
+      {
+        "file": "src/discovery.mjs",
+        "line": 217,
+        "text": "await mkdir(dirname(filePath), { recursive: true })"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "src/index.mjs",
+        "line": 23,
+        "text": "export const inject = ['tools', 'systemPrompt', 'sessionProjections']"
+      },
+      {
+        "file": "src/index.mjs",
+        "line": 119,
+        "text": "const inventory = agent => ctx.tools.definitions(agent)"
+      },
+      {
+        "file": "src/index.mjs",
+        "line": 127,
+        "text": "disposeFilter = ctx.tools.activationFilter({"
+      },
+      {
+        "file": "src/index.mjs",
+        "line": 155,
+        "text": "const admitted = context.toolSet === undefined ? [] : ctx.tools.definitions(context.scope, context.toolSet)"
+      },
+      {
+        "file": "src/index.mjs",
+        "line": 269,
+        "text": "disposeCapabilities = ctx.tools.register(capabilitiesDefinition)"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": false,
+    "evidence": []
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 1,
+  "minifiedFiles": [
+    "lib/client.js"
+  ],
+  "binaryFiles": [],
+  "requiredServices": [
+    "sessionProjections",
+    "systemPrompt",
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

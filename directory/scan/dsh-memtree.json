@@ -1,0 +1,99 @@
+{
+  "name": "dsh-memtree",
+  "version": "0.18.7",
+  "scannedAt": "2026-12-04T22:15:43.520Z",
+  "icon": "dsh-memtree.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 570,
+        "text": "const response = await fetch(`api/long-term-memory/${name}`, {"
+      },
+      {
+        "file": "src/llm.js",
+        "line": 407,
+        "text": "response = await fetch(`${route.baseURL}/chat/completions`, {"
+      },
+      {
+        "file": "src/search.js",
+        "line": 253,
+        "text": "const response = await fetch(`${embeddings.baseURL}/embeddings`, {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 19,
+        "text": "import { readFileSync, statSync } from 'node:fs'"
+      },
+      {
+        "file": "index.js",
+        "line": 224,
+        "text": "const text = readFileSync(path, 'utf8')"
+      },
+      {
+        "file": "src/settings.js",
+        "line": 20,
+        "text": "import { mkdir, readFile, rename, writeFile } from 'node:fs/promises'"
+      },
+      {
+        "file": "src/settings.js",
+        "line": 21,
+        "text": "import { readFileSync } from 'node:fs'"
+      },
+      {
+        "file": "src/settings.js",
+        "line": 60,
+        "text": "const text = await readFile(this.file, 'utf8')"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 42,
+        "text": "export const inject = ['tools', 'systemPrompt', 'agents']"
+      },
+      {
+        "file": "index.js",
+        "line": 846,
+        "text": "ctx.effect(() => ctx.tools.register(tool), `long-term-memory.tool.${tool.name}`)"
+      },
+      {
+        "file": "index.js",
+        "line": 1147,
+        "text": "agent.ctx.tools.restrict({"
+      },
+      {
+        "file": "src/tools.js",
+        "line": 41,
+        "text": "* @returns {Array<object>} tool definitions ready for `ctx.tools.register(...)`."
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": false,
+    "evidence": []
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "agents",
+    "systemPrompt",
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

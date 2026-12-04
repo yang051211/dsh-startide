@@ -1,7 +1,7 @@
 {
   "name": "@240xu/dsh-message-ops",
-  "version": "0.68.3",
-  "scannedAt": "2026-12-04T09:20:58.725Z",
+  "version": "0.69.1",
+  "scannedAt": "2026-12-04T22:15:33.619Z",
   "icon": null,
   "network": {
     "hit": false,
@@ -13,7 +13,7 @@
       {
         "file": "src/index.js",
         "line": 10,
-        "text": "import { constants as fsConstants } from 'node:fs'"
+        "text": "import { constants as fsConstants, readFileSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs'"
       },
       {
         "file": "src/index.js",
@@ -22,18 +22,18 @@
       },
       {
         "file": "src/index.js",
-        "line": 960,
-        "text": "await handle.writeFile(frame)"
+        "line": 617,
+        "text": "raw = readFileSync(file.path, 'utf8')"
       },
       {
-        "file": "src/prefs.js",
-        "line": 14,
-        "text": "import fs from 'node:fs'"
+        "file": "src/index.js",
+        "line": 628,
+        "text": "rmSync(file.path, { force: true })"
       },
       {
-        "file": "src/prefs.js",
-        "line": 41,
-        "text": "raw = fs.readFileSync(file, 'utf8')"
+        "file": "src/index.js",
+        "line": 641,
+        "text": "writeFileSync(file.path, JSON.stringify(parsed), { mode: 0o600 })"
       }
     ]
   },
@@ -42,7 +42,7 @@
     "evidence": [
       {
         "file": "src/index.js",
-        "line": 3637,
+        "line": 3891,
         "text": "tools.register(createMessageOpsTool({ defineTool, ops, ctx }))"
       }
     ]

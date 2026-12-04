@@ -1,0 +1,65 @@
+{
+  "name": "dsh-serial-sifarcrt",
+  "version": "1.0.3",
+  "scannedAt": "2026-12-04T22:15:45.691Z",
+  "icon": "dsh-serial-sifarcrt.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/client.js",
+        "line": 993,
+        "text": "const response = await fetch(BASE + path, {"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 3348,
+        "text": "void fetch(BASE + \"/report\", {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 23,
+        "text": "import { writeFile } from 'node:fs/promises'"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 749,
+        "text": "await writeFile(REPORT_PATH, `${JSON.stringify(payload, null, 2)}\\n`, 'utf8')"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": false,
+    "evidence": []
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 22,
+        "text": "import { spawn } from 'node:child_process'"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 266,
+        "text": "child = spawn(this.shell, args, { stdio: ['pipe', 'pipe', 'pipe'], windowsHide: true })"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [],
+  "setupHints": [],
+  "skippedEntries": []
+}

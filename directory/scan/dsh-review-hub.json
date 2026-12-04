@@ -1,19 +1,19 @@
 {
   "name": "dsh-review-hub",
-  "version": "1.5.1",
-  "scannedAt": "2026-12-02T04:26:43.530Z",
+  "version": "1.6.0",
+  "scannedAt": "2026-12-04T22:15:40.393Z",
   "icon": "dsh-review-hub.svg",
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "src/client.js",
-        "line": 947,
+        "line": 983,
         "text": "const response = await fetch(API_BASE + path, Object.assign({ cache: 'no-store' }, options || {}));"
       },
       {
         "file": "src/client.js",
-        "line": 3241,
+        "line": 3383,
         "text": "const response = await fetch(url, { cache: 'no-store' });"
       },
       {
@@ -39,22 +39,22 @@
       {
         "file": "src/index.js",
         "line": 18,
-        "text": "import { existsSync, readFileSync } from 'node:fs';"
+        "text": "import { existsSync, readFileSync, statSync } from 'node:fs';"
       },
       {
         "file": "src/index.js",
-        "line": 1047,
-        "text": "return String(JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')).version || '0');"
+        "line": 429,
+        "text": "text = readFileSync(pkgPath, 'utf8');"
       },
       {
         "file": "src/index.js",
-        "line": 1185,
-        "text": "void appendFile(join(store.root, 'review-probe.log'), redactText(JSON.stringify({ at: Date.now(), kind: 'answer', ...info })) + '\\n').catch(() => undefined);"
+        "line": 469,
+        "text": "text = readFileSync(entryPath, 'utf8');"
       },
       {
         "file": "src/index.js",
-        "line": 1189,
-        "text": "void appendFile(join(store.root, 'review-probe.log'), JSON.stringify({ at: Date.now(), kind, keys }) + '\\n').catch(() => undefined);"
+        "line": 485,
+        "text": "const buffer = readFileSync(entry.absolute);"
       }
     ]
   },
@@ -63,8 +63,29 @@
     "evidence": []
   },
   "childProcess": {
-    "hit": false,
-    "evidence": []
+    "hit": true,
+    "evidence": [
+      {
+        "file": "src/script.js",
+        "line": 103,
+        "text": "* checking what is in front of it. `spawn('bash', ['-c', 'rm -rf /'])` is the awkward case: the"
+      },
+      {
+        "file": "src/script.js",
+        "line": 165,
+        "text": "* and `os.system(` share nothing with `exec(` / `spawn(`, and a shared list would have to be so"
+      },
+      {
+        "file": "src/script.js",
+        "line": 497,
+        "text": "* `execSync('node build.js')` and `spawn('node', ['build.js'])` both name a file that is about to"
+      },
+      {
+        "file": "src/script.js",
+        "line": 510,
+        "text": "// because the family pattern stopped at the paren) and `execSync(\"node build.js\")` agree."
+      }
+    ]
   },
   "installScripts": {
     "hit": false,
