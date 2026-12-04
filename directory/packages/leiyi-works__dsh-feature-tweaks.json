@@ -1,11 +1,11 @@
 {
   "name": "@leiyi-works/dsh-feature-tweaks",
-  "latest": "0.10.6",
-  "published": 1796305279,
+  "latest": "0.10.7",
+  "published": 1796393921,
   "created": 1794581199,
-  "modified": "2026-12-03T13:41:19.262Z",
+  "modified": "2026-12-04T14:18:42.364Z",
   "displayName": null,
-  "description": "feature-tweaks 0.10.6：自动重启不再被「没有实际变化」的插件对账误触发——插件指纹改为只看「装了哪些包、什么版本」（忽略 pnpm 空对账也会重写的 .modules.yaml/.bin 与目录 mtime），云端同步的插件对账空跑一次不会再让 DSH 自动重启；「重启后唤醒」补上否定词（「没有需要重启 DSH 的变更」这类说法不再被当成在等重启）。feature-tweaks 0.10.5：自动重启的「重启后唤醒」判定放宽——除「请你重启 DSH」外，也把「重启完你回我一句」「重启后",
+  "description": "feature-tweaks 0.10.7：自动重启新增「排队重启」入口——`POST /auto-restart/restart {queue:true, reason}` 只登记请求、不立刻重启，由 tick 按与「插件文件变化」完全相同的规则执行：所有会话空闲、最后活动后安静 10 秒、输入框草稿保护、60 秒冷却、每小时上限；达到上限或自动重启已关闭时放弃并记日志；状态接口带 `queuedRestart` 便于排查；面板手动重启与旧的调用方式不变。feature-tweaks 0.10.6：自动",
   "author": "leiyi-works",
   "keywords": [
     "deepseek-harness",
@@ -22,6 +22,11 @@
   "isBundle": true,
   "deprecated": false,
   "versions": [
+    {
+      "version": "0.10.7",
+      "publishTimestamp": 1796393921,
+      "enginesDsh": null
+    },
     {
       "version": "0.10.6",
       "publishTimestamp": 1796305279,
@@ -165,11 +170,6 @@
     {
       "version": "0.7.0",
       "publishTimestamp": 1795184602,
-      "enginesDsh": null
-    },
-    {
-      "version": "0.6.2",
-      "publishTimestamp": 1795183617,
       "enginesDsh": null
     }
   ]

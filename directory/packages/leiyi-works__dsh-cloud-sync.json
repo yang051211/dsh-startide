@@ -1,11 +1,11 @@
 {
   "name": "@leiyi-works/dsh-cloud-sync",
-  "latest": "0.16.4",
-  "published": 1796304723,
+  "latest": "0.16.8",
+  "published": 1796396050,
   "created": 1794651866,
-  "modified": "2026-12-03T13:32:03.843Z",
+  "modified": "2026-12-04T14:54:10.610Z",
   "displayName": null,
-  "description": "云端同步 0.16.4：本机旧备份清理不再静默失败——`.cloud-sync/backup|removed|staging` 里过期目录删不掉时（Windows 只读属性/被占用）先整棵树清一次只读属性再重试，仍失败就把目录名与错误码写进 sync.log 和面板日志（以前 `catch {}` 全吞，2026-12-03 实测 13 个 7~15 天前的隔离快照静默积压 418MB、日志还写「隔离文件 0 份」，无从定位）；插件启动 20 秒后也补扫一次本机旧备份，不再只依赖推送时机。云端同步 0.1",
+  "description": "云端同步 0.16.8：修复「取消置顶」被自动同步反做——0.15.19 的「待确认取消」机制只覆盖归档方向：取消置顶虽然被 capture 记成 pending，plan/apply 仍按机队里的 archive 记录调用 pinSession 把它重新置顶，下一轮 capture 又看到「已置顶」、把 pending 当成用户改回来清掉，于是永远确认不了（2026-12-04 实测：取消置顶 3 次、每次自动同步都重新置顶）。现在 pending 按「归档 / 置顶」两类分开读（readPending",
   "author": "leiyi-works",
   "keywords": [
     "dsh-plugin",
@@ -21,6 +21,26 @@
   "isBundle": true,
   "deprecated": false,
   "versions": [
+    {
+      "version": "0.16.8",
+      "publishTimestamp": 1796396050,
+      "enginesDsh": null
+    },
+    {
+      "version": "0.16.7",
+      "publishTimestamp": 1796393965,
+      "enginesDsh": null
+    },
+    {
+      "version": "0.16.6",
+      "publishTimestamp": 1796393839,
+      "enginesDsh": null
+    },
+    {
+      "version": "0.16.5",
+      "publishTimestamp": 1796392543,
+      "enginesDsh": null
+    },
     {
       "version": "0.16.4",
       "publishTimestamp": 1796304723,
@@ -149,26 +169,6 @@
     {
       "version": "0.15.5",
       "publishTimestamp": 1795864396,
-      "enginesDsh": null
-    },
-    {
-      "version": "0.15.4",
-      "publishTimestamp": 1795860546,
-      "enginesDsh": null
-    },
-    {
-      "version": "0.15.3",
-      "publishTimestamp": 1795857667,
-      "enginesDsh": null
-    },
-    {
-      "version": "0.15.2",
-      "publishTimestamp": 1795839020,
-      "enginesDsh": null
-    },
-    {
-      "version": "0.15.1",
-      "publishTimestamp": 1795838242,
       "enginesDsh": null
     }
   ]
