@@ -1,11 +1,11 @@
 {
   "name": "@leiyi-works/dsh-cloud-sync",
-  "latest": "0.16.3",
-  "published": 1796272408,
+  "latest": "0.16.4",
+  "published": 1796304723,
   "created": 1794651866,
-  "modified": "2026-12-03T04:33:28.929Z",
+  "modified": "2026-12-03T13:32:03.843Z",
   "displayName": null,
-  "description": "云端同步 0.16.3：输入锁真正生效——conversation.input.overlay 的外层容器是自适应的，absolute/inset 撑不满输入卡片（0.16.2 实测只显示成顶部一条、没挡住输入）。现在保留提示条，改为在会话卡片范围内捕获并拦截 keydown/keypress/beforeinput/paste/cut/drop/dragover/click/mousedown/contextmenu 事件、并在 focusin 时抢回焦点，只有提示条上的按钮放行；切到别的会话时自动解除",
+  "description": "云端同步 0.16.4：本机旧备份清理不再静默失败——`.cloud-sync/backup|removed|staging` 里过期目录删不掉时（Windows 只读属性/被占用）先整棵树清一次只读属性再重试，仍失败就把目录名与错误码写进 sync.log 和面板日志（以前 `catch {}` 全吞，2026-12-03 实测 13 个 7~15 天前的隔离快照静默积压 418MB、日志还写「隔离文件 0 份」，无从定位）；插件启动 20 秒后也补扫一次本机旧备份，不再只依赖推送时机。云端同步 0.1",
   "author": "leiyi-works",
   "keywords": [
     "dsh-plugin",
@@ -21,6 +21,11 @@
   "isBundle": true,
   "deprecated": false,
   "versions": [
+    {
+      "version": "0.16.4",
+      "publishTimestamp": 1796304723,
+      "enginesDsh": null
+    },
     {
       "version": "0.16.3",
       "publishTimestamp": 1796272408,
@@ -164,11 +169,6 @@
     {
       "version": "0.15.1",
       "publishTimestamp": 1795838242,
-      "enginesDsh": null
-    },
-    {
-      "version": "0.15.0",
-      "publishTimestamp": 1795833326,
       "enginesDsh": null
     }
   ]
