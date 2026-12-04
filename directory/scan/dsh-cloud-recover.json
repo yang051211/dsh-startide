@@ -1,0 +1,80 @@
+{
+  "name": "dsh-cloud-recover",
+  "version": "0.1.0",
+  "scannedAt": "2026-12-04T09:21:24.309Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/client.js",
+        "line": 260,
+        "text": "const response = await fetch(PANEL + path, init)"
+      },
+      {
+        "file": "lib/server.js",
+        "line": 6,
+        "text": "import { createServer } from 'node:http'"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/archive.js",
+        "line": 8,
+        "text": "import { readFileSync, rmSync, statSync } from 'node:fs'"
+      },
+      {
+        "file": "lib/archive.js",
+        "line": 80,
+        "text": "buffer = readFileSync(file.abs)"
+      },
+      {
+        "file": "lib/archive.js",
+        "line": 85,
+        "text": "buffer = readFileSync(file.abs)"
+      },
+      {
+        "file": "lib/archive.js",
+        "line": 173,
+        "text": "if (temp) rmSync(temp, { force: true })"
+      },
+      {
+        "file": "lib/archive.js",
+        "line": 192,
+        "text": "await transport.writeFile(transport.snapshotPath(manifest.id), JSON.stringify(manifest, null, 2))"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": false,
+    "evidence": []
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/engine.js",
+        "line": 9,
+        "text": "import { spawnSync } from 'node:child_process'"
+      },
+      {
+        "file": "lib/engine.js",
+        "line": 144,
+        "text": "const result = spawnSync('ssh-keygen', ['-t', 'ed25519', '-N', '', '-C', 'dsh-cloud-recover', '-f', target], { encoding: 'utf8' })"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 1,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [],
+  "setupHints": [],
+  "skippedEntries": []
+}

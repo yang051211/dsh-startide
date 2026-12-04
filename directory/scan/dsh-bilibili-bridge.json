@@ -1,0 +1,123 @@
+{
+  "name": "dsh-bilibili-bridge",
+  "version": "0.1.4",
+  "scannedAt": "2026-12-04T09:21:20.156Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/bili/http.mjs",
+        "line": 134,
+        "text": "response = await fetch(target, { method, headers: h, body, signal: combined, redirect: 'follow' });"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 148,
+        "text": "const response = await fetch(API + '/settings');"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 165,
+        "text": "const response = await fetch(API + url, {"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 324,
+        "text": "fetch(API + '/history?limit=20').then(async response => {"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 348,
+        "text": "const response = await fetch(API + '/dev/log?limit=' + limit + scoped);"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "bin/bili.mjs",
+        "line": 11,
+        "text": "import { mkdir } from 'node:fs/promises';"
+      },
+      {
+        "file": "bin/bili.mjs",
+        "line": 122,
+        "text": "await mkdir(dataDir(), { recursive: true, mode: 0o700 });"
+      },
+      {
+        "file": "lib/bili/publish.mjs",
+        "line": 1,
+        "text": "import { open } from 'node:fs/promises';"
+      },
+      {
+        "file": "lib/bili/publish.mjs",
+        "line": 37,
+        "text": "buffer = await handle.readFile();"
+      },
+      {
+        "file": "lib/bili/send-ledger.mjs",
+        "line": 2,
+        "text": "import { appendFile, mkdir, readFile } from 'node:fs/promises';"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 24,
+        "text": "export const inject = ['tools'];"
+      },
+      {
+        "file": "lib/tools/helpers.mjs",
+        "line": 71,
+        "text": "ctx.tools.register({"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/bili/store.mjs",
+        "line": 6,
+        "text": "import { execFile } from 'node:child_process';"
+      },
+      {
+        "file": "lib/diagnostics.mjs",
+        "line": 8,
+        "text": "import { spawnSync } from 'node:child_process';"
+      },
+      {
+        "file": "lib/diagnostics.mjs",
+        "line": 83,
+        "text": "const result = spawnSync(bin, args, { encoding: 'utf8', timeout: 2000, windowsHide: true });"
+      },
+      {
+        "file": "lib/media/asr_client.mjs",
+        "line": 1,
+        "text": "import { spawn } from 'node:child_process';"
+      },
+      {
+        "file": "lib/media/asr.mjs",
+        "line": 18,
+        "text": "import { spawn } from 'node:child_process';"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 2,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

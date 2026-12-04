@@ -1,0 +1,78 @@
+{
+  "name": "dsh-batch-update",
+  "version": "1.0.0",
+  "scannedAt": "2026-12-04T09:21:24.219Z",
+  "icon": "dsh-batch-update.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 336,
+        "text": "const response = await fetch(url, init);"
+      },
+      {
+        "file": "client.js",
+        "line": 492,
+        "text": "const response = await fetch(provider.status, { method: 'GET' });"
+      },
+      {
+        "file": "client.js",
+        "line": 662,
+        "text": "const response = await fetch(restartProvider.restart + '?force=1', { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}' });"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 13,
+        "text": "import fs from 'node:fs';"
+      },
+      {
+        "file": "index.js",
+        "line": 269,
+        "text": "fs.mkdirSync(this.dir, { recursive: true });"
+      },
+      {
+        "file": "index.js",
+        "line": 286,
+        "text": "saved = JSON.parse(fs.readFileSync(this.file, 'utf8'));"
+      },
+      {
+        "file": "index.js",
+        "line": 345,
+        "text": "fs.writeFileSync(tmp, JSON.stringify(payload, null, 2), 'utf8');"
+      },
+      {
+        "file": "index.js",
+        "line": 349,
+        "text": "fs.rmSync(tmp, { force: true });"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": false,
+    "evidence": []
+  },
+  "childProcess": {
+    "hit": false,
+    "evidence": []
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "pluginManager",
+    "profileContext",
+    "webServer"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

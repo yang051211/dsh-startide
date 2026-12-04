@@ -1,0 +1,92 @@
+{
+  "name": "@reed-io/dsh-explorer-open",
+  "version": "0.1.7",
+  "scannedAt": "2026-12-04T09:21:19.267Z",
+  "icon": "reed-io__dsh-explorer-open.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 31,
+        "text": "void fetch(url, { cache: 'no-store', headers: { [REQUEST_HEADER]: '1' } })"
+      },
+      {
+        "file": "client.js",
+        "line": 125,
+        "text": "const res = await fetch(REQUEST_URL, { cache: 'no-store', headers: { [REQUEST_HEADER]: '1' } })"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 1,
+        "text": "import { appendFileSync, existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs'"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 24,
+        "text": "appendFileSync(TRACE_FILE, `${new Date().toISOString()} ${line}\\n`, 'utf8')"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 71,
+        "text": "mkdirSync(PENDING_DIR, { recursive: true })"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 72,
+        "text": "writeFileSync(TRUST_PROMPT_MARKER, new Date().toISOString())"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 80,
+        "text": "rmSync(TRUST_PROMPT_MARKER, { force: true })"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": false,
+    "evidence": []
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/registry.js",
+        "line": 1,
+        "text": "import { execFile } from 'node:child_process'"
+      },
+      {
+        "file": "lib/win11.js",
+        "line": 1,
+        "text": "import { spawn, spawnSync } from 'node:child_process'"
+      },
+      {
+        "file": "lib/win11.js",
+        "line": 26,
+        "text": "const result = spawnSync("
+      },
+      {
+        "file": "lib/win11.js",
+        "line": 83,
+        "text": "const child = spawn("
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [
+    "native/dsh-launch.exe"
+  ],
+  "requiredServices": [],
+  "setupHints": [],
+  "skippedEntries": []
+}

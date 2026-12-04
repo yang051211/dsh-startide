@@ -1,20 +1,35 @@
 {
   "name": "dsh-chrome-bridge",
-  "version": "1.20.0",
-  "scannedAt": "2026-11-20T21:47:27.263Z",
+  "version": "2.0.1",
+  "scannedAt": "2026-12-04T09:21:18.103Z",
   "icon": "dsh-chrome-bridge.svg",
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "client.js",
-        "line": 225,
+        "line": 248,
         "text": "const res = await fetch(ROUTE, action"
       },
       {
         "file": "download.js",
-        "line": 104,
-        "text": "const r = await fetch(${JSON.stringify(url)}, { credentials: 'include' });"
+        "line": 18,
+        "text": "import http from 'node:http'"
+      },
+      {
+        "file": "download.js",
+        "line": 19,
+        "text": "import https from 'node:https'"
+      },
+      {
+        "file": "download.js",
+        "line": 236,
+        "text": "const r = await fetch(${JSON.stringify(url)}, { credentials: ${JSON.stringify(credentials)},"
+      },
+      {
+        "file": "vendor/extension/sw/download.js",
+        "line": 145,
+        "text": "const r = await fetch(url, { signal: state.ctl.signal });"
       }
     ]
   },
@@ -22,29 +37,29 @@
     "hit": true,
     "evidence": [
       {
-        "file": "download.js",
-        "line": 12,
+        "file": "core/ext.js",
+        "line": 1,
         "text": "import fs from 'node:fs'"
       },
       {
-        "file": "download.js",
-        "line": 219,
-        "text": "fs.mkdirSync(dir, { recursive: true })"
+        "file": "core/ext.js",
+        "line": 81,
+        "text": "want = JSON.parse(fs.readFileSync(manifestFile, 'utf8')).version"
       },
       {
-        "file": "download.js",
-        "line": 234,
-        "text": "try { fs.rmSync(part, { force: true }) } catch {}"
+        "file": "core/ext.js",
+        "line": 112,
+        "text": "try { cursorCache = fs.readFileSync(file, 'utf8'); break } catch {}"
       },
       {
-        "file": "index.js",
-        "line": 13,
+        "file": "core/hosts.js",
+        "line": 1,
         "text": "import fs from 'node:fs'"
       },
       {
-        "file": "index.js",
-        "line": 50,
-        "text": "try { return fs.readFileSync(TOKEN_FILE, 'utf8').split('\\n').map((l) => l.trim()) } catch { return [] }"
+        "file": "core/hosts.js",
+        "line": 16,
+        "text": "try { return fs.readFileSync(tokenFile, 'utf8').split('\\n').map((l) => l.trim()) } catch { return [] }"
       }
     ]
   },
@@ -53,12 +68,12 @@
     "evidence": [
       {
         "file": "index.js",
-        "line": 190,
+        "line": 24,
         "text": "export const inject = ['tools']"
       },
       {
         "file": "index.js",
-        "line": 1230,
+        "line": 94,
         "text": "ctx.tools.register(tool)"
       }
     ]
@@ -67,23 +82,28 @@
     "hit": true,
     "evidence": [
       {
+        "file": "features/record.js",
+        "line": 1,
+        "text": "import { execFileSync } from 'node:child_process'"
+      },
+      {
         "file": "setup.js",
         "line": 25,
         "text": "import { execFile, execFileSync, spawn } from 'node:child_process'"
       },
       {
         "file": "setup.js",
-        "line": 287,
+        "line": 332,
         "text": "execFile('powershell.exe', ['-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-Command', script],"
       },
       {
         "file": "setup.js",
-        "line": 304,
+        "line": 349,
         "text": "return new Promise((r) => execFile('taskkill', args, { windowsHide: true, timeout: 15000 }, (e) => r(!e)))"
       },
       {
         "file": "setup.js",
-        "line": 642,
+        "line": 810,
         "text": "spawn(bin, [url], { detached: true, stdio: 'ignore', windowsHide: false }).unref()"
       }
     ]

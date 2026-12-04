@@ -1,0 +1,103 @@
+{
+  "name": "dsh-workspace-handler",
+  "version": "0.2.0",
+  "scannedAt": "2026-12-04T09:21:24.634Z",
+  "icon": "dsh-workspace-handler.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 100,
+        "text": "const res = await fetch(path, init)"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/audit.js",
+        "line": 9,
+        "text": "import { appendFileSync, copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';"
+      },
+      {
+        "file": "lib/audit.js",
+        "line": 42,
+        "text": "text = readFileSync(logPath, 'utf8');"
+      },
+      {
+        "file": "lib/audit.js",
+        "line": 81,
+        "text": "mkdirSync(dirname(logPath), { recursive: true });"
+      },
+      {
+        "file": "lib/audit.js",
+        "line": 82,
+        "text": "appendFileSync(logPath, `${JSON.stringify(record)}\\n`, 'utf8');"
+      },
+      {
+        "file": "lib/audit.js",
+        "line": 88,
+        "text": "const text = readFileSync(logPath, 'utf8');"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "cordis.patch.yml",
+        "line": 4,
+        "text": "#   目录选择器 / 判定干跑 / 审计 / 删除日志），另挂 ctx.tools.guard 工具执行门"
+      },
+      {
+        "file": "index.js",
+        "line": 5,
+        "text": "*   ① 工具执行门：`ctx.tools.guard()` —— 模型调用 read/write/edit/pwsh… 时按"
+      },
+      {
+        "file": "index.js",
+        "line": 28,
+        "text": "export const inject = ['tools'];"
+      },
+      {
+        "file": "index.js",
+        "line": 165,
+        "text": "ctx.effect(() => ctx.tools.guard(toolGuard));"
+      },
+      {
+        "file": "index.js",
+        "line": 166,
+        "text": "console.log('[dsh-workspace-handler] 工具执行门已挂载（ctx.tools.guard · fail-closed）');"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 15,
+        "text": "import { spawn } from 'node:child_process';"
+      },
+      {
+        "file": "index.js",
+        "line": 210,
+        "text": "const child = spawn('powershell.exe', ['-NoProfile', '-STA', '-WindowStyle', 'Hidden', '-Command', script], {"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

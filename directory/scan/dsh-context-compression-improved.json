@@ -1,34 +1,34 @@
 {
   "name": "dsh-context-compression-improved",
-  "version": "0.15.6",
-  "scannedAt": "2026-11-25T10:09:16.437Z",
+  "version": "0.20.0",
+  "scannedAt": "2026-12-04T09:20:55.280Z",
   "icon": null,
   "network": {
     "hit": true,
     "evidence": [
       {
-        "file": "packages/selector/assets/deepseek-v4-vision-exp/tokenizer.json",
+        "file": "assets/deepseek-v4-vision-exp/tokenizer.json",
         "line": 107382,
         "text": "\"axios\": 95768,"
       },
       {
-        "file": "packages/selector/assets/deepseek-v4/tokenizer.json",
+        "file": "assets/deepseek-v4/tokenizer.json",
         "line": 107382,
         "text": "\"axios\": 95768,"
       },
       {
-        "file": "packages/selector/lib/client.js",
-        "line": 1095,
+        "file": "lib/client.js",
+        "line": 1174,
         "text": "const response = await fetch(ESTIMATOR_CATALOG_ROUTE, { headers: { \"cache-control\": \"no-cache\" } });"
       },
       {
-        "file": "packages/selector/lib/client.js",
-        "line": 1343,
+        "file": "lib/client.js",
+        "line": 1517,
         "text": "const response = await fetch(SAVINGS_ROUTE, { headers: { \"cache-control\": \"no-cache\" } });"
       },
       {
-        "file": "packages/selector/lib/client.js",
-        "line": 1350,
+        "file": "lib/client.js",
+        "line": 1524,
         "text": "const response = await fetch(`${SESSIONS_ROUTE}?offset=${String(offsetRef.current)}&limit=${String(PAGE_SIZE)}`, { headers: { \"cache-control\": \"no-cache\" } });"
       }
     ]
@@ -37,29 +37,29 @@
     "hit": true,
     "evidence": [
       {
-        "file": "packages/selector/assets/deepseek-v4-vision-exp/tokenizer.json",
+        "file": "assets/deepseek-v4-vision-exp/tokenizer.json",
         "line": 20005,
         "text": "\"fs\": 8391,"
       },
       {
-        "file": "packages/selector/assets/deepseek-v4/tokenizer.json",
+        "file": "assets/deepseek-v4/tokenizer.json",
         "line": 20005,
         "text": "\"fs\": 8391,"
       },
       {
-        "file": "packages/selector/lib/cut-index.js",
-        "line": 5,
-        "text": "import { appendFileSync, existsSync, mkdirSync, readFileSync, readdirSync, statSync } from \"node:fs\";"
+        "file": "lib/index.js",
+        "line": 6,
+        "text": "import { existsSync, readFileSync } from \"node:fs\";"
       },
       {
-        "file": "packages/selector/lib/cut-index.js",
-        "line": 11,
-        "text": "import { mkdir } from \"node:fs/promises\";"
+        "file": "lib/index.js",
+        "line": 10,
+        "text": "import { chmod, mkdtemp, readFile, rename, rm, stat, utimes, writeFile } from \"node:fs/promises\";"
       },
       {
-        "file": "packages/selector/lib/cut-index.js",
-        "line": 1164,
-        "text": "const bytes = readFileSync(new URL(name, assetRoot));"
+        "file": "lib/index.js",
+        "line": 262,
+        "text": "return decodeSessionLogBytes(readFileSync(found.artifact.path)).events;"
       }
     ]
   },
@@ -67,69 +67,38 @@
     "hit": true,
     "evidence": [
       {
-        "file": "packages/selector/lib/pruner.js",
-        "line": 44,
+        "file": "lib/pruner.js",
+        "line": 46,
         "text": "ctx.tools.register(defineTool({"
       },
       {
-        "file": "packages/selector/lib/pruner.js",
-        "line": 2346,
+        "file": "lib/pruner.js",
+        "line": 508,
         "text": "ctx.tools.register(defineTool({"
       },
       {
-        "file": "packages/selector/lib/pruner.js",
-        "line": 2369,
+        "file": "lib/pruner.js",
+        "line": 531,
         "text": "ctx.tools.register(defineTool({"
       },
       {
-        "file": "packages/selector/lib/pruner.js",
-        "line": 2405,
+        "file": "lib/pruner.js",
+        "line": 567,
         "text": "ctx.tools.register(defineTool({"
-      },
-      {
-        "file": "packages/selector/src/runtime/retrieve.ts",
-        "line": 28,
-        "text": "export const inject = ['tools', 'systemPrompt']"
       }
     ]
   },
   "childProcess": {
-    "hit": true,
-    "evidence": [
-      {
-        "file": "packages/selector/src/runtime/update-checker.ts",
-        "line": 72,
-        "text": "import { execSync } from 'node:child_process'"
-      },
-      {
-        "file": "packages/selector/src/runtime/update-checker.ts",
-        "line": 83,
-        "text": "try { execSync('tasklist /FI \"IMAGENAME eq DeepSeek Harness.exe\"', { stdio: 'pipe' }); console.warn('WARNING: DSH may still be running') } catch {}"
-      },
-      {
-        "file": "packages/selector/src/runtime/update-checker.ts",
-        "line": 86,
-        "text": "execSync(\\`pnpm add \"file:\\${TARBALL}\" --dir \"\\${PROFILE}\" --registry https://registry.npmjs.org\\`, { stdio: 'inherit' })"
-      },
-      {
-        "file": "packages/selector/src/runtime/watchlist.ts",
-        "line": 54,
-        "text": "'import { execSync } from \"node:child_process\"',"
-      },
-      {
-        "file": "packages/selector/src/runtime/watchlist.ts",
-        "line": 76,
-        "text": "'    execSync(`pnpm add \"file:${\"\\\\$\"}{tgz}\" --dir \"${\"\\\\$\"}{PROFILE}\" --registry https://registry.npmjs.org`, { stdio: \"inherit\" })',"
-      }
-    ]
+    "hit": false,
+    "evidence": []
   },
   "installScripts": {
     "hit": false,
     "evidence": []
   },
-  "dependencies": 3,
+  "dependencies": 4,
   "minifiedFiles": [
-    "packages/selector/lib/client.js"
+    "lib/client.js"
   ],
   "binaryFiles": [],
   "requiredServices": [],

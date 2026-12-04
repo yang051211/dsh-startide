@@ -1,0 +1,99 @@
+{
+  "name": "@flizzywine/dsh-tavern",
+  "version": "1.5.4",
+  "scannedAt": "2026-12-04T09:21:15.779Z",
+  "icon": "flizzywine__dsh-tavern.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/installer-download.mjs",
+        "line": 2,
+        "text": "import http from 'node:http'"
+      },
+      {
+        "file": "lib/installer-download.mjs",
+        "line": 31,
+        "text": "const response = await fetch(source, { signal: AbortSignal.timeout(TIMEOUT_MS) })"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 3,
+        "text": "import { appendFileSync, readFileSync } from 'node:fs'"
+      },
+      {
+        "file": "index.js",
+        "line": 113,
+        "text": "try { appendFileSync(result.logPath, new Date().toISOString() + ' 自动退出失败，可从托盘退出：' + error.message + '\\n') } catch {}"
+      },
+      {
+        "file": "index.js",
+        "line": 239,
+        "text": "const logo = readFileSync(new URL('./assets/dsh-tavern-app-icon-192.png', import.meta.url))"
+      },
+      {
+        "file": "lib/helper.mjs",
+        "line": 4,
+        "text": "dirSync, writeFileSync, lstatSync, renameSync, symlinkSync, unlinkSync, readFileSync, readdirSync, realpathSync, statSync, rmSync, copyFileSync } from 'node:fs'"
+      },
+      {
+        "file": "lib/helper.mjs",
+        "line": 20,
+        "text": "const doc = JSON.parse(readFileSync(join(dir, 'package.json'), 'utf8'))"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": false,
+    "evidence": []
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/helper.mjs",
+        "line": 1,
+        "text": "import { spawn } from 'node:child_process'"
+      },
+      {
+        "file": "lib/helper.mjs",
+        "line": 170,
+        "text": "const child = spawn(command, args, { detached: true, stdio: 'ignore', env: relaunchEnvironment(env, continueProfile) })"
+      },
+      {
+        "file": "lib/helper.mjs",
+        "line": 430,
+        "text": "    const child = spawn(process.execPath, [worker, job], { detached: true, stdio: 'ignore', cwd: request.stateDir, env: { ...process.env, ...(process.versions.e"
+      },
+      {
+        "file": "lib/installation-processes.mjs",
+        "line": 3,
+        "text": "import { execFile } from 'node:child_process'"
+      },
+      {
+        "file": "lib/installer-download.mjs",
+        "line": 1,
+        "text": "import { execFile } from 'node:child_process'"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "connection",
+    "profileContext",
+    "webServer"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

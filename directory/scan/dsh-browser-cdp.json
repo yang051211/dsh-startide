@@ -1,8 +1,8 @@
 {
   "name": "dsh-browser-cdp",
-  "version": "1.14.12",
-  "scannedAt": "2026-11-25T10:09:15.599Z",
-  "icon": null,
+  "version": "1.27.1",
+  "scannedAt": "2026-12-04T09:20:55.785Z",
+  "icon": "dsh-browser-cdp.svg",
   "network": {
     "hit": true,
     "evidence": [
@@ -13,12 +13,12 @@
       },
       {
         "file": "bin/cdp-cast-worker.mjs",
-        "line": 6938,
-        "text": "const response = await fetch(`http://127.0.0.1:${state.port}/json/version`, { signal: AbortSignal.timeout(1500) });"
+        "line": 7157,
+        "text": "const r = await fetch(u, { signal: AbortSignal.timeout(1e3) });"
       },
       {
         "file": "bin/cdp-cast-worker.mjs",
-        "line": 7034,
+        "line": 7270,
         "text": "const response = await fetch(`${target.base}/json/list`, { signal: AbortSignal.timeout(1500) });"
       },
       {
@@ -28,7 +28,7 @@
       },
       {
         "file": "lib/client.js",
-        "line": 920,
+        "line": 1543,
         "text": "return fetch(bcdpRoute(path), init);"
       }
     ]
@@ -48,18 +48,18 @@
       },
       {
         "file": "bin/cdp-cast-worker.mjs",
-        "line": 6925,
-        "text": "return JSON.parse(await import(\"node:fs/promises\").then((fs) => fs.readFile(BROWSER_STATE_FILE, \"utf8\")));"
+        "line": 7139,
+        "text": "const fsp = await import(\"node:fs/promises\");"
       },
       {
         "file": "bin/cdp-cast-worker.mjs",
-        "line": 7258,
+        "line": 7150,
+        "text": "return JSON.parse(await fsp.readFile(p, \"utf8\"));"
+      },
+      {
+        "file": "bin/cdp-cast-worker.mjs",
+        "line": 7538,
         "text": "rmSync(CAST_STATE_FILE, { force: true });"
-      },
-      {
-        "file": "bin/cdp-cast-worker.mjs",
-        "line": 7748,
-        "text": "mkdirSync(STATE_DIR, { recursive: true });"
       }
     ]
   },
@@ -68,28 +68,28 @@
     "evidence": [
       {
         "file": "lib/index.js",
-        "line": 12969,
+        "line": 18114,
         "text": "tHasCtx=${scopeProbe.agentHasCtx} agent.ctx.tools=${scopeProbe.agentCtxTools} agent.ctx.tools.restrict=${scopeProbe.agentCtxRestrict}` + (scopeProbe.error !== \""
       },
       {
         "file": "lib/index.js",
-        "line": 13194,
-        "text": "const dispose = ctx.tools.register(registered);"
+        "line": 18365,
+        "text": "const hostWhen = hostSupportsWhen(ctx.tools);"
       },
       {
         "file": "lib/index.js",
-        "line": 13240,
-        "text": "const restrictFn = ctx.tools.restrict;"
+        "line": 18366,
+        "text": "\"dsh-browser-cdp: host does not support tools.register(def,{when}) — per-session tool gating unavailable; every bcdp_* tool stays registered for every agent (in"
       },
       {
-        "file": "runtime/ego-browser/dist/out/index.js",
-        "line": 6608,
-        "text": "www.google.com/search?q=test'); console.log(ctx.tools); const results = await site.runTool('google', 'search_and_extract', { query: 'openai', maxResults: 5 })\","
+        "file": "lib/index.js",
+        "line": 18436,
+        "text": "* / `ctx.tools.restrict()` 的静态名单永远有效——这正是过去「封印 = 反注册」"
       },
       {
-        "file": "runtime/ego-browser/dist/out/index.js",
-        "line": 6633,
-        "text": "const ctx = await site.learnContext('https://x.com/home'); console.log(ctx.tools); const post = await site.runBrowserTool('x-com', 'post_from_active_element')\","
+        "file": "lib/index.js",
+        "line": 18447,
+        "text": "const dispose = ctx.tools.register(registered, when ? { when } : void 0);"
       }
     ]
   },
@@ -108,17 +108,17 @@
       },
       {
         "file": "lib/index.js",
-        "line": 8,
+        "line": 9,
         "text": "import { execFile, spawn } from \"node:child_process\";"
       },
       {
         "file": "lib/index.js",
-        "line": 511,
+        "line": 516,
         "text": "srcHandle = deps.subprocess.spawn({"
       },
       {
         "file": "lib/index.js",
-        "line": 1301,
+        "line": 1307,
         "text": "const handle = subprocess.spawn(spec);"
       }
     ]
@@ -129,6 +129,7 @@
   },
   "dependencies": 1,
   "minifiedFiles": [
+    "lib/undici-CL_i34Z7.js",
     "runtime/ego-browser/dist/out/index.js"
   ],
   "binaryFiles": [],

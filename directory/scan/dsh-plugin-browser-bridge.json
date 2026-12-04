@@ -1,0 +1,93 @@
+{
+  "name": "dsh-plugin-browser-bridge",
+  "version": "0.1.4",
+  "scannedAt": "2026-12-04T09:21:11.141Z",
+  "icon": "dsh-plugin-browser-bridge.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "extension/background.js",
+        "line": 239,
+        "text": "const blob = await (await fetch(dataUrl)).blob()"
+      },
+      {
+        "file": "extension/background.js",
+        "line": 294,
+        "text": "const response = await fetch(`http://127.0.0.1:${port}/pair`, { cache: 'no-store' })"
+      },
+      {
+        "file": "extension/background.js",
+        "line": 313,
+        "text": "const ws = new WebSocket(`ws://127.0.0.1:${port}/ws?token=${encodeURIComponent(token)}`)"
+      },
+      {
+        "file": "extension/options.js",
+        "line": 33,
+        "text": "const ws = new WebSocket(`ws://127.0.0.1:${port}/ws?token=${encodeURIComponent(token)}`)"
+      },
+      {
+        "file": "index.js",
+        "line": 14,
+        "text": "import { createServer } from 'node:http'"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 15,
+        "text": "import { chmodSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'"
+      },
+      {
+        "file": "index.js",
+        "line": 28,
+        "text": "mkdirSync(TOKEN_DIR, { recursive: true, mode: 0o700 })"
+      },
+      {
+        "file": "index.js",
+        "line": 30,
+        "text": "const existing = readFileSync(TOKEN_PATH, 'utf8').trim()"
+      },
+      {
+        "file": "index.js",
+        "line": 34,
+        "text": "writeFileSync(TOKEN_PATH, `${token}\\n`, { mode: 0o600 })"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 374,
+        "text": "export const inject = ['tools', 'attachments']"
+      },
+      {
+        "file": "index.js",
+        "line": 384,
+        "text": "const register = (tool) => context.effect(() => context.tools.register(tool))"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": false,
+    "evidence": []
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "attachments",
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

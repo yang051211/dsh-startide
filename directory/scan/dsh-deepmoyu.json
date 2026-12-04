@@ -1,35 +1,35 @@
 {
   "name": "dsh-deepmoyu",
-  "version": "2.8.2",
-  "scannedAt": "2026-11-13T21:10:49.237Z",
+  "version": "3.0.5",
+  "scannedAt": "2026-12-04T09:21:19.407Z",
   "icon": null,
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "client.js",
-        "line": 80,
-        "text": "const jget = async (p) => asJson(await fetch(API + p, { credentials: 'same-origin', signal: fetchSignal() }))"
+        "line": 81,
+        "text": "if (!signal) return asJson(await fetch(API + p, { credentials: 'same-origin', signal: fetchSignal() }))"
       },
       {
         "file": "client.js",
-        "line": 81,
+        "line": 87,
+        "text": "try { return await asJson(await fetch(API + p, { credentials: 'same-origin', signal: controller.signal })) }"
+      },
+      {
+        "file": "client.js",
+        "line": 90,
         "text": "const jpost = async (p, body) => asJson(await fetch(API + p, {"
       },
       {
         "file": "index.js",
-        "line": 5141,
+        "line": 5500,
         "text": "* 🔴 2026-10-14 事故（使用者那边表现为\"DSH 突然崩了、网页 Failed to fetch (gateway/internal)\"）："
       },
       {
         "file": "lib/login.mjs",
         "line": 47,
         "text": "const r = await fetch(SPI, { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(15_000) })"
-      },
-      {
-        "file": "lib/login.mjs",
-        "line": 56,
-        "text": "const r = await fetch(GEN, { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(20_000) })"
       }
     ]
   },
@@ -43,22 +43,22 @@
       },
       {
         "file": "index.js",
-        "line": 360,
+        "line": 386,
         "text": "try { myVer = String(JSON.parse(readFileSync(join(pluginDir, 'package.json'), 'utf8')).version || '') } catch { myVer = '' }"
       },
       {
         "file": "index.js",
-        "line": 412,
+        "line": 442,
         "text": "mkdirSync(outDir, { recursive: true })"
       },
       {
         "file": "index.js",
-        "line": 416,
+        "line": 446,
         "text": "try { appendFileSync(logFile, line + '\\n', 'utf8') } catch { /* 日志写不进去也不致命 */ }"
       },
       {
         "file": "index.js",
-        "line": 3023,
+        "line": 3270,
         "text": "const hash = createHash('sha256').update(readFileSync(shot.file)).digest('hex')"
       }
     ]
@@ -68,17 +68,17 @@
     "evidence": [
       {
         "file": "index.js",
-        "line": 139,
-        "text": "export const inject = ['webServer', 'tools', 'settings']"
+        "line": 155,
+        "text": "export const inject = ['webServer', 'tools', 'settings', 'llm', 'attachments']"
       },
       {
         "file": "index.js",
-        "line": 4572,
+        "line": 4834,
         "text": "yml.push('- insert:', '    - id: mcp-dafeiyu-learn-review', \"      name: '@deepseek-ai/dsh-mcp-client'\", '      config:',"
       },
       {
         "file": "index.js",
-        "line": 4579,
+        "line": 4841,
         "text": "yml.push('- insert:', '    - id: mcp-dafeiyu-background', \"      name: '@deepseek-ai/dsh-mcp-client'\", '      config:',"
       },
       {
@@ -103,22 +103,22 @@
       },
       {
         "file": "index.js",
-        "line": 4445,
+        "line": 4706,
         "text": "const child = spawn(command.command, command.args, {"
       },
       {
         "file": "index.js",
-        "line": 4756,
+        "line": 5083,
         "text": "const killer = spawn('taskkill', ['/PID', String(child.pid), '/T', '/F'], { windowsHide: true, stdio: 'ignore' })"
       },
       {
         "file": "index.js",
-        "line": 4930,
+        "line": 5268,
         "text": "const child = spawn(dsh.command, args, {"
       },
       {
         "file": "index.js",
-        "line": 6966,
+        "line": 7445,
         "text": "c = spawn(cmd, args, { windowsHide: true, stdio: 'ignore' })"
       }
     ]
@@ -131,6 +131,8 @@
   "minifiedFiles": [],
   "binaryFiles": [],
   "requiredServices": [
+    "attachments",
+    "llm",
     "settings",
     "tools",
     "webServer"

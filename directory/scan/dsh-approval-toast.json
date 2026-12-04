@@ -1,7 +1,7 @@
 {
   "name": "dsh-approval-toast",
-  "version": "1.0.3",
-  "scannedAt": "2026-10-30T07:08:53.040Z",
+  "version": "1.0.4",
+  "scannedAt": "2026-12-04T09:21:14.101Z",
   "icon": "dsh-approval-toast.png",
   "network": {
     "hit": true,
@@ -34,21 +34,26 @@
       {
         "file": "index.js",
         "line": 24,
-        "text": "import { unlinkSync, writeFileSync } from 'node:fs'"
+        "text": "import { appendFileSync, unlinkSync, writeFileSync } from 'node:fs'"
       },
       {
         "file": "index.js",
-        "line": 87,
+        "line": 82,
+        "text": "appendFileSync(join(tmpdir(), 'dsh-notify.log'), '[' + new Date().toISOString() + '] host ' + message + '\\n', 'utf8')"
+      },
+      {
+        "file": "index.js",
+        "line": 157,
         "text": "writeFileSync(scriptPath, '\\ufeff' + command + '\\n', 'utf8')"
       },
       {
         "file": "index.js",
-        "line": 99,
+        "line": 169,
         "text": "try { unlinkSync(scriptPath) } catch {}"
       },
       {
         "file": "index.js",
-        "line": 103,
+        "line": 173,
         "text": "try { unlinkSync(scriptPath) } catch {}"
       }
     ]
@@ -67,12 +72,12 @@
       },
       {
         "file": "index.js",
-        "line": 48,
+        "line": 118,
         "text": "const child = spawn(file, args, { windowsHide: true, stdio: 'ignore', detached: false, creationFlags: CREATE_NO_WINDOW })"
       },
       {
         "file": "index.js",
-        "line": 93,
+        "line": 163,
         "text": "child = spawn(WSCRIPT, ['//nologo', '//B', LAUNCH_VBS, scriptPath], {"
       }
     ]
@@ -84,7 +89,9 @@
   "dependencies": 0,
   "minifiedFiles": [],
   "binaryFiles": [],
-  "requiredServices": [],
+  "requiredServices": [
+    "webServer"
+  ],
   "setupHints": [],
   "skippedEntries": []
 }

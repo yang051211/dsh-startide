@@ -1,7 +1,7 @@
 {
   "name": "dsh-plugin-snapshot",
-  "version": "0.3.7",
-  "scannedAt": "2026-11-21T20:46:29.194Z",
+  "version": "0.3.9",
+  "scannedAt": "2026-12-04T09:21:23.600Z",
   "icon": null,
   "network": {
     "hit": true,
@@ -18,8 +18,13 @@
       },
       {
         "file": "lib/updates.js",
-        "line": 21,
+        "line": 37,
         "text": "const res = await fetch(base + '/' + name + '/latest', {"
+      },
+      {
+        "file": "lib/updates.js",
+        "line": 173,
+        "text": "const res = await fetch(base + '/' + name + '/' + encodeURIComponent(ver), {"
       }
     ]
   },
@@ -27,29 +32,29 @@
     "hit": true,
     "evidence": [
       {
-        "file": "lib/auto-update.js",
-        "line": 13,
-        "text": "import { readFileSync } from 'node:fs';"
+        "file": "lib/allow-builds.js",
+        "line": 14,
+        "text": "import { existsSync, readFileSync } from 'node:fs';"
+      },
+      {
+        "file": "lib/allow-builds.js",
+        "line": 115,
+        "text": "const text = readFileSync(wsPath, 'utf8');"
+      },
+      {
+        "file": "lib/allow-builds.js",
+        "line": 127,
+        "text": "const pkg = JSON.parse(readFileSync(pkgPath, 'utf8'));"
       },
       {
         "file": "lib/auto-update.js",
-        "line": 35,
-        "text": "try { return JSON.parse(readFileSync(statePath(cfg), 'utf8')); }"
+        "line": 15,
+        "text": "import { readFileSync, existsSync, statSync } from 'node:fs';"
       },
       {
         "file": "lib/auto-update.js",
-        "line": 72,
-        "text": "const v = JSON.parse(readFileSync(p, 'utf8')).version;"
-      },
-      {
-        "file": "lib/doctor.js",
-        "line": 5,
-        "text": "import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';"
-      },
-      {
-        "file": "lib/doctor.js",
-        "line": 125,
-        "text": "else pkg = JSON.parse(readFileSync(pkgFile, 'utf8'));"
+        "line": 16,
+        "text": "import { statfs } from 'node:fs/promises';"
       }
     ]
   },
@@ -63,17 +68,17 @@
       },
       {
         "file": "lib/index.js",
-        "line": 80,
+        "line": 96,
         "text": "sctx.tools.register(defineTool({"
       },
       {
         "file": "lib/index.js",
-        "line": 146,
+        "line": 162,
         "text": "sctx.tools.register(defineTool({"
       },
       {
         "file": "lib/index.js",
-        "line": 220,
+        "line": 236,
         "text": "sctx.tools.register(defineTool({"
       }
     ]
@@ -90,6 +95,11 @@
         "file": "lib/exec.js",
         "line": 88,
         "text": "execFile(process.execPath, [pnpmCjs].concat(finalArgs), {"
+      },
+      {
+        "file": "lib/exec.js",
+        "line": 120,
+        "text": "execFile(process.execPath, [pnpmCjs, 'config', 'get', 'registry'], {"
       },
       {
         "file": "lib/routes.js",

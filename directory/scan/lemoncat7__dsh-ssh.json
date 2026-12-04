@@ -1,7 +1,7 @@
 {
   "name": "@lemoncat7/dsh-ssh",
-  "version": "1.20.0",
-  "scannedAt": "2026-11-30T10:00:54.143Z",
+  "version": "1.21.0",
+  "scannedAt": "2026-12-04T09:21:05.886Z",
   "icon": null,
   "network": {
     "hit": true,
@@ -13,7 +13,7 @@
       },
       {
         "file": "lib/client-api.js",
-        "line": 201,
+        "line": 230,
         "text": "const xhr = new XMLHttpRequest();"
       },
       {
@@ -37,9 +37,19 @@
     "hit": true,
     "evidence": [
       {
+        "file": "lib/api.js",
+        "line": 9,
+        "text": "import { readFile } from 'node:fs/promises';"
+      },
+      {
+        "file": "lib/api.js",
+        "line": 82,
+        "text": "return void res.end(await readFile(new URL(gzip ? './mermaid-renderer.js.gz' : './mermaid-renderer.js', import.meta.url)));"
+      },
+      {
         "file": "lib/client.js",
-        "line": 11,
-        "text": "efault:t}},WE=UE(Hy()),VE=Wy();function rm(t,e){var r={};return!t||typeof t!=\"string\"||(0,WE.default)(t,function(s,o){s&&o&&(r[(0,VE.camelCase)(s,e)]=o)}),r}rm."
+        "line": 25,
+        "text": ".test(t)}var DE=/[ \\t\\n\\f\\r]/g;function rm(t){return typeof t==\"object\"?t.type===\"text\"?Wy(t.value):!1:Wy(t)}function Wy(t){return t.replace(DE,\"\")===\"\"}var vo="
       },
       {
         "file": "lib/gist-sync.js",
@@ -50,16 +60,6 @@
         "file": "lib/gist-sync.js",
         "line": 750,
         "text": "content = await readFile(path, 'utf8');"
-      },
-      {
-        "file": "lib/gist-sync.js",
-        "line": 793,
-        "text": "await mkdir(dirname(path), { recursive: true });"
-      },
-      {
-        "file": "lib/gist-sync.js",
-        "line": 797,
-        "text": "await handle.writeFile(`${JSON.stringify(value, null, 2)}\\n`, 'utf8');"
       }
     ]
   },
@@ -92,6 +92,16 @@
     "hit": true,
     "evidence": [
       {
+        "file": "lib/mermaid-renderer.js",
+        "line": 594,
+        "text": "field]=e.value,v&&i.push(p))}var T=this.spawn(i);T.updateStyle(),T.emit(e.event),h&&T.emit(h)}return this}}function $V(e){ZL[e.field]=function(){var r=this[0];i"
+      },
+      {
+        "file": "lib/mermaid-renderer.js",
+        "line": 597,
+        "text": "qs++,a.updateItem(h);else{var f={eles:e.spawn().merge(e),level:r,reqs:1,key:l};a.push(f),o[l]=f}};ig.dequeue=function(e){for(var r=this,i=r.getElementQueue(),a="
+      },
+      {
         "file": "lib/terminal.js",
         "line": 17,
         "text": "async spawn(spec) {"
@@ -108,10 +118,11 @@
       }
     ]
   },
-  "dependencies": 9,
+  "dependencies": 12,
   "minifiedFiles": [
     "lib/client.js",
     "lib/ftp-profile-editor.js",
+    "lib/mermaid-renderer.js",
     "lib/profile-editor.js",
     "lib/remote-workspace-tree.js",
     "lib/sync-panel.js"

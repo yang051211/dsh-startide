@@ -1,0 +1,140 @@
+{
+  "name": "dsh-vigil",
+  "version": "0.4.3",
+  "scannedAt": "2026-12-04T09:21:09.069Z",
+  "icon": "dsh-vigil.png",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 1642,
+        "text": "const response = await fetch(`${FEED_PATH}?limit=200`, { cache: 'no-store', credentials: 'same-origin', headers })"
+      },
+      {
+        "file": "client.js",
+        "line": 2288,
+        "text": "const response = await fetch(QUARANTINE_PATH, {"
+      },
+      {
+        "file": "client.js",
+        "line": 2330,
+        "text": "response = await fetch(QUARANTINE_PATH, {"
+      },
+      {
+        "file": "client.js",
+        "line": 2570,
+        "text": "const response = await fetch('/api/dsh-vigil/quarantine', {"
+      },
+      {
+        "file": "client.js",
+        "line": 2600,
+        "text": "const response = await fetch(AUDIT_CLEAR_PATH, {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "src/ai-audit.js",
+        "line": 25,
+        "text": "import { existsSync, lstatSync, mkdirSync, readFileSync, readdirSync } from 'node:fs'"
+      },
+      {
+        "file": "src/ai-audit.js",
+        "line": 161,
+        "text": "const manifest = JSON.parse(readFileSync(join(dir, 'package.json'), 'utf8'))"
+      },
+      {
+        "file": "src/ai-audit.js",
+        "line": 247,
+        "text": "/** @param {string} full @param {string} rel @param {import('node:fs').Stats} stat @param {number} charLimit @param {boolean} isEntry */"
+      },
+      {
+        "file": "src/ai-audit.js",
+        "line": 256,
+        "text": "text = readFileSync(full, 'utf8')"
+      },
+      {
+        "file": "src/ai-audit.js",
+        "line": 545,
+        "text": "const raw = readFileSync(join(dir, 'package.json'), 'utf8')"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "src/index.js",
+        "line": 8,
+        "text": "*   2. `ctx.tools.guard()` — the monotonic self-protection invariant (FR-5.5);"
+      },
+      {
+        "file": "src/index.js",
+        "line": 65,
+        "text": "export const inject = ['tools']"
+      },
+      {
+        "file": "src/index.js",
+        "line": 969,
+        "text": "disposers.push(ctx.tools.guard(guardWrapper))"
+      },
+      {
+        "file": "src/index.js",
+        "line": 1005,
+        "text": "if (runtime.config.tools.enabled !== false && typeof ctx.tools.register === 'function') {"
+      },
+      {
+        "file": "src/sentinel/guard.js",
+        "line": 9,
+        "text": "*   - `ctx.tools.guard()` is monotonic and can only deny, so it enforces the"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "src/alert-route.js",
+        "line": 21,
+        "text": "import { execFile } from 'node:child_process'"
+      },
+      {
+        "file": "src/alert-route.js",
+        "line": 76,
+        "text": "execFile("
+      },
+      {
+        "file": "src/audit/ast.js",
+        "line": 5,
+        "text": "* calls spawn(\". They cannot follow a local alias:"
+      },
+      {
+        "file": "src/audit/ast.js",
+        "line": 7,
+        "text": "*   const cp = require('node:child_process')"
+      },
+      {
+        "file": "src/audit/ast.js",
+        "line": 42,
+        "text": "* @typedef {{ name: string, kind: 'child_process'|'eval'|'fetch', line: number }} AliasedCall"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 2,
+  "minifiedFiles": [
+    "client.js"
+  ],
+  "binaryFiles": [],
+  "requiredServices": [
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

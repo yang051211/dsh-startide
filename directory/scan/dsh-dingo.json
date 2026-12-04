@@ -1,7 +1,7 @@
 {
   "name": "dsh-dingo",
-  "version": "2.6.0",
-  "scannedAt": "2026-11-30T10:01:05.310Z",
+  "version": "2.8.1",
+  "scannedAt": "2026-12-04T09:21:18.243Z",
   "icon": "dsh-dingo.svg",
   "network": {
     "hit": false,
@@ -11,14 +11,29 @@
     "hit": true,
     "evidence": [
       {
-        "file": "lib/session-titles.js",
-        "line": 12,
-        "text": "import { readFileSync, statSync } from 'node:fs';"
+        "file": "lib/pending-store.js",
+        "line": 15,
+        "text": "import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';"
+      },
+      {
+        "file": "lib/pending-store.js",
+        "line": 143,
+        "text": "const raw = await readFile(this.#filePath, 'utf8');"
+      },
+      {
+        "file": "lib/pending-store.js",
+        "line": 180,
+        "text": "await mkdir(dirname(this.#filePath), { recursive: true });"
+      },
+      {
+        "file": "lib/pending-store.js",
+        "line": 182,
+        "text": "await writeFile(tmp, `${JSON.stringify(next)}\\n`, 'utf8');"
       },
       {
         "file": "lib/session-titles.js",
-        "line": 52,
-        "text": "const parsed = JSON.parse(readFileSync(file, 'utf8'));"
+        "line": 12,
+        "text": "import { readFileSync, statSync } from 'node:fs';"
       }
     ]
   },
@@ -27,7 +42,7 @@
     "evidence": [
       {
         "file": "lib/index.js",
-        "line": 18,
+        "line": 19,
         "text": "export const inject = ['connection', 'tools'];"
       },
       {

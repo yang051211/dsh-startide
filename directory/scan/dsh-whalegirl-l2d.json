@@ -1,0 +1,131 @@
+{
+  "name": "dsh-whalegirl-l2d",
+  "version": "1.0.6",
+  "scannedAt": "2026-12-04T09:21:24.600Z",
+  "icon": "dsh-whalegirl-l2d.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 128,
+        "text": "const response = await fetch(`/deepfish/view/${path}`, {"
+      },
+      {
+        "file": "client.js",
+        "line": 213,
+        "text": "const response = await fetch(`/deepfish/view/state?client=${client}&active=${active}`, { cache: 'no-store', signal: controller.signal })"
+      },
+      {
+        "file": "desktop/main.js",
+        "line": 124,
+        "text": "const response = await fetch(controlUrl + route, {"
+      },
+      {
+        "file": "desktop/main.js",
+        "line": 233,
+        "text": "const response = await fetch(`${controlUrl}/health`)"
+      },
+      {
+        "file": "src/control-server.js",
+        "line": 22,
+        "text": "import { createServer } from 'node:http'"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "desktop/main.js",
+        "line": 19,
+        "text": "const fs = require('node:fs')"
+      },
+      {
+        "file": "desktop/main.js",
+        "line": 99,
+        "text": "fs.appendFileSync(path.join(env.TEMP || '.', 'deepfish-electron.log'), line + '\\n')"
+      },
+      {
+        "file": "desktop/main.js",
+        "line": 159,
+        "text": "parsed = parseJson(fs.readFileSync(controlFile, 'utf8'), null)"
+      },
+      {
+        "file": "desktop/main.js",
+        "line": 400,
+        "text": "const savedState = JSON.parse(fs.readFileSync(stateFile, 'utf8'))"
+      },
+      {
+        "file": "desktop/main.js",
+        "line": 467,
+        "text": "fs.mkdirSync(path.dirname(stateFile), { recursive: true })"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 43,
+        "text": "export const inject = ['tools']"
+      },
+      {
+        "file": "index.js",
+        "line": 405,
+        "text": "if (web && connection && initial.nativeTools !== false) ctx.effect(() => ctx.tools.register({"
+      },
+      {
+        "file": "src/tool-adapter.js",
+        "line": 10,
+        "text": "* `ctx.tools.register()` 接受的本来就是**已编译的 object-rooted JSON Schema**"
+      },
+      {
+        "file": "src/tool-adapter.js",
+        "line": 302,
+        "text": "const dispose = options.ctx.tools.register(definition)"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "src/electron-provisioner.js",
+        "line": 23,
+        "text": "import { spawnSync } from 'node:child_process'"
+      },
+      {
+        "file": "src/electron-provisioner.js",
+        "line": 442,
+        "text": "const piped = spawnSync(command, args, { windowsHide: true, encoding: 'utf8' })"
+      },
+      {
+        "file": "src/electron-provisioner.js",
+        "line": 444,
+        "text": "return spawnSync(command, args, { windowsHide: true, stdio: 'ignore' })"
+      },
+      {
+        "file": "src/exec.js",
+        "line": 8,
+        "text": "import { spawn, spawnSync } from 'node:child_process'"
+      },
+      {
+        "file": "src/exec.js",
+        "line": 29,
+        "text": "const result = spawnSync(command, args, {"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [],
+  "setupHints": [],
+  "skippedEntries": []
+}

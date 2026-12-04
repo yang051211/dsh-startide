@@ -1,0 +1,108 @@
+{
+  "name": "@carloswon/cairn-dsh-memory",
+  "version": "0.5.1",
+  "scannedAt": "2026-12-04T09:21:21.622Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "src/client.js",
+        "line": 52,
+        "text": "fetch(url, { headers: { accept: 'application/json' } })"
+      },
+      {
+        "file": "src/client.js",
+        "line": 255,
+        "text": "fetch(PERSIST_URL, {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "dist/index.js",
+        "line": 18,
+        "text": "import { appendFileSync, existsSync, mkdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';"
+      },
+      {
+        "file": "dist/index.js",
+        "line": 514,
+        "text": "mkdirSync(activityDir(), { recursive: true });"
+      },
+      {
+        "file": "dist/index.js",
+        "line": 516,
+        "text": "writeFileSync(activityEnabledPath(), new Date().toISOString(), 'utf8');"
+      },
+      {
+        "file": "dist/index.js",
+        "line": 518,
+        "text": "rmSync(activityEnabledPath());"
+      },
+      {
+        "file": "dist/index.js",
+        "line": 530,
+        "text": "const lines = readFileSync(file, 'utf8').split('\\n').filter((l) => l.trim().length > 0);"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "dist/index.js",
+        "line": 12,
+        "text": "* 3. 调 MCP 工具需要 `inject: ['tools']`，工具名形如 mcp__cairn__memory_search。"
+      },
+      {
+        "file": "dist/index.js",
+        "line": 13,
+        "text": "*    正确写法是 `ctx.tools.get(name, scope)` 取定义再 `definition.execute(args, exec)`；"
+      },
+      {
+        "file": "dist/index.js",
+        "line": 14,
+        "text": "*    `ctx.tools.execute({...})` 也存在，但本部署默认 ptc 呈现，它会把手动直呼折叠成"
+      },
+      {
+        "file": "dist/index.js",
+        "line": 212,
+        "text": "/** Cairn 检索工具的公开名（dsh-mcp-client 命名契约：mcp__<server>__<raw>）。 */"
+      },
+      {
+        "file": "dist/index.js",
+        "line": 251,
+        "text": "* 从 ctx.tools 取 Cairn 检索能力。"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": false,
+    "evidence": []
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "tools"
+  ],
+  "setupHints": [
+    {
+      "file": "README.md",
+      "line": 14,
+      "text": "- **必须先装内核**：`npm i -g @carloswon/cairn-memory` 并接好 MCP，否则召回恒为空。"
+    },
+    {
+      "file": "README.md",
+      "line": 39,
+      "text": "> 无论哪种方式，**先装内核并接好 MCP**：`npm i -g @carloswon/cairn-memory@0.6`。"
+    }
+  ],
+  "skippedEntries": []
+}

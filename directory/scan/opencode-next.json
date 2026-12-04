@@ -1,0 +1,112 @@
+{
+  "name": "opencode-next",
+  "version": "1.0.5",
+  "scannedAt": "2026-12-04T09:21:16.651Z",
+  "icon": "opencode-next.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/bun-worker.mjs",
+        "line": 46,
+        "text": "const response = await fetch(url, {"
+      },
+      {
+        "file": "lib/catalog.js",
+        "line": 103,
+        "text": "const res = await fetch(OPENCODE_MODELS_URL, { signal: AbortSignal.timeout(15000) });"
+      },
+      {
+        "file": "lib/device-flow.js",
+        "line": 48,
+        "text": "return await fetch(url, { ...init, signal: combined });"
+      },
+      {
+        "file": "lib/ui.js",
+        "line": 1237,
+        "text": "const res = await fetch(`${API}/${pathname}`, {"
+      },
+      {
+        "file": "lib/ui.js",
+        "line": 4831,
+        "text": "await fetch(`${API}/accounts`, {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/bun-transport.js",
+        "line": 7,
+        "text": "import { existsSync } from 'node:fs';"
+      },
+      {
+        "file": "lib/catalog.js",
+        "line": 1,
+        "text": "import fs from 'node:fs';"
+      },
+      {
+        "file": "lib/catalog.js",
+        "line": 144,
+        "text": "const parsed = JSON.parse(fs.readFileSync(cachePath, 'utf8'));"
+      },
+      {
+        "file": "lib/catalog.js",
+        "line": 157,
+        "text": "fs.mkdirSync(path.dirname(cachePath), { recursive: true });"
+      },
+      {
+        "file": "lib/catalog.js",
+        "line": 158,
+        "text": "fs.writeFileSync(cachePath, JSON.stringify(payload, null, 2), 'utf8');"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": false,
+    "evidence": []
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "bin/login.mjs",
+        "line": 5,
+        "text": "import { spawn } from 'node:child_process';"
+      },
+      {
+        "file": "bin/login.mjs",
+        "line": 15,
+        "text": "child = spawn('rundll32.exe', ['url.dll,FileProtocolHandler', parsed.href], { detached: true, stdio: 'ignore', windowsHide: true });"
+      },
+      {
+        "file": "bin/login.mjs",
+        "line": 17,
+        "text": "child = spawn('open', [parsed.href], { detached: true, stdio: 'ignore' });"
+      },
+      {
+        "file": "bin/login.mjs",
+        "line": 19,
+        "text": "child = spawn('xdg-open', [parsed.href], { detached: true, stdio: 'ignore' });"
+      },
+      {
+        "file": "lib/bun-transport.js",
+        "line": 6,
+        "text": "import { spawn, spawnSync } from 'node:child_process';"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "llm"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

@@ -1,0 +1,108 @@
+{
+  "name": "dsh-voxcpm-panel",
+  "version": "1.0.13",
+  "scannedAt": "2026-12-04T09:21:05.379Z",
+  "icon": "dsh-voxcpm-panel.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "src/client.js",
+        "line": 86,
+        "text": "return fetch(ROUTE, {"
+      },
+      {
+        "file": "src/index.js",
+        "line": 228,
+        "text": "probeTool(ctx, sh('curl --version')),"
+      },
+      {
+        "file": "src/index.js",
+        "line": 292,
+        "text": "dl.push('curl -fL --retry 3 -C - -sS -o ' + shellQuote(baseLmPath) + ' ' + shellQuote(URLS.baseLm));"
+      },
+      {
+        "file": "src/index.js",
+        "line": 295,
+        "text": "dl.push('curl -fL --retry 3 -C - -sS -o ' + shellQuote(acousticPath) + ' ' + shellQuote(URLS.acoustic));"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "src/index.js",
+        "line": 18,
+        "text": "import { readFile, writeFile, mkdir, unlink, stat, rm } from 'node:fs/promises';"
+      },
+      {
+        "file": "src/index.js",
+        "line": 93,
+        "text": "const raw = await readFile(CONFIG_PATH, 'utf8');"
+      },
+      {
+        "file": "src/index.js",
+        "line": 107,
+        "text": "await mkdir(dirname(CONFIG_PATH), { recursive: true });"
+      },
+      {
+        "file": "src/index.js",
+        "line": 108,
+        "text": "await writeFile(CONFIG_PATH, JSON.stringify(merged, null, 2), 'utf8');"
+      },
+      {
+        "file": "src/index.js",
+        "line": 155,
+        "text": "return Object.assign(blankInstallState(), JSON.parse(await readFile(INSTALL_STATE_PATH, 'utf8')));"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": false,
+    "evidence": []
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "src/index.js",
+        "line": 200,
+        "text": "const h = sp.spawn({"
+      },
+      {
+        "file": "src/index.js",
+        "line": 318,
+        "text": "const h = sp.spawn({"
+      },
+      {
+        "file": "src/index.js",
+        "line": 409,
+        "text": "const handle = subprocess.spawn({"
+      },
+      {
+        "file": "src/index.js",
+        "line": 600,
+        "text": "const handle = subprocess.spawn({"
+      },
+      {
+        "file": "src/index.js",
+        "line": 722,
+        "text": "const handle = subprocess.spawn({"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "commands",
+    "subprocess"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}
