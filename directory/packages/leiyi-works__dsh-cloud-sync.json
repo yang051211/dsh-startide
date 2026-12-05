@@ -1,11 +1,11 @@
 {
   "name": "@leiyi-works/dsh-cloud-sync",
-  "latest": "0.16.11",
-  "published": 1796453230,
+  "latest": "0.16.12",
+  "published": 1796475715,
   "created": 1794651866,
-  "modified": "2026-12-05T06:47:10.511Z",
+  "modified": "2026-12-05T13:01:55.550Z",
   "displayName": null,
-  "description": "cloud-sync 0.16.11：修复「每轮自动同步完都整页刷新」——两个已删会话留下的空目录（裸 uuid、目录里没有日志）被 listLocalSessionIds 算成「本机会话」，布局记录里的已删会话每轮都被重试挂载、attach 一直报「holds no such session」，而 applyLayoutSessions 把「有计划但没应用成功」也算成布局变化（plan.length > 0），于是连续 24 轮每轮都写「需要整页刷新」标记、每轮同步完刷一次页面。现在：① 只有目录里真有",
+  "description": "cloud-sync 0.16.12：修复「标题缓存每小时空转重启」——投影缓存（侧边栏标题来源）落地前改为按「内容 + 检查点 seq」本地裁决：内容完全相同不再整份重写、也不再计入「标题缓存更新」去触发整机重启；内容不同但远端 seq 不高于本机时保留本机（挡旧机低 seq 回灌）；写盘一律沿用远端 mtime，不再把本机 mtime 刷成「现在」，从根上断掉「恢复 → 别机再拉 → 再恢复」的跨机回声循环。判定只用已下载到内存的字节，零额外 SSH、零等待；真标题变化仍在当轮重启生效。 cloud-",
   "author": "leiyi-works",
   "keywords": [
     "dsh-plugin",
@@ -21,6 +21,11 @@
   "isBundle": true,
   "deprecated": false,
   "versions": [
+    {
+      "version": "0.16.12",
+      "publishTimestamp": 1796475715,
+      "enginesDsh": null
+    },
     {
       "version": "0.16.11",
       "publishTimestamp": 1796453230,
@@ -164,11 +169,6 @@
     {
       "version": "0.15.9",
       "publishTimestamp": 1795867841,
-      "enginesDsh": null
-    },
-    {
-      "version": "0.15.8",
-      "publishTimestamp": 1795867252,
       "enginesDsh": null
     }
   ]
