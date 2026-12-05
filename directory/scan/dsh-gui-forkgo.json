@@ -1,0 +1,80 @@
+{
+  "name": "dsh-gui-forkgo",
+  "version": "1.3.5",
+  "scannedAt": "2026-12-05T22:00:01.643Z",
+  "icon": null,
+  "network": {
+    "hit": false,
+    "evidence": []
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "cordis.patch.yml",
+        "line": 21,
+        "text": "const fs = process.getBuiltinModule('node:fs');"
+      },
+      {
+        "file": "selftest.js",
+        "line": 18,
+        "text": "import { existsSync, readFileSync, readdirSync } from 'node:fs';"
+      },
+      {
+        "file": "selftest.js",
+        "line": 59,
+        "text": "const pkg = JSON.parse(readFileSync(join(HERE, 'package.json'), 'utf8'));"
+      },
+      {
+        "file": "selftest.js",
+        "line": 86,
+        "text": "const patch = readFileSync(patchPath, 'utf8');"
+      },
+      {
+        "file": "selftest.js",
+        "line": 160,
+        "text": "if (existsSync(art) && readFileSync(art, 'utf8').includes('AI 正在控制这台电脑')) {"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "cordis.patch.yml",
+        "line": 3,
+        "text": "name: '@deepseek-ai/dsh-mcp-client'"
+      },
+      {
+        "file": "selftest.js",
+        "line": 89,
+        "text": "[\"name: '@deepseek-ai/dsh-mcp-client'\", '挂了官方 MCP 客户端'],"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "selftest.js",
+        "line": 21,
+        "text": "import { spawn } from 'node:child_process';"
+      },
+      {
+        "file": "selftest.js",
+        "line": 246,
+        "text": "const child = spawn("
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [],
+  "setupHints": [],
+  "skippedEntries": []
+}

@@ -1,0 +1,110 @@
+{
+  "name": "dsh-hive-runner",
+  "version": "1.0.35",
+  "scannedAt": "2026-12-05T21:59:58.358Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/round.js",
+        "line": 144,
+        "text": " Acceptance is the local health check: `curl -sf ' + health + ' >/dev/null` (the runner runs it). The process must outlive this worker session; do not stop it i"
+      },
+      {
+        "file": "lib/services.js",
+        "line": 120,
+        "text": "return 'curl -sf ' + declaration.health + ' >/dev/null';"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 22,
+        "text": "import fs from 'node:fs';"
+      },
+      {
+        "file": "lib/bins.js",
+        "line": 1,
+        "text": "import fs from \"node:fs\";"
+      },
+      {
+        "file": "lib/checkpoint.js",
+        "line": 1,
+        "text": "import fs from 'node:fs';"
+      },
+      {
+        "file": "lib/checkpoint.js",
+        "line": 186,
+        "text": "fs.mkdirSync(path.dirname(file), { recursive: true });"
+      },
+      {
+        "file": "lib/checkpoint.js",
+        "line": 196,
+        "text": "fs.writeFileSync(temporary, JSON.stringify(payload, null, 2) + '\\n');"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 71,
+        "text": "export const inject = ['tools', 'shell', 'subagents'];"
+      },
+      {
+        "file": "index.js",
+        "line": 279,
+        "text": "const names = ctx.tools.schemas(agent).map((tool) => tool.name).sort();"
+      },
+      {
+        "file": "index.js",
+        "line": 294,
+        "text": "ctx.effect(() => ctx.tools.guard(createQueenBoundaryGuard({"
+      },
+      {
+        "file": "index.js",
+        "line": 500,
+        "text": "ctx.tools.register(defineTool({"
+      },
+      {
+        "file": "lib/queen-boundary.js",
+        "line": 4,
+        "text": "* DSH exposes a monotonic tool guard (`ctx.tools.guard`) evaluated after the"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": false,
+    "evidence": []
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 1,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "shell",
+    "subagents",
+    "tools"
+  ],
+  "setupHints": [
+    {
+      "file": "README.md",
+      "line": 480,
+      "text": "(`npm i -g ...` plus the `tasksBin`/`hiveBin` key to set). First use needs network"
+    },
+    {
+      "file": "README.zh-CN.md",
+      "line": 326,
+      "text": "ks|hive-consensus>` 重试一次；仍然失败时错误里带安装提示（`npm i -g ...` 和该设置的 `tasksBin`/`hiveBin`）。首次使用需要联网让 npx 填充缓存；离线机器请全局安装或把 `tasksBin`/`hiveBin` 固定成绝对路径。DSH 的 shell 服务不可用时"
+    }
+  ],
+  "skippedEntries": []
+}

@@ -1,7 +1,7 @@
 {
   "name": "@jjh32456/longlive",
-  "version": "2.2.0",
-  "scannedAt": "2026-12-05T09:21:56.025Z",
+  "version": "2.3.1",
+  "scannedAt": "2026-12-05T21:59:59.110Z",
   "icon": "jjh32456__longlive.svg",
   "network": {
     "hit": true,
@@ -10,6 +10,16 @@
         "file": "lib/client.js",
         "line": 48,
         "text": "response = await fetch(ENDPOINT, {"
+      },
+      {
+        "file": "scripts/watchdog-230.mjs",
+        "line": 38,
+        "text": "import http from 'node:http';"
+      },
+      {
+        "file": "scripts/watchdog-230.mjs",
+        "line": 179,
+        "text": "const request = http.request("
       }
     ]
   },
@@ -53,22 +63,22 @@
       },
       {
         "file": "src/features.js",
-        "line": 1041,
+        "line": 1054,
         "text": "// 归一化在 src/gate/action-gate.js#normalizeActionGateConfig。宿主没有 ctx.tools.guard() 时"
       },
       {
         "file": "src/gate/action-gate.js",
-        "line": 10,
+        "line": 11,
         "text": "//   3. 宿主没有 ctx.tools.guard() 时不注册、不阻断、不伪造阻断；只有真实宿主"
       },
       {
         "file": "src/gate/action-gate.js",
-        "line": 277,
+        "line": 509,
         "text": "return Boolean(ctx) && (typeof ctx.get === 'function' || typeof ctx.tools?.execute === 'function');"
       },
       {
         "file": "src/gate/action-gate.js",
-        "line": 295,
+        "line": 528,
         "text": "const service = ctx && ctx.tools;"
       }
     ]
@@ -76,6 +86,16 @@
   "childProcess": {
     "hit": true,
     "evidence": [
+      {
+        "file": "scripts/lib/eng-common.mjs",
+        "line": 12,
+        "text": "import { spawnSync } from 'node:child_process';"
+      },
+      {
+        "file": "scripts/lib/eng-common.mjs",
+        "line": 180,
+        "text": "const result = spawnSync(command, args, {"
+      },
       {
         "file": "scripts/longlive-doctor.mjs",
         "line": 18,
@@ -90,16 +110,6 @@
         "file": "scripts/session-watch-drill.mjs",
         "line": 33,
         "text": "import { spawn, spawnSync } from 'node:child_process';"
-      },
-      {
-        "file": "scripts/session-watch-drill.mjs",
-        "line": 179,
-        "text": "const result = spawnSync(NODE, [WATCHER, '--config', env.configPath, ...args], {"
-      },
-      {
-        "file": "scripts/session-watch-drill.mjs",
-        "line": 394,
-        "text": "const child = spawn(NODE, [WATCHER, '--config', env.configPath, '--loop'], {"
       }
     ]
   },

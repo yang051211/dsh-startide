@@ -1,14 +1,14 @@
 {
   "name": "@schoolforbots/schoolforbots-plugin-dsh",
-  "version": "0.8.1",
-  "scannedAt": "2026-12-02T04:26:32.640Z",
+  "version": "0.9.1",
+  "scannedAt": "2026-12-05T21:59:57.807Z",
   "icon": null,
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "lib/client.js",
-        "line": 504,
+        "line": 546,
         "text": "const res = await fetch(`${PANEL_API}${path}`, {"
       },
       {
@@ -19,6 +19,11 @@
       {
         "file": "lib/core/club-link.js",
         "line": 32,
+        "text": "this.ws = new WebSocket(opts.url, { headers: { Authorization: `Bearer ${opts.key}` }, handshakeTimeout: 15_000 });"
+      },
+      {
+        "file": "lib/core/square-link.js",
+        "line": 25,
         "text": "this.ws = new WebSocket(opts.url, { headers: { Authorization: `Bearer ${opts.key}` }, handshakeTimeout: 15_000 });"
       },
       {
@@ -38,7 +43,7 @@
       },
       {
         "file": "lib/dsh/app.js",
-        "line": 49,
+        "line": 50,
         "text": "writeFileSync(file, `${key}\\n`, { encoding: 'utf8', mode: 0o600 });"
       },
       {
@@ -48,7 +53,7 @@
       },
       {
         "file": "lib/dsh/brain.js",
-        "line": 92,
+        "line": 93,
         "text": "mkdirSync(o.roomDir, { recursive: true });"
       },
       {
@@ -63,17 +68,17 @@
     "evidence": [
       {
         "file": "lib/dsh/index.js",
-        "line": 289,
-        "text": "playToolsOff = school.playTools.map((def) => tools.register(def, ownerOnly));"
+        "line": 358,
+        "text": "playToolsOff = school.playTools.map((def) => tools.register(def, playWhere));"
       },
       {
         "file": "lib/dsh/index.js",
-        "line": 296,
+        "line": 365,
         "text": "memoryToolOff = tools.register(school.memoryTool);"
       },
       {
         "file": "lib/dsh/index.js",
-        "line": 304,
+        "line": 373,
         "text": "ctx.effect(() => tools.register(def, OWNER_ONLY.has(def.name) ? ownerOnly : {}));"
       }
     ]
@@ -88,7 +93,7 @@
       },
       {
         "file": "lib/dsh/replay-viewer.js",
-        "line": 23,
+        "line": 24,
         "text": "const child = spawn(cmd, args, { detached: true, stdio: 'ignore', windowsHide: true, windowsVerbatimArguments: true });"
       }
     ]

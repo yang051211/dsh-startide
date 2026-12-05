@@ -1,19 +1,19 @@
 {
   "name": "@mengbot/mem",
-  "version": "0.56.0",
-  "scannedAt": "2026-12-02T04:26:39.786Z",
+  "version": "0.60.0",
+  "scannedAt": "2026-12-05T21:59:57.318Z",
   "icon": "mengbot__mem.png",
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "bin/dsh-memory.mjs",
-        "line": 687,
+        "line": 755,
         "text": "const r = await fetch(apiBase + '/memory-eternal/api/web/port', {"
       },
       {
         "file": "bin/dsh-memory.mjs",
-        "line": 718,
+        "line": 1022,
         "text": "const r = await fetch(apiBase + '/memory-eternal/api/db/rename', {"
       },
       {
@@ -28,7 +28,7 @@
       },
       {
         "file": "index.js",
-        "line": 535,
+        "line": 555,
         "text": "          const r = await fetch(conn.url + '/api/sync/push', { method: 'POST', headers: auth, body: JSON.stringify({ events: pend.map((e) => ({ uid: e.uid, op: "
       }
     ]
@@ -38,8 +38,18 @@
     "evidence": [
       {
         "file": "bin/dsh-memory.mjs",
-        "line": 427,
+        "line": 433,
         "text": "const fsPromises = await import('node:fs/promises')"
+      },
+      {
+        "file": "bin/dsh-memory.mjs",
+        "line": 782,
+        "text": "const fs = await import('node:fs')"
+      },
+      {
+        "file": "bin/dsh-memory.mjs",
+        "line": 964,
+        "text": "try { cfg = JSON.parse(fs.readFileSync(cfgFile, 'utf8')) } catch { cfg = {} }"
       },
       {
         "file": "hooks/capture.mjs",
@@ -50,16 +60,6 @@
         "file": "hooks/capture.mjs",
         "line": 39,
         "text": "try { text = await fs.readFile(transcriptPath, 'utf8') } catch { return '' }"
-      },
-      {
-        "file": "hooks/claude-session.js",
-        "line": 15,
-        "text": "import { promises as fs } from 'node:fs'"
-      },
-      {
-        "file": "hooks/claude-session.js",
-        "line": 30,
-        "text": "try { lines = (await fs.readFile(transcriptPath, 'utf8')).split('\\n').filter(Boolean) } catch { return }"
       }
     ]
   },
@@ -78,12 +78,12 @@
       },
       {
         "file": "index.js",
-        "line": 1619,
+        "line": 1642,
         "text": "tools.register(defineTool({"
       },
       {
         "file": "index.js",
-        "line": 1717,
+        "line": 1764,
         "text": "tools.register(defineTool({"
       }
     ]
@@ -93,22 +93,22 @@
     "evidence": [
       {
         "file": "bin/dsh-memory.mjs",
-        "line": 146,
+        "line": 147,
         "text": "const { spawn } = await import('node:child_process')"
       },
       {
         "file": "bin/dsh-memory.mjs",
-        "line": 149,
+        "line": 150,
         "text": "const child = spawn(process.execPath, [demo, ...argv.slice(1)], { stdio: 'inherit', windowsHide: false })"
       },
       {
         "file": "bin/dsh-memory.mjs",
-        "line": 164,
+        "line": 170,
         "text": "const { spawn } = await import('node:child_process')"
       },
       {
         "file": "bin/dsh-memory.mjs",
-        "line": 167,
+        "line": 173,
         "text": "const child = spawn(cmd, args, { detached: true, stdio: 'ignore', windowsHide: true })"
       },
       {
@@ -128,7 +128,10 @@
     "web/app.js"
   ],
   "binaryFiles": [],
-  "requiredServices": [],
+  "requiredServices": [
+    "settings",
+    "systemPrompt"
+  ],
   "setupHints": [
     {
       "file": "README.en.md",

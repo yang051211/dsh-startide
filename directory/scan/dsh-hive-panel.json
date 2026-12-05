@@ -1,0 +1,126 @@
+{
+  "name": "dsh-hive-panel",
+  "version": "1.0.41",
+  "scannedAt": "2026-12-05T21:59:56.215Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "scripts/hive-exec-demo.mjs",
+        "line": 12,
+        "text": "*   - fetch (default): `ctx.connection.fetch.register({ path: '/api/hive-panel' })`"
+      },
+      {
+        "file": "scripts/hive-exec-demo.mjs",
+        "line": 188,
+        "text": "async fetch(request) {"
+      },
+      {
+        "file": "scripts/verify-host-exec.mjs",
+        "line": 135,
+        "text": "const response = await route.fetch(request)"
+      },
+      {
+        "file": "scripts/verify-queen-activation.mjs",
+        "line": 74,
+        "text": "async fetch(request) {"
+      },
+      {
+        "file": "scripts/verify-queen-activation.mjs",
+        "line": 133,
+        "text": "await route.fetch(new Request('http://localhost/api/hive-panel/queen', { method: 'POST', body: JSON.stringify({ op: 'exit', sessionId: 's1' }) }))"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/contract.js",
+        "line": 25,
+        "text": "import fs from 'node:fs'"
+      },
+      {
+        "file": "lib/contract.js",
+        "line": 44,
+        "text": "const text = fs.readFileSync(path.join(cwd, CONTRACT_FILE), 'utf8')"
+      },
+      {
+        "file": "lib/contract.js",
+        "line": 65,
+        "text": "fs.mkdirSync(path.dirname(file), { recursive: true })"
+      },
+      {
+        "file": "lib/contract.js",
+        "line": 67,
+        "text": "fs.writeFileSync(file, JSON.stringify(marker, null, 2) + '\\n')"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 32,
+        "text": "import fs from 'node:fs'"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": false,
+    "evidence": []
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 442,
+        "text": "* The result is cached by the caller and used for every spawn (`binSource` is"
+      },
+      {
+        "file": "scripts/verify-host-exec.mjs",
+        "line": 16,
+        "text": "import { execFile } from 'node:child_process'"
+      },
+      {
+        "file": "scripts/verify.mjs",
+        "line": 30,
+        "text": "import { spawnSync } from 'node:child_process'"
+      },
+      {
+        "file": "scripts/verify.mjs",
+        "line": 54,
+        "text": "const check = spawnSync(process.execPath, ['--check', file], { encoding: 'utf8' })"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 5,
+  "minifiedFiles": [
+    "lib/client.js"
+  ],
+  "binaryFiles": [],
+  "requiredServices": [
+    "agents",
+    "commands",
+    "connection",
+    "sessions",
+    "shell",
+    "systemPrompt",
+    "workingDirectory"
+  ],
+  "setupHints": [
+    {
+      "file": "README.md",
+      "line": 200,
+      "text": "carries an actionable hint (`npm i -g <packages>` plus the `bins.<key>` to set)."
+    },
+    {
+      "file": "README.zh-CN.md",
+      "line": 145,
+      "text": "（`npm i -g <包列表>` 和该设置的 `bins.<键>`）。"
+    }
+  ],
+  "skippedEntries": []
+}

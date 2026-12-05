@@ -1,0 +1,109 @@
+{
+  "name": "dsh-hsh64",
+  "version": "0.9.0",
+  "scannedAt": "2026-12-05T21:59:57.796Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/sidecar.js",
+        "line": 186,
+        "text": "const res = await fetch(`http://127.0.0.1:${this.port}${path}`, {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/sidecar.js",
+        "line": 17,
+        "text": "import { existsSync } from 'node:fs'"
+      },
+      {
+        "file": "lib/store.js",
+        "line": 12,
+        "text": "import { mkdir, readFile, readdir, writeFile, appendFile, rm, stat } from 'node:fs/promises'"
+      },
+      {
+        "file": "lib/store.js",
+        "line": 13,
+        "text": "import { existsSync } from 'node:fs'"
+      },
+      {
+        "file": "lib/store.js",
+        "line": 66,
+        "text": "out.push(JSON.parse(await readFile(mf, 'utf8')))"
+      },
+      {
+        "file": "lib/store.js",
+        "line": 74,
+        "text": "await mkdir(dir, { recursive: true })"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 103,
+        "text": "export const inject = ['tools', 'commands']"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 264,
+        "text": "ctx.tools.register(defineTool({"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 303,
+        "text": "ctx.tools.register(defineTool({"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 440,
+        "text": "ctx.tools.register(defineTool({"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 483,
+        "text": "ctx.tools.register(defineTool({"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/sidecar.js",
+        "line": 16,
+        "text": "import { spawn, spawnSync } from 'node:child_process'"
+      },
+      {
+        "file": "lib/sidecar.js",
+        "line": 27,
+        "text": "const r = spawnSync(name, ['-c', 'import sys;print(sys.executable)'], {"
+      },
+      {
+        "file": "lib/sidecar.js",
+        "line": 127,
+        "text": "this.proc = spawn(exe, [script, '--port', '0', '--warm-embedder', '--model', this.model], {"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "commands",
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

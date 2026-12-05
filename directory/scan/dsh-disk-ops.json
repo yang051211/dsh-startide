@@ -1,19 +1,19 @@
 {
   "name": "dsh-disk-ops",
-  "version": "0.2.1",
-  "scannedAt": "2026-11-29T21:59:25.853Z",
+  "version": "0.3.5",
+  "scannedAt": "2026-12-05T21:59:59.327Z",
   "icon": "dsh-disk-ops.svg",
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "lib/client.js",
-        "line": 332,
+        "line": 362,
         "text": "return fetch(url, { headers: { accept: 'application/json' } }).then(function (response) {"
       },
       {
         "file": "lib/client.js",
-        "line": 339,
+        "line": 369,
         "text": "return fetch(url, {"
       }
     ]
@@ -22,29 +22,29 @@
     "hit": true,
     "evidence": [
       {
-        "file": "lib/core/audit.js",
-        "line": 7,
-        "text": "import { appendFile, rename, stat } from 'node:fs/promises';"
+        "file": "lib/core/assets.js",
+        "line": 3,
+        "text": "import { constants } from 'node:fs';"
       },
       {
-        "file": "lib/core/audit.js",
-        "line": 28,
-        "text": "await appendFile(auditFilePath(), `${body}\\n`, 'utf8');"
+        "file": "lib/core/assets.js",
+        "line": 4,
+        "text": "import { lstat, mkdir, open, opendir, readFile, realpath, rename, stat, unlink } from 'node:fs/promises';"
       },
       {
-        "file": "lib/core/audit.js",
-        "line": 37,
-        "text": "const { readFile } = await import('node:fs/promises');"
+        "file": "lib/core/assets.js",
+        "line": 38,
+        "text": "const state = JSON.parse(await readFile(posix.join(rootOf(options), 'state.json'), 'utf8'));"
       },
       {
-        "file": "lib/core/audit.js",
-        "line": 39,
-        "text": "const raw = await readFile(auditFilePath(), 'utf8');"
+        "file": "lib/core/assets.js",
+        "line": 58,
+        "text": "await mkdir(root, { recursive: true, mode: 0o700 });"
       },
       {
-        "file": "lib/core/cache.js",
-        "line": 7,
-        "text": "import { readFile, rename, writeFile } from 'node:fs/promises';"
+        "file": "lib/core/assets.js",
+        "line": 62,
+        "text": "try { await file.writeFile(JSON.stringify(state) + '\\n'); await file.sync(); } finally { await file.close(); }"
       }
     ]
   },
@@ -53,17 +53,17 @@
     "evidence": [
       {
         "file": "lib/index.js",
-        "line": 47,
+        "line": 51,
         "text": "export const inject = ['tools', 'commands', 'systemPrompt', 'webServer', 'connection'];"
       },
       {
         "file": "lib/index.js",
-        "line": 114,
+        "line": 160,
         "text": "ctx.tools.register({"
       },
       {
         "file": "lib/index.js",
-        "line": 159,
+        "line": 205,
         "text": "ctx.tools.register({"
       }
     ]
@@ -78,7 +78,7 @@
       },
       {
         "file": "lib/core/platform.js",
-        "line": 301,
+        "line": 346,
         "text": "return spawn(command, args, { stdio: ['ignore', 'pipe', 'pipe'] });"
       }
     ]

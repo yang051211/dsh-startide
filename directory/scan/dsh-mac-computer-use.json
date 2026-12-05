@@ -1,0 +1,106 @@
+{
+  "name": "dsh-mac-computer-use",
+  "version": "1.5.6",
+  "scannedAt": "2026-12-05T22:00:02.215Z",
+  "icon": "dsh-mac-computer-use.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 175,
+        "text": "const res = await fetch(ROUTE, action"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 19,
+        "text": "import fs from 'node:fs'"
+      },
+      {
+        "file": "index.js",
+        "line": 31,
+        "text": "try { fs.appendFileSync(TRACE, `${new Date().toISOString()} ${line}\\n`) } catch {}"
+      },
+      {
+        "file": "index.js",
+        "line": 286,
+        "text": "const removeDir = (dir) => { try { fs.rmSync(dir, { recursive: true, force: true }) } catch {} }"
+      },
+      {
+        "file": "index.js",
+        "line": 422,
+        "text": "let buf = fs.readFileSync(file)"
+      },
+      {
+        "file": "index.js",
+        "line": 426,
+        "text": "buf = fs.readFileSync(file)"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 27,
+        "text": "export const inject = ['tools']"
+      },
+      {
+        "file": "index.js",
+        "line": 684,
+        "text": "try { ctx.tools.register(tool) } catch (e) { trace(`注册 ${tool.name} 失败: ${e && e.message}`); throw e }"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 18,
+        "text": "import { spawn, execFile, execFileSync } from 'node:child_process'"
+      },
+      {
+        "file": "index.js",
+        "line": 71,
+        "text": "const child = spawn(OVERLAY, ['--fifo', FIFO], { detached: true, stdio: 'ignore' })"
+      },
+      {
+        "file": "index.js",
+        "line": 161,
+        "text": "execFile(cmd, args, { timeout: timeoutMs }, (err, out) => (err ? reject(err) : resolve(String(out))))"
+      },
+      {
+        "file": "index.js",
+        "line": 194,
+        "text": "const child = spawn(bin, args, { stdio: ['ignore', 'pipe', 'pipe'] })"
+      },
+      {
+        "file": "panel.js",
+        "line": 11,
+        "text": "import { execFile, execFileSync } from 'node:child_process'"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [
+    "bin/dsh-cu",
+    "bin/dsh-cursor-overlay"
+  ],
+  "requiredServices": [
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

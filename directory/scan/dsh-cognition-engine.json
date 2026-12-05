@@ -1,35 +1,35 @@
 {
   "name": "dsh-cognition-engine",
-  "version": "0.14.0",
-  "scannedAt": "2026-11-19T21:28:30.001Z",
+  "version": "0.16.63",
+  "scannedAt": "2026-12-05T22:00:02.818Z",
   "icon": "dsh-cognition-engine.svg",
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "client.js",
-        "line": 603,
+        "line": 50,
+        "text": "fetch('/cognition-engine/pet-window/config', { cache: 'no-store' })"
+      },
+      {
+        "file": "client.js",
+        "line": 61,
+        "text": "fetch('/cognition-engine/pet-chat', { cache: 'no-store' })"
+      },
+      {
+        "file": "client.js",
+        "line": 72,
+        "text": "const r = await fetch('/cognition-engine/pet-chat', { cache: 'no-store' });"
+      },
+      {
+        "file": "client.js",
+        "line": 677,
         "text": "fetch(path, {"
       },
       {
         "file": "client.js",
-        "line": 1368,
-        "text": "const res = await fetch('/cognition-engine/snapshots', { cache: 'no-store' });"
-      },
-      {
-        "file": "client.js",
-        "line": 1380,
-        "text": "const res = await fetch('/cognition-engine/audit?limit=5', { cache: 'no-store' });"
-      },
-      {
-        "file": "client.js",
-        "line": 3241,
-        "text": "const res = await fetch('/cognition-engine/persona', { cache: 'no-store' });"
-      },
-      {
-        "file": "client.js",
-        "line": 3267,
-        "text": "const res = await fetch(path, options);"
+        "line": 1308,
+        "text": "await fetch('/cognition-engine/pet-chat/send?text=' + encodeURIComponent(text), { method: 'POST' });"
       }
     ]
   },
@@ -73,24 +73,50 @@
       },
       {
         "file": "lib/index.js",
-        "line": 74,
+        "line": 112,
         "text": "export const inject = ['tools'];"
       },
       {
         "file": "lib/index.js",
-        "line": 1233,
+        "line": 1714,
         "text": "const tools = (ctx.get?.('tools') ?? ctx.tools);"
       },
       {
         "file": "lib/index.js",
-        "line": 4495,
-        "text": "disposers.push(tools.register(definition));"
+        "line": 9454,
+        "text": "disposers.push(tools.register(definition, when === undefined ? {} : { when }));"
       }
     ]
   },
   "childProcess": {
-    "hit": false,
-    "evidence": []
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 1831,
+        "text": "const { execFile } = await import('node:child_process');"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 1865,
+        "text": "execFile('powershell.exe', ['-NoProfile', '-NonInteractive', '-Command', script], { timeout: 8_000, windowsHide: true, encoding: 'utf8' }, (error, stdout) => {"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 2021,
+        "text": "const { execFileSync } = require('node:child_process');"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 2056,
+        "text": "const { spawn } = await import('node:child_process');"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 2061,
+        "text": "const child = spawn(exe, [mainJs], { env, detached: true, stdio: 'ignore' });"
+      }
+    ]
   },
   "installScripts": {
     "hit": false,

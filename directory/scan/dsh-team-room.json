@@ -1,24 +1,24 @@
 {
   "name": "dsh-team-room",
-  "version": "0.5.3",
-  "scannedAt": "2026-12-04T22:15:37.090Z",
+  "version": "0.6.1",
+  "scannedAt": "2026-12-05T21:59:55.180Z",
   "icon": null,
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "lib/home.mjs",
-        "line": 182,
+        "line": 269,
         "text": "const res = await fetch(API_BASE + path, options);"
       },
       {
         "file": "lib/home.mjs",
-        "line": 189,
+        "line": 276,
         "text": "const res = await fetch(API_BASE + '/views-data?limit=500' + (before ? '&before=' + before : ''));"
       },
       {
         "file": "lib/home.mjs",
-        "line": 211,
+        "line": 298,
         "text": "const data = await (await fetch(API_BASE + '/views-data?limit=200')).json();"
       },
       {
@@ -37,6 +37,16 @@
     "hit": true,
     "evidence": [
       {
+        "file": "lib/home.mjs",
+        "line": 5,
+        "text": "import { readFileSync } from 'node:fs';"
+      },
+      {
+        "file": "lib/home.mjs",
+        "line": 11,
+        "text": "try { APP_VERSION = JSON.parse(readFileSync(join(HERE, '..', 'package.json'), 'utf8')).version || '0.0.0'; } catch { /* 版本读不到不阻塞页面 */ }"
+      },
+      {
         "file": "lib/index.js",
         "line": 7,
         "text": "import { existsSync, mkdirSync } from 'node:fs';"
@@ -50,16 +60,6 @@
         "file": "lib/legacy-room.mjs",
         "line": 28,
         "text": "for (const line of readFileSync(jsonl, 'utf8').split('\\n')) {"
-      },
-      {
-        "file": "lib/legacy-room.mjs",
-        "line": 38,
-        "text": "for (const line of readFileSync(md, 'utf8').split('\\n')) {"
-      },
-      {
-        "file": "lib/legacy-room.mjs",
-        "line": 55,
-        "text": "mkdirSync(STATE_DIR, { recursive: true });"
       }
     ]
   },

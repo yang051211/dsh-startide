@@ -1,0 +1,86 @@
+{
+  "name": "dsh-skill-wiser",
+  "version": "1.2.5",
+  "scannedAt": "2026-12-05T21:59:55.899Z",
+  "icon": null,
+  "network": {
+    "hit": false,
+    "evidence": []
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "evals/runs/2026-11-27/blind/B/scripts/check.mjs",
+        "line": 2,
+        "text": "import { readFileSync } from 'node:fs';"
+      },
+      {
+        "file": "evals/runs/2026-11-27/blind/B/scripts/check.mjs",
+        "line": 5,
+        "text": "const r = JSON.parse(readFileSync(p, 'utf8'));"
+      },
+      {
+        "file": "evals/runs/2026-11-27/skill/db-backup/scripts/check.mjs",
+        "line": 2,
+        "text": "import { readFileSync } from 'node:fs';"
+      },
+      {
+        "file": "evals/runs/2026-11-27/skill/db-backup/scripts/check.mjs",
+        "line": 5,
+        "text": "const r = JSON.parse(readFileSync(p, 'utf8'));"
+      },
+      {
+        "file": "evals/runs/2026-11-27/skill/db-backup/scripts/run.mjs",
+        "line": 4,
+        "text": "import { statSync, writeFileSync, mkdirSync, readdirSync, rmSync, readFileSync, existsSync } from 'node:fs';"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": false,
+    "evidence": []
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "evals/runs/2026-11-27/skill/db-backup/scripts/run.mjs",
+        "line": 3,
+        "text": "import { execFileSync } from 'node:child_process';"
+      },
+      {
+        "file": "scripts/effect.mjs",
+        "line": 13,
+        "text": "import { spawnSync } from 'node:child_process';"
+      },
+      {
+        "file": "scripts/effect.mjs",
+        "line": 27,
+        "text": "const r = spawnSync(process.execPath, [join(here, 'measure.mjs'), dir, '--json'], { encoding: 'utf8' });"
+      },
+      {
+        "file": "scripts/measure.mjs",
+        "line": 8,
+        "text": "import { spawnSync } from 'node:child_process';"
+      },
+      {
+        "file": "scripts/measure.mjs",
+        "line": 26,
+        "text": "const audit = spawnSync(process.execPath, [join(here, 'wiser.mjs'), 'audit', target, '--json'], { encoding: 'utf8' });"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "skills"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

@@ -1,7 +1,7 @@
 {
   "name": "dsh-map-tools",
-  "version": "0.7.3",
-  "scannedAt": "2026-10-26T10:05:59.479Z",
+  "version": "0.7.4",
+  "scannedAt": "2026-12-05T22:00:01.184Z",
   "icon": "dsh-map-tools.svg",
   "network": {
     "hit": true,
@@ -23,12 +23,12 @@
       },
       {
         "file": "lib/clients/amap.js",
-        "line": 268,
+        "line": 269,
         "text": "res = await fetch(url, { signal: controller.signal, headers: { Accept: 'application/json' } });"
       },
       {
         "file": "lib/clients/amap.js",
-        "line": 324,
+        "line": 335,
         "text": "res = await fetch(url, { signal: controller.signal, headers: { Accept: 'image/png,application/json' } });"
       }
     ]
@@ -39,22 +39,27 @@
       {
         "file": "lib/config-file.js",
         "line": 8,
-        "text": "import { mkdirSync, readFileSync, writeFileSync, lstatSync } from 'node:fs';"
+        "text": "import { mkdirSync, readFileSync, writeFileSync, lstatSync, chmodSync, existsSync } from 'node:fs';"
       },
       {
         "file": "lib/config-file.js",
-        "line": 26,
+        "line": 27,
         "text": "raw = readFileSync(configPath(), 'utf8');"
       },
       {
         "file": "lib/config-file.js",
-        "line": 64,
-        "text": "mkdirSync(dirname(configPath()), { recursive: true });"
+        "line": 58,
+        "text": "* `writeFileSync(..., { mode: 0o600 })` only applies the mode when it *creates* the"
       },
       {
         "file": "lib/config-file.js",
-        "line": 65,
-        "text": "writeFileSync(configPath(), `${JSON.stringify(current, null, 2)}\\n`, { mode: 0o600 });"
+        "line": 62,
+        "text": "* Node v24.13.0: `writeFileSync(p, \"x\", { mode: 0o600 })` leaves `mode` at `0o666`."
+      },
+      {
+        "file": "lib/config-file.js",
+        "line": 110,
+        "text": "mkdirSync(dir, { recursive: true, mode: 0o700 });"
       }
     ]
   },
@@ -68,12 +73,12 @@
       },
       {
         "file": "lib/tools/geocode.js",
-        "line": 5,
+        "line": 24,
         "text": "disposers.push(ctx.tools.register(defineTool({"
       },
       {
         "file": "lib/tools/geocode.js",
-        "line": 70,
+        "line": 89,
         "text": "disposers.push(ctx.tools.register(defineTool({"
       },
       {
@@ -83,7 +88,7 @@
       },
       {
         "file": "lib/tools/routes.js",
-        "line": 263,
+        "line": 293,
         "text": "disposers.push(ctx.tools.register(routeTool('map_driving_route', '规划驾车路线，返回距离、预计耗时和分段指引。起点/终点支持地址或 \"lng,lat\" 坐标。', 'driving', clients)));"
       }
     ]
@@ -91,6 +96,11 @@
   "childProcess": {
     "hit": true,
     "evidence": [
+      {
+        "file": "lib/config-file.js",
+        "line": 11,
+        "text": "import { execFileSync } from 'node:child_process';"
+      },
       {
         "file": "lib/config-route.js",
         "line": 11,

@@ -1,0 +1,119 @@
+{
+  "name": "dsh-reverse-engine",
+  "version": "0.1.7",
+  "scannedAt": "2026-12-05T22:00:03.936Z",
+  "icon": "dsh-reverse-engine.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 542,
+        "text": "return fetch(API + path, {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 8,
+        "text": "import fs from 'node:fs'"
+      },
+      {
+        "file": "index.js",
+        "line": 199,
+        "text": "fs.mkdirSync(dataDirectory, { recursive: true })"
+      },
+      {
+        "file": "lib/runtime.js",
+        "line": 10,
+        "text": "import fs from 'node:fs'"
+      },
+      {
+        "file": "lib/runtime.js",
+        "line": 148,
+        "text": "const manifest = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'))"
+      },
+      {
+        "file": "lib/runtime.js",
+        "line": 259,
+        "text": "await fs.promises.mkdir(runtimeDirectory, { recursive: true })"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 20,
+        "text": "export const inject = ['connection', 'tools']"
+      },
+      {
+        "file": "index.js",
+        "line": 116,
+        "text": "const registration = ctx.tools.register(definition)"
+      },
+      {
+        "file": "lib/catalog.js",
+        "line": 124,
+        "text": "/** The tool names registered directly on ctx.tools for one exposure mode. */"
+      },
+      {
+        "file": "lib/engine.js",
+        "line": 5,
+        "text": "* `ctx.tools` and the sidebar console go through the same serialized queue, so"
+      },
+      {
+        "file": "lib/settings.js",
+        "line": 10,
+        "text": "* Tools registered directly on `ctx.tools` in the default `core` exposure. They"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/engine.js",
+        "line": 8,
+        "text": "import { spawn } from 'node:child_process'"
+      },
+      {
+        "file": "lib/engine.js",
+        "line": 154,
+        "text": "const child = spawn(node.path, [rea.script, 'mcp'], {"
+      },
+      {
+        "file": "lib/http-endpoint.js",
+        "line": 9,
+        "text": "import { spawn } from 'node:child_process'"
+      },
+      {
+        "file": "lib/http-endpoint.js",
+        "line": 63,
+        "text": "const child = spawn(runtime.node.path, args, {"
+      },
+      {
+        "file": "lib/util.js",
+        "line": 7,
+        "text": "import { spawn } from 'node:child_process'"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 1,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "connection",
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}
