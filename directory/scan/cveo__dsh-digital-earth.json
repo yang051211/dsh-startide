@@ -1,35 +1,35 @@
 {
   "name": "@cveo/dsh-digital-earth",
-  "version": "1.7.0",
-  "scannedAt": "2026-11-28T21:37:52.969Z",
+  "version": "1.8.0",
+  "scannedAt": "2026-12-05T09:21:56.381Z",
   "icon": "cveo__dsh-digital-earth.svg",
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "client.js",
-        "line": 5920,
+        "line": 4849,
         "text": "metaPromise ??= fetch(\"/api/3dviewer/meta\", { credentials: \"same-origin\" }).then((response) => {"
       },
       {
         "file": "client.js",
-        "line": 5955,
+        "line": 4884,
         "text": "const response = await fetch(meta.sourcesUrl, { credentials: \"same-origin\" });"
       },
       {
         "file": "client.js",
-        "line": 5987,
+        "line": 4893,
         "text": "const response = await fetch(meta.sourcesUrl, {"
       },
       {
         "file": "client.js",
-        "line": 6001,
+        "line": 4907,
         "text": "const response = await fetch("
       },
       {
         "file": "client.js",
-        "line": 7086,
-        "text": "const response = await fetch(`${endpoint}?token=${encodeURIComponent(meta.token)}`, {"
+        "line": 4966,
+        "text": "const policy = await fetch(base + \"/policy\", { credentials: \"same-origin\" });"
       }
     ]
   },
@@ -67,9 +67,14 @@
     "hit": true,
     "evidence": [
       {
+        "file": "src/host/tools/optional-select.js",
+        "line": 20,
+        "text": "disposeTool = tools.register(createSelectTool(dependencies, () => enabled))"
+      },
+      {
         "file": "src/host/tools/registry.js",
         "line": 38,
-        "text": "scope.tools.register(createSceneTool(bridge, allowedDirs)),"
+        "text": "scope.tools.register(createSceneTool(bridge, allowedDirs, places)),"
       },
       {
         "file": "src/host/tools/registry.js",
@@ -85,23 +90,24 @@
         "file": "src/host/tools/registry.js",
         "line": 41,
         "text": "scope.tools.register(createMeasureTool(bridge)),"
-      },
-      {
-        "file": "src/host/tools/registry.js",
-        "line": 42,
-        "text": "scope.tools.register(createAnalyzeTool(bridge)),"
       }
     ]
   },
   "childProcess": {
-    "hit": false,
-    "evidence": []
+    "hit": true,
+    "evidence": [
+      {
+        "file": "src/host/system-proxy.js",
+        "line": 5,
+        "text": "import { execFile } from 'node:child_process'"
+      }
+    ]
   },
   "installScripts": {
     "hit": false,
     "evidence": []
   },
-  "dependencies": 0,
+  "dependencies": 2,
   "minifiedFiles": [
     "client.js",
     "src/client/ui/earth-mask.js",

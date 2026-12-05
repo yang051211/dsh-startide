@@ -1,24 +1,24 @@
 {
   "name": "@ypingcn/dsh-web-search-insights",
-  "version": "0.3.0",
-  "scannedAt": "2026-11-27T10:06:21.858Z",
+  "version": "0.4.0",
+  "scannedAt": "2026-12-05T09:21:57.144Z",
   "icon": null,
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "lib/client.js",
-        "line": 2471,
+        "line": 2662,
         "text": "const response = await fetch(QUICK_SEARCH_PATH, {"
       },
       {
         "file": "lib/client.js",
-        "line": 2935,
+        "line": 3174,
         "text": "fetch(`${LOG_BROWSER_PATH}?${params.toString()}`, {"
       },
       {
         "file": "lib/client.js",
-        "line": 3401,
+        "line": 3608,
         "text": "fetch(`${STATS_PATH}?${params.toString()}`, {"
       }
     ]
@@ -28,8 +28,13 @@
     "evidence": [
       {
         "file": "src/log-browser.js",
-        "line": 14,
+        "line": 15,
         "text": "import { createReadStream } from 'node:fs'"
+      },
+      {
+        "file": "src/log-browser.js",
+        "line": 16,
+        "text": "import { open, stat } from 'node:fs/promises'"
       },
       {
         "file": "src/stats.js",
@@ -39,17 +44,12 @@
       {
         "file": "src/stats.js",
         "line": 23,
-        "text": "import { readdir, stat } from 'node:fs/promises'"
+        "text": "import { open, readFile, readdir, rename, stat, writeFile } from 'node:fs/promises'"
       },
       {
-        "file": "src/writer.js",
-        "line": 16,
-        "text": "import { appendFile, mkdir, readdir, rename, stat, unlink } from 'node:fs/promises'"
-      },
-      {
-        "file": "src/writer.js",
-        "line": 130,
-        "text": "await appendFile(this.#file, line, { encoding: 'utf8', mode: 0o600 })"
+        "file": "src/stats.js",
+        "line": 1526,
+        "text": "/** @type {import('node:fs/promises').FileHandle | undefined} */"
       }
     ]
   },

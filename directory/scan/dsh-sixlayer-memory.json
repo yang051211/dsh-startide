@@ -1,7 +1,7 @@
 {
   "name": "dsh-sixlayer-memory",
-  "version": "2.1.0",
-  "scannedAt": "2026-12-03T09:11:21.938Z",
+  "version": "2.3.0",
+  "scannedAt": "2026-12-05T09:21:57.524Z",
   "icon": "dsh-sixlayer-memory.svg",
   "network": {
     "hit": true,
@@ -43,22 +43,22 @@
       },
       {
         "file": "lib/index.js",
-        "line": 58,
+        "line": 60,
         "text": "fs.mkdirSync(path.dirname(file), { recursive: true })"
       },
       {
         "file": "lib/index.js",
-        "line": 59,
+        "line": 61,
         "text": "fs.appendFileSync(file, line, 'utf8')"
       },
       {
         "file": "lib/index.js",
-        "line": 106,
+        "line": 108,
         "text": "const json = JSON.parse(fs.readFileSync(file, 'utf8').replace(/^\\uFEFF/, ''))"
       },
       {
         "file": "lib/index.js",
-        "line": 264,
+        "line": 359,
         "text": "fs.mkdirSync(dir, { recursive: true })"
       }
     ]
@@ -97,29 +97,29 @@
     "hit": true,
     "evidence": [
       {
-        "file": "lib/parts/installer.js",
-        "line": 12,
+        "file": "lib/memory/asr.js",
+        "line": 16,
         "text": "import { spawn } from 'node:child_process'"
       },
       {
-        "file": "lib/parts/installer.js",
-        "line": 90,
-        "text": "child = spawn('cmd.exe', ['/c', CLI, ...args], {"
+        "file": "lib/memory/asr.js",
+        "line": 74,
+        "text": "child = spawn(ffmpegPath, ['-hide_banner', '-list_devices', 'true', '-f', 'dshow', '-i', 'dummy'], {"
       },
       {
-        "file": "tools/p29.mjs",
-        "line": 2,
-        "text": "import { execFileSync } from 'node:child_process'"
+        "file": "lib/memory/asr.js",
+        "line": 143,
+        "text": "child = spawn(this.ffmpegPath, args, { windowsHide: true, stdio: ['pipe', 'ignore', 'pipe'] })"
       },
       {
-        "file": "tools/p29.mjs",
-        "line": 61,
-        "text": "return import('node:child_process').then(({ spawn }) => {"
+        "file": "lib/memory/asr.js",
+        "line": 288,
+        "text": "child = spawn(shellCommand, { shell: true, windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'] })"
       },
       {
-        "file": "tools/p29.mjs",
-        "line": 63,
-        "text": "const p = spawn(process.execPath, [child, d2, who], { stdio: 'ignore' })"
+        "file": "lib/memory/asr.js",
+        "line": 337,
+        "text": "const child = spawn('powershell.exe', ['-NoProfile', '-Command', script], { windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'] })"
       }
     ]
   },

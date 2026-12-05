@@ -1,39 +1,65 @@
 {
   "name": "dsh-motion",
-  "version": "0.10.3",
-  "scannedAt": "2026-10-28T23:43:47.169Z",
-  "icon": null,
+  "version": "0.14.5",
+  "scannedAt": "2026-12-05T09:21:56.818Z",
+  "icon": "dsh-motion.svg",
   "network": {
-    "hit": false,
-    "evidence": []
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/html/audit.js",
+        "line": 61,
+        "text": "{ code: 'scene.contract', pattern: /\\bfetch\\s*\\(/, label: 'fetch() 网络请求' },"
+      },
+      {
+        "file": "lib/html/audit.js",
+        "line": 62,
+        "text": "{ code: 'scene.contract', pattern: /\\bXMLHttpRequest\\b/, label: 'XMLHttpRequest 网络请求' },"
+      },
+      {
+        "file": "v2/src/render/browser.mjs",
+        "line": 364,
+        "text": "const ws = new WebSocket(wsUrl)"
+      },
+      {
+        "file": "v2/src/render/browser.mjs",
+        "line": 475,
+        "text": "const response = await fetch(url, { signal: AbortSignal.timeout(timeoutMs) })"
+      },
+      {
+        "file": "v2/src/render/html.mjs",
+        "line": 11,
+        "text": "import { createServer } from 'node:http'"
+      }
+    ]
   },
   "fileSystem": {
     "hit": true,
     "evidence": [
       {
-        "file": "lib/approvals.js",
-        "line": 7,
-        "text": "import { appendFileSync, existsSync, mkdirSync, readFileSync } from 'node:fs'"
+        "file": "lib/html/audit.js",
+        "line": 21,
+        "text": "import { existsSync, readFileSync, statSync } from 'node:fs'"
       },
       {
-        "file": "lib/approvals.js",
-        "line": 40,
-        "text": "mkdirSync(join(project.root, '.dsh-motion'), { recursive: true })"
+        "file": "lib/html/audit.js",
+        "line": 170,
+        "text": "raw = readFileSync(file, 'utf8')"
       },
       {
-        "file": "lib/approvals.js",
-        "line": 41,
-        "text": "appendFileSync(path, `${JSON.stringify({"
+        "file": "lib/html/brief-gate.js",
+        "line": 18,
+        "text": "import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'"
       },
       {
-        "file": "lib/approvals.js",
-        "line": 95,
-        "text": "const data = JSON.parse(readFileSync(path, 'utf8'))"
+        "file": "lib/html/brief-gate.js",
+        "line": 340,
+        "text": "mkdirSync(join(projectDir, '.dsh-motion'), { recursive: true })"
       },
       {
-        "file": "lib/cache.js",
-        "line": 8,
-        "text": "import { mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'"
+        "file": "lib/html/brief-gate.js",
+        "line": 341,
+        "text": "appendFileSync(path, `${JSON.stringify({ at: new Date().toISOString(), pid: process.pid, ...event })}\\n`)"
       }
     ]
   },
@@ -42,27 +68,27 @@
     "evidence": [
       {
         "file": "lib/index.js",
-        "line": 32,
+        "line": 66,
         "text": "export const inject = ['tools']"
       },
       {
         "file": "lib/index.js",
-        "line": 158,
+        "line": 187,
         "text": "ctx.tools.register({"
       },
       {
         "file": "lib/index.js",
-        "line": 173,
+        "line": 202,
         "text": "ctx.tools.register({"
       },
       {
         "file": "lib/index.js",
-        "line": 195,
+        "line": 225,
         "text": "ctx.tools.register({"
       },
       {
         "file": "lib/index.js",
-        "line": 224,
+        "line": 269,
         "text": "ctx.tools.register({"
       }
     ]
@@ -71,24 +97,24 @@
     "hit": true,
     "evidence": [
       {
-        "file": "lib/doctor.js",
-        "line": 11,
-        "text": "import { execFile } from 'node:child_process'"
+        "file": "lib/html/doctor.js",
+        "line": 9,
+        "text": "import { spawn } from 'node:child_process'"
       },
       {
-        "file": "lib/ops.js",
-        "line": 10,
-        "text": "import { execFile } from 'node:child_process'"
+        "file": "lib/html/doctor.js",
+        "line": 44,
+        "text": "child = spawn(bin, args, { stdio: ['ignore', 'pipe', 'pipe'] })"
       },
       {
-        "file": "lib/preflight.js",
-        "line": 11,
-        "text": "import { execFile } from 'node:child_process'"
+        "file": "lib/index.js",
+        "line": 23,
+        "text": "import { spawn } from 'node:child_process'"
       },
       {
-        "file": "lib/setup.js",
-        "line": 13,
-        "text": "import { execFile } from 'node:child_process'"
+        "file": "lib/index.js",
+        "line": 40,
+        "text": "const child = spawn(process.execPath, [join(SCRIPTS_DIR, script), ...args], {"
       },
       {
         "file": "scripts/lib/audio.mjs",
@@ -105,27 +131,6 @@
   "minifiedFiles": [],
   "binaryFiles": [],
   "requiredServices": [],
-  "setupHints": [
-    {
-      "file": "README.md",
-      "line": 175,
-      "text": "npm install -g dsh-motion"
-    },
-    {
-      "file": "README.md",
-      "line": 209,
-      "text": "~/.dsh/data/dsh-motion/venv/bin/pip install manimgx sympy"
-    },
-    {
-      "file": "README.md",
-      "line": 290,
-      "text": ".venv-tts/bin/pip install edge-tts numpy   # Windows: .venv-tts\\Scripts\\pip"
-    },
-    {
-      "file": "README.md",
-      "line": 409,
-      "text": "1. **npm CLI 必须 ≥ 11.5.1**。Node 22 自带的 npm 10 不支持 OIDC，会把占位 token 发出去，registry 返回误导性的 `404 not in this registry`。工作流里已加 `npm install -g npm@latest`。"
-    }
-  ],
+  "setupHints": [],
   "skippedEntries": []
 }

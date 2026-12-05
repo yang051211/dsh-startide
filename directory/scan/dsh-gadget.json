@@ -1,0 +1,113 @@
+{
+  "name": "dsh-gadget",
+  "version": "0.3.1",
+  "scannedAt": "2026-12-05T09:21:58.115Z",
+  "icon": "dsh-gadget.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/client.js",
+        "line": 54,
+        "text": "const response = await fetch(`${ROUTE}?session=${encodeURIComponent(sessionId)}`, {"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 63,
+        "text": "const response = await fetch(ROUTE, {"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 75,
+        "text": "const response = await fetch(`${PROMPT_ROUTE}?session=${encodeURIComponent(sessionId)}`, {"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 86,
+        "text": "const response = await fetch(PROMPT_ROUTE, {"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 101,
+        "text": "const response = await fetch(ROUTE, {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 20,
+        "text": "import fs from 'node:fs'"
+      },
+      {
+        "file": "index.js",
+        "line": 153,
+        "text": "id: 'fs',"
+      },
+      {
+        "file": "index.js",
+        "line": 229,
+        "text": "return JSON.parse(fs.readFileSync(file, 'utf8'))"
+      },
+      {
+        "file": "index.js",
+        "line": 247,
+        "text": "fs.mkdirSync(path.dirname(stateFile), { recursive: true })"
+      },
+      {
+        "file": "index.js",
+        "line": 248,
+        "text": "fs.writeFileSync(stateFile, `${JSON.stringify(data, null, 2)}\\n`, 'utf8')"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 6,
+        "text": "//   1. `ctx.tools.restrict({ allow })` 是 DSH 已有的按 agent 遮罩 API：只有"
+      },
+      {
+        "file": "index.js",
+        "line": 54,
+        "text": "export const inject = ['tools', 'agents']"
+      },
+      {
+        "file": "index.js",
+        "line": 653,
+        "text": "return ctx.tools.view(agent)"
+      },
+      {
+        "file": "index.js",
+        "line": 697,
+        "text": "const dispose = agent.ctx.tools.restrict({ allow })"
+      },
+      {
+        "file": "index.js",
+        "line": 1042,
+        "text": "const definitions = ctx.tools.definitions()"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": false,
+    "evidence": []
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "agents",
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

@@ -1,7 +1,7 @@
 {
   "name": "@jjh32456/longlive",
-  "version": "2.0.0",
-  "scannedAt": "2026-11-30T10:01:04.357Z",
+  "version": "2.2.0",
+  "scannedAt": "2026-12-05T09:21:56.025Z",
   "icon": "jjh32456__longlive.svg",
   "network": {
     "hit": true,
@@ -52,24 +52,24 @@
         "text": "*   3. 0.2.2 filters through `agent.ctx.tools.restrict({deny})`; 0.2.1 does too"
       },
       {
-        "file": "src/index.js",
-        "line": 80,
-        "text": "export const inject = ['tools'];"
+        "file": "src/features.js",
+        "line": 1041,
+        "text": "// 归一化在 src/gate/action-gate.js#normalizeActionGateConfig。宿主没有 ctx.tools.guard() 时"
       },
       {
-        "file": "src/router/background/host-sim.mjs",
-        "line": 9,
-        "text": "//   tools.register(def) 需要 output: { schema, render }"
+        "file": "src/gate/action-gate.js",
+        "line": 10,
+        "text": "//   3. 宿主没有 ctx.tools.guard() 时不注册、不阻断、不伪造阻断；只有真实宿主"
       },
       {
-        "file": "src/router/background/host-sim.mjs",
-        "line": 240,
-        "text": "/** per-agent 门面：真宿主的 agent.ctx.tools 自动绑定到该 agent 的 scope。 */"
+        "file": "src/gate/action-gate.js",
+        "line": 277,
+        "text": "return Boolean(ctx) && (typeof ctx.get === 'function' || typeof ctx.tools?.execute === 'function');"
       },
       {
-        "file": "src/router/background/host-sim.mjs",
-        "line": 356,
-        "text": "await this.behavior({ agent, ctx: agent.ctx, input, callTool: (exec) => agent.ctx.tools.execute(exec) });"
+        "file": "src/gate/action-gate.js",
+        "line": 295,
+        "text": "const service = ctx && ctx.tools;"
       }
     ]
   },
