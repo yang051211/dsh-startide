@@ -1,11 +1,11 @@
 {
   "name": "@leiyi-works/dsh-feature-tweaks",
-  "latest": "0.10.7",
-  "published": 1796393921,
+  "latest": "0.11.13",
+  "published": 1796442616,
   "created": 1794581199,
-  "modified": "2026-12-04T14:18:42.364Z",
+  "modified": "2026-12-05T04:02:59.366Z",
   "displayName": null,
-  "description": "feature-tweaks 0.10.7：自动重启新增「排队重启」入口——`POST /auto-restart/restart {queue:true, reason}` 只登记请求、不立刻重启，由 tick 按与「插件文件变化」完全相同的规则执行：所有会话空闲、最后活动后安静 10 秒、输入框草稿保护、60 秒冷却、每小时上限；达到上限或自动重启已关闭时放弃并记日志；状态接口带 `queuedRestart` 便于排查；面板手动重启与旧的调用方式不变。feature-tweaks 0.10.6：自动",
+  "description": "feature-tweaks 0.11.13：日志里的草稿闲置时长加上限（不足 2 分钟按秒、超 1 小时显示「1 小时以上」），避免出现 75059993790 分钟这种天文数字。 feature-tweaks 0.11.12：草稿判定把「输入框里的图片/附件」也算进去——监听 paste/drop 里带文件的粘贴与拖入，并扫描编辑器卡片（[data-composer-card]）里的 blob:/data: 预览图与附件芯片；命中时上报 src=attachment，Host 日志写明「输入框里还有待",
   "author": "leiyi-works",
   "keywords": [
     "deepseek-harness",
@@ -14,7 +14,8 @@
     "tweaks",
     "ui",
     "tmpdir",
-    "auto-restart"
+    "auto-restart",
+    "cleanup"
   ],
   "repository": null,
   "homepage": "https://gitee.com/leiyi-works",
@@ -22,6 +23,76 @@
   "isBundle": true,
   "deprecated": false,
   "versions": [
+    {
+      "version": "0.11.11",
+      "publishTimestamp": 1796443379,
+      "enginesDsh": null
+    },
+    {
+      "version": "0.11.7",
+      "publishTimestamp": 1796442686,
+      "enginesDsh": null
+    },
+    {
+      "version": "0.11.9",
+      "publishTimestamp": 1796442647,
+      "enginesDsh": null
+    },
+    {
+      "version": "0.11.13",
+      "publishTimestamp": 1796442616,
+      "enginesDsh": null
+    },
+    {
+      "version": "0.11.12",
+      "publishTimestamp": 1796442587,
+      "enginesDsh": null
+    },
+    {
+      "version": "0.11.10",
+      "publishTimestamp": 1796442463,
+      "enginesDsh": null
+    },
+    {
+      "version": "0.11.8",
+      "publishTimestamp": 1796442093,
+      "enginesDsh": null
+    },
+    {
+      "version": "0.11.0",
+      "publishTimestamp": 1796441552,
+      "enginesDsh": null
+    },
+    {
+      "version": "0.11.3",
+      "publishTimestamp": 1796440645,
+      "enginesDsh": null
+    },
+    {
+      "version": "0.11.5",
+      "publishTimestamp": 1796440045,
+      "enginesDsh": null
+    },
+    {
+      "version": "0.11.6",
+      "publishTimestamp": 1796440031,
+      "enginesDsh": null
+    },
+    {
+      "version": "0.11.4",
+      "publishTimestamp": 1796439608,
+      "enginesDsh": null
+    },
+    {
+      "version": "0.11.2",
+      "publishTimestamp": 1796439063,
+      "enginesDsh": null
+    },
+    {
+      "version": "0.11.1",
+      "publishTimestamp": 1796438943,
+      "enginesDsh": null
+    },
     {
       "version": "0.10.7",
       "publishTimestamp": 1796393921,
@@ -100,76 +171,6 @@
     {
       "version": "0.7.15",
       "publishTimestamp": 1795242962,
-      "enginesDsh": null
-    },
-    {
-      "version": "0.7.14",
-      "publishTimestamp": 1795242940,
-      "enginesDsh": null
-    },
-    {
-      "version": "0.7.13",
-      "publishTimestamp": 1795242367,
-      "enginesDsh": null
-    },
-    {
-      "version": "0.7.10",
-      "publishTimestamp": 1795241467,
-      "enginesDsh": null
-    },
-    {
-      "version": "0.7.11",
-      "publishTimestamp": 1795241465,
-      "enginesDsh": null
-    },
-    {
-      "version": "0.7.9",
-      "publishTimestamp": 1795241189,
-      "enginesDsh": null
-    },
-    {
-      "version": "0.7.8",
-      "publishTimestamp": 1795241156,
-      "enginesDsh": null
-    },
-    {
-      "version": "0.7.7",
-      "publishTimestamp": 1795241012,
-      "enginesDsh": null
-    },
-    {
-      "version": "0.7.6",
-      "publishTimestamp": 1795240938,
-      "enginesDsh": null
-    },
-    {
-      "version": "0.7.5",
-      "publishTimestamp": 1795240777,
-      "enginesDsh": null
-    },
-    {
-      "version": "0.7.4",
-      "publishTimestamp": 1795229053,
-      "enginesDsh": null
-    },
-    {
-      "version": "0.7.3",
-      "publishTimestamp": 1795224920,
-      "enginesDsh": null
-    },
-    {
-      "version": "0.7.2",
-      "publishTimestamp": 1795223524,
-      "enginesDsh": null
-    },
-    {
-      "version": "0.7.1",
-      "publishTimestamp": 1795222756,
-      "enginesDsh": null
-    },
-    {
-      "version": "0.7.0",
-      "publishTimestamp": 1795184602,
       "enginesDsh": null
     }
   ]

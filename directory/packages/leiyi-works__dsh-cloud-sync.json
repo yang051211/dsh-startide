@@ -1,11 +1,11 @@
 {
   "name": "@leiyi-works/dsh-cloud-sync",
-  "latest": "0.16.8",
-  "published": 1796396050,
+  "latest": "0.16.11",
+  "published": 1796453230,
   "created": 1794651866,
-  "modified": "2026-12-04T14:54:10.610Z",
+  "modified": "2026-12-05T06:47:10.511Z",
   "displayName": null,
-  "description": "云端同步 0.16.8：修复「取消置顶」被自动同步反做——0.15.19 的「待确认取消」机制只覆盖归档方向：取消置顶虽然被 capture 记成 pending，plan/apply 仍按机队里的 archive 记录调用 pinSession 把它重新置顶，下一轮 capture 又看到「已置顶」、把 pending 当成用户改回来清掉，于是永远确认不了（2026-12-04 实测：取消置顶 3 次、每次自动同步都重新置顶）。现在 pending 按「归档 / 置顶」两类分开读（readPending",
+  "description": "cloud-sync 0.16.11：修复「每轮自动同步完都整页刷新」——两个已删会话留下的空目录（裸 uuid、目录里没有日志）被 listLocalSessionIds 算成「本机会话」，布局记录里的已删会话每轮都被重试挂载、attach 一直报「holds no such session」，而 applyLayoutSessions 把「有计划但没应用成功」也算成布局变化（plan.length > 0），于是连续 24 轮每轮都写「需要整页刷新」标记、每轮同步完刷一次页面。现在：① 只有目录里真有",
   "author": "leiyi-works",
   "keywords": [
     "dsh-plugin",
@@ -21,6 +21,21 @@
   "isBundle": true,
   "deprecated": false,
   "versions": [
+    {
+      "version": "0.16.11",
+      "publishTimestamp": 1796453230,
+      "enginesDsh": null
+    },
+    {
+      "version": "0.16.10",
+      "publishTimestamp": 1796439010,
+      "enginesDsh": null
+    },
+    {
+      "version": "0.16.9",
+      "publishTimestamp": 1796438950,
+      "enginesDsh": null
+    },
     {
       "version": "0.16.8",
       "publishTimestamp": 1796396050,
@@ -154,21 +169,6 @@
     {
       "version": "0.15.8",
       "publishTimestamp": 1795867252,
-      "enginesDsh": null
-    },
-    {
-      "version": "0.15.7",
-      "publishTimestamp": 1795866966,
-      "enginesDsh": null
-    },
-    {
-      "version": "0.15.6",
-      "publishTimestamp": 1795865991,
-      "enginesDsh": null
-    },
-    {
-      "version": "0.15.5",
-      "publishTimestamp": 1795864396,
       "enginesDsh": null
     }
   ]
