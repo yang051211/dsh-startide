@@ -1,7 +1,7 @@
 {
   "name": "dsh-image-router",
-  "version": "0.6.6",
-  "scannedAt": "2026-11-22T21:06:40.354Z",
+  "version": "0.6.8",
+  "scannedAt": "2026-12-06T22:01:37.659Z",
   "icon": "dsh-image-router.svg",
   "network": {
     "hit": false,
@@ -13,16 +13,21 @@
       {
         "file": "lib/index.js",
         "line": 29,
-        "text": "import { appendFileSync } from 'node:fs'"
+        "text": "import { appendFileSync, mkdirSync } from 'node:fs'"
       },
       {
         "file": "lib/index.js",
-        "line": 555,
-        "text": "appendFileSync(traceFile, `${new Date().toISOString()} ${line}\\n`)"
+        "line": 595,
+        "text": "mkdirSync(dirname(target), { recursive: true })"
       },
       {
         "file": "lib/index.js",
-        "line": 1121,
+        "line": 598,
+        "text": "appendFileSync(target, `${new Date().toISOString()} ${line}\\n`)"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 1490,
         "text": "const fs = typeof ctx.get === 'function' ? ctx.get('fs') : ctx.fs"
       }
     ]
@@ -32,7 +37,7 @@
     "evidence": [
       {
         "file": "lib/index.js",
-        "line": 1155,
+        "line": 1526,
         "text": "ctx.effect(() => tools.register(definition), 'image-router: describe_image tool')"
       }
     ]

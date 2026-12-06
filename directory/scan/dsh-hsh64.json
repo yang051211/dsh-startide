@@ -1,7 +1,7 @@
 {
   "name": "dsh-hsh64",
-  "version": "0.9.0",
-  "scannedAt": "2026-12-05T21:59:57.796Z",
+  "version": "1.0.2",
+  "scannedAt": "2026-12-06T22:01:28.290Z",
   "icon": null,
   "network": {
     "hit": true,
@@ -17,29 +17,29 @@
     "hit": true,
     "evidence": [
       {
-        "file": "lib/sidecar.js",
-        "line": 17,
-        "text": "import { existsSync } from 'node:fs'"
+        "file": "lib/doctor.js",
+        "line": 10,
+        "text": "import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'"
       },
       {
-        "file": "lib/store.js",
-        "line": 12,
-        "text": "import { mkdir, readFile, readdir, writeFile, appendFile, rm, stat } from 'node:fs/promises'"
+        "file": "lib/doctor.js",
+        "line": 22,
+        "text": "const d = JSON.parse(readFileSync(join(HERE, '..', 'package.json'), 'utf8'))"
       },
       {
-        "file": "lib/store.js",
-        "line": 13,
-        "text": "import { existsSync } from 'node:fs'"
+        "file": "lib/doctor.js",
+        "line": 101,
+        "text": "try { text = readFileSync(patch, 'utf8') } catch { continue }"
       },
       {
-        "file": "lib/store.js",
-        "line": 66,
-        "text": "out.push(JSON.parse(await readFile(mf, 'utf8')))"
+        "file": "lib/native/backend.js",
+        "line": 8,
+        "text": "import { existsSync, readFileSync, readdirSync } from 'node:fs'"
       },
       {
-        "file": "lib/store.js",
-        "line": 74,
-        "text": "await mkdir(dir, { recursive: true })"
+        "file": "lib/native/backend.js",
+        "line": 120,
+        "text": "const npz = readNpz(readFileSync(path))"
       }
     ]
   },
@@ -48,27 +48,27 @@
     "evidence": [
       {
         "file": "lib/index.js",
-        "line": 103,
+        "line": 133,
         "text": "export const inject = ['tools', 'commands']"
       },
       {
         "file": "lib/index.js",
-        "line": 264,
+        "line": 306,
         "text": "ctx.tools.register(defineTool({"
       },
       {
         "file": "lib/index.js",
-        "line": 303,
+        "line": 345,
         "text": "ctx.tools.register(defineTool({"
       },
       {
         "file": "lib/index.js",
-        "line": 440,
+        "line": 492,
         "text": "ctx.tools.register(defineTool({"
       },
       {
         "file": "lib/index.js",
-        "line": 483,
+        "line": 535,
         "text": "ctx.tools.register(defineTool({"
       }
     ]
@@ -76,6 +76,21 @@
   "childProcess": {
     "hit": true,
     "evidence": [
+      {
+        "file": "lib/doctor.js",
+        "line": 9,
+        "text": "import { spawnSync } from 'node:child_process'"
+      },
+      {
+        "file": "lib/doctor.js",
+        "line": 34,
+        "text": "const r = spawnSync(python, ['-c', code], { encoding: 'utf8', timeout: 20_000, windowsHide: true })"
+      },
+      {
+        "file": "lib/doctor.js",
+        "line": 187,
+        "text": "const r = spawnSync(python, ['-c', 'import onnxruntime'], {"
+      },
       {
         "file": "lib/sidecar.js",
         "line": 16,
@@ -85,11 +100,6 @@
         "file": "lib/sidecar.js",
         "line": 27,
         "text": "const r = spawnSync(name, ['-c', 'import sys;print(sys.executable)'], {"
-      },
-      {
-        "file": "lib/sidecar.js",
-        "line": 127,
-        "text": "this.proc = spawn(exe, [script, '--port', '0', '--warm-embedder', '--model', this.model], {"
       }
     ]
   },

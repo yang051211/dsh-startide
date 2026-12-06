@@ -1,25 +1,15 @@
 {
   "name": "dsh-team-room",
-  "version": "0.6.1",
-  "scannedAt": "2026-12-05T21:59:55.180Z",
+  "version": "0.6.3",
+  "scannedAt": "2026-12-06T22:01:25.477Z",
   "icon": null,
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "lib/home.mjs",
-        "line": 269,
-        "text": "const res = await fetch(API_BASE + path, options);"
-      },
-      {
-        "file": "lib/home.mjs",
-        "line": 276,
-        "text": "const res = await fetch(API_BASE + '/views-data?limit=500' + (before ? '&before=' + before : ''));"
-      },
-      {
-        "file": "lib/home.mjs",
-        "line": 298,
-        "text": "const data = await (await fetch(API_BASE + '/views-data?limit=200')).json();"
+        "line": 210,
+        "text": "const roomFetch = (url, options = {}) => fetch(url, { ...options, headers: { ...(options.headers || {}), ...ROOM_HEADERS } });"
       },
       {
         "file": "lib/legacy-room.mjs",
@@ -30,6 +20,16 @@
         "file": "lib/legacy.mjs",
         "line": 7,
         "text": "import { createServer } from 'node:http';"
+      },
+      {
+        "file": "lib/page.mjs",
+        "line": 490,
+        "text": "const response = await fetch(url, options);"
+      },
+      {
+        "file": "lib/views.mjs",
+        "line": 116,
+        "text": "const res = await fetch(API_BASE + '/views-data?limit=500' + (before ? '&before=' + before : ''));"
       }
     ]
   },

@@ -1,0 +1,80 @@
+{
+  "name": "dsh-clm",
+  "version": "0.1.0",
+  "scannedAt": "2026-12-06T22:01:40.677Z",
+  "icon": null,
+  "network": {
+    "hit": false,
+    "evidence": []
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/cli.js",
+        "line": 13,
+        "text": "import { copyFileSync, existsSync, mkdirSync, rmSync, statSync } from 'node:fs';"
+      },
+      {
+        "file": "lib/cli.js",
+        "line": 50,
+        "text": "mkdirSync(dir, { recursive: true });"
+      },
+      {
+        "file": "lib/cli.js",
+        "line": 114,
+        "text": "rmSync(dir, { recursive: true, force: true });"
+      },
+      {
+        "file": "lib/cli.js",
+        "line": 179,
+        "text": "mkdirSync(dataInfo.dataDir, { recursive: true });"
+      },
+      {
+        "file": "lib/datapath.js",
+        "line": 13,
+        "text": "import { existsSync } from 'node:fs';"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 9,
+        "text": "* - 原生对接 DSH `session/event`、`system-prompt/assemble` 与 `ctx.tools`，并对外提供 `ctx.clm` Cordis 服务。"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 19,
+        "text": "export const inject = ['tools'];"
+      },
+      {
+        "file": "lib/tools.js",
+        "line": 77,
+        "text": "disposers.push(ctx.tools.register(factory()));"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": false,
+    "evidence": []
+  },
+  "installScripts": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "package.json",
+        "line": 0,
+        "text": "scripts.prepare: node -e \"const fs=require('node:fs');const tsc='node_modules/typescript/bin/tsc';if(fs.existsSync(tsc)){fs.rmSync('lib',{recursive:true,force:t"
+      }
+    ]
+  },
+  "dependencies": 1,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [],
+  "setupHints": [],
+  "skippedEntries": []
+}

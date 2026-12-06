@@ -1,14 +1,14 @@
 {
   "name": "dsh-mac-computer-use",
-  "version": "1.5.6",
-  "scannedAt": "2026-12-05T22:00:02.215Z",
+  "version": "2.0.0",
+  "scannedAt": "2026-12-06T22:01:39.124Z",
   "icon": "dsh-mac-computer-use.svg",
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "client.js",
-        "line": 175,
+        "line": 179,
         "text": "const res = await fetch(ROUTE, action"
       }
     ]
@@ -18,28 +18,28 @@
     "evidence": [
       {
         "file": "index.js",
-        "line": 19,
+        "line": 5,
         "text": "import fs from 'node:fs'"
       },
       {
         "file": "index.js",
-        "line": 31,
+        "line": 17,
         "text": "try { fs.appendFileSync(TRACE, `${new Date().toISOString()} ${line}\\n`) } catch {}"
       },
       {
         "file": "index.js",
-        "line": 286,
+        "line": 271,
         "text": "const removeDir = (dir) => { try { fs.rmSync(dir, { recursive: true, force: true }) } catch {} }"
       },
       {
         "file": "index.js",
-        "line": 422,
-        "text": "let buf = fs.readFileSync(file)"
+        "line": 290,
+        "text": "if (i >= imageCacheSize || now - item.used >= imageTTL) fs.rmSync(item.file, { force: true })"
       },
       {
         "file": "index.js",
-        "line": 426,
-        "text": "buf = fs.readFileSync(file)"
+        "line": 302,
+        "text": "fs.mkdirSync(dir, { mode: 0o700, recursive: true })"
       }
     ]
   },
@@ -48,12 +48,12 @@
     "evidence": [
       {
         "file": "index.js",
-        "line": 27,
+        "line": 13,
         "text": "export const inject = ['tools']"
       },
       {
         "file": "index.js",
-        "line": 684,
+        "line": 698,
         "text": "try { ctx.tools.register(tool) } catch (e) { trace(`注册 ${tool.name} 失败: ${e && e.message}`); throw e }"
       }
     ]
@@ -62,29 +62,29 @@
     "hit": true,
     "evidence": [
       {
-        "file": "index.js",
-        "line": 18,
-        "text": "import { spawn, execFile, execFileSync } from 'node:child_process'"
+        "file": "engine-client.js",
+        "line": 2,
+        "text": "import { spawn } from 'node:child_process'"
+      },
+      {
+        "file": "engine-client.js",
+        "line": 29,
+        "text": "const child = spawn(bin, ['serve'], { stdio: ['pipe', 'pipe', 'ignore'] })"
       },
       {
         "file": "index.js",
-        "line": 71,
+        "line": 4,
+        "text": "import { spawn, execFileSync } from 'node:child_process'"
+      },
+      {
+        "file": "index.js",
+        "line": 57,
         "text": "const child = spawn(OVERLAY, ['--fifo', FIFO], { detached: true, stdio: 'ignore' })"
       },
       {
         "file": "index.js",
-        "line": 161,
-        "text": "execFile(cmd, args, { timeout: timeoutMs }, (err, out) => (err ? reject(err) : resolve(String(out))))"
-      },
-      {
-        "file": "index.js",
-        "line": 194,
+        "line": 142,
         "text": "const child = spawn(bin, args, { stdio: ['ignore', 'pipe', 'pipe'] })"
-      },
-      {
-        "file": "panel.js",
-        "line": 11,
-        "text": "import { execFile, execFileSync } from 'node:child_process'"
       }
     ]
   },

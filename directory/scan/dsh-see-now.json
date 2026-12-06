@@ -1,7 +1,7 @@
 {
   "name": "dsh-see-now",
-  "version": "0.3.0",
-  "scannedAt": "2026-12-03T09:10:55.167Z",
+  "version": "0.4.1",
+  "scannedAt": "2026-12-06T22:01:23.953Z",
   "icon": null,
   "network": {
     "hit": true,
@@ -27,6 +27,16 @@
     "hit": true,
     "evidence": [
       {
+        "file": "bin/see-window.mjs",
+        "line": 26,
+        "text": "import { readFileSync } from 'node:fs';"
+      },
+      {
+        "file": "bin/see-window.mjs",
+        "line": 39,
+        "text": "const cfg = JSON.parse(readFileSync(windowConfigPath(process.env), 'utf8'));"
+      },
+      {
         "file": "examples/voice-say-mac.mjs",
         "line": 37,
         "text": "import { readFileSync } from 'node:fs';"
@@ -40,16 +50,6 @@
         "file": "scripts/check-syntax.mjs",
         "line": 7,
         "text": "import { readdir } from 'node:fs/promises';"
-      },
-      {
-        "file": "scripts/install-dev.mjs",
-        "line": 17,
-        "text": "import { cp, readFile, writeFile, rm } from 'node:fs/promises';"
-      },
-      {
-        "file": "scripts/install-dev.mjs",
-        "line": 18,
-        "text": "import { existsSync } from 'node:fs';"
       }
     ]
   },
@@ -58,12 +58,12 @@
     "evidence": [
       {
         "file": "src/index.js",
-        "line": 140,
+        "line": 141,
         "text": "export const inject = ['tools', 'attachments', 'sessionController'];"
       },
       {
         "file": "src/index.js",
-        "line": 1789,
+        "line": 1856,
         "text": "disposers.push(ctx.tools.register(defineTool(toolObj)));"
       }
     ]
@@ -113,12 +113,12 @@
   "setupHints": [
     {
       "file": "README.md",
-      "line": 385,
+      "line": 412,
       "text": "- 抓声音：`pip install pyaudiowpatch numpy`。**不需要装虚拟声卡**，也不需要开\"立体声混音\"。"
     },
     {
       "file": "README.md",
-      "line": 444,
+      "line": 471,
       "text": "听声音：没在听 —— 没有能用的 Python（要 pip install pyaudiowpatch numpy）"
     }
   ],

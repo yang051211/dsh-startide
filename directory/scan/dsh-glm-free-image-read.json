@@ -1,0 +1,87 @@
+{
+  "name": "dsh-glm-free-image-read",
+  "version": "1.1.1",
+  "scannedAt": "2026-12-06T22:01:30.254Z",
+  "icon": "dsh-glm-free-image-read.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 283,
+        "text": "var response = await fetch(path, Object.assign({ headers: { 'content-type': 'application/json' } }, init));"
+      },
+      {
+        "file": "lib/http.js",
+        "line": 15,
+        "text": "import { request as httpRequest } from 'node:http';"
+      },
+      {
+        "file": "lib/http.js",
+        "line": 16,
+        "text": "import { request as httpsRequest } from 'node:https';"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/image.js",
+        "line": 10,
+        "text": "import { readFile } from 'node:fs/promises';"
+      },
+      {
+        "file": "lib/image.js",
+        "line": 165,
+        "text": "bytes = await readFile(resolved.path);"
+      },
+      {
+        "file": "lib/image.js",
+        "line": 240,
+        "text": "return await readFile(file);"
+      },
+      {
+        "file": "lib/store.js",
+        "line": 8,
+        "text": "import { chmod, mkdir, readFile, rename, writeFile } from 'node:fs/promises';"
+      },
+      {
+        "file": "lib/store.js",
+        "line": 87,
+        "text": "text = await readFile(file, 'utf8');"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 17,
+        "text": "export const inject = ['tools'];"
+      },
+      {
+        "file": "lib/tool.js",
+        "line": 393,
+        "text": "return ctx.tools.register(visionTool(ctx, settings.toolName));"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": false,
+    "evidence": []
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

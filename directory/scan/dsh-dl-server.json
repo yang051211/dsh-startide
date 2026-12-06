@@ -1,35 +1,35 @@
 {
   "name": "dsh-dl-server",
-  "version": "0.5.1",
-  "scannedAt": "2026-12-06T09:09:09.139Z",
-  "icon": null,
+  "version": "0.7.1",
+  "scannedAt": "2026-12-06T22:01:37.905Z",
+  "icon": "dsh-dl-server.png",
   "network": {
     "hit": true,
     "evidence": [
       {
-        "file": "lib/engine/fetcher.js",
-        "line": 118,
-        "text": "const response = await fetch(url, { headers: requestHeaders, signal: combined })"
+        "file": "lib/engine/open.js",
+        "line": 32,
+        "text": "import http from 'node:http'"
       },
       {
-        "file": "lib/engine/index.js",
-        "line": 40,
-        "text": "const head = await fetch(url, { method: 'HEAD', headers })"
+        "file": "lib/engine/open.js",
+        "line": 33,
+        "text": "import https from 'node:https'"
       },
       {
-        "file": "lib/engine/index.js",
-        "line": 50,
-        "text": "const ranged = await fetch(url, { headers: { ...headers, range: 'bytes=0-0' } })"
+        "file": "lib/http.js",
+        "line": 17,
+        "text": "import { fetch as undiciFetch } from 'undici'"
       },
       {
-        "file": "lib/transport.js",
-        "line": 177,
-        "text": "const response = await fetch(this.url, {"
+        "file": "lib/proxy.js",
+        "line": 16,
+        "text": "import { EnvHttpProxyAgent, Socks5ProxyAgent } from 'undici'"
       },
       {
-        "file": "lib/transport.js",
-        "line": 423,
-        "text": "const response = await fetch(url, { method: 'HEAD', headers, signal: controller.signal })"
+        "file": "lib/proxy.js",
+        "line": 77,
+        "text": "* @returns {import('undici').Dispatcher | undefined}"
       }
     ]
   },
@@ -43,12 +43,12 @@
       },
       {
         "file": "lib/bootlog.js",
-        "line": 17,
+        "line": 37,
         "text": "fs.writeFileSync(BOOT_LOG, `dsh-dl-server boot trace\\n`)"
       },
       {
         "file": "lib/bootlog.js",
-        "line": 21,
+        "line": 41,
         "text": "fs.appendFileSync(BOOT_LOG, `${line}\\n`)"
       },
       {
@@ -68,7 +68,7 @@
     "evidence": [
       {
         "file": "lib/index.js",
-        "line": 12,
+        "line": 13,
         "text": "export const inject = ['tools', 'storageDomain']"
       },
       {
@@ -78,17 +78,17 @@
       },
       {
         "file": "lib/tools.js",
-        "line": 132,
+        "line": 151,
         "text": "tools.register({"
       },
       {
         "file": "lib/tools.js",
-        "line": 158,
+        "line": 177,
         "text": "tools.register({"
       },
       {
         "file": "lib/tools.js",
-        "line": 192,
+        "line": 211,
         "text": "tools.register({"
       }
     ]
@@ -103,7 +103,7 @@
       },
       {
         "file": "lib/transport.js",
-        "line": 302,
+        "line": 338,
         "text": "this.aria2 = spawn(binary, args, { windowsHide: true, stdio: 'ignore' })"
       }
     ]
@@ -112,7 +112,7 @@
     "hit": false,
     "evidence": []
   },
-  "dependencies": 1,
+  "dependencies": 2,
   "minifiedFiles": [],
   "binaryFiles": [],
   "requiredServices": [

@@ -1,0 +1,116 @@
+{
+  "name": "dsh-in-zotero",
+  "version": "0.1.35",
+  "scannedAt": "2026-12-06T22:01:30.716Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 206,
+        "text": "fetch('/api/zotero/rpc', {"
+      },
+      {
+        "file": "src/metadata.js",
+        "line": 6,
+        "text": "const response = await fetch(url, { signal: AbortSignal.timeout(20_000) })"
+      },
+      {
+        "file": "src/metadata.js",
+        "line": 216,
+        "text": "const response = await fetch(`https://doi.org/${encodeURIComponent(doi)}`, {"
+      },
+      {
+        "file": "src/metadata.js",
+        "line": 274,
+        "text": "const response = await fetch(`https://export.arxiv.org/api/query?id_list=${encodeURIComponent(arxivId)}&max_results=1`, {"
+      },
+      {
+        "file": "src/metadata.js",
+        "line": 310,
+        "text": "const response = await fetch(`https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=${encodeURIComponent(pmid)}&retmode=json`, {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "scripts/install-to-zotero.mjs",
+        "line": 36,
+        "text": "import fs from 'node:fs'"
+      },
+      {
+        "file": "scripts/install-to-zotero.mjs",
+        "line": 124,
+        "text": "const profiles = parseProfilesIni(fs.readFileSync(iniPath, 'utf8'))"
+      },
+      {
+        "file": "scripts/install-to-zotero.mjs",
+        "line": 210,
+        "text": "fs.mkdirSync(path.dirname(target), { recursive: true })"
+      },
+      {
+        "file": "scripts/install-to-zotero.mjs",
+        "line": 211,
+        "text": "fs.writeFileSync(target, buffer)"
+      },
+      {
+        "file": "scripts/install-to-zotero.mjs",
+        "line": 260,
+        "text": "const entry = readZipEntry(fs.readFileSync(xpiPath), 'manifest.json')"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 27,
+        "text": "// bundle only activates once the registry exists and ctx.tools is wired."
+      },
+      {
+        "file": "index.js",
+        "line": 28,
+        "text": "export const inject = ['connection', 'sessionController', 'sessionTitle', 'workspaceRegistry', 'tools']"
+      },
+      {
+        "file": "index.js",
+        "line": 72,
+        "text": "if (typeof ctx.tools?.register === 'function') {"
+      },
+      {
+        "file": "index.js",
+        "line": 78,
+        "text": "disposers.push(ctx.tools.register(definition))"
+      },
+      {
+        "file": "index.js",
+        "line": 92,
+        "text": "logger.warn?.('dsh-in-zotero: ctx.tools unavailable; zotero_* tools will NOT be visible to agents')"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": false,
+    "evidence": []
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "connection",
+    "sessionController",
+    "sessionTitle",
+    "tools",
+    "workspaceRegistry"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

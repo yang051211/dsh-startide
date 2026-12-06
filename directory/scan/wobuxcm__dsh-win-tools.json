@@ -1,11 +1,22 @@
 {
   "name": "@wobuxcm/dsh-win-tools",
-  "version": "0.2.3",
-  "scannedAt": "2026-11-18T21:45:59.978Z",
+  "version": "0.3.1",
+  "scannedAt": "2026-12-06T22:01:40.097Z",
   "icon": null,
   "network": {
-    "hit": false,
-    "evidence": []
+    "hit": true,
+    "evidence": [
+      {
+        "file": "extension/background.js",
+        "line": 98,
+        "text": "const ws = new WebSocket(url)"
+      },
+      {
+        "file": "lib/browser/ws-server.js",
+        "line": 18,
+        "text": "import http from 'node:http'"
+      }
+    ]
   },
   "fileSystem": {
     "hit": true,
@@ -17,23 +28,23 @@
       },
       {
         "file": "index.js",
-        "line": 13,
+        "line": 14,
         "text": "import { readFileSync } from 'node:fs'"
       },
       {
         "file": "index.js",
-        "line": 89,
-        "text": "const pid = Number(readFileSync(pidFile, 'utf8').trim())"
-      },
-      {
-        "file": "index.js",
-        "line": 253,
+        "line": 79,
         "text": "const png = readFileSync(imgPath)"
       },
       {
-        "file": "lib/core.js",
-        "line": 12,
-        "text": "import { existsSync, mkdirSync, writeFileSync, rmSync } from 'node:fs'"
+        "file": "index.js",
+        "line": 119,
+        "text": "const pid = Number(readFileSync(pidFile, 'utf8').trim())"
+      },
+      {
+        "file": "lib/browser/manager.js",
+        "line": 19,
+        "text": "import { mkdirSync, writeFileSync } from 'node:fs'"
       }
     ]
   },
@@ -47,7 +58,7 @@
       },
       {
         "file": "index.js",
-        "line": 374,
+        "line": 550,
         "text": "disposers.push(ctx.tools.register(tool))"
       }
     ]
@@ -57,23 +68,28 @@
     "evidence": [
       {
         "file": "index.js",
-        "line": 14,
+        "line": 15,
         "text": "import { spawn } from 'node:child_process'"
       },
       {
         "file": "index.js",
-        "line": 76,
+        "line": 106,
         "text": "    child = spawn('cmd.exe', ['/c', 'start', '', '/b', 'powershell.exe', '-NoProfile', '-STA', '-WindowStyle', 'Hidden', '-ExecutionPolicy', 'Bypass', '-File', "
       },
       {
-        "file": "lib/core.js",
-        "line": 11,
+        "file": "lib/browser/ws-server.js",
+        "line": 20,
         "text": "import { spawn } from 'node:child_process'"
       },
       {
+        "file": "lib/browser/ws-server.js",
+        "line": 169,
+        "text": "const child = spawn('icacls.exe', [this.metaFile, '/inheritance:r', '/grant:r', `${user}:(R,W)`], {"
+      },
+      {
         "file": "lib/core.js",
-        "line": 96,
-        "text": "const child = spawn(file, args, { windowsHide: true })"
+        "line": 12,
+        "text": "import { spawn } from 'node:child_process'"
       }
     ]
   },

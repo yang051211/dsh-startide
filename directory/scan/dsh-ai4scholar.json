@@ -1,11 +1,21 @@
 {
   "name": "dsh-ai4scholar",
-  "version": "0.7.1",
-  "scannedAt": "2026-11-24T11:24:29.902Z",
+  "version": "0.8.1",
+  "scannedAt": "2026-12-06T22:01:28.375Z",
   "icon": "dsh-ai4scholar.svg",
   "network": {
     "hit": true,
     "evidence": [
+      {
+        "file": "lib/account/client.js",
+        "line": 6,
+        "text": "const response = await fetch(path, { method: action ? 'POST' : 'GET', credentials: 'same-origin', cache: 'no-store',"
+      },
+      {
+        "file": "lib/account/host.js",
+        "line": 298,
+        "text": "connection?.fetch?.register({ path, methods: ['GET', 'POST'], requestBody: 'buffered', async fetch(request) {"
+      },
       {
         "file": "lib/api-client.js",
         "line": 159,
@@ -20,22 +30,18 @@
         "file": "lib/api-client.js",
         "line": 282,
         "text": "const res = await fetch(url, {"
-      },
-      {
-        "file": "lib/api-client.js",
-        "line": 332,
-        "text": "const res = await fetch(url, {"
-      },
-      {
-        "file": "lib/client.js",
-        "line": 27,
-        "text": "const res = await fetch(BALANCE_ROUTE, {"
       }
     ]
   },
   "fileSystem": {
-    "hit": false,
-    "evidence": []
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/zotero-route.js",
+        "line": 3,
+        "text": "import { open } from 'node:fs/promises';"
+      }
+    ]
   },
   "agentTools": {
     "hit": true,
@@ -57,12 +63,12 @@
       },
       {
         "file": "lib/index.js",
-        "line": 49,
+        "line": 52,
         "text": "export const inject = ['tools', 'systemPrompt'];"
       },
       {
         "file": "lib/index.js",
-        "line": 219,
+        "line": 246,
         "text": "if (ctx.tools.get(name))"
       }
     ]

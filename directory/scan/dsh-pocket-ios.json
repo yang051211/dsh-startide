@@ -1,35 +1,35 @@
 {
   "name": "dsh-pocket-ios",
-  "version": "0.9.8",
-  "scannedAt": "2026-12-01T03:57:27.624Z",
+  "version": "0.9.9",
+  "scannedAt": "2026-12-06T22:01:34.172Z",
   "icon": "dsh-pocket-ios.png",
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "bin/dsh-pocket-ios.js",
-        "line": 56,
+        "line": 57,
         "text": "const res = await fetch(`${base}${CHANNEL}/cli.pair`, { method: 'POST' })"
       },
       {
         "file": "bin/dsh-pocket-ios.js",
-        "line": 75,
+        "line": 78,
+        "text": "const res = await fetch('https://registry.npmjs.org/dsh-pocket-ios/latest', {"
+      },
+      {
+        "file": "bin/dsh-pocket-ios.js",
+        "line": 94,
         "text": "const res = await fetch(`${base}${CHANNEL_PREFIX}/cli.status`, { method: 'POST' })"
       },
       {
         "file": "bin/dsh-pocket-ios.js",
-        "line": 85,
+        "line": 104,
         "text": "const res = await fetch(`${base}${CHANNEL_PREFIX}/cli.mode`, {"
       },
       {
         "file": "lib/cloudflared-download.js",
         "line": 94,
         "text": "res = await fetch(TUNA_BOTTLES, { signal: signal ?? AbortSignal.timeout(20_000) })"
-      },
-      {
-        "file": "lib/cloudflared-download.js",
-        "line": 156,
-        "text": "const head = await fetch(url, { method: 'HEAD', signal: scope })"
       }
     ]
   },
@@ -42,24 +42,24 @@
         "text": "import { readFile } from 'node:fs/promises'"
       },
       {
-        "file": "lib/cloudflare-named.js",
-        "line": 10,
-        "text": "import fs from 'node:fs';"
+        "file": "lib/auto-tasks.js",
+        "line": 3,
+        "text": "import { mkdir, readFile, rename, writeFile } from 'node:fs/promises'"
       },
       {
-        "file": "lib/cloudflare.js",
-        "line": 13,
-        "text": "import { access, constants } from 'node:fs/promises'"
+        "file": "lib/auto-tasks.js",
+        "line": 78,
+        "text": "const raw = JSON.parse(await readFile(this.#file, 'utf8'))"
       },
       {
-        "file": "lib/cloudflared-download.js",
-        "line": 14,
-        "text": "import { createWriteStream } from 'node:fs'"
+        "file": "lib/auto-tasks.js",
+        "line": 146,
+        "text": "await mkdir(dirname(this.#file), { recursive: true })"
       },
       {
-        "file": "lib/cloudflared-download.js",
-        "line": 15,
-        "text": "import { mkdir, rm, stat } from 'node:fs/promises'"
+        "file": "lib/auto-tasks.js",
+        "line": 147,
+        "text": "await writeFile(tmp, `${JSON.stringify(this.#store, null, 2)}\\n`, 'utf8')"
       }
     ]
   },
@@ -68,13 +68,18 @@
     "evidence": [
       {
         "file": "lib/index.js",
-        "line": 41,
+        "line": 46,
         "text": "// tools：注册跨机器工具要用 ctx.tools。"
       },
       {
         "file": "lib/index.js",
-        "line": 44,
+        "line": 49,
         "text": "export const inject = ['connection', 'webServer', 'tools']"
+      },
+      {
+        "file": "lib/memory.js",
+        "line": 814,
+        "text": "register.call(ctx.tools, defineTool ? defineTool(definition) : definition)"
       },
       {
         "file": "lib/remote-tools.js",
@@ -93,7 +98,7 @@
     "evidence": [
       {
         "file": "bin/dsh-pocket-ios.js",
-        "line": 137,
+        "line": 167,
         "text": "const { execFile } = await import('node:child_process')"
       },
       {

@@ -1,24 +1,24 @@
 {
   "name": "dsh-plugin-structured-prompt",
-  "version": "0.4.1",
-  "scannedAt": "2026-10-27T02:45:02.013Z",
+  "version": "0.6.0",
+  "scannedAt": "2026-12-06T22:01:37.500Z",
   "icon": null,
   "network": {
     "hit": true,
     "evidence": [
       {
-        "file": "lib/client.js",
-        "line": 380,
-        "text": "const fetchImpl = deps?.fetchImpl ?? ((input, init) => fetch(input, init));"
+        "file": "lib/library.js",
+        "line": 63,
+        "text": "async fetch(request) {"
       },
       {
         "file": "lib/library.js",
-        "line": 313,
+        "line": 377,
         "text": "const fetchImpl = deps?.fetchImpl ?? ((url, init) => fetch(url, init));"
       },
       {
         "file": "lib/structured.js",
-        "line": 1850,
+        "line": 103,
         "text": "async fetch(request) {"
       }
     ]
@@ -32,12 +32,17 @@
     "evidence": [
       {
         "file": "lib/structured.js",
-        "line": 1239,
-        "text": "return ctx.tools.register(createStructuredPromptTool(ctx, config));"
+        "line": 66,
+        "text": "const tools = ctx.tools ?? getService(ctx, \"tools\");"
       },
       {
         "file": "lib/structured.js",
-        "line": 1940,
+        "line": 68,
+        "text": "const raw = tools.register(definition);"
+      },
+      {
+        "file": "lib/structured.js",
+        "line": 2400,
         "text": "const inject = [\"tools\"];"
       }
     ]

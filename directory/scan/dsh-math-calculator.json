@@ -1,11 +1,22 @@
 {
   "name": "dsh-math-calculator",
-  "version": "3.2.1",
-  "scannedAt": "2026-11-26T23:01:24.553Z",
+  "version": "3.3.0",
+  "scannedAt": "2026-12-06T22:01:38.655Z",
   "icon": null,
   "network": {
-    "hit": false,
-    "evidence": []
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/features/kernel/runtime.js",
+        "line": 85,
+        "text": "const response = await fetch(url, { signal });"
+      },
+      {
+        "file": "src/features/kernel/runtime.ts",
+        "line": 99,
+        "text": "const response = await fetch(url, { signal })"
+      }
+    ]
   },
   "fileSystem": {
     "hit": true,
@@ -27,12 +38,12 @@
       },
       {
         "file": "lib/core/engine.js",
-        "line": 294,
+        "line": 299,
         "text": "const data = JSON.parse(readFileSync(path, 'utf8'));"
       },
       {
         "file": "lib/core/engine.js",
-        "line": 405,
+        "line": 410,
         "text": "const data = JSON.parse(readFileSync(path, 'utf8'));"
       }
     ]
@@ -42,34 +53,60 @@
     "evidence": [
       {
         "file": "lib/index.js",
-        "line": 46,
+        "line": 193,
         "text": "if (!ctx || typeof ctx.tools?.register !== \"function\") {"
       },
       {
         "file": "lib/index.js",
-        "line": 51,
+        "line": 198,
         "text": "ctx.tools.register(mathExecuteTool);"
       },
       {
         "file": "lib/index.js",
-        "line": 172,
+        "line": 397,
         "text": "export const inject = [\"tools\"];"
       },
       {
         "file": "src/index.ts",
-        "line": 47,
+        "line": 202,
         "text": "if (!ctx || typeof ctx.tools?.register !== \"function\") {"
       },
       {
         "file": "src/index.ts",
-        "line": 53,
+        "line": 208,
         "text": "ctx.tools.register(mathExecuteTool)"
       }
     ]
   },
   "childProcess": {
-    "hit": false,
-    "evidence": []
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/features/kernel/client.js",
+        "line": 20,
+        "text": "import { spawn } from 'node:child_process';"
+      },
+      {
+        "file": "lib/features/kernel/client.js",
+        "line": 246,
+        "text": "const spawned = spawn(launch.command, launch.args, { stdio: ['pipe', 'pipe', 'pipe'] });"
+      },
+      {
+        "file": "lib/features/kernel/runtime.js",
+        "line": 15,
+        "text": "import { spawn as spawnProcess } from 'node:child_process';"
+      },
+      {
+        "file": "src/features/kernel/client.ts",
+        "line": 21,
+        "text": "import { spawn, type ChildProcess } from 'node:child_process'"
+      },
+      {
+        "file": "src/features/kernel/client.ts",
+        "line": 283,
+        "text": "const spawned = spawn(launch.command, launch.args, { stdio: ['pipe', 'pipe', 'pipe'] })"
+      }
+    ]
   },
   "installScripts": {
     "hit": false,

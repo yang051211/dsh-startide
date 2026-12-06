@@ -1,0 +1,130 @@
+{
+  "name": "dsh-crew-x",
+  "version": "0.3.1",
+  "scannedAt": "2026-12-06T22:01:33.982Z",
+  "icon": "dsh-crew-x.png",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/client.js",
+        "line": 1581,
+        "text": "const get = (0, react.useCallback)(async (path, signal) => readJson(await fetch(withLang(path), {"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 1585,
+        "text": "const post = (0, react.useCallback)(async (path, body, signal) => readJson(await fetch(withLang(path), {"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 1616,
+        "text": "const res = await fetch(withLang(`/proc-alive?pid=${pid}`), { cache: \"no-store\" });"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 1649,
+        "text": "const res = await fetch(withLang(\"/proc-kill\"), {"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 4385,
+        "text": "const r = await (await fetch(`${API}/jobs`, { cache: \"no-store\" })).json();"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/server.mjs",
+        "line": 13885,
+        "text": "import { readFileSync as readFileSync4, mkdirSync as mkdirSync3, existsSync as existsSync2 } from \"node:fs\";"
+      },
+      {
+        "file": "lib/server.mjs",
+        "line": 13888,
+        "text": "import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from \"node:fs\";"
+      },
+      {
+        "file": "lib/server.mjs",
+        "line": 13889,
+        "text": "import { mkdir, rename, unlink, writeFile } from \"node:fs/promises\";"
+      },
+      {
+        "file": "lib/server.mjs",
+        "line": 13980,
+        "text": "rmSync(filePath(), { force: true });"
+      },
+      {
+        "file": "lib/server.mjs",
+        "line": 13984,
+        "text": "rmSync(tmpPath(), { force: true });"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "src/hub/index.mjs",
+        "line": 402,
+        "text": "export const inject = ['agents', 'sessions', 'agentDefaultModel', 'tools', 'llm', 'attachments'];"
+      },
+      {
+        "file": "src/hub/index.mjs",
+        "line": 2838,
+        "text": "disposers.push(ctx.effect(() => ctx.tools.register(tool), `dsh-crew: ${tool.name} tool`));"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/server.mjs",
+        "line": 14427,
+        "text": "import { execFile } from \"node:child_process\";"
+      },
+      {
+        "file": "lib/server.mjs",
+        "line": 15657,
+        "text": "import { spawn, spawnSync } from \"node:child_process\";"
+      },
+      {
+        "file": "lib/server.mjs",
+        "line": 15754,
+        "text": "const r = spawnSync(\"taskkill\", [\"/PID\", String(pid), \"/T\", \"/F\"], {"
+      },
+      {
+        "file": "lib/server.mjs",
+        "line": 16028,
+        "text": "child = spawn(spawnSpec.command, spawnSpec.args, spawnSpec.options);"
+      },
+      {
+        "file": "lib/server.mjs",
+        "line": 16134,
+        "text": "import { execFileSync } from \"node:child_process\";"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 2,
+  "minifiedFiles": [
+    "lib/server.mjs"
+  ],
+  "binaryFiles": [],
+  "requiredServices": [
+    "agentDefaultModel",
+    "agents",
+    "attachments",
+    "llm",
+    "sessions",
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

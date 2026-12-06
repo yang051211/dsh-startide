@@ -1,35 +1,35 @@
 {
   "name": "dsh-workbench-ecs",
-  "version": "0.10.0",
-  "scannedAt": "2026-12-02T04:26:58.791Z",
+  "version": "0.11.1",
+  "scannedAt": "2026-12-06T22:01:36.400Z",
   "icon": null,
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "lib/client.js",
-        "line": 69,
+        "line": 206,
         "text": "return fetch('/dsh-workbench-ecs/rpc', {"
       },
       {
         "file": "lib/client.js",
-        "line": 169,
+        "line": 363,
+        "text": "'T=$(curl -s -X PUT -H \"X-aliyun-ecs-metadata-token-ttl-seconds: 60\" --max-time 2 http://100.100.100.200/latest/api/token 2>/dev/null); ' +"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 365,
+        "text": "'curl -s -H \"X-aliyun-ecs-metadata-token: $T\" --max-time 2 \"http://100.100.100.200/latest/meta-data/$k\"; echo; done; fi',"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 905,
         "text": "ystemctl restart nginx', health_check: 'curl -fsS http://127.0.0.1/ || true' }, { name: '重启奶龙容器', local_file: '', remote_path: '', command: 'cd /root/nailonghub"
       },
       {
         "file": "lib/common.js",
         "line": 58,
         "text": "{ source: '下载落盘(curl -o / wget -O)', test: /\\b(curl|wget)\\b[^;&|]*(\\s-o\\s|\\s--output\\s|\\s-O\\b|\\s--output-document\\s)/ },"
-      },
-      {
-        "file": "lib/common.js",
-        "line": 118,
-        "text": "// 同时含 mkdir / > / cp / curl -o 时只能看到其中一条, 排障全靠猜。"
-      },
-      {
-        "file": "lib/index.js",
-        "line": 26,
-        "text": "//   Linux/macOS: curl -fsSL https://workbench-cli.oss-cn-hangzhou.aliyuncs.com/install.sh | bash"
       }
     ]
   },
@@ -98,12 +98,12 @@
   "setupHints": [
     {
       "file": "README.en.md",
-      "line": 43,
+      "line": 47,
       "text": "ng-lived AccessKey; [`scripts/workbench-setup.ps1`](./scripts/workbench-setup.ps1) in this repo writes the config, fixes permissions and handles multiple profil"
     },
     {
       "file": "README.md",
-      "line": 43,
+      "line": 47,
       "text": "> 生产环境建议用 RAM 角色（`RamRoleArn`）而非长期 AK；本仓库 [`scripts/workbench-setup.ps1`](./scripts/workbench-setup.ps1) 可把「写配置 + 权限 + 多 profile」一次性做完。"
     }
   ],

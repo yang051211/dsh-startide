@@ -1,15 +1,15 @@
 {
   "name": "@shiqyka/dsh-ssh-workspace",
-  "version": "0.4.1",
-  "scannedAt": "2026-11-29T08:59:37.611Z",
+  "version": "0.4.2",
+  "scannedAt": "2026-12-06T22:01:35.642Z",
   "icon": "shiqyka__dsh-ssh-workspace.svg",
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "lib/client/client.js",
-        "line": 1770,
-        "text": "const response = await fetch(`${route}${query}`)"
+        "line": 1791,
+        "text": "const response = await fetch(`${route}${query}`, controller === null ? undefined : { signal: controller.signal })"
       },
       {
         "file": "lib/client/client.kernel.js",
@@ -28,7 +28,7 @@
       },
       {
         "file": "lib/client/client.kernel.js",
-        "line": 1937,
+        "line": 1957,
         "text": "const response = await fetch(API.uploadChunk, {"
       }
     ]
@@ -42,24 +42,24 @@
         "text": "n e&&(r.words=nm(e,t||\"\",n)),r}function rm(i){return new G(e=>{var t;let{next:n}=e;if(e.advance(),qi(n,yl)){for(;qi(e.next,yl);)e.advance();e.acceptToken(wy)}el"
       },
       {
-        "file": "lib/core/host-shapes.js",
-        "line": 241,
-        "text": "service: 'fs',"
+        "file": "lib/core/atomic-write.js",
+        "line": 13,
+        "text": "import { chmodSync, renameSync, unlinkSync, writeFileSync } from 'node:fs'"
       },
       {
-        "file": "lib/core/host-shapes.js",
-        "line": 249,
-        "text": "service: 'fs',"
+        "file": "lib/core/atomic-write.js",
+        "line": 29,
+        "text": "writeFileSync(temp, text, { encoding: 'utf8', mode })"
       },
       {
-        "file": "lib/core/host-shapes.js",
-        "line": 260,
-        "text": "service: 'fs',"
+        "file": "lib/core/atomic-write.js",
+        "line": 36,
+        "text": "try { unlinkSync(temp) } catch { /* never created or already gone */ }"
       },
       {
-        "file": "lib/core/host-shapes.js",
-        "line": 268,
-        "text": "service: 'fs',"
+        "file": "lib/core/file-lock.js",
+        "line": 20,
+        "text": "import { closeSync, openSync, readFileSync, statSync, unlinkSync, writeFileSync } from 'node:fs'"
       }
     ]
   },
@@ -68,12 +68,12 @@
     "evidence": [
       {
         "file": "lib/index.js",
-        "line": 65,
+        "line": 66,
         "text": "export const inject = ['tools']"
       },
       {
         "file": "lib/index.js",
-        "line": 562,
+        "line": 589,
         "text": "const installed = workspaceTools(ctx, engine, router, forwards, shells, reverseForwards, remoteSkills).map(tool => ctx.tools.register(tool))"
       }
     ]
@@ -88,22 +88,22 @@
       },
       {
         "file": "lib/patch/patch-subprocess.js",
-        "line": 1002,
+        "line": 905,
         "text": "spawn (spec, route) {"
       },
       {
         "file": "lib/patch/patch-subprocess.js",
-        "line": 1244,
+        "line": 1147,
         "text": "* @throws {Error} when the mounted service has no `spawn()` to wrap."
       },
       {
         "file": "lib/patch/patch-subprocess.js",
-        "line": 1253,
+        "line": 1156,
         "text": "throw new Error('ssh-workspace: the mounted ctx.subprocess service has no spawn() to wrap')"
       },
       {
         "file": "lib/patch/patch-subprocess.js",
-        "line": 1267,
+        "line": 1170,
         "text": "return router.spawn(spec)"
       }
     ]

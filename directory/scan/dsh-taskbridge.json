@@ -1,7 +1,7 @@
 {
   "name": "dsh-taskbridge",
-  "version": "1.9.5",
-  "scannedAt": "2026-11-29T08:59:35.045Z",
+  "version": "1.9.6",
+  "scannedAt": "2026-12-06T22:01:34.243Z",
   "icon": "dsh-taskbridge.svg",
   "network": {
     "hit": true,
@@ -9,16 +9,16 @@
       {
         "file": "lib/client.js",
         "line": 8,
-        "text": "){let t=e.fetchImpl??((r,a)=>globalThis.fetch(r,a)),n=typeof e.base==\"string\"?e.base:\"\";async function s(r,a,l){let u=`${n}${a.replace(/^\\//,\"\")}`,d;try{d=await"
+        "text": "){let t=e.fetchImpl??((o,a)=>globalThis.fetch(o,a)),n=typeof e.base==\"string\"?e.base:\"\";async function r(o,a,l){let u=`${n}${a.replace(/^\\//,\"\")}`,c;try{c=await"
       },
       {
         "file": "src/client/api.js",
-        "line": 148,
+        "line": 140,
         "text": "const fetchImpl = options.fetchImpl ?? ((url, init) => globalThis.fetch(url, init));"
       },
       {
         "file": "src/http/user-plane.js",
-        "line": 1764,
+        "line": 1706,
         "text": "return await route.fetch(request);"
       },
       {
@@ -39,26 +39,26 @@
       {
         "file": "src/antigravity/installer.js",
         "line": 29,
-        "text": "import { lstat, mkdir, readdir, readFile, realpath, rmdir, unlink } from 'node:fs/promises';"
+        "text": "import { chmod, lstat, mkdir, readdir, readFile, realpath, rmdir, unlink } from 'node:fs/promises';"
       },
       {
         "file": "src/antigravity/installer.js",
-        "line": 145,
+        "line": 166,
         "text": "const manifest = JSON.parse(await readFile(PACKAGE_MANIFEST_PATH, 'utf8'));"
       },
       {
         "file": "src/antigravity/installer.js",
-        "line": 173,
+        "line": 194,
         "text": "readFile(SKILL_TEMPLATE_PATH, 'utf8'),"
       },
       {
         "file": "src/antigravity/installer.js",
-        "line": 174,
+        "line": 195,
         "text": "readFile(AGENT_TEMPLATE_PATH, 'utf8'),"
       },
       {
         "file": "src/antigravity/installer.js",
-        "line": 175,
+        "line": 196,
         "text": "readFile(LOGO_TEMPLATE_PATH, 'utf8'),"
       }
     ]
@@ -68,13 +68,23 @@
     "evidence": [
       {
         "file": "src/index.js",
-        "line": 84,
+        "line": 90,
         "text": "export const inject = ['agents', 'sessions', 'llm', 'tools', 'webServer', 'connection'];"
       },
       {
         "file": "src/index.js",
-        "line": 246,
+        "line": 210,
         "text": "tools: ctx.tools,"
+      },
+      {
+        "file": "src/jobs/delivery-report.js",
+        "line": 337,
+        "text": "* `submit_delivery_report`, bound to a single delegated worker run via `agent.ctx.tools`."
+      },
+      {
+        "file": "src/runtime/agent-runner.js",
+        "line": 919,
+        "text": "// agent-scoped `agent.ctx.tools.register`. Unregistered in `finally` so ordinary"
       }
     ]
   },
@@ -88,23 +98,23 @@
       },
       {
         "file": "src/codex/installer.js",
-        "line": 1348,
+        "line": 1350,
         "text": "execFile("
+      },
+      {
+        "file": "src/runtime/verification.js",
+        "line": 1,
+        "text": "import { spawn } from 'node:child_process';"
+      },
+      {
+        "file": "src/runtime/verification.js",
+        "line": 140,
+        "text": "child = spawn(file, args, { cwd, env, signal, killSignal: 'SIGKILL', windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'] });"
       },
       {
         "file": "src/workspace/audit.js",
         "line": 23,
         "text": "import { execFile } from 'node:child_process';"
-      },
-      {
-        "file": "src/workspace/audit.js",
-        "line": 100,
-        "text": "launched = execFile("
-      },
-      {
-        "file": "src/workspace/sync-source.js",
-        "line": 20,
-        "text": "import { spawn } from 'node:child_process';"
       }
     ]
   },

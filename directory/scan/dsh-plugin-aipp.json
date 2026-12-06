@@ -1,0 +1,86 @@
+{
+  "name": "dsh-plugin-aipp",
+  "version": "0.1.11",
+  "scannedAt": "2026-12-06T22:01:29.037Z",
+  "icon": "dsh-plugin-aipp.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "glue/index.js",
+        "line": 31,
+        "text": "const r = await fetch(url)"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "cordis.patch.yml",
+        "line": 32,
+        "text": "{ try { return process.getBuiltinModule('node:fs').realpathSync(process.getBuiltinModule('node:path').join(profileContext.dir, 'node_modules', 'dsh-plugin-aipp'"
+      },
+      {
+        "file": "launcher.mjs",
+        "line": 17,
+        "text": "import { existsSync, readFileSync } from 'node:fs';"
+      },
+      {
+        "file": "launcher.mjs",
+        "line": 36,
+        "text": "const v = readFileSync(cfg, 'utf8').trim();"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "cordis.patch.yml",
+        "line": 8,
+        "text": "# 入口二（aipp-mcp）：@deepseek-ai/dsh-mcp-client 实例（官方推荐挂载形态，"
+      },
+      {
+        "file": "cordis.patch.yml",
+        "line": 25,
+        "text": "name: '@deepseek-ai/dsh-mcp-client'"
+      },
+      {
+        "file": "server/index.js",
+        "line": 16,
+        "text": "// 官方形态是 cordis.patch.yml 插入 @deepseek-ai/dsh-mcp-client（见同目录 patch，"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "launcher.mjs",
+        "line": 18,
+        "text": "import { spawn } from 'node:child_process';"
+      },
+      {
+        "file": "launcher.mjs",
+        "line": 88,
+        "text": "const probe = spawn(pyExe, ['-c', \"import sqlite3;print(len(sqlite3.connect(r'\" + dbFile + \"').execute('select name from sqlite_master').fetchall()))\"], {"
+      },
+      {
+        "file": "launcher.mjs",
+        "line": 106,
+        "text": "const child = spawn(pyExe, ['-X', 'utf8', '-m', 'app.mcp_stdio'], {"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [],
+  "setupHints": [],
+  "skippedEntries": []
+}

@@ -1,7 +1,7 @@
 {
   "name": "dsh-project-flow",
-  "version": "0.13.6",
-  "scannedAt": "2026-12-06T09:09:05.534Z",
+  "version": "0.14.3",
+  "scannedAt": "2026-12-06T22:01:33.184Z",
   "icon": "dsh-project-flow.svg",
   "network": {
     "hit": true,
@@ -47,9 +47,9 @@
         "text": "await writeFile(temp, `${JSON.stringify(payload, null, 2)}\\n`, 'utf8')"
       },
       {
-        "file": "bench/run.mjs",
-        "line": 13,
-        "text": "import { readFile, readdir } from 'node:fs/promises'"
+        "file": "bench/e2e/run.mjs",
+        "line": 31,
+        "text": "import { cp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises'"
       }
     ]
   },
@@ -57,8 +57,13 @@
     "hit": true,
     "evidence": [
       {
+        "file": "config/schema.mjs",
+        "line": 85,
+        "text": "*   enforce    —— 注册 ctx.tools.guard，任何推进类工具在自查表没过之前一律拦。"
+      },
+      {
         "file": "index.js",
-        "line": 61,
+        "line": 64,
         "text": "export const inject = ['tools', 'subagents', 'systemPrompt']"
       },
       {
@@ -72,11 +77,6 @@
         "text": "? ctx.tools.guard(exec => {"
       },
       {
-        "file": "shared/constants.mjs",
-        "line": 79,
-        "text": "*   enforce    —— 注册 ctx.tools.guard，任何推进类工具在自查表没过之前一律拦。"
-      },
-      {
         "file": "tests/apply-wiring.test.mjs",
         "line": 11,
         "text": "*   · ctx.tools.register(tool) 返回卸载函数"
@@ -87,29 +87,29 @@
     "hit": true,
     "evidence": [
       {
-        "file": "bin/flow.mjs",
-        "line": 35,
+        "file": "bench/e2e/run.mjs",
+        "line": 30,
+        "text": "import { spawn } from 'node:child_process'"
+      },
+      {
+        "file": "bench/e2e/run.mjs",
+        "line": 70,
+        "text": "const child = spawn(cmd, args, {"
+      },
+      {
+        "file": "bench/e2e/tasks/t02-red-test/golden.mjs",
+        "line": 9,
         "text": "import { spawnSync } from 'node:child_process'"
       },
       {
-        "file": "bin/flow.mjs",
-        "line": 145,
-        "text": "const result = spawnSync('git', ['-C', cwd, ...args], {"
+        "file": "bench/e2e/tasks/t02-red-test/golden.mjs",
+        "line": 27,
+        "text": "const test = spawnSync(process.execPath, ['--test'], {"
       },
       {
         "file": "bin/flow.mjs",
-        "line": 184,
-        "text": "const result = spawnSync('git', [`--git-dir=${gitDir}`, 'rev-list', '--count', 'HEAD'], {"
-      },
-      {
-        "file": "bin/flow.mjs",
-        "line": 283,
-        "text": "const result = spawnSync(bin, ['--version'], {"
-      },
-      {
-        "file": "checks/command.mjs",
-        "line": 7,
-        "text": "import { execFile } from 'node:child_process'"
+        "line": 35,
+        "text": "import { spawnSync } from 'node:child_process'"
       }
     ]
   },
@@ -117,7 +117,7 @@
     "hit": false,
     "evidence": []
   },
-  "dependencies": 1,
+  "dependencies": 0,
   "minifiedFiles": [],
   "binaryFiles": [],
   "requiredServices": [
@@ -128,7 +128,7 @@
   "setupHints": [
     {
       "file": "README.md",
-      "line": 91,
+      "line": 109,
       "text": "从 npm 装的话 `flow` 直接可用（`npm i -g dsh-project-flow`）；从仓库里跑用 `node bin/flow.mjs` 代替。"
     }
   ],
