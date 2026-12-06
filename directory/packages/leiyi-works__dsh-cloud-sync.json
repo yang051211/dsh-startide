@@ -1,11 +1,11 @@
 {
   "name": "@leiyi-works/dsh-cloud-sync",
-  "latest": "0.16.12",
-  "published": 1796475715,
+  "latest": "0.16.13",
+  "published": 1796561147,
   "created": 1794651866,
-  "modified": "2026-12-05T13:01:55.550Z",
+  "modified": "2026-12-06T12:45:48.044Z",
   "displayName": null,
-  "description": "cloud-sync 0.16.12：修复「标题缓存每小时空转重启」——投影缓存（侧边栏标题来源）落地前改为按「内容 + 检查点 seq」本地裁决：内容完全相同不再整份重写、也不再计入「标题缓存更新」去触发整机重启；内容不同但远端 seq 不高于本机时保留本机（挡旧机低 seq 回灌）；写盘一律沿用远端 mtime，不再把本机 mtime 刷成「现在」，从根上断掉「恢复 → 别机再拉 → 再恢复」的跨机回声循环。判定只用已下载到内存的字节，零额外 SSH、零等待；真标题变化仍在当轮重启生效。 cloud-",
+  "description": "cloud-sync 0.16.13：修掉「已删会话被同步复活」两条路径——①会话日志守卫启动补齐前先读云端共享删除记录，别机槽位里那份比删除记录还旧的副本不再塞回本机；②「删后重建」判定加删除记录时间门槛（正文 mtime 早于删除记录就按本地删过处理，不再撤墓碑）。2026-12-06 实测：19:28 在笔电删除、19:42 台式开机被守卫补齐、19:46 又被「删后重建」拉回并撤销两条墓碑（known 里还是旧空壳尺寸）、19:47 再落一条归档死记录；修后用当天真实时间戳回放 5/5 通过。 c",
   "author": "leiyi-works",
   "keywords": [
     "dsh-plugin",
@@ -21,6 +21,11 @@
   "isBundle": true,
   "deprecated": false,
   "versions": [
+    {
+      "version": "0.16.13",
+      "publishTimestamp": 1796561147,
+      "enginesDsh": null
+    },
     {
       "version": "0.16.12",
       "publishTimestamp": 1796475715,
@@ -164,11 +169,6 @@
     {
       "version": "0.15.10",
       "publishTimestamp": 1795868275,
-      "enginesDsh": null
-    },
-    {
-      "version": "0.15.9",
-      "publishTimestamp": 1795867841,
       "enginesDsh": null
     }
   ]
