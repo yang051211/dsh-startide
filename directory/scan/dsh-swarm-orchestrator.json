@@ -1,25 +1,25 @@
 {
   "name": "dsh-swarm-orchestrator",
-  "version": "0.6.34",
-  "scannedAt": "2026-11-07T07:29:29.610Z",
+  "version": "0.6.36",
+  "scannedAt": "2026-12-06T09:09:08.454Z",
   "icon": null,
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "lib/client.js",
-        "line": 147,
-        "text": "const response = await fetch(\"/swarm/action\", {"
+        "line": 151,
+        "text": "const response = await fetch(swarmPath(\"action\"), {"
       },
       {
         "file": "lib/client.js",
-        "line": 204,
-        "text": "const response = await fetch(\"/swarm/board\", { signal: controller.signal, cache: \"no-store\" });"
+        "line": 208,
+        "text": "const response = await fetch(swarmPath(\"board\"), { signal: controller.signal, cache: \"no-store\" });"
       },
       {
         "file": "lib/client.js",
-        "line": 2220,
-        "text": "void fetch(`/swarm/workspace?session=${encodeURIComponent(sessionId)}`, { signal: request.signal, cache: \"no-store\" }).then(async (response) => {"
+        "line": 2243,
+        "text": "void fetch(`${swarmPath(\"workspace\")}?session=${encodeURIComponent(sessionId)}`, { signal: request.signal, cache: \"no-store\" }).then(async (response) => {"
       }
     ]
   },
@@ -38,17 +38,17 @@
       },
       {
         "file": "lib/domain/duty-table.js",
-        "line": 136,
+        "line": 138,
         "text": "mkdirSync(dirname(file), { recursive: true });"
       },
       {
         "file": "lib/domain/duty-table.js",
-        "line": 141,
+        "line": 143,
         "text": "writeFileSync(descriptor, JSON.stringify(table, null, 2) + '\\n', 'utf8');"
       },
       {
         "file": "lib/domain/duty-table.js",
-        "line": 151,
+        "line": 153,
         "text": "unlinkSync(temporary);"
       }
     ]
@@ -63,23 +63,8 @@
       },
       {
         "file": "lib/tools/index.js",
-        "line": 72,
-        "text": "disposers.push(tools.register(defineTool({"
-      },
-      {
-        "file": "lib/tools/index.js",
-        "line": 116,
-        "text": "disposers.push(tools.register(defineTool({"
-      },
-      {
-        "file": "lib/tools/index.js",
-        "line": 129,
-        "text": "disposers.push(tools.register(defineTool({"
-      },
-      {
-        "file": "lib/tools/index.js",
-        "line": 148,
-        "text": "disposers.push(tools.register(defineTool({"
+        "line": 244,
+        "text": "disposers.push(tools.register(definition));"
       }
     ]
   },
@@ -88,12 +73,12 @@
     "evidence": [
       {
         "file": "lib/service.js",
-        "line": 2602,
+        "line": 2667,
         "text": "let outcome = await spawn(buildReviewPrompt(run, task, role));"
       },
       {
         "file": "lib/service.js",
-        "line": 2608,
+        "line": 2673,
         "text": "outcome = await spawn(buildReviewReaskPrompt(text));"
       }
     ]

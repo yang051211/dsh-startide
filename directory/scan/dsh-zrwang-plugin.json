@@ -1,7 +1,104 @@
 {
   "name": "dsh-zrwang-plugin",
-  "version": "0.1.3",
-  "scannedAt": "2026-11-19T21:28:29.342Z",
-  "error": "tarball https://registry.npmjs.org/dsh-zrwang-plugin/-/dsh-zrwang-plugin-0.1.3.tgz too large (147933624 bytes announced)",
-  "attempts": 3
+  "version": "0.2.1",
+  "scannedAt": "2026-12-06T09:09:11.395Z",
+  "icon": "dsh-zrwang-plugin.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client/api.mjs",
+        "line": 18,
+        "text": "return fetch(ZR_PREFIX + path, init).then(function (response) {"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 127,
+        "text": "return fetch(ZR_PREFIX + path, init).then(function (response) {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "host/ars-commands.mjs",
+        "line": 9,
+        "text": "import { existsSync, readFileSync } from 'node:fs'"
+      },
+      {
+        "file": "host/ars-commands.mjs",
+        "line": 30,
+        "text": "const text = readFileSync(file, 'utf8')"
+      },
+      {
+        "file": "host/ars-commands.mjs",
+        "line": 223,
+        "text": "return readFileSync(file, 'utf8')"
+      },
+      {
+        "file": "host/ars-write-scope.mjs",
+        "line": 24,
+        "text": "import { existsSync, readFileSync } from 'node:fs'"
+      },
+      {
+        "file": "host/ars-write-scope.mjs",
+        "line": 66,
+        "text": "manifestCache = JSON.parse(readFileSync(file, 'utf8'))"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "host/skill-guard.mjs",
+        "line": 45,
+        "text": "/** 注册到 ctx.tools.guard 的处理器。 */"
+      },
+      {
+        "file": "host/tool-restrictions.mjs",
+        "line": 5,
+        "text": "* `ctx.tools.restrict({ deny })` 可以在 agent 作用域把指定全局工具从"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "host/env.mjs",
+        "line": 9,
+        "text": "import { execFileSync } from 'node:child_process'"
+      },
+      {
+        "file": "host/platform.mjs",
+        "line": 6,
+        "text": "import { execFileSync, spawn } from 'node:child_process'"
+      },
+      {
+        "file": "host/platform.mjs",
+        "line": 78,
+        "text": "const child = spawn(command, args, { detached: true, stdio: 'ignore' })"
+      },
+      {
+        "file": "scripts/verify.mjs",
+        "line": 8,
+        "text": "import { execFileSync } from 'node:child_process'"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 1,
+  "minifiedFiles": [
+    "client/icon.mjs",
+    "lib/client.js"
+  ],
+  "binaryFiles": [],
+  "requiredServices": [],
+  "setupHints": [],
+  "skippedEntries": []
 }

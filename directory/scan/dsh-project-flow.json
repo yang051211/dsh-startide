@@ -1,0 +1,136 @@
+{
+  "name": "dsh-project-flow",
+  "version": "0.13.6",
+  "scannedAt": "2026-12-06T09:09:05.534Z",
+  "icon": "dsh-project-flow.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 75,
+        "text": "const response = await fetch('plugins/dsh-project-flow/models', { cache: 'no-store' })"
+      },
+      {
+        "file": "client.js",
+        "line": 173,
+        "text": "fetch(target, { cache: 'no-store', keepalive: true }).catch(() => {})"
+      },
+      {
+        "file": "client.js",
+        "line": 452,
+        "text": "const res = await fetch(`plugins/dsh-project-flow/panel${query}`, { cache: 'no-store' })"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "aesthetic-library.mjs",
+        "line": 22,
+        "text": "import { mkdir, readFile, writeFile, rename } from 'node:fs/promises'"
+      },
+      {
+        "file": "aesthetic-library.mjs",
+        "line": 49,
+        "text": "const text = await readFile(path, 'utf8')"
+      },
+      {
+        "file": "aesthetic-library.mjs",
+        "line": 79,
+        "text": "await mkdir(dirname(path), { recursive: true })"
+      },
+      {
+        "file": "aesthetic-library.mjs",
+        "line": 81,
+        "text": "await writeFile(temp, `${JSON.stringify(payload, null, 2)}\\n`, 'utf8')"
+      },
+      {
+        "file": "bench/run.mjs",
+        "line": 13,
+        "text": "import { readFile, readdir } from 'node:fs/promises'"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 61,
+        "text": "export const inject = ['tools', 'subagents', 'systemPrompt']"
+      },
+      {
+        "file": "runner/tools.mjs",
+        "line": 73,
+        "text": "].map(tool => ctx.tools.register(tool))"
+      },
+      {
+        "file": "runner/tools.mjs",
+        "line": 82,
+        "text": "? ctx.tools.guard(exec => {"
+      },
+      {
+        "file": "shared/constants.mjs",
+        "line": 79,
+        "text": "*   enforce    —— 注册 ctx.tools.guard，任何推进类工具在自查表没过之前一律拦。"
+      },
+      {
+        "file": "tests/apply-wiring.test.mjs",
+        "line": 11,
+        "text": "*   · ctx.tools.register(tool) 返回卸载函数"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "bin/flow.mjs",
+        "line": 35,
+        "text": "import { spawnSync } from 'node:child_process'"
+      },
+      {
+        "file": "bin/flow.mjs",
+        "line": 145,
+        "text": "const result = spawnSync('git', ['-C', cwd, ...args], {"
+      },
+      {
+        "file": "bin/flow.mjs",
+        "line": 184,
+        "text": "const result = spawnSync('git', [`--git-dir=${gitDir}`, 'rev-list', '--count', 'HEAD'], {"
+      },
+      {
+        "file": "bin/flow.mjs",
+        "line": 283,
+        "text": "const result = spawnSync(bin, ['--version'], {"
+      },
+      {
+        "file": "checks/command.mjs",
+        "line": 7,
+        "text": "import { execFile } from 'node:child_process'"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 1,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "subagents",
+    "systemPrompt",
+    "tools"
+  ],
+  "setupHints": [
+    {
+      "file": "README.md",
+      "line": 91,
+      "text": "从 npm 装的话 `flow` 直接可用（`npm i -g dsh-project-flow`）；从仓库里跑用 `node bin/flow.mjs` 代替。"
+    }
+  ],
+  "skippedEntries": []
+}

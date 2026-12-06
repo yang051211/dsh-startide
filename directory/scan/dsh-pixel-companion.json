@@ -1,7 +1,7 @@
 {
   "name": "dsh-pixel-companion",
-  "version": "1.0.0",
-  "scannedAt": "2026-11-28T21:37:57.405Z",
+  "version": "1.1.0",
+  "scannedAt": "2026-12-06T09:09:08.434Z",
   "icon": "dsh-pixel-companion.svg",
   "network": {
     "hit": false,
@@ -12,18 +12,28 @@
     "evidence": [
       {
         "file": "tools/build-client.mjs",
-        "line": 13,
+        "line": 11,
+        "text": "import { existsSync } from 'node:fs'"
+      },
+      {
+        "file": "tools/build-client.mjs",
+        "line": 12,
         "text": "import { readFile, writeFile, stat } from 'node:fs/promises'"
       },
       {
         "file": "tools/build-client.mjs",
-        "line": 20,
-        "text": "const read = (rel) => readFile(join(rootDir, rel), 'utf8')"
+        "line": 59,
+        "text": "const pkg = JSON.parse(await readFile(join(rootDir, 'package.json'), 'utf8'))"
       },
       {
         "file": "tools/build-client.mjs",
-        "line": 172,
-        "text": "await writeFile(outPath, clientSource, 'utf8')"
+        "line": 60,
+        "text": "const rigSource = compactJs(await readFile(resolveAsset('vendor/dual-mascot-rig.js', 'dual-mascot-rig.js'), 'utf8'))"
+      },
+      {
+        "file": "tools/build-client.mjs",
+        "line": 61,
+        "text": "const uiSource = compactJs(await readFile(resolveAsset('runtime/companion-ui.js', 'companion-ui.js'), 'utf8'))"
       }
     ]
   },

@@ -1,0 +1,121 @@
+{
+  "name": "dsh-labview-mcp-kit",
+  "version": "1.1.2",
+  "scannedAt": "2026-12-06T09:09:04.802Z",
+  "icon": "dsh-labview-mcp-kit.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/download.js",
+        "line": 11,
+        "text": "import http from 'node:http'"
+      },
+      {
+        "file": "lib/download.js",
+        "line": 12,
+        "text": "import https from 'node:https'"
+      },
+      {
+        "file": "ui/client.js",
+        "line": 129,
+        "text": "const response = await fetch(ROUTE, {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/agents.js",
+        "line": 16,
+        "text": "import fs from 'node:fs'"
+      },
+      {
+        "file": "lib/agents.js",
+        "line": 107,
+        "text": "return { path: file, text: fs.readFileSync(file, 'utf8').replace(/\\r\\n/g, '\\n') }"
+      },
+      {
+        "file": "lib/doctor.js",
+        "line": 17,
+        "text": "import fs from 'node:fs'"
+      },
+      {
+        "file": "lib/doctor.js",
+        "line": 47,
+        "text": "return fs.readFileSync(file, 'utf8')"
+      },
+      {
+        "file": "lib/doctor.js",
+        "line": 95,
+        "text": "raw = fs.readFileSync(file, 'utf8')"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "cordis.patch.yml",
+        "line": 28,
+        "text": "name: '@deepseek-ai/dsh-mcp-client'"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 143,
+        "text": "* the patch sets for the `@deepseek-ai/dsh-mcp-client` row. Exported so the test"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 566,
+        "text": "return (typeof ctx?.get === 'function' ? ctx.get('tools') : undefined) ?? ctx.tools ?? null"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 672,
+        "text": "const dispose = tools.register(definition)"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/doctor.js",
+        "line": 19,
+        "text": "import { spawn } from 'node:child_process'"
+      },
+      {
+        "file": "lib/doctor.js",
+        "line": 132,
+        "text": "/** @type {import('node:child_process').ChildProcessWithoutNullStreams | null} */"
+      },
+      {
+        "file": "lib/doctor.js",
+        "line": 161,
+        "text": "child = spawn(exe, [], { cwd: path.dirname(exe), stdio: ['pipe', 'pipe', 'pipe'], windowsHide: true })"
+      },
+      {
+        "file": "lib/launch-template.mjs",
+        "line": 20,
+        "text": "import { spawn } from 'node:child_process'"
+      },
+      {
+        "file": "lib/launch-template.mjs",
+        "line": 79,
+        "text": "const child = spawn(exe, args, { cwd, stdio: ['pipe', 'inherit', 'inherit'], windowsHide: true })"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [],
+  "setupHints": [],
+  "skippedEntries": []
+}

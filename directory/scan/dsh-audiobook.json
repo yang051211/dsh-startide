@@ -1,7 +1,7 @@
 {
   "name": "dsh-audiobook",
-  "version": "0.7.1",
-  "scannedAt": "2026-12-02T04:26:52.604Z",
+  "version": "0.8.0",
+  "scannedAt": "2026-12-06T09:09:08.120Z",
   "icon": null,
   "network": {
     "hit": true,
@@ -17,6 +17,11 @@
         "text": "const res = await fetch(origin + asset.path, { redirect: 'follow' })"
       },
       {
+        "file": "lib/cloud.js",
+        "line": 204,
+        "text": "    res = await fetch(url, { ...init, headers: { 'user-agent': 'dsh-audiobook', ...authHeaders(c), ...(init.headers || {}) }, redirect: 'follow', signal: AbortS"
+      },
+      {
         "file": "lib/custom.js",
         "line": 92,
         "text": "    const res = await fetch(url, { redirect: 'follow', signal: AbortSignal.timeout(10000), headers: { accept: 'application/atom+xml, application/xml;q=0.9, */*;"
@@ -25,11 +30,6 @@
         "file": "lib/custom.js",
         "line": 115,
         "text": "const res = await fetch(u, { redirect: 'follow', signal: AbortSignal.timeout(300000) })"
-      },
-      {
-        "file": "lib/discover.js",
-        "line": 23,
-        "text": "  const res = await fetch(url, { redirect: 'follow', signal: AbortSignal.timeout(timeout), headers: { 'user-agent': UA, accept: 'text/html,application/xhtml+xml"
       }
     ]
   },
@@ -68,7 +68,7 @@
     "evidence": [
       {
         "file": "plugin/tools.js",
-        "line": 333,
+        "line": 335,
         "text": "return defs.map(def => (deps.effect ? deps.effect(() => tools.register(def)) : tools.register(def)))"
       }
     ]

@@ -1,20 +1,30 @@
 {
   "name": "dsh-db-mcp",
-  "version": "2.0.1",
-  "scannedAt": "2026-12-01T03:57:40.157Z",
+  "version": "3.1.0",
+  "scannedAt": "2026-12-06T09:09:05.787Z",
   "icon": "dsh-db-mcp.svg",
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "client.js",
-        "line": 4681,
+        "line": 5620,
         "text": "const response = await fetch(API + path, { credentials: 'same-origin', headers: { accept: 'application/json' } })"
       },
       {
         "file": "client.js",
-        "line": 4694,
+        "line": 5632,
         "text": "const response = await fetch(API + path, {"
+      },
+      {
+        "file": "ui/server.mjs",
+        "line": 35,
+        "text": "import { createServer } from 'node:http'"
+      },
+      {
+        "file": "ui/shell.js",
+        "line": 79,
+        "text": "return fetch(SESSION_PATH, {"
       }
     ]
   },
@@ -23,28 +33,28 @@
     "evidence": [
       {
         "file": "src/cli.js",
-        "line": 15,
-        "text": "import { existsSync, mkdirSync, realpathSync, writeFileSync } from \"node:fs\";"
-      },
-      {
-        "file": "src/cli.js",
-        "line": 879,
-        "text": "mkdirSync(dirname(pointer), { recursive: true });"
-      },
-      {
-        "file": "src/cli.js",
-        "line": 880,
-        "text": "writeFileSync(pointer, `${JSON.stringify(record, null, 2)}\\n`, {"
+        "line": 20,
+        "text": "import { existsSync, realpathSync } from \"node:fs\";"
       },
       {
         "file": "src/host.js",
-        "line": 31,
+        "line": 37,
         "text": "} from \"node:fs/promises\";"
       },
       {
         "file": "src/host.js",
-        "line": 32,
-        "text": "import { existsSync, readFileSync } from \"node:fs\";"
+        "line": 38,
+        "text": "import { existsSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from \"node:fs\";"
+      },
+      {
+        "file": "src/host.js",
+        "line": 146,
+        "text": "`import { existsSync, readFileSync } from \"node:fs\";\\n` +"
+      },
+      {
+        "file": "src/host.js",
+        "line": 192,
+        "text": "`    pointer = JSON.parse(readFileSync(join(runtime, \"${INSTALL_POINTER_FILE}\"), \"utf8\"));\\n` +"
       }
     ]
   },
@@ -58,7 +68,7 @@
       },
       {
         "file": "src/tools.js",
-        "line": 511,
+        "line": 824,
         "text": "return ctx.tools;"
       }
     ]
@@ -68,27 +78,27 @@
     "evidence": [
       {
         "file": "src/cli.js",
-        "line": 16,
-        "text": "import { execSync, spawn } from \"node:child_process\";"
+        "line": 21,
+        "text": "import { spawn } from \"node:child_process\";"
       },
       {
         "file": "src/cli.js",
-        "line": 772,
+        "line": 197,
         "text": "const child = spawn(interpreter, [entry, \"--stdio\"], {"
       },
       {
         "file": "src/cli.js",
-        "line": 834,
-        "text": "const out = execSync(\"npm root -g\", {"
+        "line": 246,
+        "text": "const child = spawn(process.execPath, args, { stdio: \"inherit\" });"
       },
       {
         "file": "src/host.js",
-        "line": 22,
-        "text": "import { execFile, spawn } from \"node:child_process\";"
+        "line": 26,
+        "text": "import { execFile, execSync, spawn } from \"node:child_process\";"
       },
       {
         "file": "src/host.js",
-        "line": 121,
+        "line": 147,
         "text": "`import { execSync, spawn } from \"node:child_process\";\\n` +"
       }
     ]

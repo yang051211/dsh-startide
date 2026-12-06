@@ -1,35 +1,35 @@
 {
   "name": "dsh-punky-swarm",
-  "version": "0.5.2",
-  "scannedAt": "2026-10-26T10:06:23.879Z",
+  "version": "0.6.4",
+  "scannedAt": "2026-12-06T09:09:10.034Z",
   "icon": "dsh-punky-swarm.jpg",
   "network": {
     "hit": true,
     "evidence": [
       {
-        "file": "lib/acps/discovery-client.js",
-        "line": 155,
-        "text": "const requestImpl = request ?? ((url, options) => fetch(url, options));"
-      },
-      {
-        "file": "lib/acps/registry-client.js",
-        "line": 24,
-        "text": "import http from 'node:http';"
-      },
-      {
-        "file": "lib/acps/registry-client.js",
-        "line": 25,
-        "text": "import https from 'node:https';"
-      },
-      {
-        "file": "lib/acps/server.js",
-        "line": 33,
-        "text": "import https from 'node:https';"
-      },
-      {
         "file": "lib/bridge/trajectory.js",
-        "line": 162,
+        "line": 143,
         "text": "const res = await fetch(baseUrl + '/api/alerts?since=' + lastPollSince);"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 1632,
+        "text": "const res = await fetch(url);"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 1648,
+        "text": "const res = await fetch('/api/dsh-punky-swarm' + path);"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 2229,
+        "text": "const res = await fetch('/api/dsh-punky-swarm/config');"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 2234,
+        "text": "const res = await fetch('/api/dsh-punky-swarm/config', {"
       }
     ]
   },
@@ -37,29 +37,29 @@
     "hit": true,
     "evidence": [
       {
-        "file": "lib/acps/certs.js",
-        "line": 30,
-        "text": "import { mkdirSync, writeFileSync, readFileSync, existsSync } from 'node:fs';"
+        "file": "lib/aip/tool-descriptor.js",
+        "line": 23,
+        "text": "import { readFileSync } from 'node:fs';"
       },
       {
-        "file": "lib/acps/certs.js",
-        "line": 265,
-        "text": "mkdirSync(dir, { recursive: true });"
+        "file": "lib/aip/tool-descriptor.js",
+        "line": 27,
+        "text": "return JSON.parse(readFileSync(new URL('../../package.json', import.meta.url), 'utf8')).version;"
       },
       {
-        "file": "lib/acps/certs.js",
-        "line": 274,
-        "text": "caCertPem = readFileSync(caFile, 'utf8');"
+        "file": "lib/assets.js",
+        "line": 18,
+        "text": "import fs from 'node:fs'"
       },
       {
-        "file": "lib/acps/certs.js",
-        "line": 275,
-        "text": "caKeyPem = readFileSync(caKeyFile, 'utf8');"
+        "file": "lib/assets.js",
+        "line": 67,
+        "text": "return fs.readFileSync(a).equals(fs.readFileSync(b))"
       },
       {
-        "file": "lib/acps/certs.js",
-        "line": 280,
-        "text": "writeFileSync(caFile, caCertPem, { mode: 0o600 });"
+        "file": "lib/assets.js",
+        "line": 73,
+        "text": "fs.rmSync(targetDir, { recursive: true, force: true })"
       }
     ]
   },
@@ -68,28 +68,28 @@
     "evidence": [
       {
         "file": "cordis.patch.yml",
-        "line": 91,
+        "line": 107,
         "text": "# 分层：任务级=ctx.tools.guard 难度门禁（派发前治理）；调用级=本 hook（执行时治理）。"
       },
       {
-        "file": "lib/governance/wiring.js",
-        "line": 28,
-        "text": "// 与 ctx.tools.guard（难度门禁）组合：kernel 判 ALLOW → next() 透传，难度门禁照常生效"
+        "file": "cordis.patch.yml",
+        "line": 165,
+        "text": "#   宿主工具注册表按 scope 分层，`ctx.tools.register()` 落入**调用方 ctx** 所属的 scope 层"
       },
       {
         "file": "lib/index.js",
-        "line": 100,
-        "text": "export const inject = ['tools', 'webServer', 'subagents'];"
+        "line": 1451,
+        "text": "// 宿主的工具注册表按 scope 分层：`tools.register()` 落入**调用方 ctx** 所属的 scope 层"
       },
       {
         "file": "lib/index.js",
-        "line": 1061,
-        "text": "tools.register();"
+        "line": 1483,
+        "text": "const dispose = tools.register(targetCtx ?? ctx, { only: RESIDENT_TOOL_NAMES });"
       },
       {
-        "file": "lib/tools/register.js",
-        "line": 76,
-        "text": "for (const t of tools) ctx.tools.register(t);"
+        "file": "lib/index.js",
+        "line": 1494,
+        "text": "registerTools: (targetCtx, options) => tools.register(targetCtx ?? ctx, options),"
       }
     ]
   },
@@ -97,29 +97,29 @@
     "hit": true,
     "evidence": [
       {
-        "file": "lib/state/command-exec.js",
-        "line": 21,
-        "text": "//       D1 起含「写盘路径」面——见下方 WRITE_* 常量；`gate:` 命令以 spawnSync(shell:true) 直跑子进程、"
+        "file": "lib/provider-dsh/agent.js",
+        "line": 168,
+        "text": "const spawned = await port.spawn({"
+      },
+      {
+        "file": "lib/provider-dsh/agent.js",
+        "line": 251,
+        "text": "async spawn({ provider, label, name, prompt, parent, signal, role, toolFace, persona, maxDepth, cwd } = {}) {"
       },
       {
         "file": "lib/state/command-exec.js",
-        "line": 29,
+        "line": 19,
         "text": "import { spawnSync } from 'node:child_process';"
       },
       {
         "file": "lib/state/command-exec.js",
-        "line": 82,
-        "text": "// 缺口（盲审 D1）：本黑名单原只含破坏性/部署类模式，而 `gate:` 命令由 spawnSync(shell:true) 直跑子进程、"
+        "line": 212,
+        "text": "const r = spawnSync(file, args, {"
       },
       {
-        "file": "lib/state/command-exec.js",
-        "line": 179,
-        "text": "const r = spawnSync(command, {"
-      },
-      {
-        "file": "lib/tools/git-utils.js",
-        "line": 25,
-        "text": "import { execFileSync } from 'node:child_process';"
+        "file": "lib/state/command-tree-guard.mjs",
+        "line": 20,
+        "text": "// 为什么需要它：`spawnSync(cmd.exe, …, { timeout, killSignal:'SIGTERM' })` 的 `killSignal` 只作用于"
       }
     ]
   },
@@ -130,11 +130,7 @@
   "dependencies": 0,
   "minifiedFiles": [],
   "binaryFiles": [],
-  "requiredServices": [
-    "subagents",
-    "tools",
-    "webServer"
-  ],
+  "requiredServices": [],
   "setupHints": [],
   "skippedEntries": []
 }

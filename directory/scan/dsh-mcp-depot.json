@@ -1,0 +1,134 @@
+{
+  "name": "dsh-mcp-depot",
+  "version": "0.6.0",
+  "scannedAt": "2026-12-06T09:09:12.439Z",
+  "icon": "dsh-mcp-depot.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 1291,
+        "text": "const response = await fetch(url, { cache: 'no-store', ...options, headers });"
+      },
+      {
+        "file": "lib/catalog.js",
+        "line": 251,
+        "text": "const response = await fetch(registry.url, {"
+      },
+      {
+        "file": "lib/oauth.js",
+        "line": 17,
+        "text": "import { createServer } from 'node:http';"
+      },
+      {
+        "file": "lib/probe.js",
+        "line": 139,
+        "text": "const response = await fetch(record.url, {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/catalog.js",
+        "line": 14,
+        "text": "import { chmod, mkdir, readFile, rename, writeFile } from 'node:fs/promises';"
+      },
+      {
+        "file": "lib/catalog.js",
+        "line": 228,
+        "text": "const text = await readFile(cachePath, 'utf8');"
+      },
+      {
+        "file": "lib/catalog.js",
+        "line": 242,
+        "text": "await mkdir(dir, { recursive: true, mode: 0o700 }).catch(() => {});"
+      },
+      {
+        "file": "lib/catalog.js",
+        "line": 245,
+        "text": "await writeFile(temp, body, { mode: 0o600 });"
+      },
+      {
+        "file": "lib/credentials.js",
+        "line": 17,
+        "text": "import { chmod, copyFile, mkdir, readFile, rename, writeFile } from 'node:fs/promises';"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "cordis.patch.yml",
+        "line": 3,
+        "text": "# 统一管理「本机已接入」的 MCP 服务（@deepseek-ai/dsh-mcp-client 条目），"
+      },
+      {
+        "file": "lib/config.js",
+        "line": 3,
+        "text": "*   - `normalizeRecord`：校验/补全一条连接（管理用 schema，与 dsh-mcp-client 配置对齐）；"
+      },
+      {
+        "file": "lib/config.js",
+        "line": 4,
+        "text": "*   - `buildEntryConfig`：record → `@deepseek-ai/dsh-mcp-client` 的配置对象；"
+      },
+      {
+        "file": "lib/config.js",
+        "line": 10,
+        "text": "/** 插件支持的传输方式（与 dsh-mcp-client 一致）。 */"
+      },
+      {
+        "file": "lib/config.js",
+        "line": 38,
+        "text": "/** 重连策略的取值范围（与 dsh-mcp-client 的默认值对齐，只做宽松校验）。 */"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/oauth.js",
+        "line": 18,
+        "text": "import { spawn } from 'node:child_process';"
+      },
+      {
+        "file": "lib/oauth.js",
+        "line": 330,
+        "text": "const child = spawn(command[0], command[1], { stdio: 'ignore', detached: true });"
+      },
+      {
+        "file": "lib/oauth.js",
+        "line": 348,
+        "text": "const child = spawn(command[0], command[1], { stdio: 'ignore', detached: true });"
+      },
+      {
+        "file": "lib/probe.js",
+        "line": 12,
+        "text": "import { spawn } from 'node:child_process';"
+      },
+      {
+        "file": "lib/probe.js",
+        "line": 266,
+        "text": "child = spawn(record.command, record.args ?? [], {"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "loader",
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}
