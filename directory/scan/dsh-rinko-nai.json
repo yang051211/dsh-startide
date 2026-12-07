@@ -1,0 +1,139 @@
+{
+  "name": "dsh-rinko-nai",
+  "version": "1.2.3",
+  "scannedAt": "2026-12-07T09:55:32.785Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/client.js",
+        "line": 78,
+        "text": "return fetch(API + path, { cache: 'no-store' }).then(readJson)"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 81,
+        "text": "return fetch(API + path, {"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 567,
+        "text": "const resp = await fetch(baseUrl() + path, { method, headers, body: body === undefined ? undefined : JSON.stringify(body), signal: controller.signal })"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 779,
+        "text": "const resp = await fetch(baseUrl() + path, {"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 824,
+        "text": "const resp = await fetch(baseUrl() + path, { headers, signal: controller.signal })"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 25,
+        "text": "import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync, readdirSync, statSync, unlinkSync, chmodSync } from 'node:fs'"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 122,
+        "text": "try { PKG_VERSION = JSON.parse(readFileSync(join(PLUGIN_DIR, 'package.json'), 'utf8')).version || PKG_VERSION } catch { /* ignore */ }"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 185,
+        "text": "const raw = JSON.parse(readFileSync(CONFIG_PATH, 'utf8'))"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 201,
+        "text": "mkdirSync(DATA_DIR, { recursive: true })"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 203,
+        "text": "writeFileSync(tmp, JSON.stringify(config, null, 2), 'utf8')"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 74,
+        "text": "export const inject = ['tools']"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 1827,
+        "text": "ctx.tools.register(defineTool({"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 1899,
+        "text": "ctx.tools.register(defineTool({"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 1943,
+        "text": "ctx.tools.register(defineTool({"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 1981,
+        "text": "ctx.tools.register(defineTool({"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 31,
+        "text": "import { spawn } from 'node:child_process'"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 343,
+        "text": "const child = spawn(opener.cmd, opener.args, { detached: true, stdio: 'ignore' })"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 722,
+        "text": "spawn(opener.cmd, opener.args, { detached: true, stdio: 'ignore' }).unref()"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "tools"
+  ],
+  "setupHints": [
+    {
+      "file": "README.md",
+      "line": 20,
+      "text": "> ——解压/放到 `<DSH_HOME>\\plugins\\dsh-rinko-nai`；在 `<DSH_HOME>\\profiles\\web\\package.json` 的 `dependencies` 加 `\"dsh-rinko-nai\": \"link:../../plugins/dsh-rinko-nai\"`、`"
+    },
+    {
+      "file": "README.md",
+      "line": 105,
+      "text": "1. 把本目录放到 `<DSH_HOME>/plugins/dsh-rinko-nai`。"
+    }
+  ],
+  "skippedEntries": []
+}

@@ -1,15 +1,15 @@
 {
   "name": "genshin_trpg",
-  "version": "0.0.2",
-  "scannedAt": "2026-11-04T20:39:20.825Z",
+  "version": "0.2.1",
+  "scannedAt": "2026-12-07T09:55:30.011Z",
   "icon": null,
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "lib/client.js",
-        "line": 90,
-        "text": "const response = await fetch('api/trpg-checkpoints', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })"
+        "line": 113,
+        "text": "const response = await fetch(endpoint, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })"
       },
       {
         "file": "scripts/check-dsh.mjs",
@@ -68,19 +68,39 @@
     "evidence": [
       {
         "file": "lib/index.js",
-        "line": 8,
+        "line": 13,
         "text": "export const inject = ['tools', 'userQuestions', 'connection']"
       },
       {
         "file": "lib/index.js",
-        "line": 14,
-        "text": "for (const tool of createTools({ root, askPlayer, onToolCall: agent => metrics.track(agent) })) ctx.tools.register(defineTool(tool))"
+        "line": 27,
+        "text": "if (typeof ctx.tools.guard === 'function') ctx.tools.guard(execution => immersion.deny(execution))"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 65,
+        "text": "askPlayer, sessionBindings, onToolCall: agent => { metrics.track(agent); history.track(agent); immersion.track(agent) } })) ctx.tools.register(defineTool(tool))"
+      },
+      {
+        "file": "scripts/dsh-host-check.mjs",
+        "line": 75,
+        "text": "for (const name of TOOL_NAMES) assert(ctx.tools.get(name), `未注册 ${name}`)"
+      },
+      {
+        "file": "scripts/dsh-host-check.mjs",
+        "line": 79,
+        "text": "assert.equal(ctx.tools.get('trpg_save'), undefined)"
       }
     ]
   },
   "childProcess": {
     "hit": true,
     "evidence": [
+      {
+        "file": "scripts/release.mjs",
+        "line": 6,
+        "text": "import { execFileSync } from 'node:child_process'"
+      },
       {
         "file": "scripts/test.mjs",
         "line": 3,
@@ -98,7 +118,7 @@
       },
       {
         "file": "server/index.js",
-        "line": 13,
+        "line": 14,
         "text": "const child = spawn('cmd.exe', ['/c', 'start', '', url], { windowsHide: true, stdio: 'ignore' })"
       }
     ]

@@ -1,0 +1,118 @@
+{
+  "name": "dsh-foxfetch",
+  "version": "0.2.2",
+  "scannedAt": "2026-12-07T09:55:27.188Z",
+  "icon": null,
+  "network": {
+    "hit": false,
+    "evidence": []
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "bin/cli.mjs",
+        "line": 15,
+        "text": "import fs from \"node:fs\";"
+      },
+      {
+        "file": "bin/cli.mjs",
+        "line": 82,
+        "text": "const data = JSON.parse(fs.readFileSync(file, \"utf8\"));"
+      },
+      {
+        "file": "bin/cli.mjs",
+        "line": 151,
+        "text": "fs.writeFileSync(manifestPath, `${JSON.stringify(patched, null, 2)}\\n`, \"utf8\");"
+      },
+      {
+        "file": "index.js",
+        "line": 13,
+        "text": "import fs from \"node:fs\";"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 20,
+        "text": "export const inject = [\"tools\"];"
+      },
+      {
+        "file": "index.js",
+        "line": 206,
+        "text": "ctx.tools.register(defineTool({"
+      },
+      {
+        "file": "index.js",
+        "line": 229,
+        "text": "ctx.tools.register(defineTool({"
+      },
+      {
+        "file": "index.js",
+        "line": 261,
+        "text": "ctx.tools.register(defineTool({"
+      },
+      {
+        "file": "index.js",
+        "line": 279,
+        "text": "ctx.tools.register(defineTool({"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "bin/cli.mjs",
+        "line": 14,
+        "text": "import { spawnSync } from \"node:child_process\";"
+      },
+      {
+        "file": "bin/cli.mjs",
+        "line": 43,
+        "text": "if (process.platform !== \"win32\") return spawnSync(command, args, base);"
+      },
+      {
+        "file": "bin/cli.mjs",
+        "line": 44,
+        "text": "return spawnSync(line, { ...base, shell: true });"
+      },
+      {
+        "file": "index.js",
+        "line": 12,
+        "text": "import { spawn } from \"node:child_process\";"
+      },
+      {
+        "file": "index.js",
+        "line": 28,
+        "text": "/** @type {{child: import(\"node:child_process\").ChildProcess, ready: Promise<void> | null, pending: Map<number, any>, nextId: number, buffer: string, stderr: st"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "tools"
+  ],
+  "setupHints": [
+    {
+      "file": "README.md",
+      "line": 15,
+      "text": "pip install foxfetch          # the Python service (required)"
+    },
+    {
+      "file": "README.md",
+      "line": 72,
+      "text": "- Python 3.10+ with `foxfetch` installed (`pip install foxfetch`)"
+    }
+  ],
+  "skippedEntries": []
+}

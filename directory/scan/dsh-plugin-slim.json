@@ -1,20 +1,20 @@
 {
   "name": "dsh-plugin-slim",
-  "version": "0.1.0",
-  "scannedAt": "2026-12-06T22:01:40.890Z",
+  "version": "0.1.7",
+  "scannedAt": "2026-12-07T09:55:34.894Z",
   "icon": "dsh-plugin-slim.svg",
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "client.js",
-        "line": 57,
+        "line": 59,
         "text": "return fetch(API_BASE + path, {"
       },
       {
         "file": "lib/attribution.js",
-        "line": 341,
-        "text": "* direct argument of a registration call. A plain fetch()/const read = 1 is"
+        "line": 924,
+        "text": "* - null: no registration evidence (plain fetch()/const read = 1 never matches)."
       }
     ]
   },
@@ -23,28 +23,28 @@
     "evidence": [
       {
         "file": "lib/attribution.js",
-        "line": 27,
+        "line": 37,
         "text": "import { readFile as fsReadFile, readdir as fsReaddir, stat as fsStat } from 'node:fs/promises'"
       },
       {
         "file": "lib/attribution.js",
-        "line": 426,
+        "line": 1017,
         "text": "const raw = await io.readFile(file, 'utf8')"
       },
       {
         "file": "lib/host.js",
         "line": 22,
+        "text": "import { existsSync } from 'node:fs'"
+      },
+      {
+        "file": "lib/host.js",
+        "line": 23,
         "text": "import { readFile } from 'node:fs/promises'"
       },
       {
         "file": "lib/host.js",
-        "line": 303,
+        "line": 365,
         "text": "const parsed = JSON.parse(await readFile(join(packageDir, 'locale', fileName), 'utf8'))"
-      },
-      {
-        "file": "lib/host.js",
-        "line": 458,
-        "text": "const parsed = JSON.parse(await readFile(join(packageDir, 'package.json'), 'utf8'))"
       }
     ]
   },
@@ -53,8 +53,18 @@
     "evidence": [
       {
         "file": "lib/attribution.js",
-        "line": 198,
-        "text": "* directly to a registration call: reg({...}) / tools.register(defineTool({...}))."
+        "line": 22,
+        "text": "*   registerTool / tools.register (and direct assignments of those) stay exact,"
+      },
+      {
+        "file": "lib/attribution.js",
+        "line": 269,
+        "text": "* tools.register(defineTool({...})), 'heuristic' when the object is handed to"
+      },
+      {
+        "file": "lib/attribution.js",
+        "line": 887,
+        "text": "* cannot be statically determined (defineTool(variable), tools.register(fn()),"
       }
     ]
   },

@@ -1,35 +1,25 @@
 {
   "name": "focus-guard",
-  "version": "3.5.4",
-  "scannedAt": "2026-12-01T03:57:41.739Z",
+  "version": "3.5.5",
+  "scannedAt": "2026-12-07T09:55:30.888Z",
   "icon": null,
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "hooks/guard.mjs",
-        "line": 86,
+        "line": 59,
         "text": "//   [P2] SQL 的 WHERE 豁免改为按语句判定；curl 的 -d 与 -D 区分大小写；补 find -delete/rimraf/wget post/Invoke-WebRequest POST；"
       },
       {
         "file": "src/core/redlines.mjs",
-        "line": 23,
+        "line": 24,
         "text": "//   wget --post-data / Invoke-WebRequest -Method POST / curl -d），并修掉两处误伤"
       },
       {
         "file": "src/core/redlines.mjs",
-        "line": 55,
+        "line": 56,
         "text": "\"(?:Invoke-WebRequest|Invoke-RestMethod)\\\\b[^&|;]*-Method\\\\s+POST\","
-      },
-      {
-        "file": "tools/registry-check.mjs",
-        "line": 64,
-        "text": "const res = await fetch(url, { cache: 'no-store', headers: { accept } })"
-      },
-      {
-        "file": "tools/sentinel.mjs",
-        "line": 23,
-        "text": "{ re: /\\b(?:curl|wget|Invoke-WebRequest|iwr|irm|Invoke-RestMethod)\\b[^&|;]*\\|\\s*(?:sudo\\s+)?(?:ba|z|da|k)?sh\\b/i, w: 3, why: \"下载内容直接管道给 shell 执行\" },"
       }
     ]
   },
@@ -37,29 +27,29 @@
     "hit": true,
     "evidence": [
       {
-        "file": "hooks/guard.mjs",
-        "line": 31,
-        "text": "} from \"node:fs\";"
+        "file": "hooks/hooks.json",
+        "line": 8,
+        "text": " -e \\\"const p=require('path'),f=require('fs'),b=process.env.CLAUDE_PLUGIN_ROOT||'.',g=['packages/core/hooks/guard.mjs','hooks/guard.mjs'].map(x=>p.join(b,x)).fi"
       },
       {
-        "file": "hooks/guard.mjs",
-        "line": 105,
-        "text": "rmSync(path, { force: true });"
+        "file": "hooks/hooks.json",
+        "line": 20,
+        "text": " -e \\\"const p=require('path'),f=require('fs'),b=process.env.CLAUDE_PLUGIN_ROOT||'.',g=['packages/core/hooks/guard.mjs','hooks/guard.mjs'].map(x=>p.join(b,x)).fi"
       },
       {
-        "file": "hooks/guard.mjs",
-        "line": 128,
-        "text": "let t = readFileSync(cp, \"utf8\");"
+        "file": "hooks/hooks.json",
+        "line": 32,
+        "text": " -e \\\"const p=require('path'),f=require('fs'),b=process.env.CLAUDE_PLUGIN_ROOT||'.',g=['packages/core/hooks/guard.mjs','hooks/guard.mjs'].map(x=>p.join(b,x)).fi"
       },
       {
-        "file": "hooks/guard.mjs",
-        "line": 132,
-        "text": "writeFileSync(tmp, t);"
+        "file": "hooks/hooks.json",
+        "line": 44,
+        "text": " -e \\\"const p=require('path'),f=require('fs'),b=process.env.CLAUDE_PLUGIN_ROOT||'.',g=['packages/core/hooks/guard.mjs','hooks/guard.mjs'].map(x=>p.join(b,x)).fi"
       },
       {
-        "file": "hooks/guard.mjs",
-        "line": 143,
-        "text": "readFileSync(join(projDir, \"HANDOFF.md\"), \"utf8\");"
+        "file": "hooks/hooks.json",
+        "line": 56,
+        "text": " -e \\\"const p=require('path'),f=require('fs'),b=process.env.CLAUDE_PLUGIN_ROOT||'.',g=['packages/core/hooks/guard.mjs','hooks/guard.mjs'].map(x=>p.join(b,x)).fi"
       }
     ]
   },
@@ -68,27 +58,27 @@
     "evidence": [
       {
         "file": "src/dsh/index.js",
-        "line": 156,
+        "line": 165,
         "text": "// 2026-10-18：`ctx.tools` 是 Cordis 服务，未声明 inject 就访问会抛"
       },
       {
         "file": "src/dsh/index.js",
-        "line": 159,
+        "line": 168,
         "text": "export const inject = ['tools']"
       },
       {
         "file": "src/dsh/index.js",
-        "line": 282,
+        "line": 300,
         "text": "const tools = ctx.tools && typeof ctx.tools.schemas === 'function' ? ctx.tools.schemas() : []"
       },
       {
         "file": "src/dsh/index.js",
-        "line": 311,
+        "line": 329,
         "text": "const tools = ctx.tools && typeof ctx.tools.schemas === 'function' ? ctx.tools.schemas() : []"
       },
       {
         "file": "src/dsh/policy-audit.mjs",
-        "line": 9,
+        "line": 10,
         "text": "*   ② 与当前会话真实的工具 schema（`ctx.tools.schemas()`）求差；"
       }
     ]
@@ -97,29 +87,29 @@
     "hit": true,
     "evidence": [
       {
-        "file": "hooks/guard.mjs",
-        "line": 35,
-        "text": "import { execFileSync } from \"node:child_process\";"
+        "file": "hooks/hooks.json",
+        "line": 8,
+        "text": ".mjs'].map(x=>p.join(b,x)).find(f.existsSync),r=require('child_process').spawnSync(process.execPath,[g,'start'],{stdio:'inherit'});process.exit(r.status??1)\\\"\","
       },
       {
-        "file": "hooks/protocol.mjs",
-        "line": 10,
-        "text": "import { execFileSync } from \"node:child_process\";"
+        "file": "hooks/hooks.json",
+        "line": 20,
+        "text": ".mjs'].map(x=>p.join(b,x)).find(f.existsSync),r=require('child_process').spawnSync(process.execPath,[g,'reset'],{stdio:'inherit'});process.exit(r.status??1)\\\"\","
       },
       {
-        "file": "src/core/env.mjs",
-        "line": 6,
-        "text": "import { execFileSync } from \"node:child_process\";"
+        "file": "hooks/hooks.json",
+        "line": 32,
+        "text": "rd.mjs'].map(x=>p.join(b,x)).find(f.existsSync),r=require('child_process').spawnSync(process.execPath,[g,'pre'],{stdio:'inherit'});process.exit(r.status??1)\\\"\","
       },
       {
-        "file": "src/core/redlines.mjs",
-        "line": 124,
-        "text": "//   `bash -c \"rm -rf /\"`、`node -e \"...execSync('rm -rf /')\"` 的危险内容同样在引号里，"
+        "file": "hooks/hooks.json",
+        "line": 44,
+        "text": "d.mjs'].map(x=>p.join(b,x)).find(f.existsSync),r=require('child_process').spawnSync(process.execPath,[g,'post'],{stdio:'inherit'});process.exit(r.status??1)\\\"\","
       },
       {
-        "file": "src/core/state.mjs",
-        "line": 11,
-        "text": "import { execFileSync } from \"node:child_process\";"
+        "file": "hooks/hooks.json",
+        "line": 56,
+        "text": "s'].map(x=>p.join(b,x)).find(f.existsSync),r=require('child_process').spawnSync(process.execPath,[g,'postfail'],{stdio:'inherit'});process.exit(r.status??1)\\\"\","
       }
     ]
   },

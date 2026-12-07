@@ -1,0 +1,123 @@
+{
+  "name": "dsh-agent-room",
+  "version": "0.2.1",
+  "scannedAt": "2026-12-07T09:55:33.841Z",
+  "icon": "dsh-agent-room.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "discovery.mjs",
+        "line": 32,
+        "text": "const res = await fetch(`${target}/health`, {"
+      },
+      {
+        "file": "hub/room.mjs",
+        "line": 41,
+        "text": "const r = await fetch(q(p), {"
+      },
+      {
+        "file": "hub/server.mjs",
+        "line": 5,
+        "text": "import http from 'node:http';"
+      },
+      {
+        "file": "index.js",
+        "line": 91,
+        "text": "const res = await fetch(url, {"
+      },
+      {
+        "file": "index.js",
+        "line": 121,
+        "text": "const res = await fetch(new URL('/claim', base), {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "discovery.mjs",
+        "line": 16,
+        "text": "import fs from 'node:fs';"
+      },
+      {
+        "file": "discovery.mjs",
+        "line": 99,
+        "text": "const memo = JSON.parse(fs.readFileSync(path.join(dataDir, 'hub.json'), 'utf8'));"
+      },
+      {
+        "file": "discovery.mjs",
+        "line": 108,
+        "text": "fs.writeFileSync(path.join(dataDir, 'hub.json'), JSON.stringify({ url: hit.url, seq: hit.seq, at: new Date().toISOString() }));"
+      },
+      {
+        "file": "hub/room.mjs",
+        "line": 10,
+        "text": "import fs from 'node:fs';"
+      },
+      {
+        "file": "hub/room.mjs",
+        "line": 18,
+        "text": "let s = fs.readFileSync(p, 'utf8');"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "docs/room-mcp.snippet.yml",
+        "line": 7,
+        "text": "name: \"@deepseek-ai/dsh-mcp-client\""
+      },
+      {
+        "file": "examples/second-member/cordis.patch.yml",
+        "line": 34,
+        "text": "name: \"@deepseek-ai/dsh-mcp-client\""
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "mcp/mcp.mjs",
+        "line": 11,
+        "text": "import { spawn } from 'node:child_process';"
+      },
+      {
+        "file": "mcp/mcp.mjs",
+        "line": 158,
+        "text": "const child = spawn(process.execPath, [hubScript], {"
+      },
+      {
+        "file": "test-host.mjs",
+        "line": 13,
+        "text": "import { spawn } from 'node:child_process';"
+      },
+      {
+        "file": "test-host.mjs",
+        "line": 32,
+        "text": "const hub = spawn(process.execPath, [HUB], {"
+      },
+      {
+        "file": "test-hub-config.mjs",
+        "line": 18,
+        "text": "import { spawn } from 'node:child_process';"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "agents"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

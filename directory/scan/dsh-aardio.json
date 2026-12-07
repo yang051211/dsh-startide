@@ -1,0 +1,98 @@
+{
+  "name": "dsh-aardio",
+  "version": "1.0.1",
+  "scannedAt": "2026-12-07T09:55:33.500Z",
+  "icon": "dsh-aardio.svg",
+  "network": {
+    "hit": false,
+    "evidence": []
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/bridge.js",
+        "line": 24,
+        "text": "import { existsSync } from 'node:fs'"
+      },
+      {
+        "file": "lib/bridge.js",
+        "line": 25,
+        "text": "import { readFile, rename, rm, writeFile } from 'node:fs/promises'"
+      },
+      {
+        "file": "lib/bridge.js",
+        "line": 103,
+        "text": "info = JSON.parse(await readFile(path, 'utf8'))"
+      },
+      {
+        "file": "lib/bridge.js",
+        "line": 146,
+        "text": "await writeFile(temporary, JSON.stringify(request), 'utf8')"
+      },
+      {
+        "file": "lib/bridge.js",
+        "line": 163,
+        "text": "response = JSON.parse(await readFile(path, 'utf8'))"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 36,
+        "text": "export const inject = ['tools', 'skills']"
+      },
+      {
+        "file": "index.js",
+        "line": 59,
+        "text": "ctx.tools.register(defineDocsTool(installation)),"
+      },
+      {
+        "file": "index.js",
+        "line": 60,
+        "text": "ctx.tools.register(defineOpenTool(installation)),"
+      },
+      {
+        "file": "index.js",
+        "line": 61,
+        "text": "ctx.tools.register(defineEnvTool(installation)),"
+      },
+      {
+        "file": "index.js",
+        "line": 62,
+        "text": "ctx.tools.register(defineExecTool()),"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/tools.js",
+        "line": 15,
+        "text": "import { spawn } from 'node:child_process'"
+      },
+      {
+        "file": "lib/tools.js",
+        "line": 453,
+        "text": "const child = spawn(executable, [target], { detached: true, stdio: 'ignore' })"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "skills",
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

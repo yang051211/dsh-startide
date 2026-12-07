@@ -1,11 +1,22 @@
 {
   "name": "dsh-memory-huixiang",
-  "version": "0.3.1",
-  "scannedAt": "2026-12-06T22:01:36.432Z",
+  "version": "0.3.2",
+  "scannedAt": "2026-12-07T09:55:32.045Z",
   "icon": null,
   "network": {
-    "hit": false,
-    "evidence": []
+    "hit": true,
+    "evidence": [
+      {
+        "file": "scripts/commitment-check.mjs",
+        "line": 40,
+        "text": "/^curl -s -o \\/dev\\/null -w /,"
+      },
+      {
+        "file": "scripts/commitment-check.mjs",
+        "line": 84,
+        "text": "const r = await fetch(url, { headers: { 'User-Agent': 'Mozilla/5.0' }, signal: AbortSignal.timeout(8000) })"
+      }
+    ]
   },
   "fileSystem": {
     "hit": true,
@@ -69,6 +80,16 @@
         "file": "lib/store.js",
         "line": 6,
         "text": "import { execFileSync } from 'node:child_process'"
+      },
+      {
+        "file": "scripts/commitment-check.mjs",
+        "line": 20,
+        "text": "import { execFile } from 'node:child_process'"
+      },
+      {
+        "file": "scripts/commitment-check.mjs",
+        "line": 45,
+        "text": "execFile('sh', ['-c', cmd], { timeout: 5000, maxBuffer: 1 << 20 }, (err, stdout, stderr) => {"
       }
     ]
   },

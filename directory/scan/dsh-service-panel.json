@@ -1,15 +1,15 @@
 {
   "name": "dsh-service-panel",
-  "version": "0.10.1",
-  "scannedAt": "2026-12-05T21:59:57.033Z",
+  "version": "0.14.2",
+  "scannedAt": "2026-12-07T09:55:24.051Z",
   "icon": null,
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "lib/client.js",
-        "line": 690,
-        "text": "const response = await fetch(ENDPOINT + \"/\" + method, {"
+        "line": 960,
+        "text": "const response = await fetch(ENDPOINT + \"/\" + method, init);"
       },
       {
         "file": "lib/progress-page.mjs",
@@ -18,12 +18,12 @@
       },
       {
         "file": "lib/progress-page.mjs",
-        "line": 138,
+        "line": 146,
         "text": "fetch(\"state\", { cache: \"no-store\" }).then(function (response) {"
       },
       {
         "file": "lib/relaunch-helper.mjs",
-        "line": 166,
+        "line": 173,
         "text": "const response = await fetch(url, { redirect: \"manual\", signal: AbortSignal.timeout(2500) });"
       }
     ]
@@ -33,27 +33,27 @@
     "evidence": [
       {
         "file": "lib/autostart.js",
-        "line": 14,
+        "line": 18,
         "text": "import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from \"node:fs\";"
       },
       {
         "file": "lib/autostart.js",
-        "line": 99,
-        "text": "const lines = readFileSync(path, \"utf8\").split(/\\r?\\n/);"
+        "line": 296,
+        "text": "parsed = parseAutostart(readFileSync(path, \"utf8\"), format);"
       },
       {
         "file": "lib/autostart.js",
-        "line": 120,
+        "line": 319,
         "text": "if (existsSync(path)) rmSync(path, { force: true });"
       },
       {
         "file": "lib/autostart.js",
-        "line": 124,
+        "line": 323,
         "text": "mkdirSync(dirname(path), { recursive: true });"
       },
       {
         "file": "lib/autostart.js",
-        "line": 125,
+        "line": 324,
         "text": "writeFileSync(path, content, \"utf8\");"
       }
     ]
@@ -67,28 +67,28 @@
     "evidence": [
       {
         "file": "lib/index.js",
-        "line": 35,
-        "text": "import { spawn } from \"node:child_process\";"
+        "line": 50,
+        "text": "import { spawn, spawnSync } from \"node:child_process\";"
       },
       {
         "file": "lib/index.js",
-        "line": 114,
+        "line": 169,
         "text": "child = spawn(command, args, options);"
       },
       {
         "file": "lib/index.js",
-        "line": 196,
+        "line": 267,
         "text": "child = spawn(command, process.platform === \"win32\" ? [] : args, {"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 284,
+        "text": "spawnSync(\"taskkill\", [\"/PID\", String(child.pid), \"/T\", \"/F\"], { windowsHide: true, timeout: 5000 });"
       },
       {
         "file": "lib/relaunch-helper.mjs",
         "line": 17,
         "text": "import { spawn, spawnSync } from \"node:child_process\";"
-      },
-      {
-        "file": "lib/relaunch-helper.mjs",
-        "line": 153,
-        "text": "const child = spawn(launch.command, launch.args, { detached: true, stdio: \"ignore\", windowsHide: true });"
       }
     ]
   },
