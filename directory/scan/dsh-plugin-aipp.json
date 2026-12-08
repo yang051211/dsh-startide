@@ -1,7 +1,7 @@
 {
   "name": "dsh-plugin-aipp",
-  "version": "0.1.13",
-  "scannedAt": "2026-12-08T03:37:17.402Z",
+  "version": "0.1.16",
+  "scannedAt": "2026-12-08T20:04:40.015Z",
   "icon": "dsh-plugin-aipp.svg",
   "network": {
     "hit": true,
@@ -23,8 +23,13 @@
     "evidence": [
       {
         "file": "cordis.patch.yml",
-        "line": 32,
-        "text": "{ try { return process.getBuiltinModule('node:fs').realpathSync(process.getBuiltinModule('node:path').join(profileContext.dir, 'node_modules', 'dsh-plugin-aipp'"
+        "line": 28,
+        "text": "> { const fs = process.getBuiltinModule('node:fs'); const path = process.getBuiltinModule('node:path'); const okHome = (d) => d && fs.existsSync(path.join(d, 'b"
+      },
+      {
+        "file": "cordis.patch.yml",
+        "line": 35,
+        "text": "> { const fs = process.getBuiltinModule('node:fs'); const path = process.getBuiltinModule('node:path'); const cands = []; const home = (process.env.M10_PUBLISHE"
       },
       {
         "file": "launcher.mjs",
@@ -43,12 +48,17 @@
     "evidence": [
       {
         "file": "cordis.patch.yml",
-        "line": 8,
-        "text": "# 入口二（aipp-mcp）：@deepseek-ai/dsh-mcp-client 实例（官方推荐挂载形态，"
+        "line": 6,
+        "text": "# 入口二（aipp-mcp）：@deepseek-ai/dsh-mcp-client 实例（官方推荐挂载形态）。"
       },
       {
         "file": "cordis.patch.yml",
-        "line": 25,
+        "line": 9,
+        "text": "#   dsh-mcp-client 子进程清洗环境后该变量丢失，无 node 的机器上 17 个工具全部不可达"
+      },
+      {
+        "file": "cordis.patch.yml",
+        "line": 23,
         "text": "name: '@deepseek-ai/dsh-mcp-client'"
       },
       {

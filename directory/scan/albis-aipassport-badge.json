@@ -1,0 +1,93 @@
+{
+  "name": "albis-aipassport-badge",
+  "version": "1.1.0",
+  "scannedAt": "2026-12-08T20:04:53.668Z",
+  "icon": "albis-aipassport-badge.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 264,
+        "text": "const r = await fetch(`http://127.0.0.1:${port}/api/info`)"
+      },
+      {
+        "file": "client.js",
+        "line": 306,
+        "text": "          const r = await fetch(`http://127.0.0.1:${port}/api/pair/${kind}`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-CB-Local': '1' "
+      },
+      {
+        "file": "lib/server.js",
+        "line": 6,
+        "text": "import { createServer } from 'node:http'"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 3,
+        "text": "import { mkdirSync } from 'node:fs'"
+      },
+      {
+        "file": "index.js",
+        "line": 32,
+        "text": "mkdirSync(dataDir, { recursive: true })"
+      },
+      {
+        "file": "lib/pairing.js",
+        "line": 9,
+        "text": "import { chmodSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'"
+      },
+      {
+        "file": "lib/pairing.js",
+        "line": 32,
+        "text": "try { this.devices = JSON.parse(readFileSync(file, 'utf8')).devices ?? [] } catch { this.devices = [] }"
+      },
+      {
+        "file": "lib/pairing.js",
+        "line": 38,
+        "text": "mkdirSync(dirname(this.file), { recursive: true })"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 12,
+        "text": "export const inject = ['tools']"
+      },
+      {
+        "file": "lib/tools.js",
+        "line": 37,
+        "text": "const reg = (def) => ctx.tools.register(defineTool(def))"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/vision.js",
+        "line": 5,
+        "text": "import { execFile } from 'node:child_process'"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

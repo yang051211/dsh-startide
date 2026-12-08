@@ -1,0 +1,61 @@
+{
+  "name": "dsh-project-hooks",
+  "version": "0.1.0",
+  "scannedAt": "2026-12-08T20:05:04.125Z",
+  "icon": "dsh-project-hooks.svg",
+  "network": {
+    "hit": false,
+    "evidence": []
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 19,
+        "text": "import { existsSync, readFileSync, statSync } from 'node:fs'"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 279,
+        "text": "const raw = JSON.parse(readFileSync(file, 'utf8'))"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": false,
+    "evidence": []
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 18,
+        "text": "import { spawn } from 'node:child_process'"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 218,
+        "text": "const child = spawn(SHELL_FILE, [...SHELL_ARGS, hook.command], {"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 229,
+        "text": "try { spawn('taskkill', ['/pid', String(child.pid), '/t', '/f'], { stdio: 'ignore', windowsHide: true }) } catch { /* 已经退出 */ }"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 2,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "workingDirectory"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

@@ -1,7 +1,7 @@
 {
   "name": "@yadsh/dsh-jev-compaction",
-  "version": "0.2.6",
-  "scannedAt": "2026-11-16T23:37:39.914Z",
+  "version": "0.2.7",
+  "scannedAt": "2026-12-08T20:05:02.216Z",
   "icon": null,
   "network": {
     "hit": false,
@@ -13,27 +13,27 @@
       {
         "file": "lib/archive/local.js",
         "line": 14,
-        "text": "import { mkdir, readFile, readdir, rename, stat, unlink, writeFile, } from \"node:fs/promises\";"
+        "text": "import { mkdir, readFile, readdir, rename, stat, unlink, utimes, writeFile, } from \"node:fs/promises\";"
       },
       {
         "file": "lib/archive/local.js",
-        "line": 52,
+        "line": 72,
         "text": "await mkdir(dirname(path), { recursive: true });"
       },
       {
         "file": "lib/archive/local.js",
-        "line": 55,
-        "text": "await writeFile(temporary, serialized, \"utf8\");"
+        "line": 75,
+        "text": "await writeFile(temporary, serialized, {"
       },
       {
         "file": "lib/archive/local.js",
-        "line": 61,
+        "line": 82,
+        "text": "await unlink(temporary).catch((error) => {"
+      },
+      {
+        "file": "lib/archive/local.js",
+        "line": 92,
         "text": "const raw = await readFile(entryPath(this.root, ref), \"utf8\");"
-      },
-      {
-        "file": "lib/archive/local.js",
-        "line": 77,
-        "text": "await unlink(entryPath(this.root, ref)).catch(() => undefined);"
       }
     ]
   },

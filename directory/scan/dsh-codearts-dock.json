@@ -1,20 +1,15 @@
 {
   "name": "dsh-codearts-dock",
-  "version": "1.9.1",
-  "scannedAt": "2026-12-07T09:55:24.101Z",
+  "version": "1.9.4",
+  "scannedAt": "2026-12-08T20:04:39.132Z",
   "icon": "dsh-codearts-dock.png",
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "client.js",
-        "line": 519,
-        "text": "const response = await fetch(`${ROUTE}${path}`, { ...options, headers: { accept: 'application/json' } });"
-      },
-      {
-        "file": "client.js",
-        "line": 535,
-        "text": "const response = await fetch(`${ROUTE}${path}`, {"
+        "line": 545,
+        "text": "const response = await wait(fetch(`${ROUTE}${path}`, { ...options, signal, redirect: 'error' }));"
       },
       {
         "file": "dist/browser-auth.js",
@@ -23,13 +18,18 @@
       },
       {
         "file": "dist/gateway.js",
-        "line": 222,
-        "text": "const response = await this.fetch(url, {"
+        "line": 186,
+        "text": "const response = await this.fetch(url, { ...options, redirect: 'error' });"
       },
       {
-        "file": "dist/gateway.js",
-        "line": 297,
-        "text": "const response = await Promise.race([this.fetch(url, {"
+        "file": "dist/index.js",
+        "line": 181,
+        "text": "const ownedFetch = (input, init = {}) => fetch(input, { ...init, signal: init.signal ? AbortSignal.any([init.signal, lifecycle.signal]) : lifecycle.signal });"
+      },
+      {
+        "file": "dist/index.js",
+        "line": 535,
+        "text": "fetch: (input, init) => fetch(input, { ...init, redirect: 'error', signal }) });"
       }
     ]
   },
@@ -38,7 +38,7 @@
     "evidence": [
       {
         "file": "client.js",
-        "line": 1863,
+        "line": 1904,
         "text": "void readFile(file);"
       },
       {
@@ -49,16 +49,16 @@
       {
         "file": "dist/accounts.js",
         "line": 23,
-        "text": "import { readFileSync, existsSync, statSync } from 'node:fs';"
+        "text": "import { readFileSync, statSync } from 'node:fs';"
       },
       {
         "file": "dist/accounts.js",
-        "line": 227,
+        "line": 283,
         "text": "const parsed = JSON.parse(readFileSync(path, 'utf8'));"
       },
       {
         "file": "dist/accounts.js",
-        "line": 239,
+        "line": 307,
         "text": "await mkdir(CONFIG_DIR, { recursive: true });"
       }
     ]
@@ -98,14 +98,8 @@
     ]
   },
   "installScripts": {
-    "hit": true,
-    "evidence": [
-      {
-        "file": "package.json",
-        "line": 0,
-        "text": "scripts.prepare: tsc -p tsconfig.build.json && node scripts/build-client.mjs"
-      }
-    ]
+    "hit": false,
+    "evidence": []
   },
   "dependencies": 1,
   "minifiedFiles": [

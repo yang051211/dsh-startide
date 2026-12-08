@@ -1,0 +1,142 @@
+{
+  "name": "dsh-lmemory",
+  "version": "2.3.3",
+  "scannedAt": "2026-12-08T20:04:43.690Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "bin/lmemory-install.mjs",
+        "line": 610,
+        "text": "const sumsRes = await fetch(`${base}/SHA256SUMS`, { signal: AbortSignal.timeout(15_000) });"
+      },
+      {
+        "file": "bin/lmemory-install.mjs",
+        "line": 622,
+        "text": "const binRes = await fetch(`${base}/${asset}`, { signal: AbortSignal.timeout(60_000) });"
+      },
+      {
+        "file": "scripts/bootstrap.ps1",
+        "line": 36,
+        "text": "if (-not $Tag) { $Tag = (Invoke-RestMethod \"https://api.github.com/repos/$Repo/releases/latest\").tag_name }"
+      },
+      {
+        "file": "scripts/bootstrap.ps1",
+        "line": 47,
+        "text": "try { Invoke-WebRequest \"$Base/SHA256SUMS\" -OutFile $Sums -UseBasicParsing } catch { $haveSums = $false }"
+      },
+      {
+        "file": "scripts/bootstrap.ps1",
+        "line": 50,
+        "text": "try { Invoke-WebRequest \"$Base/dsh-lmemory-$Ver.tgz\" -OutFile $Pkg -UseBasicParsing } catch {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "bin/lmemory-install.mjs",
+        "line": 10,
+        "text": "import fs from \"node:fs\";"
+      },
+      {
+        "file": "bin/lmemory-install.mjs",
+        "line": 112,
+        "text": "return JSON.parse(fs.readFileSync(path.join(PKG_ROOT, \"package.json\"), \"utf8\")).version || \"2.2.0\";"
+      },
+      {
+        "file": "bin/lmemory-install.mjs",
+        "line": 213,
+        "text": "const txt = fs.readFileSync(filePath, \"utf8\").trim();"
+      },
+      {
+        "file": "bin/lmemory-install.mjs",
+        "line": 231,
+        "text": "fs.mkdirSync(path.dirname(filePath), { recursive: true });"
+      },
+      {
+        "file": "bin/lmemory-install.mjs",
+        "line": 233,
+        "text": "fs.writeFileSync(tmp, content, \"utf8\");"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "extras/dsh/lib/index.js",
+        "line": 9,
+        "text": "export const inject = [\"tools\"];"
+      },
+      {
+        "file": "extras/dsh/lib/register.js",
+        "line": 100,
+        "text": "ctx.tools.register("
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "bin/lmemory-install.mjs",
+        "line": 13,
+        "text": "import { spawn, spawnSync } from \"node:child_process\";"
+      },
+      {
+        "file": "bin/lmemory-install.mjs",
+        "line": 633,
+        "text": "const untar = spawnSync(\"tar\", [\"-xzf\", tgzPath, \"-C\", tmpDir], { encoding: \"utf8\" });"
+      },
+      {
+        "file": "bin/lmemory-install.mjs",
+        "line": 1239,
+        "text": "const child = spawn(cmd, args, { env, stdio: [\"ignore\", \"pipe\", \"pipe\"] });"
+      },
+      {
+        "file": "extras/dsh/lib/route.js",
+        "line": 5,
+        "text": "import { spawnSync } from \"node:child_process\";"
+      },
+      {
+        "file": "extras/dsh/lib/route.js",
+        "line": 97,
+        "text": "? spawnSync(...pythonArgv(script, args), {"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [],
+  "setupHints": [
+    {
+      "file": "README.md",
+      "line": 28,
+      "text": "python -m pip install ."
+    },
+    {
+      "file": "README.md",
+      "line": 40,
+      "text": "Carlos/Lmemory/releases/latest/download/bootstrap.sh), the [Windows installer](https://github.com/TinkCarlos/Lmemory/releases/latest/download/bootstrap.ps1) or "
+    },
+    {
+      "file": "README.zh.md",
+      "line": 26,
+      "text": "python -m pip install ."
+    },
+    {
+      "file": "README.zh.md",
+      "line": 38,
+      "text": "Carlos/Lmemory/releases/latest/download/bootstrap.sh)、[Windows 安装脚本](https://github.com/TinkCarlos/Lmemory/releases/latest/download/bootstrap.ps1)或 [Claude Desk"
+    }
+  ],
+  "skippedEntries": []
+}

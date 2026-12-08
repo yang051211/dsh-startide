@@ -1,7 +1,7 @@
 {
   "name": "dsh-layers-hippocampus",
-  "version": "1.11.22",
-  "scannedAt": "2026-12-08T03:37:13.927Z",
+  "version": "1.12.3",
+  "scannedAt": "2026-12-08T20:04:35.652Z",
   "icon": "dsh-layers-hippocampus.svg",
   "network": {
     "hit": true,
@@ -22,28 +22,28 @@
     "hit": true,
     "evidence": [
       {
-        "file": "index.js",
+        "file": "plugin.js",
         "line": 30,
         "text": "import fs from 'node:fs';"
       },
       {
-        "file": "index.js",
+        "file": "plugin.js",
         "line": 922,
         "text": "const head = String(fs.readFileSync(headPath, 'utf8')).trim();"
       },
       {
-        "file": "index.js",
+        "file": "plugin.js",
         "line": 926,
         "text": "const sha = fs.existsSync(refPath) ? String(fs.readFileSync(refPath, 'utf8')).trim().slice(0, 7) : null;"
       },
       {
-        "file": "index.js",
+        "file": "plugin.js",
         "line": 2379,
         "text": "const { existsSync } = await import('node:fs');"
       },
       {
-        "file": "index.js",
-        "line": 4724,
+        "file": "plugin.js",
+        "line": 4697,
         "text": "fs.appendFileSync(tracePath, `${JSON.stringify({ t: Date.now(), where, note })}\\n`);"
       }
     ]
@@ -52,20 +52,31 @@
     "hit": true,
     "evidence": [
       {
-        "file": "index.js",
+        "file": "plugin.js",
         "line": 81,
         "text": "export const inject = ['tools', 'systemPrompt'];"
       },
       {
-        "file": "index.js",
-        "line": 3794,
+        "file": "plugin.js",
+        "line": 3736,
         "text": "disposers.push(ctx.tools.register(counted));"
       }
     ]
   },
   "childProcess": {
-    "hit": false,
-    "evidence": []
+    "hit": true,
+    "evidence": [
+      {
+        "file": "src/export7z.js",
+        "line": 14,
+        "text": "import { spawn } from 'node:child_process';"
+      },
+      {
+        "file": "src/export7z.js",
+        "line": 76,
+        "text": "const child = spawn(sevenZipPath, args, { stdio: 'ignore', windowsHide: true });"
+      }
+    ]
   },
   "installScripts": {
     "hit": false,
@@ -74,10 +85,7 @@
   "dependencies": 0,
   "minifiedFiles": [],
   "binaryFiles": [],
-  "requiredServices": [
-    "systemPrompt",
-    "tools"
-  ],
+  "requiredServices": [],
   "setupHints": [],
   "skippedEntries": []
 }

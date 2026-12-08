@@ -1,0 +1,114 @@
+{
+  "name": "dsh-code-graph-plugin",
+  "version": "0.2.0",
+  "scannedAt": "2026-12-08T20:04:58.759Z",
+  "icon": null,
+  "network": {
+    "hit": false,
+    "evidence": []
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/engine.js",
+        "line": 22,
+        "text": "import { existsSync, readFileSync, realpathSync, writeFileSync, mkdirSync } from 'node:fs';"
+      },
+      {
+        "file": "lib/engine.js",
+        "line": 168,
+        "text": "const parsed = JSON.parse(readFileSync(stateFile, 'utf8'));"
+      },
+      {
+        "file": "lib/engine.js",
+        "line": 188,
+        "text": "mkdirSync(dirname(stateFile), { recursive: true });"
+      },
+      {
+        "file": "lib/engine.js",
+        "line": 189,
+        "text": "writeFileSync(stateFile, JSON.stringify({ sigs: Object.fromEntries(sigStore), repos: regStore }));"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 16,
+        "text": "import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 25,
+        "text": "export const inject = ['tools', 'commands', 'systemPrompt'];"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 97,
+        "text": "ctx.effect(() => ctx.tools.register(defineTool({"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 231,
+        "text": "// - deny 前查 scoped 可见性（ctx.tools.get('codegraph', agent)）：视界内没有"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 300,
+        "text": "if (!ctx.tools.get?.('codegraph', exec.agent)) {"
+      },
+      {
+        "file": "src/index.ts",
+        "line": 29,
+        "text": "export const inject = ['tools', 'commands', 'systemPrompt']"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/engine.js",
+        "line": 19,
+        "text": "import { spawn } from 'node:child_process';"
+      },
+      {
+        "file": "lib/engine.js",
+        "line": 20,
+        "text": "import { execFile } from 'node:child_process';"
+      },
+      {
+        "file": "lib/engine.js",
+        "line": 40,
+        "text": "const child = spawn(bin, ['cli', tool], {"
+      },
+      {
+        "file": "scripts/selftest-ops.mjs",
+        "line": 6,
+        "text": "import { execSync } from 'node:child_process'"
+      },
+      {
+        "file": "scripts/selftest-ops.mjs",
+        "line": 35,
+        "text": "execSync('git init -q && git -C . config user.email t@t && git -C . config user.name t', { cwd: root2 })"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "commands",
+    "systemPrompt",
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

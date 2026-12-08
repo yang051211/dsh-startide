@@ -1,0 +1,95 @@
+{
+  "name": "@elagl/dsh-pack-manager",
+  "version": "0.3.2",
+  "scannedAt": "2026-12-08T20:05:03.127Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/client.js",
+        "line": 43,
+        "text": "return fetch(API + path, init).then(function (res) {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/api.js",
+        "line": 140,
+        "text": "const { readFile, stat } = await import('node:fs/promises')"
+      },
+      {
+        "file": "lib/api.js",
+        "line": 153,
+        "text": "pkg = JSON.parse(await readFile(join(profileDir, 'package.json'), 'utf8'))"
+      },
+      {
+        "file": "lib/api.js",
+        "line": 168,
+        "text": "meta = JSON.parse(await readFile(join(dir, 'package.json'), 'utf8'))"
+      },
+      {
+        "file": "lib/compose.js",
+        "line": 16,
+        "text": "import { readFile, stat } from 'node:fs/promises'"
+      },
+      {
+        "file": "lib/compose.js",
+        "line": 164,
+        "text": "await atomicWrite(join(destDir, f.rel), await readFile(f.abs))"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 35,
+        "text": "export const inject = ['webServer', 'connection', 'tools', 'agents']"
+      },
+      {
+        "file": "lib/tools.js",
+        "line": 30,
+        "text": "* @param {any} tools          ctx.tools（host 平面）"
+      },
+      {
+        "file": "lib/tools.js",
+        "line": 39,
+        "text": "disposers.push(tools.register(defineTool({"
+      },
+      {
+        "file": "lib/tools.js",
+        "line": 50,
+        "text": "disposers.push(tools.register(defineTool({"
+      },
+      {
+        "file": "lib/tools.js",
+        "line": 63,
+        "text": "disposers.push(tools.register(defineTool({"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": false,
+    "evidence": []
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "agents",
+    "connection",
+    "tools",
+    "webServer"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

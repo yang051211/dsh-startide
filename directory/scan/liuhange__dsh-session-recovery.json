@@ -1,0 +1,78 @@
+{
+  "name": "@liuhange/dsh-session-recovery",
+  "version": "1.0.0",
+  "scannedAt": "2026-12-08T20:04:58.595Z",
+  "icon": null,
+  "network": {
+    "hit": false,
+    "evidence": []
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "host/dist/checkpoint/checkpointStore.js",
+        "line": 1,
+        "text": "import { access, mkdir, readFile, readdir, rename, writeFile } from 'node:fs/promises';"
+      },
+      {
+        "file": "host/dist/checkpoint/checkpointStore.js",
+        "line": 42,
+        "text": "raw = await readFile(checkpointFilePath(this.dir, sessionId), 'utf8');"
+      },
+      {
+        "file": "host/dist/checkpoint/checkpointStore.js",
+        "line": 83,
+        "text": "await mkdir(this.dir, { recursive: true });"
+      },
+      {
+        "file": "host/dist/checkpoint/checkpointStore.js",
+        "line": 84,
+        "text": "await writeFile(completedMarkerPath(this.dir, sessionId), JSON.stringify({ sessionId, completedAt }), 'utf8');"
+      },
+      {
+        "file": "host/dist/checkpoint/checkpointStore.js",
+        "line": 98,
+        "text": "await mkdir(this.dir, { recursive: true });"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "host/dist/index.js",
+        "line": 12,
+        "text": "export const inject = ['tools', 'systemPrompt', 'sessions'];"
+      },
+      {
+        "file": "host/dist/index.js",
+        "line": 56,
+        "text": "if (ctx.tools) {"
+      },
+      {
+        "file": "host/dist/index.js",
+        "line": 57,
+        "text": "ctx.tools.register(createRecoveryTool(service));"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": false,
+    "evidence": []
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "sessions",
+    "systemPrompt",
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

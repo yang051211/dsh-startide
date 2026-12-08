@@ -1,0 +1,122 @@
+{
+  "name": "dsh-kube",
+  "version": "2.0.0",
+  "scannedAt": "2026-12-08T20:04:48.571Z",
+  "icon": "dsh-kube.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 1041,
+        "text": "const response = await fetch('/dsh-kube/' + method, {"
+      },
+      {
+        "file": "client.js",
+        "line": 2472,
+        "text": "const response = await fetch('/dsh-kube/logs-follow', {"
+      },
+      {
+        "file": "client.js",
+        "line": 2731,
+        "text": "const response = await fetch('/dsh-kube/exec-stream', {"
+      },
+      {
+        "file": "client.js",
+        "line": 2774,
+        "text": "fetch('/dsh-kube/exec-stop', {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 26,
+        "text": "import fs from 'node:fs'"
+      },
+      {
+        "file": "index.js",
+        "line": 102,
+        "text": "const parsed = JSON.parse(fs.readFileSync(pkg, 'utf8'))"
+      },
+      {
+        "file": "index.js",
+        "line": 835,
+        "text": "fs.mkdirSync(this.dir, { recursive: true })"
+      },
+      {
+        "file": "index.js",
+        "line": 836,
+        "text": "fs.mkdirSync(this.cacheDir, { recursive: true })"
+      },
+      {
+        "file": "index.js",
+        "line": 840,
+        "text": "try { return JSON.parse(fs.readFileSync(this.statePath, 'utf8')) || {} } catch { return {} }"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 35,
+        "text": "export const inject = ['tools', 'webServer']"
+      },
+      {
+        "file": "index.js",
+        "line": 3083,
+        "text": "const disposers = tools.map((tool) => ctx.tools.register(tool))"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 31,
+        "text": "import { spawn } from 'node:child_process'"
+      },
+      {
+        "file": "index.js",
+        "line": 980,
+        "text": "child = spawn(this.kubectlBin, args, { env: env || this.env(), cwd: this.home, stdio: ['pipe', 'pipe', 'pipe'], detached: true })"
+      },
+      {
+        "file": "index.js",
+        "line": 2132,
+        "text": "term = pty.spawn(this.kubectlBin, args, {"
+      },
+      {
+        "file": "index.js",
+        "line": 2291,
+        "text": "child = spawn(this.kubectlBin, args, { env: this.env(), cwd: this.home, stdio: ['ignore', 'pipe', 'pipe'], detached: true })"
+      },
+      {
+        "file": "index.js",
+        "line": 2546,
+        "text": "const child = spawn(bin, [url], { cwd: '/mnt/c', detached: true, stdio: 'ignore' })"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [
+    "assets/xterm.js",
+    "lib/js-yaml.cjs"
+  ],
+  "binaryFiles": [],
+  "requiredServices": [
+    "tools",
+    "webServer"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

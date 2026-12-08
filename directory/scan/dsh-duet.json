@@ -1,25 +1,25 @@
 {
   "name": "dsh-duet",
-  "version": "0.3.5",
-  "scannedAt": "2026-12-03T09:11:04.837Z",
+  "version": "0.4.0",
+  "scannedAt": "2026-12-08T20:04:44.179Z",
   "icon": null,
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "assets/avatar/desktop/companion.mjs",
-        "line": 17,
-        "text": ");var p=e=>document.getElementById(e),D=new WebSocket(ne.url,[`duet-avatar-${ne.token}`]),ge=!1,X=!1,q=!1,Y=Date.now(),G,be,W=null,Ae=!1,J=null,me=null,K=j(ne.s"
+        "line": 18,
+        "text": ");var p=e=>document.getElementById(e),V=new WebSocket(se.url,[`duet-avatar-${se.token}`]),Q=!1,G=!1,T=!1,K=Date.now(),U,ze,ae=null,ie=!1,pe=!1,F=null,_e=null,Z="
       },
       {
         "file": "assets/avatar/desktop/renderer.mjs",
         "line": 5,
-        "text": "l}),o=this.mimeType,l=this.responseType;fetch(a).then(c=>{if(c.status===200||c.status===0){if(c.status===0&&be(\"FileLoader: HTTP Status 0 received.\"),typeof Rea"
+        "text": "l}),o=this.mimeType,l=this.responseType;fetch(a).then(c=>{if(c.status===200||c.status===0){if(c.status===0&&Le(\"FileLoader: HTTP Status 0 received.\"),typeof Rea"
       },
       {
-        "file": "assets/avatar/renderer.mjs",
-        "line": 5,
-        "text": "l}),o=this.mimeType,l=this.responseType;fetch(a).then(c=>{if(c.status===200||c.status===0){if(c.status===0&&be(\"FileLoader: HTTP Status 0 received.\"),typeof Rea"
+        "file": "assets/wake/vendor/sherpa-onnx-wasm-kws-main.js",
+        "line": 1,
+        "text": "IS_WORKER){readBinary=url=>{var xhr=new XMLHttpRequest;xhr.open(\"GET\",url,false);xhr.responseType=\"arraybuffer\";xhr.send(null);return new Uint8Array(xhr.respons"
       },
       {
         "file": "src/avatar/companion.mjs",
@@ -28,7 +28,7 @@
       },
       {
         "file": "src/client/avatar.mjs",
-        "line": 148,
+        "line": 155,
         "text": "const socket=ws=new WebSocket(voiceSocketUrl({},globalThis,'duet/avatar/ws'))"
       }
     ]
@@ -37,29 +37,29 @@
     "hit": true,
     "evidence": [
       {
+        "file": "assets/wake/vendor/sherpa-onnx-wasm-kws-main.js",
+        "line": 1,
+        "text": ";if(ENVIRONMENT_IS_NODE){var fs=require(\"fs\");scriptDirectory=__dirname+\"/\";readBinary=filename=>{filename=isFileURI(filename)?new URL(filename):filename;var re"
+      },
+      {
+        "file": "src/client/wake-worker.js",
+        "line": 79,
+        "text": "Module.FS.writeFile('./' + name, bytes)"
+      },
+      {
+        "file": "src/host/assets.mjs",
+        "line": 2,
+        "text": "import { readFileSync } from 'node:fs'"
+      },
+      {
+        "file": "src/host/assets.mjs",
+        "line": 3,
+        "text": "const wakeManifest = JSON.parse(readFileSync(new URL('../../assets/wake/manifest.json', import.meta.url), 'utf8'))"
+      },
+      {
         "file": "src/host/avatar-activity.mjs",
         "line": 1,
         "text": "import {mkdir,readdir,readFile,writeFile,rename,unlink,lstat} from 'node:fs/promises'"
-      },
-      {
-        "file": "src/host/avatar-activity.mjs",
-        "line": 11,
-        "text": "  async load(){await mkdir(this.root,{recursive:true,mode:0o700});if((await lstat(this.root)).isSymbolicLink())throw Error('invalid_activity_store');for(const n"
-      },
-      {
-        "file": "src/host/avatar-activity.mjs",
-        "line": 18,
-        "text": "const path=join(this.root,name),temp=path+'.tmp';await writeFile(temp,JSON.stringify(item),{mode:0o600});await rename(temp,path);this.records.set(name,item)"
-      },
-      {
-        "file": "src/host/avatar-activity.mjs",
-        "line": 21,
-        "text": "if(done){await unlink(join(this.root,name)).catch(()=>{});this.records.delete(name)}else break"
-      },
-      {
-        "file": "src/host/avatar-assets.mjs",
-        "line": 1,
-        "text": "import {readFileSync,realpathSync,statSync} from 'node:fs'"
       }
     ]
   },
@@ -74,6 +74,11 @@
         "file": "src/host/avatar.mjs",
         "line": 3,
         "text": "import { spawn } from 'node:child_process'"
+      },
+      {
+        "file": "src/host/wake-model.mjs",
+        "line": 5,
+        "text": "import { execFile } from 'node:child_process'"
       }
     ]
   },
@@ -85,9 +90,10 @@
   "minifiedFiles": [
     "assets/avatar/desktop/companion.mjs",
     "assets/avatar/desktop/renderer.mjs",
-    "assets/avatar/renderer.mjs"
+    "assets/wake/vendor/sherpa-onnx-wasm-kws-main.js"
   ],
   "binaryFiles": [
+    "assets/wake/vendor/sherpa-onnx-wasm-kws-main.wasm",
     "desktop/bin/darwin-arm64/duet-avatar.app/Contents/MacOS/duet-avatar",
     "desktop/bin/win32-x64/duet-avatar.exe"
   ],

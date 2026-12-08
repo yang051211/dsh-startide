@@ -1,0 +1,71 @@
+{
+  "name": "dsh-dual-browser",
+  "version": "0.1.0",
+  "scannedAt": "2026-12-08T20:04:58.057Z",
+  "icon": null,
+  "network": {
+    "hit": false,
+    "evidence": []
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/server/manager.js",
+        "line": 9,
+        "text": "import fs from 'node:fs'"
+      },
+      {
+        "file": "lib/server/manager.js",
+        "line": 321,
+        "text": "const parsed = JSON.parse(fs.readFileSync(settingsPath, 'utf8'))"
+      },
+      {
+        "file": "lib/server/manager.js",
+        "line": 331,
+        "text": "fs.mkdirSync(path.dirname(settingsPath), { recursive: true })"
+      },
+      {
+        "file": "lib/server/manager.js",
+        "line": 334,
+        "text": "fs.writeFileSync(temporary, `${JSON.stringify({ mode: next }, null, 2)}\\n`, 'utf8')"
+      },
+      {
+        "file": "lib/server/manager.js",
+        "line": 338,
+        "text": "fs.unlinkSync(temporary)"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 53,
+        "text": "export const inject = ['tools']"
+      },
+      {
+        "file": "lib/server/tools.js",
+        "line": 171,
+        "text": "const registry = ctx.tools"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": false,
+    "evidence": []
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 1,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

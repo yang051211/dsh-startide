@@ -1,0 +1,103 @@
+{
+  "name": "dsh-opendesign-runway",
+  "version": "1.0.5",
+  "scannedAt": "2026-12-08T20:04:57.399Z",
+  "icon": "dsh-opendesign-runway.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 437,
+        "text": "const response = await fetch(path, init)"
+      },
+      {
+        "file": "lib/http.js",
+        "line": 13,
+        "text": "import { request as httpsRequest } from 'node:https'"
+      },
+      {
+        "file": "login/session-harvest.js",
+        "line": 125,
+        "text": "const socket = new WebSocket(wsUrl)"
+      },
+      {
+        "file": "login/session-harvest.js",
+        "line": 182,
+        "text": "const response = await fetch(endpoint, { signal: AbortSignal.timeout(2000) })"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/credentials.js",
+        "line": 13,
+        "text": "import { readFileSync } from 'node:fs'"
+      },
+      {
+        "file": "lib/credentials.js",
+        "line": 123,
+        "text": "doc = JSON.parse(readFile(path, 'utf8'))"
+      },
+      {
+        "file": "login/session-harvest.js",
+        "line": 22,
+        "text": "import { existsSync, mkdirSync, rmSync } from 'node:fs'"
+      },
+      {
+        "file": "login/session-harvest.js",
+        "line": 259,
+        "text": "try { rmSync(dir, { recursive: true, force: true }); break } catch { await delay(250) }"
+      },
+      {
+        "file": "login/session-harvest.js",
+        "line": 289,
+        "text": "mkdirSync(profileDir, { recursive: true })"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 23,
+        "text": "export const inject = ['tools']"
+      },
+      {
+        "file": "index.js",
+        "line": 61,
+        "text": "const tools = ctx.tools"
+      },
+      {
+        "file": "index.js",
+        "line": 178,
+        "text": "ctx.effect(() => tools.register(quotaTool), 'opendesign-runway: quota_lens')"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "login/session-harvest.js",
+        "line": 21,
+        "text": "import { spawn } from 'node:child_process'"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

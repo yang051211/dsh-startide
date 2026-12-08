@@ -1,0 +1,98 @@
+{
+  "name": "dsh-quality-up",
+  "version": "2.0.1",
+  "scannedAt": "2026-12-08T20:04:59.183Z",
+  "icon": "dsh-quality-up.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 7,
+        "text": "* 应用里的 fetch('/qip/api/...')、SSE、文件下载都按浏览器同源正常工作。"
+      },
+      {
+        "file": "client.js",
+        "line": 87,
+        "text": "fetch(BASE + '/api/brand')"
+      },
+      {
+        "file": "host.cjs",
+        "line": 13,
+        "text": "const http = require('http');"
+      },
+      {
+        "file": "public/js/api.js",
+        "line": 11,
+        "text": "const res = await fetch(encodeURI(path.replace(/#/g, '%23')), opt);"
+      },
+      {
+        "file": "public/js/api.js",
+        "line": 38,
+        "text": "const res = await fetch('/qip/api/chat/stream', {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "db.cjs",
+        "line": 16,
+        "text": "const fs = require('fs');"
+      },
+      {
+        "file": "db.cjs",
+        "line": 114,
+        "text": "fs.mkdirSync(path.dirname(file), { recursive: true });"
+      },
+      {
+        "file": "host.cjs",
+        "line": 14,
+        "text": "const fs = require('fs');"
+      },
+      {
+        "file": "host.cjs",
+        "line": 33,
+        "text": "const raw = JSON.parse(fs.readFileSync(SCALE_FILE, 'utf8'));"
+      },
+      {
+        "file": "host.cjs",
+        "line": 40,
+        "text": "fs.writeFileSync(SCALE_FILE, JSON.stringify({ scale, at: new Date().toISOString() }, null, 2), 'utf8');"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 20,
+        "text": "export const inject = ['webServer', 'tools']"
+      },
+      {
+        "file": "index.js",
+        "line": 61,
+        "text": "ctx.tools.register(def)"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": false,
+    "evidence": []
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "tools",
+    "webServer"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

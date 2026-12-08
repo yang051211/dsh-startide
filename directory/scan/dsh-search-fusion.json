@@ -1,0 +1,92 @@
+{
+  "name": "dsh-search-fusion",
+  "version": "0.2.0",
+  "scannedAt": "2026-12-08T20:04:59.219Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/backends.js",
+        "line": 34,
+        "text": "return (...args) => fetch(...args)"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 311,
+        "text": "const response = await fetch(ROUTE + path, { credentials: 'same-origin', ...(init ?? {}) })"
+      },
+      {
+        "file": "lib/proxy.js",
+        "line": 24,
+        "text": "import http from 'node:http'"
+      },
+      {
+        "file": "lib/proxy.js",
+        "line": 40,
+        "text": "* @returns a function with the `fetch(input, init)` signature"
+      },
+      {
+        "file": "lib/proxy.js",
+        "line": 155,
+        "text": "const req = http.request({"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/store.js",
+        "line": 19,
+        "text": "import { mkdirSync, readFileSync, renameSync, statSync, unlinkSync, writeFileSync } from 'node:fs'"
+      },
+      {
+        "file": "lib/store.js",
+        "line": 113,
+        "text": "const parsed = JSON.parse(readFileSync(path, 'utf8'))"
+      },
+      {
+        "file": "lib/store.js",
+        "line": 150,
+        "text": "mkdirSync(dirname(path), { recursive: true })"
+      },
+      {
+        "file": "lib/store.js",
+        "line": 151,
+        "text": "writeFileSync(tmp, body)"
+      },
+      {
+        "file": "lib/store.js",
+        "line": 155,
+        "text": "try { unlinkSync(tmp) } catch { /* nothing to clean up */ }"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 459,
+        "text": "try { disposers.push(ctx.tools.register(tool)) }"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": false,
+    "evidence": []
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "web"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

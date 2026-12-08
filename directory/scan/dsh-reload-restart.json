@@ -1,0 +1,112 @@
+{
+  "name": "dsh-reload-restart",
+  "version": "1.16.0",
+  "scannedAt": "2026-12-08T20:04:49.951Z",
+  "icon": "dsh-reload-restart.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 281,
+        "text": "fetch(api(PING_URL) + '?stage=settle-' + String(value), { cache: 'no-store' }).catch(() => {})"
+      },
+      {
+        "file": "client.js",
+        "line": 365,
+        "text": "fetch(api(PING_URL) + '?stage=restart-click', { cache: 'no-store' }).catch(() => {})"
+      },
+      {
+        "file": "client.js",
+        "line": 377,
+        "text": "fetch(api(PING_URL) + '?stage=confirm=' + (confirmed ? '1' : '0'), { cache: 'no-store' }).catch(() => {})"
+      },
+      {
+        "file": "client.js",
+        "line": 385,
+        "text": "const ping = await fetch(api(PING_URL), { method: 'GET', cache: 'no-store' })"
+      },
+      {
+        "file": "client.js",
+        "line": 397,
+        "text": "const response = await fetch(api(RESTART_URL), {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "assets/argv.mjs",
+        "line": 19,
+        "text": "import { existsSync, readFileSync } from 'node:fs'"
+      },
+      {
+        "file": "assets/argv.mjs",
+        "line": 105,
+        "text": "const raw = readFileSync(`/proc/${pid}/cmdline`, 'utf8')"
+      },
+      {
+        "file": "assets/restart-app.mjs",
+        "line": 53,
+        "text": "import { appendFileSync, readdirSync, renameSync, statSync, unlinkSync } from 'node:fs'"
+      },
+      {
+        "file": "assets/restart-app.mjs",
+        "line": 78,
+        "text": "appendFileSync(logPath, `${new Date().toISOString()} ${line}\\n`)"
+      },
+      {
+        "file": "assets/restart-app.mjs",
+        "line": 223,
+        "text": "const { existsSync } = await import('node:fs')"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": false,
+    "evidence": []
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "assets/argv.mjs",
+        "line": 18,
+        "text": "import { spawnSync } from 'node:child_process'"
+      },
+      {
+        "file": "assets/argv.mjs",
+        "line": 111,
+        "text": "const r = spawnSync('ps', ['-p', String(pid), '-o', 'command='], { encoding: 'utf8', timeout: 3000 })"
+      },
+      {
+        "file": "assets/argv.mjs",
+        "line": 126,
+        "text": "const r = spawnSync(ps, ['-NoProfile', '-NonInteractive', '-Command', cmd], {"
+      },
+      {
+        "file": "assets/restart-app.mjs",
+        "line": 49,
+        "text": "import { spawn } from 'node:child_process'"
+      },
+      {
+        "file": "assets/restart-app.mjs",
+        "line": 309,
+        "text": "const child = spawn(launchTarget(), launchArgs, { detached: true, stdio: 'ignore', windowsHide: false, env })"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "webServer"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

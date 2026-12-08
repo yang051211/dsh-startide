@@ -1,7 +1,7 @@
 {
   "name": "dsh-echo-guard",
-  "version": "0.5.13",
-  "scannedAt": "2026-12-08T03:37:17.602Z",
+  "version": "0.6.1",
+  "scannedAt": "2026-12-08T20:04:40.455Z",
   "icon": null,
   "network": {
     "hit": false,
@@ -11,29 +11,29 @@
     "hit": true,
     "evidence": [
       {
-        "file": "lib/index.mjs",
-        "line": 15,
+        "file": "lib/host-check.mjs",
+        "line": 14,
         "text": "import fs from 'node:fs'"
       },
       {
-        "file": "lib/index.mjs",
-        "line": 34,
-        "text": "fs.appendFileSync(DEBUG_FILE, `${new Date().toISOString()} [echo-guard] ${line}\\n`, 'utf8')"
+        "file": "lib/host-check.mjs",
+        "line": 113,
+        "text": "const b = fs.readFileSync(file)"
       },
       {
-        "file": "lib/index.mjs",
-        "line": 408,
-        "text": "ver = String(JSON.parse(fs.readFileSync(new URL('../package.json', import.meta.url), 'utf8')).version ?? '')"
+        "file": "lib/host-check.mjs",
+        "line": 146,
+        "text": "const raw = JSON.parse(fs.readFileSync(cacheFile, 'utf8').replace(/^\\uFEFF/, ''))"
       },
       {
-        "file": "lib/index.mjs",
-        "line": 686,
-        "text": "const raw = fs.readFileSync(requestFile, 'utf8').replace(/^\\uFEFF/, '')"
+        "file": "lib/host-check.mjs",
+        "line": 154,
+        "text": "buf = fs.readFileSync(file)"
       },
       {
-        "file": "lib/index.mjs",
-        "line": 690,
-        "text": "try { fs.unlinkSync(requestFile) } catch { /* 被别的进程抢先删了也无所谓 */ }"
+        "file": "lib/host-check.mjs",
+        "line": 161,
+        "text": "fs.mkdirSync(path.dirname(cacheFile), { recursive: true })"
       }
     ]
   },

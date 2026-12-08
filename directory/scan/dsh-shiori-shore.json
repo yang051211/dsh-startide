@@ -1,0 +1,118 @@
+{
+  "name": "dsh-shiori-shore",
+  "version": "0.3.3",
+  "scannedAt": "2026-12-08T20:04:52.343Z",
+  "icon": null,
+  "network": {
+    "hit": false,
+    "evidence": []
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 17,
+        "text": "import { appendFileSync, existsSync, mkdirSync, readFileSync, statSync, renameSync, rmSync } from 'node:fs'"
+      },
+      {
+        "file": "index.js",
+        "line": 34,
+        "text": "mkdirSync(dirname(DEAD_LETTER_FILE), { recursive: true })"
+      },
+      {
+        "file": "index.js",
+        "line": 35,
+        "text": "appendFileSync(DEAD_LETTER_FILE, `${JSON.stringify({ at: new Date().toISOString(), ...rec })}\\n`, 'utf8')"
+      },
+      {
+        "file": "index.js",
+        "line": 92,
+        "text": "const PKG = (() => { try { return JSON.parse(readFileSync(join(pluginDir, 'package.json'), 'utf8')) } catch { return {} } })()"
+      },
+      {
+        "file": "index.js",
+        "line": 97,
+        "text": "const lines = readFileSync(path, 'utf8').trim().split('\\n')"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 46,
+        "text": "export const inject = ['tools']"
+      },
+      {
+        "file": "index.js",
+        "line": 208,
+        "text": "/** 注册一个工具：defineTool 优先，失败退 ctx.tools.register，两种都失败只记日志、不崩 */"
+      },
+      {
+        "file": "index.js",
+        "line": 212,
+        "text": "ctx.tools.register(defineTool(spec))"
+      },
+      {
+        "file": "index.js",
+        "line": 219,
+        "text": "ctx.tools.register(spec)"
+      },
+      {
+        "file": "index.js",
+        "line": 222,
+        "text": "log(`ctx.tools.register 注册 ${spec.name} 失败：${e?.message ?? e}`)"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/mcp.mjs",
+        "line": 12,
+        "text": "import { spawn } from 'node:child_process'"
+      },
+      {
+        "file": "lib/mcp.mjs",
+        "line": 76,
+        "text": "this.proc = spawn(command, args, {"
+      },
+      {
+        "file": "lib/python.mjs",
+        "line": 13,
+        "text": "import { spawnSync } from 'node:child_process'"
+      },
+      {
+        "file": "lib/python.mjs",
+        "line": 20,
+        "text": "const r = spawnSync(command, [...args, '-c', 'import mcp'], {"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "tools"
+  ],
+  "setupHints": [
+    {
+      "file": "README.md",
+      "line": 144,
+      "text": ".\\.venv\\Scripts\\python.exe -m pip install -r python\\requirements.txt"
+    },
+    {
+      "file": "README.md",
+      "line": 149,
+      "text": "想直接拿到二维码图片，再装可选的 `qrcode`：`.\\.venv\\Scripts\\python.exe -m pip install qrcode`。"
+    }
+  ],
+  "skippedEntries": []
+}

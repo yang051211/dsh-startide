@@ -1,0 +1,92 @@
+{
+  "name": "dsh-decide",
+  "version": "0.1.0",
+  "scannedAt": "2026-12-08T20:04:59.029Z",
+  "icon": "dsh-decide.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 40,
+        "text": "const response = await fetch(BASE + path, init)"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/audit.js",
+        "line": 8,
+        "text": "import fs from 'node:fs/promises'"
+      },
+      {
+        "file": "lib/audit.js",
+        "line": 22,
+        "text": "await fs.mkdir(path.dirname(file), { recursive: true })"
+      },
+      {
+        "file": "lib/audit.js",
+        "line": 35,
+        "text": "await fs.rm(file + '.1', { force: true })"
+      },
+      {
+        "file": "lib/audit.js",
+        "line": 44,
+        "text": "await fs.appendFile(file, line, 'utf8')"
+      },
+      {
+        "file": "lib/audit.js",
+        "line": 49,
+        "text": "const text = await fs.readFile(file, 'utf8')"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 24,
+        "text": "export const inject = ['tools']"
+      },
+      {
+        "file": "index.js",
+        "line": 371,
+        "text": "ctx.effect(() => tools.register({"
+      },
+      {
+        "file": "index.js",
+        "line": 392,
+        "text": "ctx.effect(() => tools.register({"
+      },
+      {
+        "file": "index.js",
+        "line": 425,
+        "text": "ctx.effect(() => tools.register({"
+      },
+      {
+        "file": "index.js",
+        "line": 470,
+        "text": "ctx.effect(() => tools.register({"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": false,
+    "evidence": []
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

@@ -1,7 +1,7 @@
 {
   "name": "@yadsh/dsh-cas-results",
-  "version": "0.1.11",
-  "scannedAt": "2026-11-16T23:37:40.971Z",
+  "version": "0.1.12",
+  "scannedAt": "2026-12-08T20:05:00.735Z",
   "icon": null,
   "network": {
     "hit": false,
@@ -13,27 +13,27 @@
       {
         "file": "lib/cas/filesystem-store.js",
         "line": 16,
-        "text": "import { mkdir, opendir, open, readFile, rename, link, stat, unlink, writeFile, } from \"node:fs/promises\";"
+        "text": "import { lstat, mkdir, opendir, open, readFile, rename, stat, unlink, writeFile, } from \"node:fs/promises\";"
       },
       {
         "file": "lib/cas/filesystem-store.js",
-        "line": 71,
+        "line": 44,
+        "text": "return await readFile(path);"
+      },
+      {
+        "file": "lib/cas/filesystem-store.js",
+        "line": 96,
         "text": "await mkdir(dir, { recursive: true, mode: 0o700 });"
       },
       {
         "file": "lib/cas/filesystem-store.js",
-        "line": 120,
-        "text": "await mkdir(dirname(finalBlob), { recursive: true, mode: 0o700 });"
+        "line": 180,
+        "text": "stored = await readFile(blobPath);"
       },
       {
         "file": "lib/cas/filesystem-store.js",
-        "line": 124,
-        "text": "await handle.writeFile(storedBytes);"
-      },
-      {
-        "file": "lib/cas/filesystem-store.js",
-        "line": 151,
-        "text": "await unlink(tmp).catch(() => undefined);"
+        "line": 212,
+        "text": "await mkdir(dirname(destination), { recursive: true, mode: 0o700 });"
       }
     ]
   },
@@ -42,27 +42,27 @@
     "evidence": [
       {
         "file": "lib/service.js",
-        "line": 82,
+        "line": 85,
         "text": "disposers.push(toolCtx.tools.register(createRetrieveTool(toolDeps)));"
       },
       {
         "file": "lib/service.js",
-        "line": 83,
+        "line": 86,
         "text": "disposers.push(toolCtx.tools.register(createSearchTool({ store: this.store, counters: this.counters })));"
       },
       {
         "file": "lib/service.js",
-        "line": 84,
+        "line": 87,
         "text": "disposers.push(toolCtx.tools.register(createInfoTool({ store: this.store })));"
       },
       {
         "file": "lib/service.js",
-        "line": 85,
+        "line": 88,
         "text": "disposers.push(toolCtx.tools.register(createStatsTool({ store: this.store, counters: this.counters })));"
       },
       {
         "file": "lib/service.js",
-        "line": 87,
+        "line": 90,
         "text": "disposers.push(toolCtx.tools.register(createGcTool({ store: this.store, readConfig: () => this.config })));"
       }
     ]

@@ -1,0 +1,125 @@
+{
+  "name": "dsh-dk",
+  "version": "0.4.4",
+  "scannedAt": "2026-12-08T20:04:47.273Z",
+  "icon": "dsh-dk.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/binary.mjs",
+        "line": 13,
+        "text": "import http from \"node:http\";"
+      },
+      {
+        "file": "lib/binary.mjs",
+        "line": 14,
+        "text": "import https from \"node:https\";"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 585,
+        "text": "fetch(BINARY_ROUTE, { headers: { accept: \"application/json\" } })"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 599,
+        "text": "fetch(UPDATE_ROUTE + (force ? \"?force=1\" : \"\"), { headers: { accept: \"application/json\" } })"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 616,
+        "text": "fetch(PROGRESS_ROUTE, { headers: { accept: \"application/json\" } })"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 11,
+        "text": "import { existsSync, readdirSync, readFileSync, realpathSync, statSync } from 'node:fs'"
+      },
+      {
+        "file": "index.js",
+        "line": 29,
+        "text": "const pkg = JSON.parse(readFileSync(join(PKG_DIR, 'package.json'), 'utf8'))"
+      },
+      {
+        "file": "index.js",
+        "line": 263,
+        "text": "const o = JSON.parse(readFileSync(globalConfigPath(), 'utf8'))"
+      },
+      {
+        "file": "lib/binary.mjs",
+        "line": 12,
+        "text": "import { chmodSync, existsSync, mkdirSync, renameSync, rmSync, writeFileSync } from \"node:fs\";"
+      },
+      {
+        "file": "lib/binary.mjs",
+        "line": 910,
+        "text": "mkdirSync(destDir, { recursive: true });"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 20,
+        "text": "export const inject = ['tools']"
+      },
+      {
+        "file": "index.js",
+        "line": 631,
+        "text": "const dispose = ctx.tools.register(definition)"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 10,
+        "text": "import { spawn } from 'node:child_process'"
+      },
+      {
+        "file": "index.js",
+        "line": 342,
+        "text": "const child = spawn(this.binary, ['serve', '-C', root], {"
+      },
+      {
+        "file": "lib/binary.mjs",
+        "line": 11,
+        "text": "import { execFileSync, spawn } from \"node:child_process\";"
+      },
+      {
+        "file": "lib/binary.mjs",
+        "line": 103,
+        "text": "child = spawn(bin, [\"--version\"], { windowsHide: true, stdio: [\"ignore\", \"pipe\", \"pipe\"] });"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "package.json",
+        "line": 0,
+        "text": "scripts.postinstall: node scripts/install-binary.mjs"
+      }
+    ]
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "systemPrompt",
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

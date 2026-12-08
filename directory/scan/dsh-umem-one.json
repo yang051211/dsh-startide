@@ -1,0 +1,105 @@
+{
+  "name": "dsh-umem-one",
+  "version": "0.2.5",
+  "scannedAt": "2026-12-08T20:04:43.883Z",
+  "icon": null,
+  "network": {
+    "hit": false,
+    "evidence": []
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.mjs",
+        "line": 6,
+        "text": "import { existsSync, mkdirSync, readFileSync, writeFileSync, statSync, openSync, closeSync } from 'node:fs'"
+      },
+      {
+        "file": "lib/index.mjs",
+        "line": 45,
+        "text": "const raw = JSON.parse(readFileSync(settingsFile(), 'utf8'))"
+      },
+      {
+        "file": "lib/index.mjs",
+        "line": 80,
+        "text": "mkdirSync(dir, { recursive: true })"
+      },
+      {
+        "file": "lib/index.mjs",
+        "line": 97,
+        "text": "mkdirSync(path.dirname(settingsFile()), { recursive: true })"
+      },
+      {
+        "file": "lib/index.mjs",
+        "line": 98,
+        "text": "writeFileSync(settingsFile(), JSON.stringify(s, null, 2) + '\\n', 'utf8')"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.mjs",
+        "line": 297,
+        "text": "inject: ['tools', 'systemPrompt', 'commands'],"
+      },
+      {
+        "file": "lib/index.mjs",
+        "line": 768,
+        "text": "ctx.tools.register(defineTool({"
+      },
+      {
+        "file": "lib/index.mjs",
+        "line": 817,
+        "text": "ctx.tools.register(defineTool({"
+      },
+      {
+        "file": "lib/index.mjs",
+        "line": 862,
+        "text": "ctx.tools.register(defineTool({"
+      },
+      {
+        "file": "lib/index.mjs",
+        "line": 884,
+        "text": "ctx.tools.register(defineTool({"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.mjs",
+        "line": 9,
+        "text": "import { spawn } from 'node:child_process'"
+      },
+      {
+        "file": "lib/index.mjs",
+        "line": 545,
+        "text": "spawn(process.execPath, [path.join(HERE, '..', 'selflearn', 'run_cycle.mjs')], {"
+      },
+      {
+        "file": "selflearn/run_cycle.mjs",
+        "line": 3,
+        "text": "import { spawnSync } from 'node:child_process';"
+      },
+      {
+        "file": "selflearn/run_cycle.mjs",
+        "line": 15,
+        "text": "const r = spawnSync(cmd, args, { encoding: 'utf8', timeout: 300000, windowsHide: true });"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [],
+  "setupHints": [],
+  "skippedEntries": []
+}

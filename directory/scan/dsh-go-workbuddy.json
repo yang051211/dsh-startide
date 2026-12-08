@@ -1,7 +1,7 @@
 {
   "name": "dsh-go-workbuddy",
-  "version": "1.1.4",
-  "scannedAt": "2026-12-08T03:37:18.246Z",
+  "version": "1.8.6",
+  "scannedAt": "2026-12-08T20:04:41.227Z",
   "icon": null,
   "network": {
     "hit": true,
@@ -27,9 +27,9 @@
         "text": "response = await fetch(`${session.base}${API_PREFIX}/auth/token?state=${encodeURIComponent(session.state)}`, {"
       },
       {
-        "file": "bridge/vendor/dsh-connect-workbuddy/lib/host-heartbeat-BxjdI1KZ.js",
-        "line": 4791,
-        "text": "\"X-Requested-With\": \"XMLHttpRequest\","
+        "file": "lib/client.js",
+        "line": 17,
+        "text": "* `/app/dsh/` — `fetch('/plugins/...')` resolves against the SITE ROOT, drops"
       }
     ]
   },
@@ -43,22 +43,22 @@
       },
       {
         "file": "bridge/bridge.mjs",
-        "line": 65,
+        "line": 51,
         "text": "if (existsSync(file)) return readFileSync(file, 'utf8').trim()"
       },
       {
         "file": "bridge/bridge.mjs",
-        "line": 67,
+        "line": 53,
         "text": "writeFileSync(file, token + '\\n', { mode: 0o600 })"
       },
       {
         "file": "bridge/bridge.mjs",
-        "line": 107,
+        "line": 93,
         "text": "try { const d = JSON.parse(readFileSync(USAGE_FILE, 'utf8')); return d && typeof d === 'object' && d.days ? d : { version: 1, days: {} } }"
       },
       {
         "file": "bridge/bridge.mjs",
-        "line": 128,
+        "line": 114,
         "text": "writeFileSync(USAGE_FILE, JSON.stringify(book), 'utf8')"
       }
     ]
@@ -67,17 +67,17 @@
     "hit": true,
     "evidence": [
       {
-        "file": "bridge/vendor/dsh-connect-workbuddy/lib/index.js",
+        "file": "lib/core.js",
         "line": 8468,
         "text": "return tools.register(createImageTool(deps));"
       },
       {
-        "file": "bridge/vendor/dsh-connect-workbuddy/lib/index.js",
+        "file": "lib/core.js",
         "line": 8977,
         "text": "return tools.register(createVideoTool(deps));"
       },
       {
-        "file": "bridge/vendor/dsh-connect-workbuddy/lib/index.js",
+        "file": "lib/core.js",
         "line": 10880,
         "text": "return tools.register({"
       }
@@ -92,24 +92,24 @@
         "text": "import { spawnSync } from 'node:child_process'"
       },
       {
-        "file": "bridge/bridge.mjs",
-        "line": 39,
-        "text": "const r = spawnSync("
+        "file": "lib/core.js",
+        "line": 7,
+        "text": "import { spawn } from \"node:child_process\";"
       },
       {
-        "file": "bridge/vendor/dsh-connect-workbuddy/lib/host-heartbeat-BxjdI1KZ.js",
+        "file": "lib/core.js",
+        "line": 10019,
+        "text": "spawn(\"taskkill\", ["
+      },
+      {
+        "file": "lib/core.js",
+        "line": 10077,
+        "text": "const child = spawn(process.execPath, args, {"
+      },
+      {
+        "file": "lib/host-heartbeat-BxjdI1KZ.js",
         "line": 5,
         "text": "import { execFile, execFileSync, spawn } from \"node:child_process\";"
-      },
-      {
-        "file": "bridge/vendor/dsh-connect-workbuddy/lib/host-heartbeat-BxjdI1KZ.js",
-        "line": 1087,
-        "text": "\t\texecFile(executable, [\"-e\", \"try{process.stdout.write(process._linkedBinding('electron_browser_workbuddy_storage').loggerGet())}catch(e){process.exitCode=3;pr"
-      },
-      {
-        "file": "bridge/vendor/dsh-connect-workbuddy/lib/host-heartbeat-BxjdI1KZ.js",
-        "line": 1409,
-        "text": "execFile(file, [...args], {"
       }
     ]
   },
@@ -119,7 +119,8 @@
   },
   "dependencies": 0,
   "minifiedFiles": [
-    "bridge/vendor/dsh-connect-workbuddy/lib/index.js"
+    "lib/client.js",
+    "lib/core.js"
   ],
   "binaryFiles": [],
   "requiredServices": [],

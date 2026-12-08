@@ -1,35 +1,35 @@
 {
   "name": "dsh-eda-mcp",
-  "version": "1.1.12",
-  "scannedAt": "2026-12-06T09:09:06.879Z",
+  "version": "2.0.5",
+  "scannedAt": "2026-12-08T20:04:48.698Z",
   "icon": null,
   "network": {
     "hit": true,
     "evidence": [
       {
-        "file": "lib/bridge.mjs",
-        "line": 10,
-        "text": "import { createServer } from \"node:http\";"
-      },
-      {
-        "file": "lib/bridge.mjs",
-        "line": 3043,
-        "text": "const response = await fetch(url, { signal: AbortSignal.timeout(3e4) });"
+        "file": "lib/client.js",
+        "line": 970,
+        "text": "const response = await fetch(\"/api/dsh-eda-mcp/diagnostics\", { method: \"POST\" });"
       },
       {
         "file": "lib/client.js",
-        "line": 954,
+        "line": 978,
         "text": "const response = await fetch(\"/api/dsh-eda-mcp/test\", { method: \"POST\" });"
       },
       {
         "file": "lib/client.js",
-        "line": 966,
+        "line": 991,
         "text": "const response = await fetch(\"/api/dsh-eda-mcp/reconnect\", { method: \"POST\" });"
       },
       {
         "file": "lib/client.js",
-        "line": 1145,
-        "text": "const response = await fetch(\"/api/dsh-eda-mcp/extension/verify\");"
+        "line": 1528,
+        "text": "const response = await fetch(path, {"
+      },
+      {
+        "file": "src/client/EdaMcpSettingsCard.tsx",
+        "line": 127,
+        "text": "const response = await fetch('/api/dsh-eda-mcp/diagnostics', { method: 'POST' })"
       }
     ]
   },
@@ -38,28 +38,28 @@
     "evidence": [
       {
         "file": "lib/bridge.mjs",
-        "line": 4,
-        "text": "import { existsSync, statSync } from \"node:fs\";"
+        "line": 3,
+        "text": "import { mkdir, readFile, unlink, writeFile } from \"node:fs/promises\";"
       },
       {
         "file": "lib/bridge.mjs",
-        "line": 5,
-        "text": "import { readFile } from \"node:fs/promises\";"
+        "line": 9,
+        "text": "import { statSync, writeFileSync } from \"node:fs\";"
       },
       {
         "file": "lib/bridge.mjs",
-        "line": 6,
-        "text": "import { mkdir, unlink, writeFile } from \"node:fs/promises\";"
+        "line": 373,
+        "text": "writeFileSync(file, code, \"utf8\");"
       },
       {
         "file": "lib/bridge.mjs",
-        "line": 2132,
-        "text": "await writeFile(outPath, Buffer.from(base64, \"base64\"));"
+        "line": 1196,
+        "text": "src += String.fromCharCode(10) + await readFile(cf, \"utf8\");"
       },
       {
         "file": "lib/bridge.mjs",
-        "line": 2145,
-        "text": "bytes = await readFile(path);"
+        "line": 1626,
+        "text": "await writeFile(outPath, markdown);"
       }
     ]
   },
@@ -78,17 +78,17 @@
       },
       {
         "file": "src/index.ts",
-        "line": 263,
+        "line": 249,
         "text": "// `@deepseek-ai/dsh-mcp-client` declares `inject: ['tools']` on DSH >= 0.2, so"
       },
       {
         "file": "test/seams.test.ts",
-        "line": 60,
+        "line": 46,
         "text": "'@deepseek-ai/dsh-mcp-client',"
       },
       {
         "file": "test/seams.test.ts",
-        "line": 83,
+        "line": 69,
         "text": "// --- dsh-mcp-client: inject ['tools'], stdio config keys, serverName guard ----"
       }
     ]
@@ -98,28 +98,28 @@
     "evidence": [
       {
         "file": "lib/bridge.mjs",
-        "line": 3,
-        "text": "import { execFileSync, spawn } from \"node:child_process\";"
+        "line": 8,
+        "text": "import { spawn as nodeSpawn, execFileSync } from \"node:child_process\";"
       },
       {
-        "file": "lib/bridge.mjs",
-        "line": 2466,
-        "text": "child = spawn(process.env.SystemRoot ? join(process.env.SystemRoot, \"explorer.exe\") : \"explorer.exe\", [scriptPath], {"
+        "file": "lib/index.js",
+        "line": 557,
+        "text": "import { spawn, spawnSync } from \"node:child_process\";"
       },
       {
-        "file": "lib/bridge.mjs",
-        "line": 2473,
-        "text": "child = spawn(plan.command, plan.args, { detached: true, stdio: \"ignore\", windowsHide: false });"
-      },
-      {
-        "file": "lib/bridge.mjs",
-        "line": 2477,
-        "text": "child = spawn(plan.command, plan.args, { detached: true, stdio: \"ignore\", windowsHide: false });"
+        "file": "lib/index.js",
+        "line": 745,
+        "text": "const child = spawn(command, args, { stdio: [\"pipe\", \"pipe\", \"pipe\"], windowsHide: true });"
       },
       {
         "file": "lib/index.js",
         "line": 859,
-        "text": "import { spawn } from \"node:child_process\";"
+        "text": "const query = spawnSync(\"reg.exe\", args, { encoding: \"buffer\", windowsHide: true, timeout: 3e3 });"
+      },
+      {
+        "file": "src/bridge-diagnostics.ts",
+        "line": 1,
+        "text": "import { spawn, spawnSync } from 'node:child_process'"
       }
     ]
   },

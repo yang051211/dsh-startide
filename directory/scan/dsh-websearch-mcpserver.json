@@ -1,0 +1,71 @@
+{
+  "name": "dsh-websearch-mcpserver",
+  "version": "3.11.1",
+  "scannedAt": "2026-12-08T20:04:55.231Z",
+  "icon": null,
+  "network": {
+    "hit": false,
+    "evidence": []
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "bin/websearch-mcp-cli.cjs",
+        "line": 20,
+        "text": "const fs = require('node:fs')"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "cordis.patch.yml",
+        "line": 4,
+        "text": "# dsh 内置的 @deepseek-ai/dsh-mcp-client。装好并重启 `dsh web` 后，工具名形如"
+      },
+      {
+        "file": "cordis.patch.yml",
+        "line": 30,
+        "text": "name: '@deepseek-ai/dsh-mcp-client'"
+      },
+      {
+        "file": "index.js",
+        "line": 5,
+        "text": "* cordis.patch.yml, which instantiates dsh's built-in @deepseek-ai/dsh-mcp-client"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "bin/websearch-mcp-cli.cjs",
+        "line": 19,
+        "text": "const { spawn } = require('node:child_process')"
+      },
+      {
+        "file": "bin/websearch-mcp-cli.cjs",
+        "line": 79,
+        "text": "const child = spawn(resolveBinary(), [...extraArgs, ...process.argv.slice(2)], {"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [],
+  "setupHints": [
+    {
+      "file": "README.md",
+      "line": 84,
+      "text": "npm i -g websearch-mcp-cli"
+    }
+  ],
+  "skippedEntries": []
+}

@@ -1,0 +1,80 @@
+{
+  "name": "dsh-memos",
+  "version": "0.1.0",
+  "scannedAt": "2026-12-08T20:04:56.072Z",
+  "icon": "dsh-memos.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/client.js",
+        "line": 45,
+        "text": "response = await fetch(path, init);"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 220,
+        "text": "res = await fetch(url, {"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 260,
+        "text": "const res = await fetch(creds.base + \"/api/v1/instance/profile\", {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 17,
+        "text": "import { mkdir, readFile, writeFile } from \"node:fs/promises\";"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 151,
+        "text": "const raw = await readFile(CONFIG_FILE, \"utf8\");"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 166,
+        "text": "await mkdir(path.dirname(CONFIG_FILE), { recursive: true });"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 167,
+        "text": "await writeFile(CONFIG_FILE, JSON.stringify(next, null, 2), { mode: 384 });"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 24,
+        "text": "const inject = [\"tools\", \"systemPrompt\", \"webServer\"];"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 708,
+        "text": "const disposers = tools.map((tool) => ctx.tools.register(tool));"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": false,
+    "evidence": []
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [],
+  "setupHints": [],
+  "skippedEntries": []
+}

@@ -1,0 +1,116 @@
+{
+  "name": "dsh-oswyn",
+  "version": "2.4.5",
+  "scannedAt": "2026-12-08T20:04:51.821Z",
+  "icon": "dsh-oswyn.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/client.js",
+        "line": 213,
+        "text": "fetch('/api/oswyn/status', { method: 'GET', credentials: 'same-origin', headers: { accept: 'application/json' } })"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 4190,
+        "text": "fetch('/api/oswyn/status', { credentials: 'same-origin' })"
+      },
+      {
+        "file": "lib/client/settings-panel.js",
+        "line": 32,
+        "text": "fetch('/api/oswyn/status', { method: 'GET', credentials: 'same-origin', headers: { accept: 'application/json' } })"
+      },
+      {
+        "file": "lib/client/state.js",
+        "line": 1687,
+        "text": "fetch('/api/oswyn/status', { credentials: 'same-origin' })"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/client/build.js",
+        "line": 14,
+        "text": "import { readFileSync, writeFileSync } from 'node:fs';"
+      },
+      {
+        "file": "lib/client/build.js",
+        "line": 30,
+        "text": "const raw = readFileSync(join(__dirname, file), 'utf8');"
+      },
+      {
+        "file": "lib/client/build.js",
+        "line": 40,
+        "text": "try { current = readFileSync(targetPath, 'utf8'); } catch (_) {}"
+      },
+      {
+        "file": "lib/client/build.js",
+        "line": 42,
+        "text": "writeFileSync(targetPath, next, 'utf8');"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 156,
+        "text": "? globalThis.process.getBuiltinModule('node:fs') : null;"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 53,
+        "text": "export const inject = ['tools', 'commands', 'systemPrompt', 'sessions'];"
+      },
+      {
+        "file": "lib/tools/history-recall.js",
+        "line": 183,
+        "text": "ctx.tools.register({"
+      },
+      {
+        "file": "lib/tools/protect.js",
+        "line": 14,
+        "text": "if (!ctx?.tools || typeof ctx.tools.register !== 'function') return;"
+      },
+      {
+        "file": "lib/tools/protect.js",
+        "line": 15,
+        "text": "ctx.tools.register({"
+      },
+      {
+        "file": "lib/tools/recall.js",
+        "line": 106,
+        "text": "ctx.tools.register({"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/store/requests.js",
+        "line": 23,
+        "text": "import { execFileSync } from 'node:child_process';"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 1,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "commands",
+    "sessions",
+    "systemPrompt",
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

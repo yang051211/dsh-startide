@@ -1,7 +1,7 @@
 {
   "name": "plantomics-hub",
-  "version": "0.3.0",
-  "scannedAt": "2026-11-28T21:37:56.589Z",
+  "version": "0.3.1",
+  "scannedAt": "2026-12-08T20:04:59.625Z",
   "icon": null,
   "network": {
     "hit": true,
@@ -22,13 +22,13 @@
         "text": "* 这里不手写分块、续传、多连接：断点继续由 `curl -C -` / `aria2c --continue` 负责，"
       },
       {
-        "file": "dist/service/http.js",
-        "line": 17,
-        "text": "import { createServer } from 'node:http';"
-      },
-      {
         "file": "dist/sources/ensemblplants/bulk.js",
         "line": 568,
+        "text": "fetch: options.fetchImpl ?? ((...args) => globalThis.fetch(...args)),"
+      },
+      {
+        "file": "dist/sources/ic4r/bulk.js",
+        "line": 625,
         "text": "fetch: options.fetchImpl ?? ((...args) => globalThis.fetch(...args)),"
       }
     ]
@@ -47,6 +47,11 @@
         "text": "text = readFileSync(url, 'utf8');"
       },
       {
+        "file": "dist/core/service-version.js",
+        "line": 40,
+        "text": "const parsed = JSON.parse(readFile(buildInfoPath));"
+      },
+      {
         "file": "dist/download/cli.js",
         "line": 8,
         "text": "import { readFile } from 'node:fs/promises';"
@@ -55,22 +60,12 @@
         "file": "dist/download/cli.js",
         "line": 187,
         "text": "text = await readFile(parsed.checksumsFile, 'utf8');"
-      },
-      {
-        "file": "dist/download/index.js",
-        "line": 13,
-        "text": "import { createReadStream } from 'node:fs';"
       }
     ]
   },
   "agentTools": {
     "hit": true,
     "evidence": [
-      {
-        "file": "cordis.patch.yml",
-        "line": 27,
-        "text": "name: '@deepseek-ai/dsh-mcp-client'"
-      },
       {
         "file": "dist/download/index.js",
         "line": 554,
@@ -90,6 +85,11 @@
         "file": "dist/download/index.js",
         "line": 599,
         "text": "const isAria2c = ctx.tools.effective === 'aria2c';"
+      },
+      {
+        "file": "dist/download/index.js",
+        "line": 695,
+        "text": "const outcome = ctx.tools.effective === 'aria2c'"
       }
     ]
   },
@@ -117,9 +117,9 @@
         "text": "const child = spawn(bin, args, {"
       },
       {
-        "file": "dist/sources/onekg/index-build.js",
-        "line": 1,
-        "text": "import { spawnSync } from 'node:child_process';"
+        "file": "dist/native3/backend.js",
+        "line": 11,
+        "text": "* | `spawn(<tool>, [json])` | `invokeTool(tool, args)`，无外部进程 |"
       }
     ]
   },
@@ -127,12 +127,14 @@
     "hit": false,
     "evidence": []
   },
-  "dependencies": 1,
+  "dependencies": 0,
   "minifiedFiles": [
     "dist/client/panel.js"
   ],
   "binaryFiles": [],
-  "requiredServices": [],
+  "requiredServices": [
+    "tools"
+  ],
   "setupHints": [],
   "skippedEntries": []
 }

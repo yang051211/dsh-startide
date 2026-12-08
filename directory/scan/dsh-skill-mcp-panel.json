@@ -1,7 +1,7 @@
 {
   "name": "dsh-skill-mcp-panel",
-  "version": "2.3.12",
-  "scannedAt": "2026-11-10T20:53:40.855Z",
+  "version": "2.4.0",
+  "scannedAt": "2026-12-08T20:04:42.991Z",
   "icon": null,
   "network": {
     "hit": true,
@@ -13,7 +13,12 @@
       },
       {
         "file": "lib/version.js",
-        "line": 38,
+        "line": 34,
+        "text": "const res = await fetch(NPM_LATEST_URL, {"
+      },
+      {
+        "file": "lib/version.js",
+        "line": 60,
         "text": "const response = await fetch(RELEASES_LATEST_URL, {"
       }
     ]
@@ -23,28 +28,28 @@
     "evidence": [
       {
         "file": "lib/cli-mcp.js",
-        "line": 11,
+        "line": 12,
+        "text": "import { existsSync } from \"node:fs\";"
+      },
+      {
+        "file": "lib/cli-mcp.js",
+        "line": 13,
         "text": "import { readFile } from \"node:fs/promises\";"
       },
       {
         "file": "lib/cli-mcp.js",
-        "line": 420,
+        "line": 598,
         "text": "const text = await readFile(resolve(flags.set), \"utf8\");"
       },
       {
         "file": "lib/cli-mcp.js",
-        "line": 487,
+        "line": 658,
         "text": "const data = JSON.parse(await readFile(resolve(path), \"utf8\"));"
       },
       {
         "file": "lib/cli-skill.js",
         "line": 26,
         "text": "import { copyFile, mkdir, readdir, readFile, rename, rm, stat, writeFile } from \"node:fs/promises\";"
-      },
-      {
-        "file": "lib/cli-skill.js",
-        "line": 84,
-        "text": "return Buffer.from((await readFile(fullPath, \"utf8\")).replace(/^\\uFEFF/, \"\").replace(/\\r\\n/g, \"\\n\").replace(/\\r/g, \"\\n\"), \"utf8\");"
       }
     ]
   },
@@ -53,28 +58,28 @@
     "evidence": [
       {
         "file": "lib/cli-mcp.js",
-        "line": 103,
+        "line": 122,
         "text": "\"说明: 文件里每一条 @deepseek-ai/dsh-mcp-client 都能启停、删除、用原文改；\","
       },
       {
-        "file": "lib/cli-mcp.js",
-        "line": 379,
-        "text": "const row = { id: rowIdForServerName(input.serverName), name: \"@deepseek-ai/dsh-mcp-client\", config: toOfficialConfig(input) };"
+        "file": "lib/client.js",
+        "line": 4642,
+        "text": "种官方 MCP 配置来源：DSH 0.2.2+ 推荐由 @deepseek-ai/dsh-mcp-manager 的 config.servers 统一托管；同时兼容 Profile 与 $DSH_HOME 的 cordis.patch.yml 中独立的 @deepseek-ai/dsh-mcp-client 行。\","
       },
       {
         "file": "lib/client.js",
-        "line": 3363,
-        "text": "docLead: \"DSH 的 MCP 能力来自官方插件 @deepseek-ai/dsh-mcp-client：它读的不是单独的 MCP 配置文件，而是所在 profile 的 cordis.patch.yml 里的一条 loader entry ——\","
-      },
-      {
-        "file": "lib/client.js",
-        "line": 3364,
-        "text": "     docWhere: \"本面板接管文件里所有 @deepseek-ai/dsh-mcp-client 行，不再区分受管块内外。表单改常规配置，没做成表单的字段（例如 maxInstructionBytes）会保留；「原文」按字节改这一条的 YAML。不属于 MCP 的行仍然原样保留。保存即写文件，DSH 的 l"
-      },
-      {
-        "file": "lib/client.js",
-        "line": 3370,
+        "line": 4649,
         "text": "panel-mcp-github\\n  name: '@deepseek-ai/dsh-mcp-client'\\n  config:\\n    serverName: github\\n    transport: stdio\\n    command: npx\\n    args: ['-y', '@modelcont"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 4871,
+        "text": "storageProfileDesc: \"位于当前 Profile 的 cordis.patch.yml 中（独立 @deepseek-ai/dsh-mcp-client 行）。\","
+      },
+      {
+        "file": "lib/client.js",
+        "line": 4919,
+        "text": "yamlLeadClient: \"直接编辑当前条目在 cordis.patch.yml 中的 YAML 定义（文件其余内容逐字节保留；name 须为 @deepseek-ai/dsh-mcp-client，且 oauth 与 Authorization 头互斥）。\","
       }
     ]
   },
@@ -83,28 +88,28 @@
     "evidence": [
       {
         "file": "lib/cli-mcp.js",
-        "line": 14,
+        "line": 16,
         "text": "import { spawn } from \"node:child_process\";"
       },
       {
         "file": "lib/cli-mcp.js",
-        "line": 349,
+        "line": 445,
         "text": "const child = spawn(opener[0], opener[1], { detached: true, stdio: \"ignore\" });"
-      },
-      {
-        "file": "lib/cli-skill.js",
-        "line": 31,
-        "text": "import { spawn } from \"node:child_process\";"
-      },
-      {
-        "file": "lib/cli-skill.js",
-        "line": 304,
-        "text": "const child = spawn(\"dsh\", [\"plugin\", \"--profile\", profile, \"add\", spec], {"
       },
       {
         "file": "lib/global-shim.js",
         "line": 13,
         "text": "import { execFileSync } from \"node:child_process\";"
+      },
+      {
+        "file": "lib/reveal.js",
+        "line": 10,
+        "text": "* - 用 `spawn(command, [target])`，不上 shell，路径不会被拼接成命令；"
+      },
+      {
+        "file": "lib/reveal.js",
+        "line": 19,
+        "text": "import { spawn } from \"node:child_process\";"
       }
     ]
   },

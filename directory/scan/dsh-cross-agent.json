@@ -1,0 +1,119 @@
+{
+  "name": "dsh-cross-agent",
+  "version": "0.2.9",
+  "scannedAt": "2026-12-08T20:04:57.579Z",
+  "icon": "dsh-cross-agent.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 210,
+        "text": "const response = await fetch('/cross-agent/state', { headers: { accept: 'application/json' } })"
+      },
+      {
+        "file": "client.js",
+        "line": 228,
+        "text": "const response = await fetch('/cross-agent/action', {"
+      },
+      {
+        "file": "src/files.js",
+        "line": 261,
+        "text": "async function fetch ({ peerId, peerName, remotePath, destDir }) {"
+      },
+      {
+        "file": "src/rpc.js",
+        "line": 1,
+        "text": "import http from 'node:http'"
+      },
+      {
+        "file": "src/rpc.js",
+        "line": 317,
+        "text": "const req = http.request({"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 1,
+        "text": "import fs from 'node:fs/promises'"
+      },
+      {
+        "file": "index.js",
+        "line": 162,
+        "text": "fs.mkdir(path.dirname(file), { recursive: true, mode: 0o700 })"
+      },
+      {
+        "file": "index.js",
+        "line": 163,
+        "text": ".then(() => fs.appendFile(file, line, { mode: 0o600 }))"
+      },
+      {
+        "file": "src/discovery.js",
+        "line": 2,
+        "text": "import fs from 'node:fs/promises'"
+      },
+      {
+        "file": "src/discovery.js",
+        "line": 105,
+        "text": "await fs.mkdir(registryDir, { recursive: true, mode: 0o700 })"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 26,
+        "text": "export const inject = ['webServer', 'tools', 'commands', 'sessions', 'sessionController', 'workingDirectory', 'permissionPresets', 'workspaceController']"
+      },
+      {
+        "file": "src/tools.js",
+        "line": 50,
+        "text": "disposers.push(ctx.tools.register(define({"
+      },
+      {
+        "file": "src/tools.js",
+        "line": 96,
+        "text": "disposers.push(ctx.tools.register(define({"
+      },
+      {
+        "file": "src/tools.js",
+        "line": 144,
+        "text": "disposers.push(ctx.tools.register(define({"
+      },
+      {
+        "file": "src/tools.js",
+        "line": 212,
+        "text": "disposers.push(ctx.tools.register(define({"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": false,
+    "evidence": []
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "commands",
+    "permissionPresets",
+    "sessionController",
+    "sessions",
+    "tools",
+    "webServer",
+    "workingDirectory",
+    "workspaceController"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}
