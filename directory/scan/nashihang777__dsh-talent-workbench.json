@@ -1,0 +1,98 @@
+{
+  "name": "@nashihang777/dsh-talent-workbench",
+  "version": "1.7.2",
+  "scannedAt": "2026-12-08T03:37:31.678Z",
+  "icon": "nashihang777__dsh-talent-workbench.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 1287,
+        "text": "return fetch(`${API}${path}`, { cache: 'no-store', ...options }).then(async (response) => {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/import/extract.js",
+        "line": 9,
+        "text": "import { mkdirSync, renameSync, rmSync, writeFileSync } from 'node:fs'"
+      },
+      {
+        "file": "lib/import/extract.js",
+        "line": 352,
+        "text": "mkdirSync(workDir, { recursive: true })"
+      },
+      {
+        "file": "lib/import/extract.js",
+        "line": 409,
+        "text": "writeFileSync(target, buffer)"
+      },
+      {
+        "file": "lib/import/extract.js",
+        "line": 462,
+        "text": "try { rmSync(workDir, { recursive: true, force: true }) } catch { /* best effort */ }"
+      },
+      {
+        "file": "lib/import/extract.js",
+        "line": 466,
+        "text": "mkdirSync(join(to, '..'), { recursive: true })"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 17,
+        "text": "export const inject = ['tools']"
+      },
+      {
+        "file": "index.js",
+        "line": 430,
+        "text": "ctx.effect(() => ctx.tools.register(toolDefinition(workbench)), 'talent workbench: talent_screening tool')"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/import/ocr.js",
+        "line": 6,
+        "text": "import { execFile } from 'node:child_process'"
+      },
+      {
+        "file": "lib/import/ocr.js",
+        "line": 34,
+        "text": "execFile(POWERSHELL, args, { timeout: timeoutMs, windowsHide: true, maxBuffer: 1_000_000 }, (error, stdout, stderr) => {"
+      },
+      {
+        "file": "lib/import/pdf.js",
+        "line": 6,
+        "text": "import { execFile, spawn } from 'node:child_process'"
+      },
+      {
+        "file": "lib/import/pdf.js",
+        "line": 16,
+        "text": "const child = spawn(executable, args, { windowsHide: true })"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

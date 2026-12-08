@@ -1,0 +1,111 @@
+{
+  "name": "dsh-novel-idole",
+  "version": "0.3.1",
+  "scannedAt": "2026-12-08T03:37:23.287Z",
+  "icon": "dsh-novel-idole.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/browser.mjs",
+        "line": 51,
+        "text": "const response = await fetch(url, { signal: AbortSignal.timeout(timeoutMs) });"
+      },
+      {
+        "file": "lib/browser.mjs",
+        "line": 350,
+        "text": "const response = await fetch(`http://127.0.0.1:${this.port}/json/new?${encodeURIComponent(startUrl)}`, {"
+      },
+      {
+        "file": "lib/browser.mjs",
+        "line": 498,
+        "text": "const response = await fetch(${JSON.stringify(url)}, {"
+      },
+      {
+        "file": "lib/summarizer/transport.mjs",
+        "line": 1,
+        "text": "import https from \"node:https\";"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 9,
+        "text": "import { access } from \"node:fs/promises\";"
+      },
+      {
+        "file": "lib/browser.mjs",
+        "line": 1,
+        "text": "import fs from \"node:fs/promises\";"
+      },
+      {
+        "file": "lib/browser.mjs",
+        "line": 225,
+        "text": "return JSON.parse(await fs.readFile(this.sessionPath, \"utf8\"));"
+      },
+      {
+        "file": "lib/browser.mjs",
+        "line": 232,
+        "text": "await fs.mkdir(path.dirname(this.sessionPath), { recursive: true });"
+      },
+      {
+        "file": "lib/browser.mjs",
+        "line": 233,
+        "text": "await fs.writeFile(this.sessionPath, `${JSON.stringify(value, null, 2)}\\n`, \"utf8\");"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 1079,
+        "text": "if (typeof ctx.tools?.register !== \"function\") continue;"
+      },
+      {
+        "file": "index.js",
+        "line": 1080,
+        "text": "ctx.effect(() => ctx.tools.register(definition));"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/browser.mjs",
+        "line": 4,
+        "text": "import { spawn, execFile } from \"node:child_process\";"
+      },
+      {
+        "file": "lib/browser.mjs",
+        "line": 58,
+        "text": "execFile(command, args, { windowsHide: true, timeout: timeoutMs }, (error, stdout) => {"
+      },
+      {
+        "file": "lib/browser.mjs",
+        "line": 304,
+        "text": "const child = spawn(browserPath, args, {"
+      },
+      {
+        "file": "lib/browser.mjs",
+        "line": 551,
+        "text": "execFile(\"taskkill\", [\"/PID\", String(session.pid), \"/T\", \"/F\"], { windowsHide: true }, () => resolve());"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [],
+  "setupHints": [],
+  "skippedEntries": []
+}

@@ -1,0 +1,77 @@
+{
+  "name": "dsh-multi-window",
+  "version": "0.1.0",
+  "scannedAt": "2026-12-08T03:37:30.684Z",
+  "icon": "dsh-multi-window.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/client.js",
+        "line": 239,
+        "text": "const response = await fetch(`${OPEN_ROUTE}?${query}`);"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 14,
+        "text": "import { copyFileSync, cpSync, existsSync, linkSync, lstatSync, mkdirSync, readFileSync, symlinkSync, writeFileSync } from \"node:fs\";"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 117,
+        "text": "writeFileSync(path, content);"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 141,
+        "text": "mkdirSync(RUNTIME_DIR, { recursive: true });"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 153,
+        "text": "mkdirSync(join(resources, \"app\"), { recursive: true });"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 154,
+        "text": "writeGenerated(join(resources, \"app\", \"main.js\"), readFileSync(join(here, \"window-main.js\")));"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": false,
+    "evidence": []
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 13,
+        "text": "import { spawn } from \"node:child_process\";"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 199,
+        "text": "const child = spawn(executable, [`--user-data-dir=${profile}`, \"--no-sandbox\", url], {"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "connection"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

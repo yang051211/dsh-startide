@@ -1,0 +1,71 @@
+{
+  "name": "dsh-market-dog",
+  "version": "0.5.3",
+  "scannedAt": "2026-12-08T03:37:26.930Z",
+  "icon": "dsh-market-dog.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 429,
+        "text": "const response = await fetch(url, {"
+      },
+      {
+        "file": "index.js",
+        "line": 154,
+        "text": "const response = await fetch(url, { headers, signal: controller.signal, redirect: 'follow' })"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 3,
+        "text": "import { mkdir, readFile, rename, writeFile } from 'node:fs/promises'"
+      },
+      {
+        "file": "index.js",
+        "line": 246,
+        "text": "const parsed = JSON.parse(await readFile(cachePath, 'utf8'))"
+      },
+      {
+        "file": "index.js",
+        "line": 265,
+        "text": "await mkdir(dirname(cachePath), { recursive: true })"
+      },
+      {
+        "file": "index.js",
+        "line": 267,
+        "text": "await writeFile(temp, JSON.stringify({ format: CACHE_FORMAT, savedAt: Date.now(), etag: etag ?? '', catalog }))"
+      },
+      {
+        "file": "index.js",
+        "line": 719,
+        "text": "const body = await readFile(join(PLUGIN_DIR, name))"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": false,
+    "evidence": []
+  },
+  "childProcess": {
+    "hit": false,
+    "evidence": []
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "webServer"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

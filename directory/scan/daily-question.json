@@ -1,20 +1,25 @@
 {
   "name": "daily-question",
-  "version": "2.5.4",
-  "scannedAt": "2026-12-06T22:01:36.711Z",
+  "version": "3.0.0",
+  "scannedAt": "2026-12-08T03:37:28.069Z",
   "icon": "daily-question.svg",
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "client.js",
-        "line": 14966,
+        "line": 16058,
         "text": "response = await fetch(\"/api/daily-question/rpc\", {"
       },
       {
         "file": "lib/exam-dates.js",
-        "line": 363,
+        "line": 369,
         "text": "const page = await abortable(() => web.fetch({ url }, signal), signal)"
+      },
+      {
+        "file": "lib/question-export-render.js",
+        "line": 3,
+        "text": "import { get } from 'node:https'"
       }
     ]
   },
@@ -22,29 +27,29 @@
     "hit": true,
     "evidence": [
       {
-        "file": "lib/routes.js",
-        "line": 3,
+        "file": "lib/question-export-render.js",
+        "line": 1,
         "text": "import { readFile } from 'node:fs/promises'"
       },
       {
-        "file": "lib/routes.js",
-        "line": 4,
-        "text": "import { readdirSync } from 'node:fs'"
+        "file": "lib/question-export-render.js",
+        "line": 363,
+        "text": "body: await readFile(new URL('../vendor/harmonyos-sans/HarmonyOS_Sans_SC_Regular.ttf', import.meta.url)) })"
       },
       {
-        "file": "lib/routes.js",
-        "line": 181,
-        "text": "const bytes = await readFile(file)"
+        "file": "lib/question-export-render.js",
+        "line": 366,
+        "text": "return route.fulfill({ contentType: 'text/javascript', body: await readFile(new URL('./math-output.js', import.meta.url)) })"
       },
       {
-        "file": "lib/service.js",
+        "file": "lib/question-export-render.js",
+        "line": 371,
+        "text": "const body = await readFile(new URL('../vendor/mathjax/' + file, import.meta.url))"
+      },
+      {
+        "file": "lib/question-export.js",
         "line": 2,
-        "text": "import { unlink } from 'node:fs/promises'"
-      },
-      {
-        "file": "lib/service.js",
-        "line": 922,
-        "text": "if ((await this.readDailyLease(file))?.id === job.id) await unlink(file)"
+        "text": "import { constants } from 'node:fs'"
       }
     ]
   },
@@ -60,7 +65,7 @@
     "hit": false,
     "evidence": []
   },
-  "dependencies": 3,
+  "dependencies": 12,
   "minifiedFiles": [
     "vendor/mathjax/input/tex/extensions/ams.js",
     "vendor/mathjax/input/tex/extensions/bboldx.js",

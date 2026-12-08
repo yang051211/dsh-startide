@@ -1,0 +1,140 @@
+{
+  "name": "dsh-xiaoman-sing",
+  "version": "0.1.16",
+  "scannedAt": "2026-12-08T03:37:18.554Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "bridge/server.mjs",
+        "line": 1,
+        "text": "import { createServer } from 'node:http';"
+      },
+      {
+        "file": "bridge/server.mjs",
+        "line": 70,
+        "text": "const r = await fetch(ENGINE + '/health', { signal: AbortSignal.timeout(1500) });"
+      },
+      {
+        "file": "bridge/server.mjs",
+        "line": 79,
+        "text": "const r = await fetch(ENGINE + '/health', { signal: AbortSignal.timeout(1500) });"
+      },
+      {
+        "file": "bridge/server.mjs",
+        "line": 91,
+        "text": "try { await fetch(ENGINE + '/shutdown', { method: 'POST', signal: AbortSignal.timeout(3000) }); } catch { /* 引擎已经不在 */ }"
+      },
+      {
+        "file": "bridge/server.mjs",
+        "line": 153,
+        "text": "const r = await fetch(ENGINE + '/voiceChangeModel', {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "bridge/server.mjs",
+        "line": 3,
+        "text": "import { existsSync, mkdirSync, appendFileSync, readFileSync, writeFileSync } from 'node:fs';"
+      },
+      {
+        "file": "bridge/server.mjs",
+        "line": 25,
+        "text": "mkdirSync(WORK, { recursive: true });"
+      },
+      {
+        "file": "bridge/server.mjs",
+        "line": 31,
+        "text": "try { const t = readFileSync(f, 'utf8').trim(); if (t) return t; } catch {}"
+      },
+      {
+        "file": "bridge/server.mjs",
+        "line": 33,
+        "text": "try { writeFileSync(f, t, { mode: 0o600 }); } catch {}"
+      },
+      {
+        "file": "bridge/server.mjs",
+        "line": 47,
+        "text": "appendFileSync(LOG, line + '\\n');"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/agent.js",
+        "line": 5895,
+        "text": "this.tools = ctx.tools;"
+      },
+      {
+        "file": "lib/agent.js",
+        "line": 7016,
+        "text": "/** Whether `ctx.tools` is calling into a root, which must not read `ctx.tools`. */"
+      },
+      {
+        "file": "lib/agent.js",
+        "line": 7056,
+        "text": "if (guidance === void 0) return this.layers.effect(this.ctx, (layer) => layer.tools.insert(tool.name, tool), { label: \"tools.register()\" });"
+      },
+      {
+        "file": "lib/agent.js",
+        "line": 7059,
+        "text": "yield this.layers.effect(this.ctx, (layer) => layer.tools.insert(tool.name, tool), { label: \"tools.register()\" });"
+      },
+      {
+        "file": "lib/agent.js",
+        "line": 7074,
+        "text": "}.bind(this), \"tools.register()\");"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "bridge/server.mjs",
+        "line": 2,
+        "text": "import { spawn } from 'node:child_process';"
+      },
+      {
+        "file": "bridge/server.mjs",
+        "line": 107,
+        "text": "engine = spawn(DSVC_PY, ['-u', DSVC_SERVER], {"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 13,
+        "text": "import { spawn as spawn5 } from \"node:child_process\";"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 125,
+        "text": "import { spawn } from \"node:child_process\";"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 158,
+        "text": "const child = spawn(rt.python, [this.script], { stdio: [\"pipe\", \"pipe\", \"pipe\"], windowsHide: true, env: { ...rt.env, PYTHONUNBUFFERED: \"1\" } });"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [
+    "lib/client.js"
+  ],
+  "binaryFiles": [],
+  "requiredServices": [
+    "systemPrompt"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

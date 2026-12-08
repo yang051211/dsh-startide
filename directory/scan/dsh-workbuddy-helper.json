@@ -1,0 +1,126 @@
+{
+  "name": "dsh-workbuddy-helper",
+  "version": "0.6.16",
+  "scannedAt": "2026-12-08T03:37:32.560Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/client.js",
+        "line": 263,
+        "text": "var response = await fetch(apiUrl(path), options)"
+      },
+      {
+        "file": "scripts/e2e.mjs",
+        "line": 35,
+        "text": "import http from 'node:http'"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/bundle.js",
+        "line": 1,
+        "text": "import { promises as fs } from 'node:fs'"
+      },
+      {
+        "file": "lib/bundle.js",
+        "line": 88,
+        "text": "const pluginJson = JSON.parse(await fs.readFile(path.join(candidate, dir, 'plugin.json'), 'utf8'))"
+      },
+      {
+        "file": "lib/bundle.js",
+        "line": 137,
+        "text": "await fs.rm(tempRoot, { recursive: true, force: true })"
+      },
+      {
+        "file": "lib/bundle.js",
+        "line": 157,
+        "text": "await fs.rm(tempRoot, { recursive: true, force: true })"
+      },
+      {
+        "file": "lib/bundle.js",
+        "line": 213,
+        "text": "const buffer = await fs.readFile(zipPath)"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/connectors.js",
+        "line": 16,
+        "text": "*            `@deepseek-ai/dsh-mcp-client` 去连（见 lib/mcp-patch.js）。"
+      },
+      {
+        "file": "lib/connectors.js",
+        "line": 205,
+        "text": "* `@deepseek-ai/dsh-mcp-client` 挂上同一批 `mcp__<serverName>__*` 工具，但状态"
+      },
+      {
+        "file": "lib/connectors.js",
+        "line": 402,
+        "text": "// tools 服务的获取有两条路：`ctx.tools` / `ctx.get('tools')` 是同步直取，"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 33,
+        "text": "export const inject = ['tools', 'agents', 'systemPrompt', 'skills']"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 394,
+        "text": "if (ctx.tools !== undefined && typeof ctx.tools.register === 'function') {"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "scripts/e2e.mjs",
+        "line": 38,
+        "text": "import { spawn } from 'node:child_process'"
+      },
+      {
+        "file": "scripts/e2e.mjs",
+        "line": 157,
+        "text": "const child = spawn(command, args, {"
+      },
+      {
+        "file": "scripts/normalize-eol.mjs",
+        "line": 12,
+        "text": "import { spawnSync } from 'node:child_process'"
+      },
+      {
+        "file": "scripts/normalize-eol.mjs",
+        "line": 21,
+        "text": "const listed = spawnSync('git', ['ls-files', '--eol', '-z'], { cwd: root, encoding: 'utf8' })"
+      },
+      {
+        "file": "scripts/release.mjs",
+        "line": 15,
+        "text": "import { spawnSync } from 'node:child_process'"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 3,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "agents",
+    "skills",
+    "systemPrompt",
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

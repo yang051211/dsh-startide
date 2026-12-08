@@ -1,0 +1,83 @@
+{
+  "name": "dsh-shuyun",
+  "version": "0.3.6",
+  "scannedAt": "2026-12-08T03:37:30.605Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/client.js",
+        "line": 144,
+        "text": "const response = await fetch(STATE_URL, {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "src/collector.js",
+        "line": 15,
+        "text": "import { open, readdir, stat } from 'node:fs/promises'"
+      },
+      {
+        "file": "src/menubar.js",
+        "line": 9,
+        "text": "import { chmod, mkdir, readFile, rename, stat, unlink, writeFile } from 'node:fs/promises'"
+      },
+      {
+        "file": "src/menubar.js",
+        "line": 162,
+        "text": "await writeFile(temp, text, 'utf8')"
+      },
+      {
+        "file": "src/menubar.js",
+        "line": 171,
+        "text": "await mkdir(STATE_DIR, { recursive: true })"
+      },
+      {
+        "file": "src/menubar.js",
+        "line": 224,
+        "text": "for (const legacy of LEGACY_SCRIPTS) await unlink(legacy).catch(() => {})"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": false,
+    "evidence": []
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "src/collector.js",
+        "line": 14,
+        "text": "import { spawn } from 'node:child_process'"
+      },
+      {
+        "file": "src/collector.js",
+        "line": 302,
+        "text": "child = spawn('/usr/bin/log', ['stream', '--style', 'compact', '--predicate', 'subsystem == \"com.apple.TCC\"'], {"
+      },
+      {
+        "file": "src/collector.js",
+        "line": 554,
+        "text": "child = spawn('/bin/ps', ['-axo', 'pid=,comm='], { stdio: ['ignore', 'pipe', 'ignore'] })"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "connection",
+    "webServer"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

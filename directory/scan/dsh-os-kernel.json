@@ -1,0 +1,81 @@
+{
+  "name": "dsh-os-kernel",
+  "version": "0.6.0",
+  "scannedAt": "2026-12-08T03:37:32.852Z",
+  "icon": null,
+  "network": {
+    "hit": false,
+    "evidence": []
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/state.js",
+        "line": 9,
+        "text": "import { mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs'"
+      },
+      {
+        "file": "lib/state.js",
+        "line": 33,
+        "text": "const raw = JSON.parse(readFileSync(file, 'utf8'))"
+      },
+      {
+        "file": "lib/state.js",
+        "line": 47,
+        "text": "mkdirSync(dirname(file), { recursive: true })"
+      },
+      {
+        "file": "lib/state.js",
+        "line": 49,
+        "text": "writeFileSync(temp, `${JSON.stringify({ version: STATE_VERSION, entries: Object.fromEntries(entries) }, null, 2)}\\n`, { mode: 0o600 })"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 26,
+        "text": "export const inject = ['tools']"
+      },
+      {
+        "file": "index.js",
+        "line": 38,
+        "text": "throw new Error('config.gatewayOnly requires ctx.tools.restrict() and ctx.tools.schemas()')"
+      },
+      {
+        "file": "index.js",
+        "line": 42,
+        "text": "throw new Error(`config.gatewayOnly cannot read ctx.tools.schemas(): ${error?.message ?? String(error)}`)"
+      },
+      {
+        "file": "index.js",
+        "line": 44,
+        "text": "if (!Array.isArray(schemas)) throw new Error('config.gatewayOnly requires synchronous ctx.tools.schemas()')"
+      },
+      {
+        "file": "index.js",
+        "line": 53,
+        "text": "`config.gatewayOnly needs a scoped agent/preset mount because ctx.tools.restrict() rejected the mask: ${error?.message ?? String(error)}. `"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": false,
+    "evidence": []
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

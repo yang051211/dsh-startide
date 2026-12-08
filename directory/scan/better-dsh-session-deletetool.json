@@ -1,34 +1,34 @@
 {
   "name": "better-dsh-session-deletetool",
-  "version": "0.7.5",
-  "scannedAt": "2026-11-13T21:10:45.423Z",
+  "version": "0.8.7",
+  "scannedAt": "2026-12-08T03:37:25.728Z",
   "icon": "better-dsh-session-deletetool.svg",
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "client.js",
-        "line": 442,
+        "line": 741,
         "text": "const response = await fetch(`${INSPECT_PATH}?sessionId=${encodeURIComponent(sessionId)}${suffix}`, { cache: 'no-store' })"
       },
       {
         "file": "client.js",
-        "line": 458,
+        "line": 757,
         "text": "const response = await fetch(OPEN_DIRECTORY_PATH, {"
       },
       {
         "file": "client.js",
-        "line": 476,
+        "line": 777,
         "text": "const response = await fetch(DELETE_PATH, {"
       },
       {
         "file": "client.js",
-        "line": 488,
+        "line": 795,
         "text": "const response = await fetch(OPEN_CACHE_PATH, {"
       },
       {
         "file": "client.js",
-        "line": 502,
+        "line": 809,
         "text": "const response = await fetch(`${CATALOG_PATH}${suffix}`, { cache: 'no-store' })"
       }
     ]
@@ -37,19 +37,29 @@
     "hit": true,
     "evidence": [
       {
-        "file": "host.js",
-        "line": 66,
-        "text": "import { rm } from 'node:fs/promises'"
+        "file": "backup-store.js",
+        "line": 15,
+        "text": "import { readdir, stat } from 'node:fs/promises'"
       },
       {
-        "file": "host.js",
-        "line": 1070,
-        "text": "await rm(directory, { recursive: true, force: true })"
+        "file": "banned-words.js",
+        "line": 14,
+        "text": "import { readFile, writeFile } from 'node:fs/promises'"
       },
       {
-        "file": "session-model.js",
-        "line": 39,
-        "text": "import { stat } from 'node:fs/promises'"
+        "file": "banned-words.js",
+        "line": 58,
+        "text": "raw = await readFile(file, 'utf8')"
+      },
+      {
+        "file": "banned-words.js",
+        "line": 91,
+        "text": "await writeFile(bannedWordsFile(), String(raw ?? ''), 'utf8')"
+      },
+      {
+        "file": "banned-words.js",
+        "line": 103,
+        "text": "await readFile(bannedWordsFile(), 'utf8')"
       }
     ]
   },

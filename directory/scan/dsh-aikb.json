@@ -1,0 +1,138 @@
+{
+  "name": "dsh-aikb",
+  "version": "0.1.5",
+  "scannedAt": "2026-12-08T03:37:27.907Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client/kb-panel.js",
+        "line": 236,
+        "text": "return fetch(API + path, {"
+      },
+      {
+        "file": "client/kb-panel.js",
+        "line": 283,
+        "text": "return fetch(API + '/schema?address=' + encodeURIComponent(address || ''))"
+      },
+      {
+        "file": "client/kb-panel.js",
+        "line": 293,
+        "text": "return fetch(API + '/feedback')"
+      },
+      {
+        "file": "client/kb-panel.js",
+        "line": 301,
+        "text": "fetch(API + '/config').then(readJson).then(function (res) {"
+      },
+      {
+        "file": "client/kb-panel.js",
+        "line": 317,
+        "text": "return fetch(API + '/config').then(readJson).then(function (res) {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "dist/adapters/embeddings/embedding.js",
+        "line": 1,
+        "text": "import { mkdirSync, writeFileSync } from 'node:fs';"
+      },
+      {
+        "file": "dist/adapters/embeddings/embedding.js",
+        "line": 26,
+        "text": "mkdirSync(dir, { recursive: true });"
+      },
+      {
+        "file": "dist/adapters/embeddings/embedding.js",
+        "line": 28,
+        "text": "    writeFileSync(jobsFile, JSON.stringify(options.jobs.map((job) => ({ chunks: job.chunksPath, out: job.outPath, meta: job.metaPath, prefix: 'passage: ' }))), "
+      },
+      {
+        "file": "dist/adapters/embeddings/onnx-env.js",
+        "line": 1,
+        "text": "import { createWriteStream, existsSync, mkdirSync, renameSync, statSync } from 'node:fs';"
+      },
+      {
+        "file": "dist/adapters/embeddings/onnx-env.js",
+        "line": 110,
+        "text": "mkdirSync(modelDir, { recursive: true });"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "dist/index.js",
+        "line": 38,
+        "text": "* makes ctx.tools exist: a plugin that reads it without injecting it is applied too"
+      },
+      {
+        "file": "dist/index.js",
+        "line": 41,
+        "text": "export const inject = ['tools'];"
+      },
+      {
+        "file": "dist/index.js",
+        "line": 123,
+        "text": "if (ctx.tools === undefined || typeof ctx.tools.register !== 'function') {"
+      },
+      {
+        "file": "dist/index.js",
+        "line": 125,
+        "text": "throw new Error('dsh-AIkb: the tools service is unavailable; declare inject = [\"tools\"] (see src/index.ts)');"
+      },
+      {
+        "file": "dist/tools/definition.js",
+        "line": 35,
+        "text": "/** Compile a definition into exactly what `ctx.tools.register()` accepts. */"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "dist/adapters/embeddings/rerank.js",
+        "line": 1,
+        "text": "import { spawn } from 'node:child_process';"
+      },
+      {
+        "file": "dist/adapters/embeddings/rerank.js",
+        "line": 31,
+        "text": "const child = spawn(options.pythonPath, ["
+      },
+      {
+        "file": "dist/adapters/pdf/ocr-env.js",
+        "line": 1,
+        "text": "import { spawn } from 'node:child_process';"
+      },
+      {
+        "file": "dist/adapters/pdf/pymupdf.js",
+        "line": 1,
+        "text": "import { spawn } from 'node:child_process';"
+      },
+      {
+        "file": "dist/adapters/pdf/pymupdf.js",
+        "line": 9,
+        "text": "const child = spawn(command, [...args], { env, windowsHide: true });"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

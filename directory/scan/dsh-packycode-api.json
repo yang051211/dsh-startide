@@ -1,34 +1,34 @@
 {
   "name": "dsh-packycode-api",
-  "version": "1.5.5",
-  "scannedAt": "2026-12-04T09:21:02.007Z",
+  "version": "1.6.3",
+  "scannedAt": "2026-12-08T03:37:14.128Z",
   "icon": "dsh-packycode-api.webp",
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "lib/index.js",
-        "line": 134,
+        "line": 136,
         "text": "return globalThis.fetch(input, {"
       },
       {
         "file": "lib/index.js",
-        "line": 3523,
+        "line": 3570,
         "text": "*   `cli.fetch(input, init, meta)` sends it."
       },
       {
         "file": "lib/index.js",
-        "line": 3614,
+        "line": 3661,
         "text": "return finishClaudeStream(await createClaudeReplayFetch((target, request) => cli.fetch(target, request, meta), {"
       },
       {
         "file": "lib/index.js",
-        "line": 6396,
+        "line": 7427,
         "text": "* @returns `{ fetch(input, init, meta), toolCall(key, id), interrupt(key), close(), stats() }`."
       },
       {
         "file": "lib/index.js",
-        "line": 10929,
+        "line": 11820,
         "text": "if (agent === void 0) return cliTransport.fetch(input, init, {"
       }
     ]
@@ -39,26 +39,26 @@
       {
         "file": "lib/index.js",
         "line": 6,
-        "text": "import { constants, existsSync, mkdirSync, readFileSync, readdirSync, realpathSync, renameSync, statSync, writeFileSync } from \"node:fs\";"
+        "text": "import { constants, createWriteStream, existsSync, mkdirSync, readFileSync, readdirSync, realpathSync, renameSync, statSync, writeFileSync } from \"node:fs\";"
       },
       {
         "file": "lib/index.js",
         "line": 8,
-        "text": "import { lstat, mkdir, open, readFile, readdir, realpath, rename, rm, stat, writeFile } from \"node:fs/promises\";"
+        "text": "import { chmod, copyFile, link, lstat, mkdir, mkdtemp, open, readFile, readdir, realpath, rename, rm, stat, unlink, writeFile } from \"node:fs/promises\";"
       },
       {
         "file": "lib/index.js",
-        "line": 394,
+        "line": 396,
         "text": "const parsed = JSON.parse(await readFile(path, \"utf8\"));"
       },
       {
         "file": "lib/index.js",
-        "line": 785,
+        "line": 787,
         "text": "function resolveSpawnCommand(binary, { platform = process.platform, exists = existsSync, readFile = (file) => readFileSync(file, \"utf8\") } = {}) {"
       },
       {
         "file": "lib/index.js",
-        "line": 794,
+        "line": 796,
         "text": "relative = [...readFile(binary).matchAll(SHIM_TARGET)].map((match) => match[1]).find((target) => !/^node\\.exe$/iu.test(target));"
       }
     ]
@@ -68,17 +68,17 @@
     "evidence": [
       {
         "file": "lib/index.js",
-        "line": 5150,
+        "line": 5197,
         "text": "known.dispose ??= agent.ctx.tools.register(mirrorTool(known.key, known.executed));"
       },
       {
         "file": "lib/index.js",
-        "line": 5159,
+        "line": 5206,
         "text": "dispose: agent.ctx.tools.register(mirrorTool(key, executed))"
       },
       {
         "file": "lib/index.js",
-        "line": 11168,
+        "line": 12058,
         "text": "(typeof imageCtx.effect === \"function\" ? imageCtx : ctx).effect(() => images.mount(() => imageCtx.tools.register(createPackyCodeImageTool({"
       }
     ]
@@ -89,12 +89,17 @@
       {
         "file": "lib/index.js",
         "line": 7,
-        "text": "import { spawn } from \"node:child_process\";"
+        "text": "import { execFile, spawn } from \"node:child_process\";"
       },
       {
         "file": "lib/index.js",
-        "line": 508,
+        "line": 510,
         "text": "child = spawn(command, args, {"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 5496,
+        "text": "child = spawn(binary, ["
       }
     ]
   },
@@ -111,12 +116,12 @@
   "setupHints": [
     {
       "file": "README.en.md",
-      "line": 97,
+      "line": 99,
       "text": " PackyCode → Claude Code CLI** (or run `npm install -g @anthropic-ai/claude-code --allow-scripts=@anthropic-ai/claude-code`), and click **Update Claude Code CLI"
     },
     {
       "file": "README.en.md",
-      "line": 150,
+      "line": 152,
       "text": "de update`; an npm global install runs `npm install -g @anthropic-ai/claude-code@latest --allow-scripts=@anthropic-ai/claude-code`, because npm 12 skips install"
     },
     {
@@ -126,12 +131,12 @@
     },
     {
       "file": "README.md",
-      "line": 97,
+      "line": 99,
       "text": "PackyCode → Claude Code CLI** 一键安装（或自行 `npm install -g @anthropic-ai/claude-code --allow-scripts=@anthropic-ai/claude-code`），版本过低或有新版本时在同一处点「更新 Claude Code CLI」"
     },
     {
       "file": "README.md",
-      "line": 150,
+      "line": 152,
       "text": "aude`）装的执行 `claude update`；npm 全局安装的执行 `npm install -g @anthropic-ai/claude-code@latest --allow-scripts=@anthropic-ai/claude-code`，因为 npm 12 默认不运行安装脚本，而 `claude"
     }
   ],

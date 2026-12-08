@@ -1,0 +1,103 @@
+{
+  "name": "@chenwei116057/dsh-harness-kit",
+  "version": "0.3.0",
+  "scannedAt": "2026-12-08T03:37:23.088Z",
+  "icon": "chenwei116057__dsh-harness-kit.svg",
+  "network": {
+    "hit": false,
+    "evidence": []
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/context-hygiene.js",
+        "line": 14,
+        "text": "import fs from 'node:fs'"
+      },
+      {
+        "file": "lib/context-hygiene.js",
+        "line": 108,
+        "text": "const rawText = fs.readFileSync(filePath, 'utf8')"
+      },
+      {
+        "file": "lib/context-hygiene.js",
+        "line": 332,
+        "text": "const pkg = JSON.parse(fs.readFileSync(pkgPath, 'utf8'))"
+      },
+      {
+        "file": "lib/context-hygiene.js",
+        "line": 428,
+        "text": "const raw = fs.readFileSync(absPath, 'utf8')"
+      },
+      {
+        "file": "lib/context-hygiene.js",
+        "line": 640,
+        "text": "const parsed = JSON.parse(fs.readFileSync(statsPath, 'utf8'))"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/context-guard.js",
+        "line": 275,
+        "text": "if (settings.exposeAuditTool && typeof ctx.tools?.register === 'function') {"
+      },
+      {
+        "file": "lib/context-guard.js",
+        "line": 276,
+        "text": "const unregisterAudit = ctx.tools.register(createContextHygieneAuditTool(ctx, settings))"
+      },
+      {
+        "file": "lib/shell-guard.js",
+        "line": 75,
+        "text": "const tools = visibleTools(ctx.tools, exec.agent, exec.toolSet)"
+      },
+      {
+        "file": "lib/win-bash.js",
+        "line": 240,
+        "text": "activeDispose = ctx.tools.register("
+      },
+      {
+        "file": "lib/win-bash.js",
+        "line": 261,
+        "text": "const unregister = ctx.tools.register("
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/context-hygiene.js",
+        "line": 12,
+        "text": "import { execFileSync } from 'node:child_process'"
+      },
+      {
+        "file": "lib/win-bash-jobs.js",
+        "line": 96,
+        "text": "handle = ctx.subprocess.spawn({"
+      },
+      {
+        "file": "lib/win-bash.js",
+        "line": 763,
+        "text": "handle = ctx.subprocess.spawn({"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "agentPresets",
+    "loader"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

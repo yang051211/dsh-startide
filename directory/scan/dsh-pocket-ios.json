@@ -1,7 +1,7 @@
 {
   "name": "dsh-pocket-ios",
-  "version": "0.9.9",
-  "scannedAt": "2026-12-06T22:01:34.172Z",
+  "version": "0.9.10",
+  "scannedAt": "2026-12-08T03:37:23.201Z",
   "icon": "dsh-pocket-ios.png",
   "network": {
     "hit": true,
@@ -27,9 +27,9 @@
         "text": "const res = await fetch(`${base}${CHANNEL_PREFIX}/cli.mode`, {"
       },
       {
-        "file": "lib/cloudflared-download.js",
-        "line": 94,
-        "text": "res = await fetch(TUNA_BOTTLES, { signal: signal ?? AbortSignal.timeout(20_000) })"
+        "file": "lib/acp/pocket-server.js",
+        "line": 5,
+        "text": "import { createServer } from 'node:http';"
       }
     ]
   },
@@ -42,24 +42,24 @@
         "text": "import { readFile } from 'node:fs/promises'"
       },
       {
-        "file": "lib/auto-tasks.js",
-        "line": 3,
-        "text": "import { mkdir, readFile, rename, writeFile } from 'node:fs/promises'"
+        "file": "lib/acp/acp-client.js",
+        "line": 6,
+        "text": "import { existsSync } from 'node:fs';"
       },
       {
-        "file": "lib/auto-tasks.js",
-        "line": 78,
-        "text": "const raw = JSON.parse(await readFile(this.#file, 'utf8'))"
+        "file": "lib/acp/cli.js",
+        "line": 6,
+        "text": "import { existsSync } from 'node:fs'"
       },
       {
-        "file": "lib/auto-tasks.js",
-        "line": 146,
-        "text": "await mkdir(dirname(this.#file), { recursive: true })"
+        "file": "lib/acp/desktop-mirror.js",
+        "line": 6,
+        "text": "import { readdir, readFile, stat } from 'node:fs/promises';"
       },
       {
-        "file": "lib/auto-tasks.js",
-        "line": 147,
-        "text": "await writeFile(tmp, `${JSON.stringify(this.#store, null, 2)}\\n`, 'utf8')"
+        "file": "lib/acp/desktop-mirror.js",
+        "line": 195,
+        "text": "const raw = await readFile(file, 'utf8').catch(() => '');"
       }
     ]
   },
@@ -102,24 +102,24 @@
         "text": "const { execFile } = await import('node:child_process')"
       },
       {
+        "file": "lib/acp/acp-client.js",
+        "line": 5,
+        "text": "import { spawn } from 'node:child_process';"
+      },
+      {
+        "file": "lib/acp/acp-client.js",
+        "line": 103,
+        "text": "const proc = spawn(this.command, this.args, {"
+      },
+      {
+        "file": "lib/acp/cli.js",
+        "line": 5,
+        "text": "import { execFile } from 'node:child_process'"
+      },
+      {
         "file": "lib/cloudflare.js",
         "line": 12,
         "text": "import { spawn } from 'node:child_process'"
-      },
-      {
-        "file": "lib/cloudflare.js",
-        "line": 154,
-        "text": "const child = spawn(bin, ["
-      },
-      {
-        "file": "lib/cloudflared-download.js",
-        "line": 251,
-        "text": "const { execFile } = await import('node:child_process')"
-      },
-      {
-        "file": "lib/cloudflared-download.js",
-        "line": 258,
-        "text": "execFile('tar', ['-xzf', archivePath, '-C', workDir], (error) =>"
       }
     ]
   },

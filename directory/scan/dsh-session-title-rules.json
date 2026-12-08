@@ -1,0 +1,106 @@
+{
+  "name": "dsh-session-title-rules",
+  "version": "0.6.1",
+  "scannedAt": "2026-12-08T03:37:29.150Z",
+  "icon": "dsh-session-title-rules.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 176,
+        "text": "const r = await fetch(API + '/state', { headers: { accept: 'application/json' } })"
+      },
+      {
+        "file": "client.js",
+        "line": 194,
+        "text": "const r = await fetch(API + '/set', {"
+      },
+      {
+        "file": "client.js",
+        "line": 810,
+        "text": "fetch(API + '/locale', {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "src/audit.js",
+        "line": 11,
+        "text": "import fs from 'node:fs'"
+      },
+      {
+        "file": "src/audit.js",
+        "line": 34,
+        "text": "const parsed = JSON.parse(fs.readFileSync(file, 'utf8'))"
+      },
+      {
+        "file": "src/audit.js",
+        "line": 46,
+        "text": "fs.mkdirSync(path.dirname(file), { recursive: true })"
+      },
+      {
+        "file": "src/audit.js",
+        "line": 47,
+        "text": "fs.writeFileSync(file, JSON.stringify({ version: AUDIT_VERSION, edits: audit.edits }, null, 2))"
+      },
+      {
+        "file": "src/settings.js",
+        "line": 10,
+        "text": "import fs from 'node:fs'"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 18,
+        "text": "*   1. 可选服务必须判断存在性（`ctx.inject` / `ctx.sessionProjections` / `ctx.tools`）——"
+      },
+      {
+        "file": "index.js",
+        "line": 57,
+        "text": "export const inject = ['tools', 'sessionProjections', 'sessionTitle', 'sessions', 'systemPrompt']"
+      },
+      {
+        "file": "index.js",
+        "line": 273,
+        "text": "if (!ctx.tools || typeof ctx.tools.register !== 'function') return"
+      },
+      {
+        "file": "index.js",
+        "line": 286,
+        "text": "disposeTool = ctx.tools.register(definition)"
+      },
+      {
+        "file": "index.js",
+        "line": 294,
+        "text": "if (!ctx.tools || typeof ctx.tools.register !== 'function') {"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": false,
+    "evidence": []
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "sessionProjections",
+    "sessionTitle",
+    "sessions",
+    "systemPrompt",
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

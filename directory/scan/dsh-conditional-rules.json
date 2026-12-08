@@ -1,0 +1,103 @@
+{
+  "name": "dsh-conditional-rules",
+  "version": "0.2.1",
+  "scannedAt": "2026-12-08T03:37:29.479Z",
+  "icon": "dsh-conditional-rules.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 277,
+        "text": "const r = await fetch(API + '/state', { headers: { accept: 'application/json' } })"
+      },
+      {
+        "file": "client.js",
+        "line": 303,
+        "text": "const r = await fetch(API + '/set', {"
+      },
+      {
+        "file": "client.js",
+        "line": 318,
+        "text": "await fetch(API + '/trace/clear', { method: 'POST' })"
+      },
+      {
+        "file": "client.js",
+        "line": 324,
+        "text": "await fetch(API + '/stats/clear', { method: 'POST' })"
+      },
+      {
+        "file": "client.js",
+        "line": 328,
+        "text": "async function dryRun (payload) {      const r = await fetch(API + '/preview', {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "src/rules.js",
+        "line": 9,
+        "text": "import fs from 'node:fs'"
+      },
+      {
+        "file": "src/rules.js",
+        "line": 145,
+        "text": "const parsed = JSON.parse(fs.readFileSync(file, 'utf8'))"
+      },
+      {
+        "file": "src/rules.js",
+        "line": 164,
+        "text": "fs.mkdirSync(path.dirname(file), { recursive: true })"
+      },
+      {
+        "file": "src/rules.js",
+        "line": 165,
+        "text": "fs.writeFileSync(file, JSON.stringify(settings, null, 2), 'utf8')"
+      },
+      {
+        "file": "src/stats.js",
+        "line": 13,
+        "text": "import fs from 'node:fs'"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 34,
+        "text": "export const inject = ['systemPrompt', 'tools']"
+      },
+      {
+        "file": "index.js",
+        "line": 170,
+        "text": "if (!ctx.tools || typeof ctx.tools.register !== 'function') {"
+      },
+      {
+        "file": "index.js",
+        "line": 175,
+        "text": "const dispose = ctx.tools.register(createToolDefinition({"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": false,
+    "evidence": []
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "systemPrompt",
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

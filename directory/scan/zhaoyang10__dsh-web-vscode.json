@@ -1,0 +1,96 @@
+{
+  "name": "@zhaoyang10/dsh-web-vscode",
+  "version": "0.1.1",
+  "scannedAt": "2026-12-08T03:37:31.080Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 4,
+        "text": "import { createServer } from \"node:http\";"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 624,
+        "text": "const res = await fetch(server.origin + \"/\", { signal: AbortSignal.timeout(1e3) });"
+      },
+      {
+        "file": "lib/vscode-extension/extension.js",
+        "line": 138,
+        "text": "const res = await fetch(url, {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 1,
+        "text": "import { mkdir, readFile, writeFile } from \"node:fs/promises\";"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 2,
+        "text": "import { existsSync } from \"node:fs\";"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 556,
+        "text": "await mkdir(dstDir, { recursive: true });"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 557,
+        "text": "const srcJs = await readFile(join(srcDir, \"extension.js\"), \"utf8\");"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 559,
+        "text": "const dstJs = existsSync(dstJsPath) ? await readFile(dstJsPath, \"utf8\") : \"\";"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": false,
+    "evidence": []
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 182,
+        "text": "const handle = this.ctx.subprocess.spawn({"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 392,
+        "text": "handle = this.ctx.subprocess.spawn(spec);"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 1,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "agentDefaultModel",
+    "llm",
+    "sessions",
+    "subprocess"
+  ],
+  "setupHints": [
+    {
+      "file": "README.md",
+      "line": 22,
+      "text": "npm install -g code-server     # 其它平台"
+    }
+  ],
+  "skippedEntries": []
+}

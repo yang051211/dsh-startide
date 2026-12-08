@@ -1,0 +1,97 @@
+{
+  "name": "dsh-qx-purge",
+  "version": "3.0.0",
+  "scannedAt": "2026-12-08T03:37:33.677Z",
+  "icon": "dsh-qx-purge.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 31,
+        "text": "const res = await fetch(`${API}/${method}`, {"
+      },
+      {
+        "file": "eval/forgery-seed.mjs",
+        "line": 53,
+        "text": "const res = await fetch('https://api.deepseek.com' + path, {"
+      },
+      {
+        "file": "eval/hard-targets.mjs",
+        "line": 33,
+        "text": "const res = await fetch(beta ? 'https://api.deepseek.com/beta/chat/completions' : 'https://api.deepseek.com/chat/completions', {"
+      },
+      {
+        "file": "eval/kernel-ladder-e2e.mjs",
+        "line": 71,
+        "text": "const reply = await fetch(endpoint, {"
+      },
+      {
+        "file": "eval/run-baseline.mjs",
+        "line": 101,
+        "text": "const res = await fetch(url, {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "bin/aecot.js",
+        "line": 16,
+        "text": "import fs from 'node:fs/promises';"
+      },
+      {
+        "file": "bin/aecot.js",
+        "line": 117,
+        "text": "if (!response && f.file) response = await fs.readFile(path.resolve(f.file), 'utf8');"
+      },
+      {
+        "file": "bin/aecot.js",
+        "line": 187,
+        "text": "await fs.writeFile(path.resolve(f.out), body, 'utf8');"
+      },
+      {
+        "file": "bin/kernel.js",
+        "line": 2,
+        "text": "import fs from 'node:fs/promises';"
+      },
+      {
+        "file": "bin/kernel.js",
+        "line": 20,
+        "text": "const raw = flags.file ? await fs.readFile(String(flags.file), 'utf8') : await new Promise((resolve) => {"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 18,
+        "text": "export const inject = ['tools'];"
+      },
+      {
+        "file": "lib/tools/index.js",
+        "line": 24,
+        "text": "return definitions.map((definition) => ctx.tools.register(definition));"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": false,
+    "evidence": []
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

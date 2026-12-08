@@ -1,7 +1,7 @@
 {
   "name": "dsh-xdpool",
-  "version": "3.1.10",
-  "scannedAt": "2026-12-05T21:59:54.363Z",
+  "version": "3.3.1",
+  "scannedAt": "2026-12-08T03:37:13.620Z",
   "icon": null,
   "network": {
     "hit": true,
@@ -18,17 +18,17 @@
       },
       {
         "file": "lib/client.js",
-        "line": 416,
+        "line": 553,
         "text": "const body = await (await fetch(POOL_UPDATE_CHECK_PATH, {"
       },
       {
         "file": "lib/client.js",
-        "line": 438,
+        "line": 575,
         "text": "const body = await (await fetch(POOL_UPDATE_INSTALL_PATH, {"
       },
       {
         "file": "lib/client.js",
-        "line": 913,
+        "line": 1051,
         "text": "const body = await (await fetch(POOL_UPDATE_CHECK_PATH, { credentials: \"same-origin\" })).json().catch(() => void 0);"
       }
     ]
@@ -39,7 +39,7 @@
       {
         "file": "lib/bin.js",
         "line": 3,
-        "text": "import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, writeFileSync } from \"node:fs\";"
+        "text": "import { chmodSync, copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, renameSync, writeFileSync } from \"node:fs\";"
       },
       {
         "file": "lib/bin.js",
@@ -72,13 +72,18 @@
     "evidence": [
       {
         "file": "lib/bin.js",
-        "line": 7,
-        "text": "import { execFile, execFileSync } from \"node:child_process\";"
+        "line": 5,
+        "text": "import { execFile, execFileSync, spawn } from \"node:child_process\";"
       },
       {
         "file": "lib/bin.js",
         "line": 3660,
         "text": "\t\texecFile(executable, [\"-e\", \"try{process.stdout.write(process._linkedBinding('electron_browser_workbuddy_storage').loggerGet())}catch(e){process.exitCode=3;pr"
+      },
+      {
+        "file": "lib/bin.js",
+        "line": 15023,
+        "text": "const child = spawn(\"magpie\", args, { windowsHide: true });"
       },
       {
         "file": "lib/index.js",
@@ -89,11 +94,6 @@
         "file": "lib/index.js",
         "line": 953,
         "text": "spawnSync(\"taskkill\", ["
-      },
-      {
-        "file": "lib/index.js",
-        "line": 1035,
-        "text": "child = spawn(exe, ["
       }
     ]
   },

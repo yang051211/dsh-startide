@@ -1,0 +1,122 @@
+{
+  "name": "@chrischjh/dsh-rea",
+  "version": "0.3.1",
+  "scannedAt": "2026-12-08T03:37:26.776Z",
+  "icon": "chrischjh__dsh-rea.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 170,
+        "text": "const response = await fetch(endpoint, {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "bin/launcher.mjs",
+        "line": 13,
+        "text": "import { readFileSync } from 'node:fs'"
+      },
+      {
+        "file": "cordis.patch.yml",
+        "line": 83,
+        "text": "const fs = require(\"node:fs\"), path = require(\"node:path\"), cp = require(\"node:child_process\"), os = require(\"node:os\");"
+      },
+      {
+        "file": "lib/discovery.js",
+        "line": 7,
+        "text": "import { existsSync, readFileSync, readdirSync, realpathSync, statSync } from 'node:fs'"
+      },
+      {
+        "file": "lib/discovery.js",
+        "line": 233,
+        "text": "const parsed = JSON.parse(this.#fs.readFileSync(joinPath(root, 'package.json'), 'utf8'))"
+      },
+      {
+        "file": "lib/registration-scan.js",
+        "line": 8,
+        "text": "import { existsSync, readFileSync } from 'node:fs'"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "cordis.patch.yml",
+        "line": 8,
+        "text": "#   dsh-rea-mcp          @deepseek-ai/dsh-mcp-client bridging REA's stdio MCP"
+      },
+      {
+        "file": "cordis.patch.yml",
+        "line": 43,
+        "text": "name: '@deepseek-ai/dsh-mcp-client'"
+      },
+      {
+        "file": "cordis.patch.yml",
+        "line": 71,
+        "text": "name: '@deepseek-ai/dsh-mcp-client'"
+      },
+      {
+        "file": "index.js",
+        "line": 66,
+        "text": "ctx.effect(() => tools.register(createStatusTool(ctx, config)), 'dsh-rea status tool')"
+      },
+      {
+        "file": "index.js",
+        "line": 67,
+        "text": "ctx.effect(() => tools.register(createUpdateTool(ctx, config)), 'dsh-rea update-check tool')"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "bin/launcher.mjs",
+        "line": 12,
+        "text": "import { spawn } from 'node:child_process'"
+      },
+      {
+        "file": "bin/launcher.mjs",
+        "line": 28,
+        "text": "const child = spawn(plan.node.path, [plan.entry, 'mcp'], {"
+      },
+      {
+        "file": "cordis.patch.yml",
+        "line": 83,
+        "text": "const fs = require(\"node:fs\"), path = require(\"node:path\"), cp = require(\"node:child_process\"), os = require(\"node:os\");"
+      },
+      {
+        "file": "cordis.patch.yml",
+        "line": 104,
+        "text": "const child = cp.spawn(process.execPath, [launcher], { stdio: \"inherit\", env: process.env, windowsHide: true });"
+      },
+      {
+        "file": "lib/adapter.js",
+        "line": 7,
+        "text": "import { execFile } from 'node:child_process'"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [],
+  "setupHints": [
+    {
+      "file": "README.md",
+      "line": 38,
+      "text": "`npm install -g rea-agents@6.10.1` (or run `npx rea-agents@6.10.1 --version` once)."
+    }
+  ],
+  "skippedEntries": []
+}

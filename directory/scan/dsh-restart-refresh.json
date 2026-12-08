@@ -1,0 +1,82 @@
+{
+  "name": "dsh-restart-refresh",
+  "version": "0.6.4",
+  "scannedAt": "2026-12-08T03:37:30.820Z",
+  "icon": "dsh-restart-refresh.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 124,
+        "text": "const response = await fetch(`${API}${path}`, init)"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 29,
+        "text": "import { appendFile, readFile, writeFile } from 'node:fs/promises'"
+      },
+      {
+        "file": "index.js",
+        "line": 768,
+        "text": "appendFile("
+      },
+      {
+        "file": "test/dump-helper.mjs",
+        "line": 1,
+        "text": "import { writeFile } from 'node:fs/promises'"
+      },
+      {
+        "file": "test/dump-helper.mjs",
+        "line": 30,
+        "text": "await writeFile(file, ps1, 'utf8')"
+      },
+      {
+        "file": "test/host-smoke.mjs",
+        "line": 9,
+        "text": "import { mkdtemp, readFile, rm } from 'node:fs/promises'"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": false,
+    "evidence": []
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 28,
+        "text": "import { execFile, spawn } from 'node:child_process'"
+      },
+      {
+        "file": "test/host-smoke.mjs",
+        "line": 8,
+        "text": "import { spawn } from 'node:child_process'"
+      },
+      {
+        "file": "test/host-smoke.mjs",
+        "line": 509,
+        "text": "const child = spawn(process.execPath, ['--input-type=module', '-e', script], {"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "webServer"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}
