@@ -1,11 +1,11 @@
 {
   "name": "@leiyi-works/dsh-cloud-sync",
-  "latest": "0.16.13",
-  "published": 1796561147,
+  "latest": "0.16.14",
+  "published": 1796715678,
   "created": 1794651866,
-  "modified": "2026-12-06T12:45:48.044Z",
+  "modified": "2026-12-08T07:41:18.517Z",
   "displayName": null,
-  "description": "cloud-sync 0.16.13：修掉「已删会话被同步复活」两条路径——①会话日志守卫启动补齐前先读云端共享删除记录，别机槽位里那份比删除记录还旧的副本不再塞回本机；②「删后重建」判定加删除记录时间门槛（正文 mtime 早于删除记录就按本地删过处理，不再撤墓碑）。2026-12-06 实测：19:28 在笔电删除、19:42 台式开机被守卫补齐、19:46 又被「删后重建」拉回并撤销两条墓碑（known 里还是旧空壳尺寸）、19:47 再落一条归档死记录；修后用当天真实时间戳回放 5/5 通过。 c",
+  "description": "cloud-sync 0.16.14：修「别的机器聊过的一段永远到不了本机」——2026-12-05/08 实测「益生元方案」：12/5 20:07 本机停在 turn 231，外星人笔电 20:22–21:11 继续聊了 3 轮并推上云；本机 12/6 19:42 打开这个会话，先补了 end-seed、74 秒后就发了新消息，本地日志从此「比云端新且从同一 seq 分叉」；而会话日志仲裁只在「一边是另一边的严格前缀」时取更长的一份，分叉后一律按 mtime 判本机赢——那 3 轮再也没回来。现在 DS",
   "author": "leiyi-works",
   "keywords": [
     "dsh-plugin",
@@ -21,6 +21,11 @@
   "isBundle": true,
   "deprecated": false,
   "versions": [
+    {
+      "version": "0.16.14",
+      "publishTimestamp": 1796715678,
+      "enginesDsh": null
+    },
     {
       "version": "0.16.13",
       "publishTimestamp": 1796561147,
@@ -164,11 +169,6 @@
     {
       "version": "0.15.11",
       "publishTimestamp": 1795869842,
-      "enginesDsh": null
-    },
-    {
-      "version": "0.15.10",
-      "publishTimestamp": 1795868275,
       "enginesDsh": null
     }
   ]
