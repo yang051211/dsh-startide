@@ -1,0 +1,98 @@
+{
+  "name": "dsh-plugins-scope",
+  "version": "0.6.4",
+  "scannedAt": "2026-12-09T13:06:18.979Z",
+  "icon": "dsh-plugins-scope.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 11,
+        "text": "const response = await fetch(API, {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 13,
+        "text": "import fs from 'node:fs';"
+      },
+      {
+        "file": "index.js",
+        "line": 113,
+        "text": "const pkg = JSON.parse(fs.readFileSync(path.join(dir, 'package.json'), 'utf8'));"
+      },
+      {
+        "file": "index.js",
+        "line": 137,
+        "text": "const raw = JSON.parse(fs.readFileSync(storageFile(), 'utf8'));"
+      },
+      {
+        "file": "index.js",
+        "line": 154,
+        "text": "fs.mkdirSync(path.dirname(file), { recursive: true });"
+      },
+      {
+        "file": "index.js",
+        "line": 155,
+        "text": "fs.writeFileSync(file, JSON.stringify(store, null, 2));"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 22,
+        "text": "export const inject = ['connection', 'tools', 'systemPrompt', 'webServer', 'workspaceRegistry', 'sessions', 'agents'];"
+      },
+      {
+        "file": "index.js",
+        "line": 802,
+        "text": "add(ctx.tools.definitions());"
+      },
+      {
+        "file": "index.js",
+        "line": 815,
+        "text": "add(ctx.tools.definitions(agent));"
+      },
+      {
+        "file": "index.js",
+        "line": 827,
+        "text": "for (const row of ctx.tools.definitions()) {"
+      },
+      {
+        "file": "index.js",
+        "line": 1021,
+        "text": "const proto = Object.getPrototypeOf(ctx.tools);"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": false,
+    "evidence": []
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "agents",
+    "connection",
+    "sessions",
+    "systemPrompt",
+    "tools",
+    "webServer",
+    "workspaceRegistry"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

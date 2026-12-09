@@ -1,0 +1,108 @@
+{
+  "name": "dsh-pixiv-autodownload",
+  "version": "0.1.5",
+  "scannedAt": "2026-12-09T13:06:29.303Z",
+  "icon": "dsh-pixiv-autodownload.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/client.js",
+        "line": 43,
+        "text": "return fetch(API + '/state', { cache: 'no-store' }).then(readJson)"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 47,
+        "text": "return fetch(API + '/action', {"
+      },
+      {
+        "file": "lib/engine.js",
+        "line": 227,
+        "text": "const res = await fetch(url, { headers })"
+      },
+      {
+        "file": "lib/engine.js",
+        "line": 335,
+        "text": "const res = await fetch(url, { headers })"
+      },
+      {
+        "file": "lib/qqPush.js",
+        "line": 41,
+        "text": "const response = await fetch(TOKEN_URL, {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/engine.js",
+        "line": 13,
+        "text": "import fs from 'node:fs'"
+      },
+      {
+        "file": "lib/engine.js",
+        "line": 43,
+        "text": "fs.mkdirSync(dir, { recursive: true })"
+      },
+      {
+        "file": "lib/engine.js",
+        "line": 52,
+        "text": "user = JSON.parse(fs.readFileSync(file, 'utf8'))"
+      },
+      {
+        "file": "lib/engine.js",
+        "line": 57,
+        "text": "fs.writeFileSync(file, JSON.stringify(DEFAULT_CONFIG, null, 2) + '\\n', 'utf8')"
+      },
+      {
+        "file": "lib/engine.js",
+        "line": 64,
+        "text": "fs.writeFileSync(path.join(dir, 'config.json'), JSON.stringify(merged, null, 2) + '\\n', 'utf8')"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 46,
+        "text": "export const inject = ['tools']"
+      },
+      {
+        "file": "index.js",
+        "line": 309,
+        "text": "ctx.tools.register("
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/api.js",
+        "line": 6,
+        "text": "import { spawn } from 'node:child_process'"
+      },
+      {
+        "file": "lib/api.js",
+        "line": 52,
+        "text": "child = spawn('powershell.exe', ['-NoProfile', '-STA', '-Command', script], {"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

@@ -1,0 +1,92 @@
+{
+  "name": "dsh-update-plugin",
+  "version": "0.1.6",
+  "scannedAt": "2026-12-09T13:06:23.345Z",
+  "icon": "dsh-update-plugin.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "checker.js",
+        "line": 154,
+        "text": "const response = await fetch(url, {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "checker.js",
+        "line": 9,
+        "text": "import { mkdir, readFile, rename, writeFile } from 'node:fs/promises'"
+      },
+      {
+        "file": "checker.js",
+        "line": 53,
+        "text": "const text = (await readFile(file, 'utf8')).replace(/^\\uFEFF/, '')"
+      },
+      {
+        "file": "checker.js",
+        "line": 67,
+        "text": "await mkdir(dirname(file), { recursive: true })"
+      },
+      {
+        "file": "checker.js",
+        "line": 69,
+        "text": "await writeFile(temporary, `${JSON.stringify(value, undefined, 2)}\\n`, 'utf8')"
+      },
+      {
+        "file": "index.js",
+        "line": 8,
+        "text": "import { existsSync } from 'node:fs'"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": false,
+    "evidence": []
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "checker.js",
+        "line": 8,
+        "text": "import { execFile } from 'node:child_process'"
+      },
+      {
+        "file": "index.js",
+        "line": 7,
+        "text": "import { execFile } from 'node:child_process'"
+      },
+      {
+        "file": "scheduler.js",
+        "line": 11,
+        "text": "import { execFile } from 'node:child_process'"
+      },
+      {
+        "file": "worker.js",
+        "line": 12,
+        "text": "import { spawn } from 'node:child_process'"
+      },
+      {
+        "file": "worker.js",
+        "line": 116,
+        "text": "* @param {import('node:child_process').SpawnOptions} [options]"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "timer"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

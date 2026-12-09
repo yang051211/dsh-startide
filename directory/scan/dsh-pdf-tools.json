@@ -1,0 +1,87 @@
+{
+  "name": "dsh-pdf-tools",
+  "version": "0.1.0",
+  "scannedAt": "2026-12-09T13:06:27.545Z",
+  "icon": "dsh-pdf-tools.svg",
+  "network": {
+    "hit": false,
+    "evidence": []
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 20,
+        "text": "import { readFileSync, mkdirSync, writeFileSync } from 'node:fs'"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 472,
+        "text": "mkdirSync(dirname(outputPath), { recursive: true })"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 473,
+        "text": "writeFileSync(outputPath, rendered.data)"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 474,
+        "text": "const image = await saveImageAttachment(ctx, readFileSync(outputPath), basename(outputPath))"
+      },
+      {
+        "file": "lib/pdf.js",
+        "line": 20,
+        "text": "import { readFileSync, statSync } from 'node:fs'"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 32,
+        "text": "export const inject = ['tools', 'systemPrompt']"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 155,
+        "text": "text: ({ scope, toolSet }) => ctx.tools.get('pdf_text', scope, toolSet) === undefined"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 164,
+        "text": "ctx.tools.register(defineTool({"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 207,
+        "text": "ctx.tools.register(defineTool({"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 272,
+        "text": "ctx.tools.register(defineTool({"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": false,
+    "evidence": []
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 2,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "systemPrompt",
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

@@ -1,14 +1,14 @@
 {
   "name": "@percepteye/agent-flywheel",
-  "version": "0.6.1",
-  "scannedAt": "2026-12-03T09:11:22.317Z",
+  "version": "0.6.5",
+  "scannedAt": "2026-12-09T13:06:19.241Z",
   "icon": null,
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "src/flywheel.js",
-        "line": 608,
+        "line": 614,
         "text": "const wrapped = async function fetch(input, init) {"
       },
       {
@@ -27,6 +27,21 @@
     "hit": true,
     "evidence": [
       {
+        "file": "src/agent-code.js",
+        "line": 31,
+        "text": "import { existsSync, readdirSync, readFileSync, realpathSync, statSync } from \"node:fs\";"
+      },
+      {
+        "file": "src/agent-code.js",
+        "line": 100,
+        "text": "return digestOf([[basename(root), sha256(readFileSync(root))]]);"
+      },
+      {
+        "file": "src/agent-code.js",
+        "line": 113,
+        "text": "const data = readFileSync(path);"
+      },
+      {
         "file": "src/capture.js",
         "line": 66,
         "text": "} from \"node:fs\";"
@@ -35,21 +50,6 @@
         "file": "src/capture.js",
         "line": 69,
         "text": "} from \"node:fs/promises\";"
-      },
-      {
-        "file": "src/capture.js",
-        "line": 117,
-        "text": "writeFileSync(tmp, data, \"utf8\");"
-      },
-      {
-        "file": "src/capture.js",
-        "line": 120,
-        "text": "try { unlinkSync(tmp); } catch { /* never written */ }"
-      },
-      {
-        "file": "src/capture.js",
-        "line": 129,
-        "text": "await writeFile(tmp, data, \"utf8\");"
       }
     ]
   },

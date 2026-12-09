@@ -1,0 +1,98 @@
+{
+  "name": "dsh-whale-sight",
+  "version": "0.10.4",
+  "scannedAt": "2026-12-09T13:06:31.955Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/cache.js",
+        "line": 34,
+        "text": "* @param {string} headersText - raw `curl -D` output."
+      },
+      {
+        "file": "scripts/install-engines.ps1",
+        "line": 62,
+        "text": "return Invoke-RestMethod -Uri \"https://api.github.com/repos/$repo/releases/latest\" -Headers $headers -TimeoutSec 60"
+      },
+      {
+        "file": "scripts/install-engines.ps1",
+        "line": 101,
+        "text": "Invoke-WebRequest -Uri $asset.Url -OutFile $tmp -UseBasicParsing"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 13,
+        "text": "import { mkdir, mkdtemp, readFile, rename, rm, stat, writeFile } from 'node:fs/promises';"
+      },
+      {
+        "file": "index.js",
+        "line": 14,
+        "text": "import { existsSync } from 'node:fs';"
+      },
+      {
+        "file": "index.js",
+        "line": 347,
+        "text": "return cookieFromCredential(await readFile(config.bilibiliCookieFile, 'utf8'));"
+      },
+      {
+        "file": "index.js",
+        "line": 391,
+        "text": "headers = await readFile(headersFile, 'utf8');"
+      },
+      {
+        "file": "index.js",
+        "line": 403,
+        "text": "await rm(headersFile, { force: true });"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 31,
+        "text": "export const inject = ['tools'];"
+      },
+      {
+        "file": "index.js",
+        "line": 1115,
+        "text": "return ctx.tools.register({"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/ffmpeg.js",
+        "line": 10,
+        "text": "import { spawn } from 'node:child_process';"
+      },
+      {
+        "file": "lib/ffmpeg.js",
+        "line": 30,
+        "text": "const child = spawn(command, args, {"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

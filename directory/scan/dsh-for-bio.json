@@ -1,0 +1,93 @@
+{
+  "name": "dsh-for-bio",
+  "version": "1.3.5",
+  "scannedAt": "2026-12-09T13:06:27.950Z",
+  "icon": "dsh-for-bio.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 18,
+        "text": "const response = await fetch(PATH, { ...init, credentials: 'same-origin', cache: 'no-store', signal })"
+      },
+      {
+        "file": "client.js",
+        "line": 218,
+        "text": "const response = await fetch(url, { credentials: 'same-origin', cache: 'no-store', signal })"
+      },
+      {
+        "file": "lib/oauth.js",
+        "line": 16,
+        "text": "import { createServer } from 'node:http'"
+      },
+      {
+        "file": "lib/oauth.js",
+        "line": 80,
+        "text": "const probe = await fetch(endpoint, {"
+      },
+      {
+        "file": "lib/oauth.js",
+        "line": 102,
+        "text": "const resource = await readJson(await fetch(metadataUrl, { signal }), 'Resource metadata discovery')"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 1,
+        "text": "import { readFile } from 'node:fs/promises'"
+      },
+      {
+        "file": "index.js",
+        "line": 93,
+        "text": "raw = await readFile(path, { encoding: 'utf8', signal })"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "cordis.patch.yml",
+        "line": 5,
+        "text": "# than inserted as dsh-mcp-client rows: the Web and Desktop profiles own one"
+      },
+      {
+        "file": "index.js",
+        "line": 15,
+        "text": "* rather than inserted as a separate `dsh-mcp-client` row: the manager mounts"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/signin.js",
+        "line": 12,
+        "text": "import { spawn } from 'node:child_process'"
+      },
+      {
+        "file": "lib/signin.js",
+        "line": 36,
+        "text": "const child = spawn(command, args, { stdio: 'ignore', shell: false, detached: true })"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "skills"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

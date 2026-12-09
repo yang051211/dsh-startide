@@ -1,29 +1,29 @@
 {
   "name": "@openviking/dsh-memory-plugin",
-  "version": "1.0.2",
-  "scannedAt": "2026-12-08T20:04:33.698Z",
+  "version": "1.0.3",
+  "scannedAt": "2026-12-09T13:06:08.365Z",
   "icon": "openviking__dsh-memory-plugin.svg",
   "network": {
     "hit": true,
     "evidence": [
       {
-        "file": "scripts/ov-memory-doctor.mjs",
-        "line": 49,
-        "text": "const REINSTALL = \"curl -fsSL https://openviking.ai/install | bash -s -- --harness dsh   (Desktop: --harness dsh-desktop)\";"
+        "file": "shared/doctor-core.mjs",
+        "line": 105,
+        "text": ": `curl -fsSL https://openviking.ai/install | bash -s -- --harness ${harness}`;"
       },
       {
         "file": "shared/doctor-core.mjs",
-        "line": 233,
+        "line": 298,
         "text": " \"fail\", message: \"base URL has no http:// or https:// scheme — fetch() rejects it as 'Failed to parse URL'\", fix: \"prefix the url with http:// or https://\" });"
       },
       {
         "file": "shared/doctor-core.mjs",
-        "line": 462,
+        "line": 534,
         "text": "const res = await fetch(url, { method, headers, body, signal: controller.signal, redirect: \"manual\" });"
       },
       {
         "file": "shared/doctor-core.mjs",
-        "line": 568,
+        "line": 640,
         "text": "\"check that the server is running and the url/port are right; compare with `curl -sS <url>/health`\");"
       },
       {
@@ -43,7 +43,7 @@
       },
       {
         "file": "scripts/ov-memory-doctor.mjs",
-        "line": 60,
+        "line": 62,
         "text": "patch = readFileSync(join(dir, \"cordis.patch.yml\"), \"utf8\");"
       },
       {
@@ -54,11 +54,11 @@
       {
         "file": "shared/agent-hook-runtime.mjs",
         "line": 3,
-        "text": "import { mkdir, readFile, rename, rm, stat, utimes, writeFile } from \"node:fs/promises\";"
+        "text": "import { mkdir, readFile, rm, stat, utimes } from \"node:fs/promises\";"
       },
       {
         "file": "shared/agent-hook-runtime.mjs",
-        "line": 165,
+        "line": 176,
         "text": "await mkdir(dirname(file), { recursive: true, mode: STATE_DIR_MODE });"
       }
     ]
@@ -92,9 +92,9 @@
     "hit": true,
     "evidence": [
       {
-        "file": "shared/doctor-core.mjs",
-        "line": 18,
-        "text": "import { execFileSync } from \"node:child_process\";"
+        "file": "shared/cli-launch.mjs",
+        "line": 27,
+        "text": "import { spawn, spawnSync } from \"node:child_process\";"
       }
     ]
   },

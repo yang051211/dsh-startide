@@ -1,11 +1,21 @@
 {
   "name": "dsh-workflow-map",
-  "version": "1.1.1",
-  "scannedAt": "2026-11-15T08:06:30.762Z",
+  "version": "1.2.0",
+  "scannedAt": "2026-12-09T13:06:24.040Z",
   "icon": "dsh-workflow-map.svg",
   "network": {
     "hit": true,
     "evidence": [
+      {
+        "file": "client.js",
+        "line": 9496,
+        "text": ".fetch(WF_HEARTBEAT_PATH, {"
+      },
+      {
+        "file": "src/client/panel.js",
+        "line": 1311,
+        "text": ".fetch(WF_HEARTBEAT_PATH, {"
+      },
       {
         "file": "src/route.js",
         "line": 9,
@@ -17,14 +27,29 @@
     "hit": true,
     "evidence": [
       {
-        "file": "src/orchestrator.mjs",
-        "line": 25,
-        "text": "import { readFileSync, statSync } from \"node:fs\";"
+        "file": "src/heartbeat.mjs",
+        "line": 23,
+        "text": "import { readFileSync, writeFileSync, mkdirSync } from \"node:fs\";"
+      },
+      {
+        "file": "src/heartbeat.mjs",
+        "line": 130,
+        "text": "const parsed = JSON.parse(readFileSync(file, \"utf8\"));"
+      },
+      {
+        "file": "src/heartbeat.mjs",
+        "line": 140,
+        "text": "mkdirSync(dirname(file), { recursive: true });"
+      },
+      {
+        "file": "src/heartbeat.mjs",
+        "line": 145,
+        "text": "writeFileSync(file, `${JSON.stringify(value)}\\n`);"
       },
       {
         "file": "src/orchestrator.mjs",
-        "line": 437,
-        "text": "raw = readFileSync(filePath, \"utf8\");"
+        "line": 25,
+        "text": "import { readFileSync, statSync } from \"node:fs\";"
       }
     ]
   },
@@ -33,7 +58,7 @@
     "evidence": [
       {
         "file": "lib/index.js",
-        "line": 1043,
+        "line": 1046,
         "text": "if (typeof ctx.inject === \"function\") ctx.inject([\"tools\"], bindTools);"
       },
       {

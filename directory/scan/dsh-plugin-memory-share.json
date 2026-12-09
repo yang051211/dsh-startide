@@ -1,0 +1,87 @@
+{
+  "name": "dsh-plugin-memory-share",
+  "version": "0.6.0",
+  "scannedAt": "2026-12-09T13:06:31.175Z",
+  "icon": null,
+  "network": {
+    "hit": false,
+    "evidence": []
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "bin/status.mjs",
+        "line": 8,
+        "text": "import { readFile, stat } from 'node:fs/promises'"
+      },
+      {
+        "file": "bin/status.mjs",
+        "line": 66,
+        "text": "return JSON.parse(await readFile(path, 'utf8'))"
+      },
+      {
+        "file": "lib/audit.js",
+        "line": 10,
+        "text": "import { readFile } from 'node:fs/promises'"
+      },
+      {
+        "file": "lib/audit.js",
+        "line": 48,
+        "text": "return JSON.parse(await readFile(join(dir, 'memories.json'), 'utf8'))"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 13,
+        "text": "import { mkdir, readFile, writeFile } from 'node:fs/promises'"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 20,
+        "text": "export const inject = ['systemPrompt', 'tools']"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 282,
+        "text": "ctx.effect(() => ctx.tools.register({"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 382,
+        "text": "ctx.effect(() => ctx.tools.register({"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 474,
+        "text": "ctx.effect(() => ctx.tools.register({"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 545,
+        "text": "ctx.effect(() => ctx.tools.register({"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": false,
+    "evidence": []
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 1,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "systemPrompt",
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

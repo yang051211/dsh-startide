@@ -1,7 +1,7 @@
 {
   "name": "@xiao-hans/dsh-qwen-connect",
-  "version": "0.2.9",
-  "scannedAt": "2026-11-24T11:24:38.206Z",
+  "version": "0.3.0",
+  "scannedAt": "2026-12-09T13:06:27.466Z",
   "icon": null,
   "network": {
     "hit": true,
@@ -13,23 +13,23 @@
       },
       {
         "file": "lib/chat-shim.js",
-        "line": 89,
+        "line": 117,
         "text": "* 为什么需要它：`fetch()` 会等到**响应头**到达才 resolve。若上游接受了连接"
       },
       {
         "file": "lib/client.js",
-        "line": 772,
-        "text": "const response = await fetch(QWENWORK_SETTINGS_PATH, {"
-      },
-      {
-        "file": "lib/client.js",
-        "line": 824,
+        "line": 670,
         "text": "const response = await fetch(QWENWORK_STATUS_PATH, {"
       },
       {
         "file": "lib/client.js",
-        "line": 1022,
-        "text": "const response = await fetch(QWENWORK_STATUS_PATH, {"
+        "line": 686,
+        "text": "const response = await fetch(QWENWORK_REFRESH_PATH, {"
+      },
+      {
+        "file": "lib/endpoint.js",
+        "line": 25,
+        "text": "import http from 'node:http';"
       }
     ]
   },
@@ -43,23 +43,23 @@
       },
       {
         "file": "lib/auth.js",
-        "line": 169,
-        "text": "const raw = JSON.parse(fs.readFileSync(file, 'utf8'));"
+        "line": 100,
+        "text": "const raw = JSON.parse(io.readFileSync(creds.sourceFile, 'utf8'));"
       },
       {
         "file": "lib/auth.js",
-        "line": 177,
-        "text": "fs.writeFileSync(tmpFile, JSON.stringify(raw, null, 2), { mode: 0o600 });"
+        "line": 290,
+        "text": "const raw = JSON.parse(io.readFileSync(file, 'utf8'));"
       },
       {
         "file": "lib/auth.js",
-        "line": 181,
-        "text": "try { fs.rmSync(tmpFile, { force: true }); } catch { /* ignore */ }"
+        "line": 357,
+        "text": "io.writeFileSync(tmpFile, data, { mode: 0o600 });"
       },
       {
         "file": "lib/auth.js",
-        "line": 207,
-        "text": "fs.writeFileSync(tmp, payload, { mode: 0o600 });"
+        "line": 363,
+        "text": "io.rmSync(tmpFile, { force: true });"
       }
     ]
   },
@@ -83,11 +83,6 @@
       {
         "file": "lib/runtime-identity.js",
         "line": 23,
-        "text": "import { execFileSync } from 'node:child_process';"
-      },
-      {
-        "file": "tools/install-to-dsh.mjs",
-        "line": 29,
         "text": "import { execFileSync } from 'node:child_process';"
       }
     ]

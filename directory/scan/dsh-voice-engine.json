@@ -1,7 +1,7 @@
 {
   "name": "dsh-voice-engine",
-  "version": "0.9.4",
-  "scannedAt": "2026-12-05T21:59:58.039Z",
+  "version": "0.9.7",
+  "scannedAt": "2026-12-09T13:06:17.539Z",
   "icon": null,
   "network": {
     "hit": true,
@@ -57,9 +57,9 @@
         "text": "await writeFile(file, Buffer.from(await res.arrayBuffer()))"
       },
       {
-        "file": "lib/book.js",
-        "line": 12,
-        "text": "import { mkdir, readFile, rename, writeFile } from 'node:fs/promises'"
+        "file": "lib/asr/local.js",
+        "line": 11,
+        "text": "import { createReadStream, createWriteStream, existsSync } from 'node:fs'"
       }
     ]
   },
@@ -73,22 +73,22 @@
       },
       {
         "file": "lib/index.js",
-        "line": 26,
+        "line": 27,
         "text": "export const inject = ['tools']"
       },
       {
         "file": "lib/index.js",
-        "line": 146,
+        "line": 147,
         "text": "if (typeof ctx.tools?.guard === 'function') {"
       },
       {
         "file": "lib/index.js",
-        "line": 147,
+        "line": 148,
         "text": "ctx.tools.guard(voiceGuard)"
       },
       {
         "file": "lib/tools.js",
-        "line": 795,
+        "line": 820,
         "text": "return defs.map((def) => ctx.tools.register(def))"
       }
     ]
@@ -96,6 +96,21 @@
   "childProcess": {
     "hit": true,
     "evidence": [
+      {
+        "file": "lib/asr/local.js",
+        "line": 9,
+        "text": "import { spawn } from 'node:child_process'"
+      },
+      {
+        "file": "lib/asr/worker.js",
+        "line": 12,
+        "text": "import { spawn } from 'node:child_process'"
+      },
+      {
+        "file": "lib/asr/worker.js",
+        "line": 74,
+        "text": "  const ff = spawn(opt.ffmpeg, ['-hide_banner', '-nostdin', '-i', opt.file, '-vn', '-ac', '1', '-ar', String(RATE), '-f', 'f32le', 'pipe:1'], { stdio: ['ignore'"
+      },
       {
         "file": "lib/checks.js",
         "line": 12,
@@ -105,21 +120,6 @@
         "file": "lib/checks.js",
         "line": 29,
         "text": "const child = spawn(bin, ['-loglevel', 'error', '-i', file, '-f', 'wav', '-ac', '1', '-ar', '16000', '-'], { stdio: ['ignore', 'pipe', 'ignore'] })"
-      },
-      {
-        "file": "lib/clone.js",
-        "line": 15,
-        "text": "import { spawnSync } from 'node:child_process'"
-      },
-      {
-        "file": "lib/clone.js",
-        "line": 269,
-        "text": "const r = spawnSync(bin, ['-y', '-loglevel', 'error', '-i', file, '-ac', '1', '-ar', '16000', '-c:a', 'pcm_s16le', out])"
-      },
-      {
-        "file": "lib/engine/edge.js",
-        "line": 7,
-        "text": "import { execFile } from 'node:child_process'"
       }
     ]
   },

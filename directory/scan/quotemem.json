@@ -1,7 +1,7 @@
 {
   "name": "quotemem",
-  "version": "0.5.1",
-  "scannedAt": "2026-12-08T20:04:48.070Z",
+  "version": "0.5.5",
+  "scannedAt": "2026-12-09T13:06:19.601Z",
   "icon": null,
   "network": {
     "hit": true,
@@ -38,28 +38,28 @@
     "evidence": [
       {
         "file": "integrations/claude-code/core/autostart.mjs",
-        "line": 45,
+        "line": 53,
         "text": "import fs from 'node:fs';"
       },
       {
         "file": "integrations/claude-code/core/autostart.mjs",
-        "line": 180,
+        "line": 188,
         "text": "return parseServiceEnv(fs.readFileSync(file, 'utf8'));"
       },
       {
         "file": "integrations/claude-code/core/autostart.mjs",
-        "line": 292,
+        "line": 314,
         "text": "record = JSON.parse(fs.readFileSync(file, 'utf8'));"
       },
       {
         "file": "integrations/claude-code/core/autostart.mjs",
-        "line": 462,
-        "text": "return fs.readFileSync(`/proc/${pid}/cmdline`, 'utf8').split('\\0').join(' ').trim() || null;"
+        "line": 504,
+        "text": "record = JSON.parse(fs.readFileSync(file, 'utf8'));"
       },
       {
         "file": "integrations/claude-code/core/autostart.mjs",
-        "line": 508,
-        "text": "try { fs.unlinkSync(file); } catch { /* gone */ }"
+        "line": 522,
+        "text": "if (fs.readFileSync(file, 'utf8') === text) return file;"
       }
     ]
   },
@@ -83,7 +83,7 @@
     "evidence": [
       {
         "file": "integrations/claude-code/core/autostart.mjs",
-        "line": 44,
+        "line": 52,
         "text": "import { execFileSync } from 'node:child_process';"
       },
       {
@@ -119,12 +119,12 @@
   "setupHints": [
     {
       "file": "README.md",
-      "line": 225,
+      "line": 252,
       "text": "npm install -g quotemem"
     },
     {
       "file": "README.md",
-      "line": 339,
+      "line": 372,
       "text": "Without Node: `uvx quotemem serve`, or `pip install \"quotemem>=0.3\"`, then"
     }
   ],

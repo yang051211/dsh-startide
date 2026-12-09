@@ -1,7 +1,7 @@
 {
   "name": "dsh-rolegroup",
-  "version": "0.15.2",
-  "scannedAt": "2026-12-04T09:21:13.560Z",
+  "version": "0.16.0",
+  "scannedAt": "2026-12-09T13:06:18.027Z",
   "icon": "dsh-rolegroup.svg",
   "network": {
     "hit": false,
@@ -10,6 +10,11 @@
   "fileSystem": {
     "hit": true,
     "evidence": [
+      {
+        "file": "lib/command.js",
+        "line": 175,
+        "text": "try { fs = cctx.get?.('fs') } catch { fs = undefined }"
+      },
       {
         "file": "lib/doctor.js",
         "line": 5,
@@ -27,13 +32,8 @@
       },
       {
         "file": "lib/index.js",
-        "line": 173,
+        "line": 176,
         "text": "role.persona = (await readFile(path, 'utf8')).trim()"
-      },
-      {
-        "file": "lib/index.js",
-        "line": 401,
-        "text": "await mkdir(stateDir, { recursive: true })"
       }
     ]
   },
@@ -64,12 +64,22 @@
   "setupHints": [
     {
       "file": "README.en.md",
-      "line": 213,
+      "line": 221,
+      "text": "ting. Concurrent processes sharing one `DSH_HOME` may undercount, an accepted limitation. The file is `~/.dsh/plugins/dsh-rolegroup/stats.json`. It stores role "
+    },
+    {
+      "file": "README.en.md",
+      "line": 233,
       "text": "`/rolegroup doctor` reads the `$DSH_HOME/plugins/dsh-rolegroup/last-startup.json` snapshot and compares it with the live llm service. It lists each role's name,"
     },
     {
       "file": "README.md",
-      "line": 213,
+      "line": 221,
+      "text": "tsEpoch`。写盘有数秒防抖窗口；这是本机累计、非审计级计数。多个进程共用同一 `DSH_HOME` 同时运行时可能少计，这是已接受限制。文件位于 `~/.dsh/plugins/dsh-rolegroup/stats.json`，只保存角色名、计数、路由和时间戳，不保存任务文本或工具参数；损坏快照会从零开始累计。"
+    },
+    {
+      "file": "README.md",
+      "line": 233,
       "text": "`/rolegroup doctor` 会读取 `$DSH_HOME/plugins/dsh-rolegroup/last-startup.json` 快照，再和运行时的 llm 服务比对，逐项列出角色名、绑定模型、provider 和模型是否可用；有异常时附上修复建议。内置备用档生效时，doctor 会写明「主路由 "
     }
   ],

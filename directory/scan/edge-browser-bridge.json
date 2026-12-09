@@ -1,0 +1,132 @@
+{
+  "name": "edge-browser-bridge",
+  "version": "0.5.2",
+  "scannedAt": "2026-12-09T13:06:32.191Z",
+  "icon": "edge-browser-bridge.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "extension/background.js",
+        "line": 136,
+        "text": "ws = new WebSocket(url);"
+      },
+      {
+        "file": "extension/captcha.js",
+        "line": 12,
+        "text": "res = await fetch(url, { cache: 'no-store', credentials: 'include', signal: controller.signal });"
+      },
+      {
+        "file": "lib/ensure-bridge.mjs",
+        "line": 30,
+        "text": "res = await fetch(url, { signal: AbortSignal.timeout(timeoutMs) });"
+      },
+      {
+        "file": "lib/mcp-stdio.mjs",
+        "line": 31,
+        "text": "fetch(`${bridgeBaseUrl(config)}/rpc`, {"
+      },
+      {
+        "file": "lib/server.mjs",
+        "line": 11,
+        "text": "import http from 'node:http';"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/config.mjs",
+        "line": 7,
+        "text": "import fs from 'node:fs';"
+      },
+      {
+        "file": "lib/config.mjs",
+        "line": 17,
+        "text": "const raw = fs.readFileSync(TOKEN_FILE, 'utf8').trim();"
+      },
+      {
+        "file": "lib/config.mjs",
+        "line": 25,
+        "text": "fs.mkdirSync(HOME_DIR, { recursive: true });"
+      },
+      {
+        "file": "lib/config.mjs",
+        "line": 26,
+        "text": "fs.writeFileSync(TOKEN_FILE, `${token}\\n`, { mode: 0o600 });"
+      },
+      {
+        "file": "lib/config.mjs",
+        "line": 47,
+        "text": "fs.mkdirSync(SHOT_DIR, { recursive: true });"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "cordis.patch.yml",
+        "line": 4,
+        "text": "# 一行 @deepseek-ai/dsh-mcp-client，去拉起本包自带的 stdio 适配器。"
+      },
+      {
+        "file": "cordis.patch.yml",
+        "line": 27,
+        "text": "name: '@deepseek-ai/dsh-mcp-client'"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/ensure-bridge.mjs",
+        "line": 6,
+        "text": "import { spawn } from 'node:child_process';"
+      },
+      {
+        "file": "lib/ensure-bridge.mjs",
+        "line": 111,
+        "text": "child = spawn(process.execPath, [serverScript], {"
+      },
+      {
+        "file": "lib/launch-edge.mjs",
+        "line": 34,
+        "text": "import { execFile } from 'node:child_process';"
+      },
+      {
+        "file": "lib/launch-edge.mjs",
+        "line": 168,
+        "text": "execFile("
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 3,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [],
+  "setupHints": [
+    {
+      "file": "cordis.patch.yml",
+      "line": 15,
+      "text": "#   如果你希望避免每次在线检查，可自行 `npm i -g edge-browser-bridge`，并把"
+    },
+    {
+      "file": "README.md",
+      "line": 187,
+      "text": "（`npm i -g edge-browser-bridge` 后也可指向全局包内同名的 `extension/` 目录）"
+    },
+    {
+      "file": "README.md",
+      "line": 201,
+      "text": "npx edge-browser-bridge-server      # 或 npm i -g 后直接跑 edge-browser-bridge-server"
+    }
+  ],
+  "skippedEntries": []
+}

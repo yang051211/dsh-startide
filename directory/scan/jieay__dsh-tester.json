@@ -1,7 +1,7 @@
 {
   "name": "@jieay/dsh-tester",
-  "version": "0.10.9",
-  "scannedAt": "2026-12-08T20:04:38.661Z",
+  "version": "0.13.0",
+  "scannedAt": "2026-12-09T13:06:12.063Z",
   "icon": "jieay__dsh-tester.svg",
   "network": {
     "hit": false,
@@ -17,23 +17,23 @@
       },
       {
         "file": "index.js",
-        "line": 34,
+        "line": 35,
+        "text": "const SCHEMAS = JSON.parse(readFileSync(new URL('./lib/schemas.json', import.meta.url), 'utf8'))"
+      },
+      {
+        "file": "knowledge.js",
+        "line": 10,
+        "text": "import { readFileSync } from 'node:fs'"
+      },
+      {
+        "file": "knowledge.js",
+        "line": 14,
         "text": "const SCHEMAS = JSON.parse(readFileSync(new URL('./lib/schemas.json', import.meta.url), 'utf8'))"
       },
       {
         "file": "lib/audit.js",
         "line": 19,
         "text": "import { mkdir, stat, writeFile } from 'node:fs/promises'"
-      },
-      {
-        "file": "lib/audit.js",
-        "line": 286,
-        "text": "await mkdir(baseDir, { recursive: true })"
-      },
-      {
-        "file": "lib/audit.js",
-        "line": 290,
-        "text": "await mkdir(dir)                       // 已存在会抛 EEXIST，这是我们要的原子性"
       }
     ]
   },
@@ -42,27 +42,27 @@
     "evidence": [
       {
         "file": "index.js",
-        "line": 31,
+        "line": 32,
         "text": "export const inject = ['tools', 'workingDirectory']"
       },
       {
         "file": "index.js",
-        "line": 325,
+        "line": 317,
         "text": "ctx.effect(() => ctx.tools.register({"
       },
       {
         "file": "index.js",
-        "line": 363,
+        "line": 355,
         "text": "ctx.effect(() => ctx.tools.register({"
       },
       {
         "file": "index.js",
-        "line": 403,
+        "line": 395,
         "text": "ctx.effect(() => ctx.tools.register({"
       },
       {
         "file": "index.js",
-        "line": 438,
+        "line": 432,
         "text": "ctx.effect(() => ctx.tools.register({"
       }
     ]
@@ -80,7 +80,9 @@
   "binaryFiles": [],
   "requiredServices": [
     "skills",
-    "systemPrompt"
+    "systemPrompt",
+    "tools",
+    "workingDirectory"
   ],
   "setupHints": [],
   "skippedEntries": []

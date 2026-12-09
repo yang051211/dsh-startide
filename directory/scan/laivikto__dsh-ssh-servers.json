@@ -1,25 +1,30 @@
 {
   "name": "@laivikto/dsh-ssh-servers",
-  "version": "2.1.0",
-  "scannedAt": "2026-12-05T21:59:58.448Z",
+  "version": "2.3.0",
+  "scannedAt": "2026-12-09T13:06:24.486Z",
   "icon": "laivikto__dsh-ssh-servers.svg",
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "client.js",
-        "line": 645,
+        "line": 841,
         "text": "const response = await fetch(apiUrl(name), {"
       },
       {
         "file": "client.js",
-        "line": 663,
+        "line": 859,
         "text": "const request = new XMLHttpRequest()"
       },
       {
         "file": "client.js",
-        "line": 1392,
+        "line": 1642,
         "text": "const response = await fetch(apiUrl('fs-download-raw'), {"
+      },
+      {
+        "file": "index.js",
+        "line": 2213,
+        "text": "nds.push(`printf 'diag http\\\\n'; code=$(curl -q --noproxy '*' --proto '=http' --globoff -s -o /dev/null -w '%{http_code}' --max-time 3 -- ${url} 2>/dev/null); p"
       }
     ]
   },
@@ -29,7 +34,7 @@
       {
         "file": "index.js",
         "line": 10,
-        "text": "import { existsSync, statSync } from 'node:fs'"
+        "text": "import { existsSync, readFileSync, statSync } from 'node:fs'"
       },
       {
         "file": "index.js",
@@ -38,13 +43,18 @@
       },
       {
         "file": "index.js",
-        "line": 1899,
-        "text": "await file.writeFile(chunk)"
+        "line": 21,
+        "text": "const pluginVersion = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8')).version"
       },
       {
         "file": "index.js",
-        "line": 2033,
-        "text": "await rm(join(directory, 'payload'), { force: true }).catch(() => {})"
+        "line": 525,
+        "text": "const rows = parseOpenSshConfig(await file.readFile('utf8'), userInfo().username)"
+      },
+      {
+        "file": "index.js",
+        "line": 2013,
+        "text": "await file.writeFile(chunk)"
       }
     ]
   },
@@ -53,7 +63,7 @@
     "evidence": [
       {
         "file": "index.js",
-        "line": 2414,
+        "line": 2618,
         "text": "toolDisposers.push(tools.register(definition, {"
       }
     ]
@@ -68,22 +78,22 @@
       },
       {
         "file": "index.js",
-        "line": 536,
+        "line": 619,
         "text": "execFile(SSH_BIN, ['-V'], { windowsHide: true, timeout: 1000, maxBuffer: 4096 }, (error, stdout, stderr) => {"
       },
       {
         "file": "index.js",
-        "line": 1098,
+        "line": 1212,
         "text": "* 直接 spawn('ssh') 时，Windows 的 CreateProcess 会在 cwd 中优先查找，"
       },
       {
         "file": "index.js",
-        "line": 1165,
+        "line": 1279,
         "text": "child = spawn(SSH_BIN, args, {"
       },
       {
         "file": "index.js",
-        "line": 1845,
+        "line": 1959,
         "text": "const child = execFile(binary, args, { cwd: directory, windowsHide: true, timeout: 120_000, maxBuffer: 64 * 1024 }, (error) => {"
       }
     ]

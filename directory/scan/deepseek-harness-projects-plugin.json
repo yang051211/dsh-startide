@@ -1,0 +1,144 @@
+{
+  "name": "deepseek-harness-projects-plugin",
+  "version": "1.0.0-preview.1",
+  "scannedAt": "2026-12-09T13:06:27.265Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/client.js",
+        "line": 63,
+        "text": "const res = await fetch(ACTION_URL, {"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 135,
+        "text": "return revisionFeed ||= createRevisionFeed({ fetcher: (...args) => fetch(...args), locks: window.navigator?.locks, Channel: window.BroadcastChannel,"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 148,
+        "text": "const response = await fetch(url, { credentials: \"same-origin\", cache: \"no-store\", signal: abort.signal }), body = await response.json();"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 174,
+        "text": "const response = await fetch(url, { credentials: \"same-origin\", cache: \"no-store\", signal: controller.signal }), body = await response.json();"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 814,
+        "text": "\t\t\t\tfetch(\"api/mira-projects/models\", { credentials: \"same-origin\" }).then(async r => { const data = await r.json(); if (!r.ok) throw Error(data.error || \"模型列表暂"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/actions.js",
+        "line": 7,
+        "text": "import { statSync } from 'node:fs'"
+      },
+      {
+        "file": "lib/connectors.js",
+        "line": 2,
+        "text": "import { constants, openSync, closeSync, fstatSync, readFileSync, writeFileSync, fsyncSync, renameSync, mkdirSync, lstatSync, unlinkSync } from 'node:fs'"
+      },
+      {
+        "file": "lib/connectors.js",
+        "line": 10,
+        "text": "stat.uid!==process.getuid()||stat.mode&0o077||stat.size>65536)throw Error('来源设置与凭据须为当前用户私有文件');return JSON.parse(readFileSync(fd,'utf8'))}finally{closeSync(fd)}"
+      },
+      {
+        "file": "lib/connectors.js",
+        "line": 29,
+        "text": "try {writeFileSync(fd,JSON.stringify(value));fsyncSync(fd)}finally{closeSync(fd)}"
+      },
+      {
+        "file": "lib/connectors.js",
+        "line": 30,
+        "text": "mp,file);const directory=openSync(dirname(file),constants.O_RDONLY);try{fsyncSync(directory)}finally{closeSync(directory)}}finally{try{unlinkSync(temp)}catch{}}"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 52,
+        "text": "export const inject = ['tools', 'agents', 'sessions', 'connection', 'systemPrompt']"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 168,
+        "text": "ctx.effect(() => ctx.tools.register(definition), `mira-projects: hub tool ${definition.name}`)"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 179,
+        "text": "ctx.effect(() => ctx.tools.register(definition), `mira-projects: tool ${definition.name}`)"
+      },
+      {
+        "file": "lib/personal.js",
+        "line": 512,
+        "text": "agent.ctx.tools.presentAs('native')"
+      },
+      {
+        "file": "lib/personal.js",
+        "line": 513,
+        "text": "const denied = agent.ctx.tools.schemas().map(t => t.name).filter(name => !allowed.has(name))"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/external-runtime.js",
+        "line": 1,
+        "text": "import { spawn } from 'node:child_process'"
+      },
+      {
+        "file": "lib/external-runtime.js",
+        "line": 304,
+        "text": "const child = this.spawn(command, args, {"
+      },
+      {
+        "file": "lib/feishu-live.js",
+        "line": 8,
+        "text": "import { spawn } from 'node:child_process'"
+      },
+      {
+        "file": "lib/feishu-live.js",
+        "line": 105,
+        "text": "try { child = this.spawn(this.executable, argv, { stdio: ['ignore', 'pipe', 'pipe'] }) } catch (error) { resolve({ code: -1, stdout, stderr, error }); return }"
+      },
+      {
+        "file": "lib/feishu-live.js",
+        "line": 148,
+        "text": "const child = this.spawn(this.executable, argv, { stdio: ['ignore', 'pipe', 'pipe'] })"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [
+    "lib/client.js"
+  ],
+  "binaryFiles": [],
+  "requiredServices": [
+    "agents",
+    "connection",
+    "sessions",
+    "systemPrompt",
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

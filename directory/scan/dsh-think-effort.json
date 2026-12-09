@@ -1,7 +1,7 @@
 {
   "name": "dsh-think-effort",
-  "version": "0.7.4",
-  "scannedAt": "2026-12-04T09:21:09.298Z",
+  "version": "0.7.6",
+  "scannedAt": "2026-12-09T13:06:21.855Z",
   "icon": "dsh-think-effort.svg",
   "network": {
     "hit": true,
@@ -19,15 +19,36 @@
     ]
   },
   "fileSystem": {
-    "hit": false,
-    "evidence": []
+    "hit": true,
+    "evidence": [
+      {
+        "file": "src/host/auto-memory.js",
+        "line": 23,
+        "text": "import { mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';"
+      },
+      {
+        "file": "src/host/auto-memory.js",
+        "line": 105,
+        "text": "document = JSON.parse(readFileSync(file, 'utf8'));"
+      },
+      {
+        "file": "src/host/auto-memory.js",
+        "line": 249,
+        "text": "mkdirSync(dirname(this.#file), { recursive: true });"
+      },
+      {
+        "file": "src/host/auto-memory.js",
+        "line": 255,
+        "text": "writeFileSync(temporary, `${JSON.stringify(document, null, 2)}\\n`);"
+      }
+    ]
   },
   "agentTools": {
     "hit": true,
     "evidence": [
       {
         "file": "src/host/plugin.js",
-        "line": 608,
+        "line": 726,
         "text": "scope.effect(() => scope.tools.register(statusTool), 'think-effort: status tool');"
       }
     ]

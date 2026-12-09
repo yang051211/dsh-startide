@@ -1,0 +1,92 @@
+{
+  "name": "dsh-multi-workspace",
+  "version": "0.5.5",
+  "scannedAt": "2026-12-09T13:06:30.410Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/client.js",
+        "line": 172,
+        "text": "return fetch(ROUTE_BASE + path, init).then("
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "src/audit.mjs",
+        "line": 23,
+        "text": "} from 'node:fs';"
+      },
+      {
+        "file": "src/audit.mjs",
+        "line": 85,
+        "text": "fs.mkdirSync(dir, { recursive: true });"
+      },
+      {
+        "file": "src/audit.mjs",
+        "line": 92,
+        "text": "if (fs.existsSync(file)) fs.rmSync(file, { force: true });"
+      },
+      {
+        "file": "src/audit.mjs",
+        "line": 100,
+        "text": "if (fs.existsSync(drop)) fs.rmSync(drop, { force: true });"
+      },
+      {
+        "file": "src/audit.mjs",
+        "line": 129,
+        "text": "fs.appendFileSync(file, line, 'utf8');"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "src/index.mjs",
+        "line": 11,
+        "text": "*   2. 注册 `ctx.tools.guard()` 守卫（真正拦文件写操作的地方）；"
+      },
+      {
+        "file": "src/index.mjs",
+        "line": 65,
+        "text": "export const inject = ['tools'];"
+      },
+      {
+        "file": "src/index.mjs",
+        "line": 400,
+        "text": "status.problems.push('ctx.tools.guard 不可用 —— 规则不会真的拦截工具调用');"
+      },
+      {
+        "file": "src/index.mjs",
+        "line": 407,
+        "text": "ctx2.tools.register(definition);"
+      },
+      {
+        "file": "src/index.mjs",
+        "line": 413,
+        "text": "status.problems.push('ctx.tools.register 不可用 —— 模型看不到 workspace_roots 工具');"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": false,
+    "evidence": []
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

@@ -1,25 +1,35 @@
 {
   "name": "albis-aipassport-badge",
-  "version": "1.1.0",
-  "scannedAt": "2026-12-08T20:04:53.668Z",
+  "version": "1.2.0",
+  "scannedAt": "2026-12-09T13:06:25.733Z",
   "icon": "albis-aipassport-badge.svg",
   "network": {
     "hit": true,
     "evidence": [
       {
-        "file": "client.js",
-        "line": 264,
-        "text": "const r = await fetch(`http://127.0.0.1:${port}/api/info`)"
+        "file": "assets/admin.js",
+        "line": 263,
+        "text": "const r = await fetch('/api/profile', {"
       },
       {
-        "file": "client.js",
-        "line": 306,
-        "text": "          const r = await fetch(`http://127.0.0.1:${port}/api/pair/${kind}`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-CB-Local': '1' "
+        "file": "assets/admin.js",
+        "line": 289,
+        "text": "const r = await fetch('/api/photo/cutout', {"
       },
       {
-        "file": "lib/server.js",
-        "line": 6,
-        "text": "import { createServer } from 'node:http'"
+        "file": "assets/admin.js",
+        "line": 318,
+        "text": "const r = await fetch('/api/qr/decode', {"
+      },
+      {
+        "file": "assets/admin.js",
+        "line": 377,
+        "text": "    const r = await fetch('/api/pair/approve', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-CB-Local': '1' }, body: JSON.stringify({ code"
+      },
+      {
+        "file": "assets/admin.js",
+        "line": 389,
+        "text": "    const r = await fetch('/api/pair/deny', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-CB-Local': '1' }, body: JSON.stringify({ code: s"
       }
     ]
   },
@@ -33,23 +43,23 @@
       },
       {
         "file": "index.js",
-        "line": 32,
+        "line": 39,
         "text": "mkdirSync(dataDir, { recursive: true })"
       },
       {
-        "file": "lib/pairing.js",
-        "line": 9,
-        "text": "import { chmodSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'"
+        "file": "lib/capsules.js",
+        "line": 2,
+        "text": "import { existsSync, mkdirSync, readFileSync, renameSync, unlinkSync, writeFileSync } from 'node:fs'"
       },
       {
-        "file": "lib/pairing.js",
-        "line": 32,
-        "text": "try { this.devices = JSON.parse(readFileSync(file, 'utf8')).devices ?? [] } catch { this.devices = [] }"
+        "file": "lib/capsules.js",
+        "line": 179,
+        "text": "const raw = JSON.parse(readFileSync(this.indexFile, 'utf8'))"
       },
       {
-        "file": "lib/pairing.js",
-        "line": 38,
-        "text": "mkdirSync(dirname(this.file), { recursive: true })"
+        "file": "lib/capsules.js",
+        "line": 205,
+        "text": "mkdirSync(this.capDir, { recursive: true })"
       }
     ]
   },
@@ -58,12 +68,12 @@
     "evidence": [
       {
         "file": "index.js",
-        "line": 12,
-        "text": "export const inject = ['tools']"
+        "line": 15,
+        "text": "export const inject = ['tools', 'llm', 'credentials']"
       },
       {
         "file": "lib/tools.js",
-        "line": 37,
+        "line": 38,
         "text": "const reg = (def) => ctx.tools.register(defineTool(def))"
       }
     ]
@@ -82,10 +92,12 @@
     "hit": false,
     "evidence": []
   },
-  "dependencies": 0,
+  "dependencies": 1,
   "minifiedFiles": [],
   "binaryFiles": [],
   "requiredServices": [
+    "credentials",
+    "llm",
     "tools"
   ],
   "setupHints": [],

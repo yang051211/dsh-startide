@@ -1,35 +1,35 @@
 {
   "name": "dsh-meme",
-  "version": "0.1.86",
-  "scannedAt": "2026-11-23T09:10:14.802Z",
+  "version": "0.2.0",
+  "scannedAt": "2026-12-09T13:06:09.406Z",
   "icon": "dsh-meme.jpg",
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "client.js",
-        "line": 303,
-        "text": "return (await fetch(absAppPath('/dsh-memes-api?' + qs.toString()))).json()"
+        "line": 753,
+        "text": "return (await fetch(absAppPath(\"/dsh-memes-api?\" + qs.toString()))).json();"
       },
       {
         "file": "client.js",
-        "line": 338,
-        "text": "const res = await (await fetch(absAppPath('/dsh-memes-api'), {"
+        "line": 858,
+        "text": "const res = await (await fetch(absAppPath(\"/dsh-memes-api\"), {"
       },
       {
         "file": "client.js",
-        "line": 718,
-        "text": "const response = await fetch(absAppPath('/dsh-memes-export?packId=' + encodeURIComponent(id)))"
+        "line": 1574,
+        "text": "fetch(absAppPath(\"/dsh-memes-api?packId=all\"), controller ? { signal: controller.signal } : void 0).then((r) => {"
       },
       {
         "file": "client.js",
-        "line": 785,
-        "text": "const res = await fetch(absAppPath('/dsh-memes-api?packId=' + encodeURIComponent(row.packId))).then((r) => r.json())"
+        "line": 2725,
+        "text": "const res = await fetch(absAppPath(m.url), { credentials: \"same-origin\" });"
       },
       {
         "file": "client.js",
-        "line": 1103,
-        "text": "const response = await fetch(absAppPath('/dsh-memes-export?packId=' + encodeURIComponent(pack.id)))"
+        "line": 3001,
+        "text": "fetch(absAppPath(\"/dsh-memes-api?packId=all\")).then((r) => r.json()).then((res) => {"
       }
     ]
   },
@@ -38,28 +38,28 @@
     "evidence": [
       {
         "file": "index.js",
-        "line": 17,
-        "text": "import { readFileSync, writeFileSync, unlinkSync, mkdirSync, existsSync, rmSync, readdirSync, renameSync, statSync } from 'node:fs'"
+        "line": 6,
+        "text": "import { existsSync, mkdirSync, readFileSync } from 'node:fs'"
       },
       {
         "file": "index.js",
-        "line": 585,
-        "text": "const pkg = JSON.parse(readFileSync(join(dirname(fileURLToPath(import.meta.url)), 'package.json'), 'utf8'))"
+        "line": 75,
+        "text": "try { return String(JSON.parse(readFileSync(join(PLUGIN_ROOT, 'package.json'), 'utf8')).version || '').trim() }"
       },
       {
         "file": "index.js",
-        "line": 591,
-        "text": "try { return JSON.parse(readFileSync(settingsFile, 'utf8')) } catch (e) { return {} }"
+        "line": 256,
+        "text": "mkdirSync(dir, { recursive: true })"
       },
       {
-        "file": "index.js",
-        "line": 595,
-        "text": "mkdirSync(join(dshHome(), '.dsh'), { recursive: true })"
+        "file": "src/server/config/settings-store.js",
+        "line": 4,
+        "text": "import { mkdirSync, readFileSync, renameSync, statSync, unlinkSync, writeFileSync } from 'node:fs'"
       },
       {
-        "file": "index.js",
-        "line": 596,
-        "text": "writeFileSync(settingsFile, JSON.stringify({ ...readSettings(), ...patch }, null, 2))"
+        "file": "src/server/config/settings-store.js",
+        "line": 121,
+        "text": "mkdirSync(dir, { recursive: true })"
       }
     ]
   },
@@ -68,28 +68,28 @@
     "evidence": [
       {
         "file": "index.js",
-        "line": 298,
+        "line": 53,
         "text": "export const inject = ['tools', 'webServer', 'agentDefaultModel', 'attachments']"
       },
       {
-        "file": "index.js",
-        "line": 509,
-        "text": "* dsh 0.2.1-rc.x 冷启动时,apply 同步路径里 ctx.tools 可能还没对 agent 平面生效:"
+        "file": "src/server/tools/learn-meme.js",
+        "line": 63,
+        "text": "registerToolWhenReady(ctx, 'learn_meme', () => ctx.tools.register(defineTool({"
       },
       {
-        "file": "index.js",
-        "line": 514,
-        "text": "*   * 宿主有 ctx.inject:整体挪进 inject(['tools']) 回调,tools 服务 ACTIVE 后再注册,"
+        "file": "src/server/tools/maintain.js",
+        "line": 52,
+        "text": "registerToolWhenReady(ctx, 'meme_list', () => ctx.tools.register(defineTool({"
       },
       {
-        "file": "index.js",
-        "line": 525,
-        "text": "* @param {() => void} register 真正执行注册的 thunk(ctx.tools.register 自带生命周期挂接)"
+        "file": "src/server/tools/maintain.js",
+        "line": 123,
+        "text": "registerToolWhenReady(ctx, 'meme_update', () => ctx.tools.register(defineTool({"
       },
       {
-        "file": "index.js",
-        "line": 1521,
-        "text": "// 与 send_meme 一样走 registerToolWhenReady:冷启动时 ctx.tools 未就绪,"
+        "file": "src/server/tools/register.js",
+        "line": 10,
+        "text": "* dsh 0.2.1-rc.x 冷启动时，apply 同步路径里 ctx.tools 可能尚未对 agent 平面生效："
       }
     ]
   },

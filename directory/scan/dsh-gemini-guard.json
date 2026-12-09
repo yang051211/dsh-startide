@@ -1,0 +1,81 @@
+{
+  "name": "dsh-gemini-guard",
+  "version": "0.2.4",
+  "scannedAt": "2026-12-09T13:06:19.412Z",
+  "icon": "dsh-gemini-guard.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 680,
+        "text": "async fetch(request) {"
+      },
+      {
+        "file": "lib/http.js",
+        "line": 46,
+        "text": "if (proxy === '') return { fetch: (input, init) => globalThis.fetch(input, init), proxy: '' }"
+      },
+      {
+        "file": "lib/http.js",
+        "line": 48,
+        "text": "const undici = await import('undici')"
+      },
+      {
+        "file": "lib/http.js",
+        "line": 51,
+        "text": "fetch: (input, init) => undici.fetch(input, { ...init, dispatcher: agent }),"
+      },
+      {
+        "file": "lib/http.js",
+        "line": 57,
+        "text": "return { fetch: (input, init) => globalThis.fetch(input, init), proxy: '' }"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/state.js",
+        "line": 11,
+        "text": "import { chmod, mkdir, readFile, rename, writeFile } from 'node:fs/promises'"
+      },
+      {
+        "file": "lib/state.js",
+        "line": 136,
+        "text": "const raw = JSON.parse(await readFile(stateFile(), 'utf8'))"
+      },
+      {
+        "file": "lib/state.js",
+        "line": 147,
+        "text": "await mkdir(stateDirectory(), { recursive: true })"
+      },
+      {
+        "file": "lib/state.js",
+        "line": 150,
+        "text": "await writeFile(temporary, `${JSON.stringify(next, null, 2)}\\n`, { encoding: 'utf8', mode: 0o600 })"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": false,
+    "evidence": []
+  },
+  "childProcess": {
+    "hit": false,
+    "evidence": []
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "llm"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

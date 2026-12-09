@@ -1,7 +1,7 @@
 {
   "name": "dsh-runner-watcher",
-  "version": "0.2.0",
-  "scannedAt": "2026-10-26T10:10:12.891Z",
+  "version": "0.3.1",
+  "scannedAt": "2026-12-09T13:06:31.624Z",
   "icon": null,
   "network": {
     "hit": true,
@@ -13,8 +13,23 @@
       },
       {
         "file": "lib/client.js",
-        "line": 92,
-        "text": "return fetch(url, { signal: ctrl.signal }).then((r) => r.ok ? r.json() : null).catch(() => null).finally(() => clearTimeout(tid));"
+        "line": 470,
+        "text": "const res = await fetch(\"/dsh-runner-watcher/api/alerts/clear\", {"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 1386,
+        "text": "const res = await fetch(url, { cache: \"no-store\", ...init });"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 4109,
+        "text": "const res = await fetch("
+      },
+      {
+        "file": "lib/client.js",
+        "line": 4134,
+        "text": "const res = await fetch(\"/dsh-runner-watcher/api/runners/restart\", {"
       }
     ]
   },
@@ -28,23 +43,23 @@
       },
       {
         "file": "lib/cli.js",
-        "line": 391,
+        "line": 398,
         "text": "const html = await fs.readFile(file, 'utf8');"
       },
       {
-        "file": "lib/core/registry.js",
+        "file": "lib/core/alerts-engine.js",
         "line": 17,
         "text": "import fs from 'node:fs/promises';"
       },
       {
-        "file": "lib/core/registry.js",
-        "line": 83,
-        "text": "text = await fs.readFile(file, 'utf8');"
+        "file": "lib/core/alerts-engine.js",
+        "line": 31,
+        "text": "await fs.mkdir(path.dirname(file), { recursive: true });"
       },
       {
-        "file": "lib/core/registry.js",
-        "line": 101,
-        "text": "await fs.mkdir(dataDir, { recursive: true });"
+        "file": "lib/core/alerts-engine.js",
+        "line": 33,
+        "text": "await fs.writeFile(tmp, `${JSON.stringify(value, null, 2)}\\n`, 'utf8');"
       }
     ]
   },
@@ -53,27 +68,27 @@
     "evidence": [
       {
         "file": "lib/index.js",
-        "line": 24,
+        "line": 41,
         "text": "export const inject = ['tools'];"
       },
       {
         "file": "lib/index.js",
-        "line": 108,
+        "line": 591,
         "text": "ctx.tools.register({"
       },
       {
         "file": "lib/index.js",
-        "line": 133,
+        "line": 616,
         "text": "ctx.tools.register({"
       },
       {
         "file": "lib/index.js",
-        "line": 170,
+        "line": 655,
         "text": "ctx.tools.register({"
       },
       {
         "file": "lib/index.js",
-        "line": 210,
+        "line": 703,
         "text": "ctx.tools.register({"
       }
     ]
@@ -92,14 +107,19 @@
         "text": "spawn(cmd, args, { detached: true, stdio: 'ignore', windowsHide: true }).unref();"
       },
       {
-        "file": "lib/core/transport.js",
-        "line": 17,
-        "text": "import { spawn } from 'node:child_process';"
+        "file": "lib/core/github-live.js",
+        "line": 28,
+        "text": "import { execFile } from 'node:child_process';"
+      },
+      {
+        "file": "lib/core/github-live.js",
+        "line": 519,
+        "text": "execFile(bin, ['auth', 'token'], { timeout: 5000, windowsHide: true }, (err, stdout) => {"
       },
       {
         "file": "lib/core/transport.js",
-        "line": 38,
-        "text": "child = spawn(command, args, { windowsHide: true, cwd });"
+        "line": 17,
+        "text": "import { spawn } from 'node:child_process';"
       }
     ]
   },
@@ -116,7 +136,7 @@
   "setupHints": [
     {
       "file": "README.en.md",
-      "line": 74,
+      "line": 90,
       "text": "npm i -g dsh-runner-watcher"
     }
   ],

@@ -1,21 +1,47 @@
 {
   "name": "@lingda-ai/dsh-plugin-skyport",
-  "version": "0.1.10",
-  "scannedAt": "2026-12-03T09:11:03.524Z",
+  "version": "0.2.0",
+  "scannedAt": "2026-12-09T13:06:14.548Z",
   "icon": "lingda-ai__dsh-plugin-skyport.svg",
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "lib/client.js",
-        "line": 220,
+        "line": 226,
         "text": "const response = await fetch(API + '?summary=1&lang=' + LANG, { signal, headers: { accept: 'application/json' } })"
       }
     ]
   },
   "fileSystem": {
-    "hit": false,
-    "evidence": []
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/license.js",
+        "line": 13,
+        "text": "import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'"
+      },
+      {
+        "file": "lib/license.js",
+        "line": 64,
+        "text": "return readFileSync(path, 'utf8')"
+      },
+      {
+        "file": "lib/license.js",
+        "line": 72,
+        "text": "const value = readFileSync(file, 'utf8').trim()"
+      },
+      {
+        "file": "lib/license.js",
+        "line": 75,
+        "text": "mkdirSync(dirname(file), { recursive: true })"
+      },
+      {
+        "file": "lib/license.js",
+        "line": 77,
+        "text": "writeFileSync(file, value + '\\n', { mode: 0o600 })"
+      }
+    ]
   },
   "agentTools": {
     "hit": false,

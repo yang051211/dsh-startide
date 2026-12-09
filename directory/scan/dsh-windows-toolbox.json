@@ -1,0 +1,131 @@
+{
+  "name": "dsh-windows-toolbox",
+  "version": "0.2.1",
+  "scannedAt": "2026-12-09T13:06:32.077Z",
+  "icon": "dsh-windows-toolbox.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 263,
+        "text": "const res = await fetch(api(path), { credentials: 'same-origin' });"
+      },
+      {
+        "file": "client.js",
+        "line": 268,
+        "text": "const res = await fetch(api(path), {"
+      },
+      {
+        "file": "client.js",
+        "line": 1754,
+        "text": "const res = await fetch(api(path), { credentials: 'same-origin' });"
+      },
+      {
+        "file": "client.js",
+        "line": 1759,
+        "text": "const res = await fetch(api(path), {"
+      },
+      {
+        "file": "lib/probes/netdiag.ps1",
+        "line": 1311,
+        "text": "$resp = Invoke-WebRequest -Uri $probe.url -UseBasicParsing -TimeoutSec 5 -ErrorAction Stop"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/elevation.js",
+        "line": 42,
+        "text": "import { existsSync, readFileSync, writeFileSync, mkdirSync, rmSync, readdirSync, renameSync } from 'node:fs';"
+      },
+      {
+        "file": "lib/elevation.js",
+        "line": 77,
+        "text": "const text = readFileSync(file, 'utf8');"
+      },
+      {
+        "file": "lib/elevation.js",
+        "line": 91,
+        "text": "writeFileSync(tmp, JSON.stringify(value), 'utf8');"
+      },
+      {
+        "file": "lib/elevation.js",
+        "line": 97,
+        "text": "writeFileSync(file, JSON.stringify(value), 'utf8');"
+      },
+      {
+        "file": "lib/elevation.js",
+        "line": 98,
+        "text": "try { rmSync(tmp, { force: true }); } catch { /* scratch */ }"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/host-manage.js",
+        "line": 512,
+        "text": "const tools = ctx.tools;"
+      },
+      {
+        "file": "lib/host-manage.js",
+        "line": 516,
+        "text": "try { disposers.push(tools.register(def)); } catch (e) { console.warn('[dsh-windows-toolbox:manage] tool register failed:', e?.message); }"
+      },
+      {
+        "file": "lib/host-toolbox.js",
+        "line": 468,
+        "text": "const tools = ctx.tools;"
+      },
+      {
+        "file": "lib/host-toolbox.js",
+        "line": 472,
+        "text": "try { disposers.push(tools.register(def)); } catch (e) { console.warn('[dsh-windows-toolbox:toolbox] tool register failed:', e?.message); }"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/elevation.js",
+        "line": 40,
+        "text": "import { spawn } from 'node:child_process';"
+      },
+      {
+        "file": "lib/ps.js",
+        "line": 21,
+        "text": "import { spawn } from 'node:child_process';"
+      },
+      {
+        "file": "lib/ps.js",
+        "line": 80,
+        "text": "child = spawn(bin, args, {"
+      },
+      {
+        "file": "tests/run-all-manage.mjs",
+        "line": 19,
+        "text": "import { spawnSync } from 'node:child_process';"
+      },
+      {
+        "file": "tests/run-all-manage.mjs",
+        "line": 510,
+        "text": "const out = spawnSync("
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [],
+  "setupHints": [],
+  "skippedEntries": []
+}

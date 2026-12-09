@@ -1,0 +1,107 @@
+{
+  "name": "local-dream",
+  "version": "1.1.4",
+  "scannedAt": "2026-12-09T13:06:32.458Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/worker.mjs",
+        "line": 261,
+        "text": "const res = await fetch(config.apiUrl, {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/conversations.mjs",
+        "line": 6,
+        "text": "import fs from 'node:fs'"
+      },
+      {
+        "file": "lib/conversations.mjs",
+        "line": 38,
+        "text": "const buf = fs.readFileSync(file)"
+      },
+      {
+        "file": "lib/conversations.mjs",
+        "line": 341,
+        "text": "const data = JSON.parse(fs.readFileSync(LEDGER, 'utf8'))"
+      },
+      {
+        "file": "lib/conversations.mjs",
+        "line": 352,
+        "text": "fs.mkdirSync(path.dirname(LEDGER), { recursive: true })"
+      },
+      {
+        "file": "lib/conversations.mjs",
+        "line": 358,
+        "text": "fs.writeFileSync(tmp, JSON.stringify({ v: 1, conversations }), 'utf8')"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/chat-memory.mjs",
+        "line": 73,
+        "text": "for (const definition of buildToolDefinitions()) tctx.tools.register(definition)"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 7,
+        "text": "import { spawn } from 'node:child_process'"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 160,
+        "text": "const child = spawn(process.execPath || 'node', [WORKER, `--${mode}`], {"
+      },
+      {
+        "file": "lib/worker.mjs",
+        "line": 11,
+        "text": "import { execFileSync } from 'node:child_process'"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [],
+  "setupHints": [
+    {
+      "file": "README.md",
+      "line": 18,
+      "text": "npm install -g local-dream            # 或用 npm pack 得到 tarball 后解压"
+    },
+    {
+      "file": "README.md",
+      "line": 19,
+      "text": "cp -r \"$(npm root -g)/local-dream\" \"$DSH_HOME/dsh-go/plugins/\""
+    },
+    {
+      "file": "README.md",
+      "line": 20,
+      "text": "dsh plugin --profile web add \"$DSH_HOME/dsh-go/plugins/local-dream\""
+    },
+    {
+      "file": "README.md",
+      "line": 97,
+      "text": "Install: copy the package into `$DSH_HOME/dsh-go/plugins/`, run `dsh plugin --profile web add <dir>`, then restart the engine from the App. Memory lives in `<wo"
+    }
+  ],
+  "skippedEntries": []
+}
