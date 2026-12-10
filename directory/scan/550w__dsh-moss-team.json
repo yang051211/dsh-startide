@@ -1,0 +1,116 @@
+{
+  "name": "@550w/dsh-moss-team",
+  "version": "0.3.0-rc.3",
+  "scannedAt": "2026-12-10T04:43:16.319Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "ui/lib/client.js",
+        "line": 1082,
+        "text": "const response = await fetch(ENDPOINT + query(), { credentials: \"same-origin\", cache: \"no-store\" });"
+      },
+      {
+        "file": "ui/lib/client.js",
+        "line": 1092,
+        "text": "const listResponse = await fetch(LIST_ENDPOINT + query({ reason: true }), { credentials: \"same-origin\", cache: \"no-store\" });"
+      },
+      {
+        "file": "ui/lib/client.js",
+        "line": 1275,
+        "text": "const response = await fetch(url, {"
+      },
+      {
+        "file": "ui/lib/client.js",
+        "line": 1660,
+        "text": "const response = await fetch(`${DETAIL_ENDPOINT}?${query}`, { credentials: \"same-origin\", cache: \"no-store\" });"
+      },
+      {
+        "file": "ui/lib/client.js",
+        "line": 1674,
+        "text": "const response = await fetch(url, { credentials: \"same-origin\", cache: \"no-store\" });"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "src/archive.js",
+        "line": 1,
+        "text": "import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, renameSync, rmSync, rmdirSync, writeFileSync } from \"node:fs\";"
+      },
+      {
+        "file": "src/archive.js",
+        "line": 28,
+        "text": "mkdirSync(to, { recursive: true });"
+      },
+      {
+        "file": "src/archive.js",
+        "line": 33,
+        "text": "if (existsSync(dst)) { copyFileSync(src, dst); rmSync(src, { force: true }); } else renameSync(src, dst);"
+      },
+      {
+        "file": "src/archive.js",
+        "line": 56,
+        "text": "unlink(file, { force: true });"
+      },
+      {
+        "file": "src/archive.js",
+        "line": 65,
+        "text": "rmSync(archiveDir, { recursive: true, force: true });"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "src/host.js",
+        "line": 1035,
+        "text": "const view = ctx.tools?.view?.(target.agent);"
+      },
+      {
+        "file": "src/index.js",
+        "line": 64,
+        "text": "export const inject = [\"webServer\", \"sessions\", \"systemPrompt\", \"agents\", \"tools\"];"
+      },
+      {
+        "file": "src/index.js",
+        "line": 66,
+        "text": "/** 把 26 个 tasks_* 工具注册进 ctx.tools。"
+      },
+      {
+        "file": "src/index.js",
+        "line": 109,
+        "text": "ctx.tools.register(tool);"
+      },
+      {
+        "file": "src/leader-tool-guard.js",
+        "line": 149,
+        "text": "*  再兜底 `exec.input`：早期宿主/直调 `ctx.tools.execute()` 的路径用这个键。 */"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": false,
+    "evidence": []
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 3,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "agents",
+    "sessions",
+    "systemPrompt",
+    "tools",
+    "webServer"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

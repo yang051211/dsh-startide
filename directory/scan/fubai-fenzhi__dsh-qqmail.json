@@ -1,0 +1,113 @@
+{
+  "name": "@fubai-fenzhi/dsh-qqmail",
+  "version": "0.2.2",
+  "scannedAt": "2026-12-10T04:43:12.400Z",
+  "icon": "fubai-fenzhi__dsh-qqmail.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/imap.mjs",
+        "line": 288,
+        "text": "async fetch(uids, items) {"
+      },
+      {
+        "file": "lib/qqmail.mjs",
+        "line": 195,
+        "text": "const response = await client.fetch(chunk, '(UID FLAGS BODY.PEEK[HEADER.FIELDS (DATE FROM SUBJECT MESSAGE-ID)])');"
+      },
+      {
+        "file": "lib/qqmail.mjs",
+        "line": 270,
+        "text": "const response = await client.fetch([String(uid)], items);"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 2,
+        "text": "import { mkdirSync, writeFileSync, existsSync, readFileSync } from 'node:fs';"
+      },
+      {
+        "file": "index.js",
+        "line": 452,
+        "text": "mkdirSync(dirname(target), { recursive: true, mode: 0o700 });"
+      },
+      {
+        "file": "index.js",
+        "line": 453,
+        "text": "writeFileSync(target, `${JSON.stringify({ email, authcode }, null, 2)}\\n`, { mode: 0o600 });"
+      },
+      {
+        "file": "index.js",
+        "line": 567,
+        "text": "const parsed = JSON.parse(readFileSync(file, 'utf8'));"
+      },
+      {
+        "file": "index.js",
+        "line": 576,
+        "text": "mkdirSync(dirname(file), { recursive: true, mode: 0o700 });"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 14,
+        "text": "export const inject = ['tools'];"
+      },
+      {
+        "file": "index.js",
+        "line": 141,
+        "text": "ctx.tools.register({"
+      },
+      {
+        "file": "index.js",
+        "line": 166,
+        "text": "ctx.tools.register({"
+      },
+      {
+        "file": "index.js",
+        "line": 191,
+        "text": "ctx.tools.register({"
+      },
+      {
+        "file": "index.js",
+        "line": 229,
+        "text": "ctx.tools.register({"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 1,
+        "text": "import { spawn } from 'node:child_process';"
+      },
+      {
+        "file": "index.js",
+        "line": 80,
+        "text": "const child = spawn(process.execPath, [WORKER], {"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

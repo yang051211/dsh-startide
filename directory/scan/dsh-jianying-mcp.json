@@ -1,0 +1,85 @@
+{
+  "name": "dsh-jianying-mcp",
+  "version": "0.1.4",
+  "scannedAt": "2026-12-10T04:43:13.927Z",
+  "icon": "dsh-jianying-mcp.svg",
+  "network": {
+    "hit": false,
+    "evidence": []
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "scripts/patch-connector.mjs",
+        "line": 39,
+        "text": "import { copyFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs';"
+      },
+      {
+        "file": "scripts/patch-connector.mjs",
+        "line": 144,
+        "text": "let text = readFileSync(file, 'utf8');"
+      },
+      {
+        "file": "scripts/patch-connector.mjs",
+        "line": 164,
+        "text": "writeFileSync(file, text, 'utf8');"
+      },
+      {
+        "file": "scripts/patch-connector.mjs",
+        "line": 178,
+        "text": "const state = classify(readFileSync(file, 'utf8'));"
+      },
+      {
+        "file": "scripts/smoke.mjs",
+        "line": 19,
+        "text": "import { readFileSync } from 'node:fs';"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "cordis.patch.yml",
+        "line": 20,
+        "text": "name: '@deepseek-ai/dsh-mcp-client'"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "scripts/launch.mjs",
+        "line": 10,
+        "text": "import { spawn } from 'node:child_process';"
+      },
+      {
+        "file": "scripts/launch.mjs",
+        "line": 25,
+        "text": "const child = spawn(process.execPath, [server, '--standalone'], { stdio: 'inherit', windowsHide: true });"
+      },
+      {
+        "file": "scripts/smoke.mjs",
+        "line": 17,
+        "text": "import { spawn } from 'node:child_process';"
+      },
+      {
+        "file": "scripts/smoke.mjs",
+        "line": 74,
+        "text": "const child = spawn(process.execPath, [serverEntry, '--standalone'], {"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 1,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [],
+  "setupHints": [],
+  "skippedEntries": []
+}

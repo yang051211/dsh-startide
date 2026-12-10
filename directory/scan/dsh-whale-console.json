@@ -1,0 +1,77 @@
+{
+  "name": "dsh-whale-console",
+  "version": "0.2.4",
+  "scannedAt": "2026-12-10T04:43:15.919Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/client.js",
+        "line": 54,
+        "text": "const response = await fetch(API + '/status');"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 80,
+        "text": "const response = await fetch(API + '/' + action, { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}' });"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 132,
+        "text": "const response = await fetch('http://127.0.0.1:' + port + urlPath, { signal: AbortSignal.timeout(2500) });"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 2,
+        "text": "import { existsSync } from 'node:fs';"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": false,
+    "evidence": []
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 1,
+        "text": "import { spawn } from 'node:child_process';"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 58,
+        "text": "const child = spawn(settings.powershell, args, {"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 105,
+        "text": "child = spawn(settings.powershell, ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-WindowStyle', 'Hidden', '-Command', command], {"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 155,
+        "text": "const child = spawn(settings.powershell, ['-NoProfile', '-Command',"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "webServer"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

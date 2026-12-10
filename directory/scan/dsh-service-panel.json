@@ -1,14 +1,14 @@
 {
   "name": "dsh-service-panel",
-  "version": "0.15.4",
-  "scannedAt": "2026-12-09T13:06:12.159Z",
+  "version": "0.15.5",
+  "scannedAt": "2026-12-10T04:43:00.929Z",
   "icon": null,
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "lib/client.js",
-        "line": 1021,
+        "line": 1048,
         "text": "const response = await fetch(ENDPOINT + \"/\" + method, init);"
       },
       {
@@ -34,27 +34,27 @@
       {
         "file": "lib/autostart.js",
         "line": 18,
-        "text": "import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from \"node:fs\";"
+        "text": "import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from \"node:fs\";"
       },
       {
         "file": "lib/autostart.js",
-        "line": 296,
+        "line": 299,
         "text": "parsed = parseAutostart(readFileSync(path, \"utf8\"), format);"
       },
       {
         "file": "lib/autostart.js",
-        "line": 319,
+        "line": 322,
         "text": "if (existsSync(path)) rmSync(path, { force: true });"
       },
       {
         "file": "lib/autostart.js",
-        "line": 323,
+        "line": 326,
         "text": "mkdirSync(dirname(path), { recursive: true });"
       },
       {
         "file": "lib/autostart.js",
-        "line": 324,
-        "text": "writeFileSync(path, content, \"utf8\");"
+        "line": 329,
+        "text": "writeFileSync(temp, content, { encoding: \"utf8\", mode: 0o600 });"
       }
     ]
   },

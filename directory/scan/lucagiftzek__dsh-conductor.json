@@ -1,0 +1,129 @@
+{
+  "name": "@lucagiftzek/dsh-conductor",
+  "version": "0.2.0",
+  "scannedAt": "2026-12-10T04:43:18.268Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/client.js",
+        "line": 77,
+        "text": "return fetch(API + path, { credentials: \"same-origin\", headers: { accept: \"application/json\" } }).then(parse, (e) => {"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 82,
+        "text": "return fetch(API + path, {"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 4400,
+        "text": "const curl = \"curl -sS -X POST \" + origin + API + `/remote/post \\\\"
+      },
+      {
+        "file": "lib/providers.js",
+        "line": 91,
+        "text": "const res = await fetch(url, { headers, signal: controller.signal })"
+      },
+      {
+        "file": "lib/runners.js",
+        "line": 138,
+        "text": "const res = await fetch(h.url, {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/conductor/checkpoints.js",
+        "line": 33,
+        "text": "import { mkdirSync, readFileSync, writeFileSync, existsSync, lstatSync, renameSync, unlinkSync, readdirSync, chmodSync } from 'node:fs'"
+      },
+      {
+        "file": "lib/conductor/checkpoints.js",
+        "line": 54,
+        "text": "return { exists: true, content: readFileSync(path), mode: st.mode & 0o777 }"
+      },
+      {
+        "file": "lib/conductor/checkpoints.js",
+        "line": 58,
+        "text": "mkdirSync(dirname(path), { recursive: true })"
+      },
+      {
+        "file": "lib/conductor/checkpoints.js",
+        "line": 60,
+        "text": "writeFileSync(tmp, content, { mode: mode ?? 0o644 })"
+      },
+      {
+        "file": "lib/conductor/checkpoints.js",
+        "line": 79,
+        "text": "mkdirSync(dirname(path), { recursive: true, mode: 0o700 })"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 420,
+        "text": "warn('the ctx.tools registry is unavailable in this composition, so NO tools were registered. The route and the sidebar still work.')"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/agents.js",
+        "line": 258,
+        "text": "async function spawn({ title, prompt, preset, cwd, count = 1 }) {"
+      },
+      {
+        "file": "lib/agents.js",
+        "line": 333,
+        "text": "* Named promptSession: spawn()'s `prompt` parameter would shadow a plain"
+      },
+      {
+        "file": "lib/agents.js",
+        "line": 334,
+        "text": "* `prompt` name inside spawn(). */"
+      },
+      {
+        "file": "lib/api.js",
+        "line": 242,
+        "text": "const r = await agents.spawn({"
+      },
+      {
+        "file": "lib/api.js",
+        "line": 435,
+        "text": "const r = await agents.spawn({"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 1,
+  "minifiedFiles": [
+    "lib/client.js"
+  ],
+  "binaryFiles": [],
+  "requiredServices": [
+    "agents",
+    "commands",
+    "settings",
+    "webServer"
+  ],
+  "setupHints": [
+    {
+      "file": "README.md",
+      "line": 277,
+      "text": "test/lab/setup.sh      # once: create the lab, a separate DSH home (~/dsh-lab) that never touches ~/.dsh"
+    }
+  ],
+  "skippedEntries": []
+}

@@ -1,0 +1,137 @@
+{
+  "name": "@kuanbandu/dsh-fleet",
+  "version": "0.6.0",
+  "scannedAt": "2026-12-10T04:43:11.356Z",
+  "icon": "kuanbandu__dsh-fleet.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/drivers/http.mjs",
+        "line": 77,
+        "text": "const response = await fetch(url, { method, headers, body })"
+      },
+      {
+        "file": "lib/drivers/mcp.mjs",
+        "line": 67,
+        "text": "const response = await fetch(connection.endpoint, {"
+      },
+      {
+        "file": "lib/pipeline.js",
+        "line": 151,
+        "text": "? http.slice(0, 10).map((f) => `curl -sk --noproxy '*' -o /dev/null -w '%{http_code}\\\\n' '${f.url}'   # 期望 ${f.value}`)"
+      },
+      {
+        "file": "scripts/selftest.mjs",
+        "line": 333,
+        "text": "check('pipeline: 草稿含可复现命令', finding.markdown.includes(\"curl -sk --noproxy '*'\") && finding.markdown.includes('期望 200'))"
+      },
+      {
+        "file": "scripts/stub-mcp-server.mjs",
+        "line": 19,
+        "text": "import { createServer } from 'node:http'"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/agents.js",
+        "line": 12,
+        "text": "import { existsSync, readFileSync, statSync } from 'node:fs'"
+      },
+      {
+        "file": "lib/agents.js",
+        "line": 217,
+        "text": "const parsed = JSON.parse(readFileSync(file, 'utf8'))"
+      },
+      {
+        "file": "lib/drivers/http.mjs",
+        "line": 18,
+        "text": "import { readFileSync } from 'node:fs'"
+      },
+      {
+        "file": "lib/drivers/http.mjs",
+        "line": 62,
+        "text": "return JSON.parse(readFileSync(join(dataDir, 'secrets.json'), 'utf8'))"
+      },
+      {
+        "file": "lib/drivers/http.mjs",
+        "line": 101,
+        "text": "brief = readFileSync(briefPath, 'utf8')"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 23,
+        "text": "export const inject = ['tools']"
+      },
+      {
+        "file": "index.js",
+        "line": 137,
+        "text": "const disposers = registerFleetTools({ tools: ctx.tools }, fleet, agents, logger)"
+      },
+      {
+        "file": "lib/tools.js",
+        "line": 82,
+        "text": "disposed.push(ctx.tools.register(definition))"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/agents.js",
+        "line": 301,
+        "text": "const { spawn } = await import('node:child_process')"
+      },
+      {
+        "file": "lib/agents.js",
+        "line": 312,
+        "text": "const child = spawn(agent.binary, ['--version'], { stdio: ['ignore', 'pipe', 'pipe'] })"
+      },
+      {
+        "file": "lib/runner.js",
+        "line": 13,
+        "text": "import { spawn } from 'node:child_process'"
+      },
+      {
+        "file": "lib/runner.js",
+        "line": 259,
+        "text": "/** @type {Map<string, import('node:child_process').ChildProcess>} live children */"
+      },
+      {
+        "file": "lib/runner.js",
+        "line": 493,
+        "text": "child = spawn(agent.binary || substitute(agent.command, values), args, {"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [],
+  "setupHints": [
+    {
+      "file": "README.md",
+      "line": 28,
+      "text": "npm i -g @kuanbandu/dsh-fleet          # fetch the package without wiring it into a profile"
+    },
+    {
+      "file": "README.zh.md",
+      "line": 25,
+      "text": "npm i -g @kuanbandu/dsh-fleet          # 仅取包、不装进 profile 时"
+    }
+  ],
+  "skippedEntries": []
+}

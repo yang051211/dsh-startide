@@ -1,0 +1,129 @@
+{
+  "name": "dsh-plugin-penpot",
+  "version": "0.6.0",
+  "scannedAt": "2026-12-10T04:43:17.886Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/client.js",
+        "line": 362,
+        "text": "const response = await fetch(`${API}/${action}`, { ...init, credentials: 'same-origin' })"
+      },
+      {
+        "file": "src/browser.js",
+        "line": 172,
+        "text": "const response = await fetch(`http://127.0.0.1:${port}/json/version`, { signal: AbortSignal.timeout(1500) })"
+      },
+      {
+        "file": "src/browser.js",
+        "line": 209,
+        "text": "this.socket = new WebSocket(this.wsUrl)"
+      },
+      {
+        "file": "src/browser.js",
+        "line": 493,
+        "text": "const response = await fetch(`http://127.0.0.1:${port}/json/list`, { signal: AbortSignal.timeout(3000) })"
+      },
+      {
+        "file": "src/browser.js",
+        "line": 541,
+        "text": "const response = await fetch(`http://127.0.0.1:${port}/json/new?${encodeURIComponent(url)}`, {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "src/browser.js",
+        "line": 39,
+        "text": "import { existsSync, mkdirSync, readFileSync, writeFileSync, rmSync, readdirSync } from 'node:fs'"
+      },
+      {
+        "file": "src/browser.js",
+        "line": 131,
+        "text": "return JSON.parse(readFileSync(stateFile(), 'utf8'))"
+      },
+      {
+        "file": "src/browser.js",
+        "line": 139,
+        "text": "mkdirSync(join(dshHome(), 'data', 'dsh-plugin-penpot'), { recursive: true })"
+      },
+      {
+        "file": "src/browser.js",
+        "line": 140,
+        "text": "writeFileSync(stateFile(), JSON.stringify(value, null, 2), 'utf8')"
+      },
+      {
+        "file": "src/browser.js",
+        "line": 147,
+        "text": "try { rmSync(stateFile(), { force: true }) } catch { /* ignore */ }"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "src/index.js",
+        "line": 38,
+        "text": "export const inject = ['tools']"
+      },
+      {
+        "file": "src/tools.js",
+        "line": 154,
+        "text": "ctx.tools.register(definition)"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "src/browser.js",
+        "line": 38,
+        "text": "import { spawn } from 'node:child_process'"
+      },
+      {
+        "file": "src/browser.js",
+        "line": 359,
+        "text": "const child = spawn(found.path, args, { detached: true, stdio: 'ignore' })"
+      },
+      {
+        "file": "src/runtime.js",
+        "line": 18,
+        "text": "import { spawn, spawnSync } from 'node:child_process'"
+      },
+      {
+        "file": "src/runtime.js",
+        "line": 67,
+        "text": "const netstat = spawnSync('netstat', ['-ano', '-p', 'TCP'], { encoding: 'utf8', windowsHide: true })"
+      },
+      {
+        "file": "src/runtime.js",
+        "line": 74,
+        "text": "const info = spawnSync("
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 1,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "tools"
+  ],
+  "setupHints": [
+    {
+      "file": "README.md",
+      "line": 34,
+      "text": "npm install -g dsh-plugin-penpot"
+    }
+  ],
+  "skippedEntries": []
+}

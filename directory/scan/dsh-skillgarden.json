@@ -1,7 +1,7 @@
 {
   "name": "dsh-skillgarden",
-  "version": "0.3.2",
-  "scannedAt": "2026-12-09T13:06:31.771Z",
+  "version": "2.0.8",
+  "scannedAt": "2026-12-10T04:43:09.640Z",
   "icon": null,
   "network": {
     "hit": true,
@@ -13,8 +13,13 @@
       },
       {
         "file": "client.js",
-        "line": 70,
+        "line": 71,
         "text": "return fetch(url, {"
+      },
+      {
+        "file": "test/run.mjs",
+        "line": 909,
+        "text": "const basic = 'curl -H \"Authorization: Basic ' + Buffer.from('admin:Pa55w0rd!').toString('base64') + '\"'"
       }
     ]
   },
@@ -24,27 +29,27 @@
       {
         "file": "lib/store.js",
         "line": 1,
-        "text": "import { existsSync, mkdirSync, readFileSync, writeFileSync, readdirSync, renameSync, statSync } from 'node:fs'"
+        "text": "import { existsSync, mkdirSync, readFileSync, writeFileSync, readdirSync, renameSync, statSync, rmdirSync, rmSync } from 'node:fs'"
       },
       {
         "file": "lib/store.js",
-        "line": 31,
+        "line": 32,
         "text": "return JSON.parse(readFileSync(file, 'utf8'))"
       },
       {
         "file": "lib/store.js",
-        "line": 38,
+        "line": 44,
+        "text": "return { exists: true, value: JSON.parse(readFileSync(file, 'utf8')) }"
+      },
+      {
+        "file": "lib/store.js",
+        "line": 51,
         "text": "mkdirSync(dirname(file), { recursive: true })"
       },
       {
         "file": "lib/store.js",
-        "line": 40,
+        "line": 53,
         "text": "writeFileSync(tmp, JSON.stringify(value, null, 2) + '\\n', 'utf8')"
-      },
-      {
-        "file": "lib/store.js",
-        "line": 100,
-        "text": "try { text = readFileSync(file, 'utf8') } catch { continue }"
       }
     ]
   },
@@ -63,8 +68,13 @@
       },
       {
         "file": "index.js",
-        "line": 120,
-        "text": "try { ctx.tools.register(factory()) } catch (error) {"
+        "line": 135,
+        "text": "// 监听器和工具都要挂在自己的 fiber 上：直接 ctx.on / ctx.tools.register 不会随插件卸载摘掉"
+      },
+      {
+        "file": "index.js",
+        "line": 229,
+        "text": "const off = ctx.tools.register(factory())"
       }
     ]
   },

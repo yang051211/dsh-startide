@@ -1,0 +1,110 @@
+{
+  "name": "mino-bili-whale",
+  "version": "0.4.6",
+  "scannedAt": "2026-12-10T04:43:19.012Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/client.js",
+        "line": 271,
+        "text": "try { const r = await fetch(`${API}/pending`, { headers: { accept: \"application/json\" } }); const j = await r.json(); setItems(j.items ?? []) } catch {}"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 278,
+        "text": "const r = await fetch(`${API}/pending/${what}`, {"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 326,
+        "text": "const r = await fetch(`${API}/notify-test`, { method: \"POST\", headers: { accept: \"application/json\" } });"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 380,
+        "text": "const response = await fetch(`${API}/auth/qr/${name}`, {"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 465,
+        "text": "const r = await fetch(`${API}/settings`, { headers: { accept: \"application/json\" } });"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/credentials.js",
+        "line": 1,
+        "text": "import fs from 'node:fs'"
+      },
+      {
+        "file": "lib/credentials.js",
+        "line": 39,
+        "text": "try { return fs.readFileSync(file, 'utf8') }"
+      },
+      {
+        "file": "lib/credentials.js",
+        "line": 73,
+        "text": "fs.mkdirSync(path.dirname(file), { recursive: true })"
+      },
+      {
+        "file": "lib/credentials.js",
+        "line": 79,
+        "text": "fs.writeFileSync(fd, JSON.stringify(credentials, null, 2) + '\\n')"
+      },
+      {
+        "file": "lib/credentials.js",
+        "line": 87,
+        "text": "if (fs.existsSync(temp)) fs.unlinkSync(temp)"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": false,
+    "evidence": []
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/credentials.js",
+        "line": 4,
+        "text": "import { execFileSync } from 'node:child_process'"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 22,
+        "text": "import { execFile } from 'node:child_process'"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 35,
+        "text": "* execFile 的安全包装：NODE_EXE 解析失败时不让 execFile(null, …) 抛 TypeError，"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 44,
+        "text": "return execFile(NODE_EXE, args, { ...options, env: { ...nodeEnv(DSH_HOME), ...options?.env } }, cb)"
+      },
+      {
+        "file": "lib/scheduler.js",
+        "line": 24,
+        "text": "import { execFile } from 'node:child_process'"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 1,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [],
+  "setupHints": [],
+  "skippedEntries": []
+}

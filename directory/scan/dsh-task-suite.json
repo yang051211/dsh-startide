@@ -1,7 +1,7 @@
 {
   "name": "dsh-task-suite",
-  "version": "1.3.0",
-  "scannedAt": "2026-12-09T13:06:14.913Z",
+  "version": "1.4.0",
+  "scannedAt": "2026-12-10T04:43:03.880Z",
   "icon": "dsh-task-suite.svg",
   "network": {
     "hit": true,
@@ -23,7 +23,7 @@
       },
       {
         "file": "index.js",
-        "line": 84,
+        "line": 93,
         "text": "const content = readFileSync(join(SKILLS_DIR, descriptor.file), 'utf8')"
       },
       {
@@ -48,13 +48,28 @@
     "evidence": [
       {
         "file": "index.js",
-        "line": 44,
+        "line": 45,
         "text": "export const inject = ['tools', 'skills', 'systemPrompt', 'workingDirectory']"
       },
       {
         "file": "index.js",
-        "line": 80,
+        "line": 81,
         "text": "ctx.effect(() => ctx.tools.register(definition), `dsh-task-suite: tool ${definition.name}`)"
+      },
+      {
+        "file": "index.js",
+        "line": 85,
+        "text": "if (typeof ctx.tools?.guard === 'function') {"
+      },
+      {
+        "file": "index.js",
+        "line": 86,
+        "text": "ctx.effect(() => ctx.tools.guard(exec => dispatchLeaseReason(exec)), 'dsh-task-suite: dispatch lease guard')"
+      },
+      {
+        "file": "lib/dispatchlock.js",
+        "line": 7,
+        "text": "* `ctx.tools.guard` 在工具执行前按 NONCE 挡住第二次。"
       }
     ]
   },

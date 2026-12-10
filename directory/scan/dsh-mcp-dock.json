@@ -1,0 +1,116 @@
+{
+  "name": "dsh-mcp-dock",
+  "version": "0.1.2",
+  "scannedAt": "2026-12-10T04:43:20.130Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/client.js",
+        "line": 29,
+        "text": "return fetch(readOrigin() + path, init).then(function (res) {"
+      },
+      {
+        "file": "lib/dock.mjs",
+        "line": 293,
+        "text": "const res = await fetch(\"https://pypi.org/pypi/\" + encodeURIComponent(s.package) + \"/json\");"
+      },
+      {
+        "file": "lib/dock.mjs",
+        "line": 297,
+        "text": "const res = await fetch(\"https://registry.npmjs.org/\" + encodeURIComponent(s.package).replace(\"%40\", \"@\") + \"/latest\");"
+      },
+      {
+        "file": "lib/dock.mjs",
+        "line": 313,
+        "text": "const res = await fetch(url, { headers: { accept: \"application/json\" } });"
+      },
+      {
+        "file": "lib/dock.mjs",
+        "line": 319,
+        "text": "const res = await fetch(REGISTRY + \"/\" + encodeURIComponent(name) + \"/versions/latest\", { headers: { accept: \"application/json\" } });"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/dock.mjs",
+        "line": 4,
+        "text": "import fs from \"node:fs\";"
+      },
+      {
+        "file": "lib/dock.mjs",
+        "line": 44,
+        "text": "const readManifest = () => JSON.parse(fs.readFileSync(MANIFEST, \"utf8\"));"
+      },
+      {
+        "file": "lib/dock.mjs",
+        "line": 45,
+        "text": "const writeManifest = (m) => { m.updatedAt = new Date().toISOString(); fs.writeFileSync(MANIFEST, JSON.stringify(m, null, 2) + \"\\n\"); };"
+      },
+      {
+        "file": "lib/dock.mjs",
+        "line": 90,
+        "text": "fs.mkdirSync(dir, { recursive: true });"
+      },
+      {
+        "file": "lib/dock.mjs",
+        "line": 170,
+        "text": "const body = fs.readFileSync(f, \"utf8\");"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/dock.mjs",
+        "line": 240,
+        "text": "lines.push(\"      name: '@deepseek-ai/dsh-mcp-client'\");"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/dock.mjs",
+        "line": 7,
+        "text": "import { spawn, spawnSync } from \"node:child_process\";"
+      },
+      {
+        "file": "lib/dock.mjs",
+        "line": 36,
+        "text": "const r = spawnSync(\"where.exe\", [cmd], { env: BASE_ENV(), windowsHide: true, encoding: \"utf8\" });"
+      },
+      {
+        "file": "lib/dock.mjs",
+        "line": 76,
+        "text": "const r = spawnSync(cmd, args, { stdio: \"inherit\", env: { ...BASE_ENV(), ...(opts.env || {}) }, cwd: opts.cwd, windowsHide: true });"
+      },
+      {
+        "file": "lib/dock.mjs",
+        "line": 438,
+        "text": "const child = spawn(sp.command, sp.args, { env: { ...BASE_ENV(), ...(s.env || {}) }, windowsHide: true, shell: sp.command === \"npx\" || sp.command === \"uvx\" });"
+      },
+      {
+        "file": "lib/dock.mjs",
+        "line": 483,
+        "text": "const child = spawn(sp.command, sp.args, { env: { ...BASE_ENV(), ...(s.env || {}) }, windowsHide: true, shell: sp.command === \"npx\" || sp.command === \"uvx\" });"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [],
+  "setupHints": [],
+  "skippedEntries": []
+}

@@ -1,16 +1,11 @@
 {
   "name": "@lobo777/bilibili-mcp",
-  "version": "0.1.0-beta.11",
-  "scannedAt": "2026-12-08T20:04:54.357Z",
+  "version": "0.1.0-beta.14",
+  "scannedAt": "2026-12-10T04:43:13.936Z",
   "icon": "lobo777__bilibili-mcp.svg",
   "network": {
     "hit": true,
     "evidence": [
-      {
-        "file": "scripts/post-image-comment.mjs",
-        "line": 23,
-        "text": ".fetch;\\n    const OriginalXHR = window.XMLHttpRequest;\\n    const originalOpen = OriginalXHR.prototype.open;\\n    const originalSend = OriginalXHR.prototype.se"
-      },
       {
         "file": "src/core/http.mjs",
         "line": 309,
@@ -20,6 +15,11 @@
         "file": "src/media/frames.mjs",
         "line": 14,
         "text": "const response = await fetch(url, {"
+      },
+      {
+        "file": "src/media/page-scripts/bili-image-comment.js",
+        "line": 262,
+        "text": "const OriginalXHR = window.XMLHttpRequest;"
       },
       {
         "file": "src/media/subtitles.mjs",
@@ -32,29 +32,29 @@
     "hit": true,
     "evidence": [
       {
-        "file": "scripts/post-image-comment.mjs",
-        "line": 15,
+        "file": "src/api/login.mjs",
+        "line": 1,
         "text": "import fs from 'node:fs/promises';"
       },
       {
-        "file": "scripts/post-image-comment.mjs",
-        "line": 175,
-        "text": "const raw = await fs.readFile(args.cookieFile, 'utf8');"
+        "file": "src/api/login.mjs",
+        "line": 45,
+        "text": "const data = await fs.readFile(displayPath);"
       },
       {
-        "file": "scripts/post-image-comment.mjs",
-        "line": 255,
-        "text": "const data = await fs.readFile(imagePath);"
+        "file": "src/api/login.mjs",
+        "line": 54,
+        "text": "await fs.rm(dir, { recursive: true, force: true });"
       },
       {
-        "file": "src/api/actions.mjs",
-        "line": 2,
+        "file": "src/core/agent-browser.mjs",
+        "line": 1,
+        "text": "import fs from 'node:fs';"
+      },
+      {
+        "file": "src/core/config.mjs",
+        "line": 3,
         "text": "import fs from 'node:fs/promises';"
-      },
-      {
-        "file": "src/api/actions.mjs",
-        "line": 620,
-        "text": "const data = await fs.readFile(filePath);"
       }
     ]
   },
@@ -64,7 +64,7 @@
       {
         "file": "dsh/plugin/cordis.patch.yml",
         "line": 3,
-        "text": "# dsh-mcp-client row."
+        "text": "# composing a dsh-mcp-client row; the second is an optional Bilibili unread"
       }
     ]
   },
@@ -72,29 +72,29 @@
     "hit": true,
     "evidence": [
       {
-        "file": "scripts/post-image-comment.mjs",
+        "file": "src/api/login.mjs",
+        "line": 4,
+        "text": "import { execFile } from 'node:child_process';"
+      },
+      {
+        "file": "src/api/login.mjs",
         "line": 18,
+        "text": "execFile("
+      },
+      {
+        "file": "src/core/agent-browser.mjs",
+        "line": 3,
         "text": "import { spawn } from 'node:child_process';"
       },
       {
-        "file": "scripts/post-image-comment.mjs",
-        "line": 116,
-        "text": "const child = spawn(bin, args, { stdio: ['pipe', 'pipe', 'pipe'] });"
+        "file": "src/core/agent-browser.mjs",
+        "line": 39,
+        "text": "const child = spawn(bin, args, { stdio: ['pipe', 'pipe', 'pipe'], windowsHide: true });"
       },
       {
         "file": "src/media/ffmpeg.mjs",
         "line": 1,
         "text": "import { spawn, spawnSync } from 'node:child_process';"
-      },
-      {
-        "file": "src/media/ffmpeg.mjs",
-        "line": 12,
-        "text": "const result = spawnSync(command, [binary], { encoding: 'utf8', windowsHide: true });"
-      },
-      {
-        "file": "src/media/ffmpeg.mjs",
-        "line": 42,
-        "text": "const stat = spawnSync(candidate, ['-version'], { windowsHide: true, encoding: 'utf8' });"
       }
     ]
   },
@@ -103,11 +103,15 @@
     "evidence": []
   },
   "dependencies": 0,
-  "minifiedFiles": [
-    "scripts/post-image-comment.mjs"
-  ],
+  "minifiedFiles": [],
   "binaryFiles": [],
   "requiredServices": [],
-  "setupHints": [],
+  "setupHints": [
+    {
+      "file": "README.md",
+      "line": 62,
+      "text": "；扫码登录由 `login_qr` 工具调用外部 `agent-browser` 完成。前置条件：安装 `agent-browser`（`npm i -g agent-browser`，或设置 `AGENT_BROWSER_BIN`），并准备可用的 Chrome（`agent-browser doctor` 可检查）。"
+    }
+  ],
   "skippedEntries": []
 }

@@ -1,0 +1,139 @@
+{
+  "name": "dsh-muninn",
+  "version": "0.25.2",
+  "scannedAt": "2026-12-10T04:43:08.210Z",
+  "icon": "dsh-muninn.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 143,
+        "text": "const response = await fetch(url, init);"
+      },
+      {
+        "file": "client.js",
+        "line": 9045,
+        "text": "const res = await fetch(API.state);"
+      },
+      {
+        "file": "client.js",
+        "line": 9962,
+        "text": "const res = await fetch(`${RESTART_API}/trigger`, {"
+      },
+      {
+        "file": "client.js",
+        "line": 9996,
+        "text": "void fetch(`${RESTART_API}/prefs`, {"
+      },
+      {
+        "file": "src/extractor.js",
+        "line": 147,
+        "text": "const res = await fetch(endpoint, { method: 'POST', headers, body: JSON.stringify(body), signal });"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 13,
+        "text": "import fs from 'node:fs';"
+      },
+      {
+        "file": "index.js",
+        "line": 115,
+        "text": "fs.mkdirSync(targetDir, { recursive: true });"
+      },
+      {
+        "file": "src/curator.js",
+        "line": 10,
+        "text": "import fs from 'node:fs';"
+      },
+      {
+        "file": "src/curator.js",
+        "line": 37,
+        "text": "return createHash('sha256').update(fs.readFileSync(target)).digest('hex');"
+      },
+      {
+        "file": "src/curator.js",
+        "line": 55,
+        "text": "return JSON.parse(fs.readFileSync(statePath, 'utf8'));"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 59,
+        "text": "export const inject = ['tools', 'systemPrompt'];"
+      },
+      {
+        "file": "index.js",
+        "line": 520,
+        "text": "ctx.tools.register(toolDefinition(toolDeps));"
+      },
+      {
+        "file": "index.js",
+        "line": 523,
+        "text": "ctx.tools.register("
+      },
+      {
+        "file": "index.js",
+        "line": 599,
+        "text": "if (library) ctx.tools.register(skillToolDefinition({ library, curator }));"
+      },
+      {
+        "file": "index.js",
+        "line": 600,
+        "text": "if (heartbeat) ctx.tools.register(heartbeatToolDefinition({ heartbeat }));"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "src/curator.js",
+        "line": 13,
+        "text": "import { spawnSync } from 'node:child_process';"
+      },
+      {
+        "file": "src/curator.js",
+        "line": 103,
+        "text": "? spawnSync(bin, ['-czf', path.basename(target), '-C', skillsDir, ...entries], {"
+      },
+      {
+        "file": "src/gateway/daemon.js",
+        "line": 10,
+        "text": "import { spawnSync } from 'node:child_process';"
+      },
+      {
+        "file": "src/gateway/daemon.js",
+        "line": 85,
+        "text": "spawnSync(bin, args, {"
+      },
+      {
+        "file": "src/restart/index.js",
+        "line": 12,
+        "text": "import { spawn } from 'node:child_process';"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "systemPrompt",
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

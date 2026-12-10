@@ -1,0 +1,78 @@
+{
+  "name": "dsh-plugin-favorites",
+  "version": "1.2.3",
+  "scannedAt": "2026-12-10T04:43:17.284Z",
+  "icon": "dsh-plugin-favorites.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 387,
+        "text": "const response = await fetch(HOST_BASE + pathName, init);"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 20,
+        "text": "import { promises as fs } from 'node:fs';"
+      },
+      {
+        "file": "index.js",
+        "line": 211,
+        "text": "const raw = await fs.readFile(file, 'utf8');"
+      },
+      {
+        "file": "index.js",
+        "line": 223,
+        "text": "await fs.mkdir(directory, { recursive: true });"
+      },
+      {
+        "file": "index.js",
+        "line": 230,
+        "text": "await fs.writeFile(temporary, JSON.stringify({ version: 1, items: snapshot }, null, 2), 'utf8');"
+      },
+      {
+        "file": "index.js",
+        "line": 481,
+        "text": "const content = await fs.readFile(item.path, 'utf8');"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 31,
+        "text": "export const inject = ['webServer', 'tools'];"
+      },
+      {
+        "file": "index.js",
+        "line": 571,
+        "text": "const disposeTool = ctx.tools.register({"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": false,
+    "evidence": []
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "tools",
+    "webServer"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

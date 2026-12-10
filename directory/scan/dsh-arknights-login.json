@@ -1,25 +1,30 @@
 {
   "name": "dsh-arknights-login",
-  "version": "1.7.6",
-  "scannedAt": "2026-12-08T03:37:33.390Z",
+  "version": "1.7.7",
+  "scannedAt": "2026-12-10T04:43:14.459Z",
   "icon": "dsh-arknights-login.png",
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "audio.js",
-        "line": 25,
-        "text": "    if(item.url){const response=await fetch(item.url,{signal:requests.signal});if(!response.ok)throw new Error('Audio HTTP '+response.status);data=await respons"
+        "line": 27,
+        "text": " AbortController();const response=await fetch(item.url,{signal:requests.signal});if(!response.ok)throw new Error('Audio HTTP '+response.status);data=await respo"
       },
       {
         "file": "overlay.js",
-        "line": 235,
-        "text": "claimRequest??=fetch(config.hostBase+'/claim',{method:'POST',signal:AbortSignal.any([abort.signal,AbortSignal.timeout(2000)])});"
+        "line": 267,
+        "text": "return fetch(config.hostBase+'/claim/'+action,{method:'POST',headers:{'X-DeepSeek-Wake-Claim':claimToken},...options});"
       },
       {
         "file": "overlay.js",
-        "line": 404,
-        "text": "    try{const r=await fetch(config.hostBase+'/lease',{signal:AbortSignal.any([abort.signal,AbortSignal.timeout(2000)])});if(r.status!==204)throw new Error('Host"
+        "line": 282,
+        "text": "const response=await fetch(config.hostBase+'/claim',{method:'POST',signal:AbortSignal.timeout(2000)});"
+      },
+      {
+        "file": "overlay.js",
+        "line": 328,
+        "text": "const response=await fetch(config.hostBase+'/lease',{cache:'no-store',signal:AbortSignal.any([abort.signal,AbortSignal.timeout(2000)])});"
       }
     ]
   },
@@ -33,23 +38,23 @@
       },
       {
         "file": "index.js",
-        "line": 22,
+        "line": 17,
         "text": "const css=readFileSync(new URL('./overlay.css',import.meta.url),'utf8');"
       },
       {
         "file": "index.js",
-        "line": 23,
-        "text": "const core=readFileSync(new URL('./assets.js',import.meta.url),'utf8')+'\\n'+readFileSync(new URL('./overlay.js',import.meta.url),'utf8');"
+        "line": 18,
+        "text": "const assetCode=readFileSync(new URL('./assets.js',import.meta.url),'utf8');"
       },
       {
         "file": "index.js",
-        "line": 26,
-        "text": "'globalThis.DeepSeekWakeAudioCatalog='+JSON.stringify(media.catalog).replaceAll('<','\\\\u003c')+';\\n'+readFileSync(new URL('./audio.js',import.meta.url),'utf8');"
+        "line": 19,
+        "text": "const configCode=readFileSync(new URL('./shared/config.js',import.meta.url),'utf8');"
       },
       {
-        "file": "media.js",
-        "line": 1,
-        "text": "import {readdirSync,readFileSync,lstatSync,realpathSync} from 'node:fs';"
+        "file": "index.js",
+        "line": 20,
+        "text": "const core=readFileSync(new URL('./overlay.js',import.meta.url),'utf8');"
       }
     ]
   },
