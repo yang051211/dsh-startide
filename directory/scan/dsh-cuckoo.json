@@ -1,0 +1,123 @@
+{
+  "name": "dsh-cuckoo",
+  "version": "0.0.5",
+  "scannedAt": "2026-12-11T16:22:04.600Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client/client.js",
+        "line": 79638,
+        "text": "const res = await fetch(path, init);"
+      },
+      {
+        "file": "lib/capy/login.js",
+        "line": 71,
+        "text": "const res = await fetch(\"http://127.0.0.1:\" + port + \"/json/list\", { signal: AbortSignal.timeout(3000) });"
+      },
+      {
+        "file": "lib/cuko/client.js",
+        "line": 15,
+        "text": "* fetch() rejections carry the reason on `cause`; wrap them so a failed call"
+      },
+      {
+        "file": "lib/cuko/client.js",
+        "line": 20,
+        "text": "return await fetch(url, init);"
+      },
+      {
+        "file": "lib/net.js",
+        "line": 51,
+        "text": "res = await fetch(url, init);"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/capture.js",
+        "line": 1,
+        "text": "import fs from \"node:fs\";"
+      },
+      {
+        "file": "lib/capture.js",
+        "line": 162,
+        "text": "fs.mkdirSync(dataDir(), { recursive: true });"
+      },
+      {
+        "file": "lib/capture.js",
+        "line": 164,
+        "text": "fs.writeFileSync(file, String(content), \"utf8\");"
+      },
+      {
+        "file": "lib/capy/accounts.js",
+        "line": 1,
+        "text": "import fs from \"node:fs\";"
+      },
+      {
+        "file": "lib/capy/accounts.js",
+        "line": 34,
+        "text": "const list = JSON.parse(fs.readFileSync(accountsFile(dir), \"utf8\"));"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": false,
+    "evidence": []
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/capy/login.js",
+        "line": 4,
+        "text": "import { spawn } from \"node:child_process\";"
+      },
+      {
+        "file": "lib/capy/login.js",
+        "line": 61,
+        "text": "const child = spawn(exe, args, { detached: true, stdio: \"ignore\", windowsHide: false });"
+      },
+      {
+        "file": "lib/net.js",
+        "line": 1,
+        "text": "import { spawn } from \"node:child_process\";"
+      },
+      {
+        "file": "lib/net.js",
+        "line": 72,
+        "text": "child = spawn(curlBin(), args, { windowsHide: true });"
+      },
+      {
+        "file": "lib/routes.js",
+        "line": 4,
+        "text": "import { execFileSync } from \"node:child_process\";"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [
+    "client/client.js"
+  ],
+  "binaryFiles": [],
+  "requiredServices": [],
+  "setupHints": [
+    {
+      "file": "README.en.md",
+      "line": 45,
+      "text": "Note: npm install -g dsh-cuckoo does not work; DSH resolves plugins from the profile's node_modules only."
+    },
+    {
+      "file": "README.md",
+      "line": 45,
+      "text": "注意：npm install -g dsh-cuckoo 不生效，DSH 只从 profile 的 node_modules 解析插件。"
+    }
+  ],
+  "skippedEntries": []
+}

@@ -1,0 +1,100 @@
+{
+  "name": "dsh-auto-review-desktop",
+  "version": "0.4.10",
+  "scannedAt": "2026-12-11T16:22:03.600Z",
+  "icon": "dsh-auto-review-desktop.svg",
+  "network": {
+    "hit": false,
+    "evidence": []
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "src/audit.js",
+        "line": 1,
+        "text": "import { mkdir, appendFile, stat, rename } from 'node:fs/promises';"
+      },
+      {
+        "file": "src/audit.js",
+        "line": 16,
+        "text": "await mkdir(folder,{recursive:true});"
+      },
+      {
+        "file": "src/audit.js",
+        "line": 19,
+        "text": "await appendFile(file,line,{encoding:'utf8',mode:0o600});"
+      },
+      {
+        "file": "src/cleanup.js",
+        "line": 1,
+        "text": "import { lstat, readdir, realpath, rename, rm } from 'node:fs/promises';"
+      },
+      {
+        "file": "src/cleanup.js",
+        "line": 76,
+        "text": "await rm(scope.staging, { recursive: true, force: false });"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "src/coordination.js",
+        "line": 24,
+        "text": "const tools=[...DELEGATIONS].map(name=>ctx.tools.get?.(name,agent,context.toolSet)).filter(definition=>nativeCompatible(definition));"
+      },
+      {
+        "file": "src/delegation.js",
+        "line": 42,
+        "text": "const definition=parent?ctx.tools?.get?.(exec.name,parent,exec.toolSet):undefined;"
+      },
+      {
+        "file": "src/escalation-context.js",
+        "line": 9,
+        "text": "const tools=ESCALATABLE.filter(name=>nativeCompatible(ctx.tools?.get?.(name,agent,toolSet)));"
+      },
+      {
+        "file": "src/index.js",
+        "line": 14,
+        "text": "export const inject=['approval','llm','permissionPresets','sessions','tools','workingDirectory','commands','settings','connection','webServer','sandboxPolicy','"
+      },
+      {
+        "file": "src/workspace.js",
+        "line": 30,
+        "text": "const definition=ctx.tools?.get?.(exec.name,exec.agent,exec.toolSet);"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": false,
+    "evidence": []
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "agents",
+    "approval",
+    "commands",
+    "connection",
+    "fs",
+    "llm",
+    "permissionPresets",
+    "sandboxPolicy",
+    "sessions",
+    "settings",
+    "shell",
+    "systemPrompt",
+    "tools",
+    "webServer",
+    "workingDirectory"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

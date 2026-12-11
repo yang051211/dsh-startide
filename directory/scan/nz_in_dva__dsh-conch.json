@@ -1,0 +1,147 @@
+{
+  "name": "@nz_in_dva/dsh-conch",
+  "version": "0.4.0",
+  "scannedAt": "2026-12-11T16:21:56.308Z",
+  "icon": "nz_in_dva__dsh-conch.png",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/adapters/codex/rpc.js",
+        "line": 1,
+        "text": "import { request as httpRequest } from 'node:http';"
+      },
+      {
+        "file": "lib/api.js",
+        "line": 12,
+        "text": "async fetch(request) {"
+      },
+      {
+        "file": "lib/providers/doubao/browser-login.js",
+        "line": 83,
+        "text": "const socket = new WebSocket(url);"
+      },
+      {
+        "file": "lib/services/push.js",
+        "line": 2,
+        "text": "import { createServer, } from \"node:http\";"
+      },
+      {
+        "file": "skills/agy-notify/send.mjs",
+        "line": 162,
+        "text": "response = await fetch(endpoint, { method: 'POST', headers: { Authorization: `Bearer ${config.token}`, 'Content-Type': 'application/json' },"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/adapters/agy/index.js",
+        "line": 1,
+        "text": "import { createReadStream, existsSync, readdirSync, readFileSync, realpathSync } from \"node:fs\";"
+      },
+      {
+        "file": "lib/adapters/agy/index.js",
+        "line": 2,
+        "text": "import { readdir, readFile, realpath, stat } from \"node:fs/promises\";"
+      },
+      {
+        "file": "lib/adapters/agy/index.js",
+        "line": 59,
+        "text": "const parsed = JSON.parse(readFileSync(join(projectsDir, fileName), \"utf8\"));"
+      },
+      {
+        "file": "lib/adapters/agy/index.js",
+        "line": 88,
+        "text": "const parsed = JSON.parse(readFileSync(file, \"utf8\"));"
+      },
+      {
+        "file": "lib/adapters/agy/index.js",
+        "line": 259,
+        "text": "const compact = await readFile(files.compactPath, \"utf8\");"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/team-mode.js",
+        "line": 5,
+        "text": "export const inject = ['tools', 'systemPrompt', 'teamRelayRuntime'];"
+      },
+      {
+        "file": "lib/team-mode.js",
+        "line": 56,
+        "text": "ctx.tools.guard(({ name }) => name === 'web_search' ? localSearchDenial() : undefined);"
+      },
+      {
+        "file": "lib/team-mode.js",
+        "line": 57,
+        "text": "ctx.tools.register(defineTool({ name: 'relay_team_dispatch', description: '按当前 TeamRelay 类型配置提交独立后台子任务。稳定 key 防重复；返回 run_id 后查询状态，不代表已完成。仅 TeamRelay 模式可用。',"
+      },
+      {
+        "file": "lib/team-mode.js",
+        "line": 74,
+        "text": "ctx.tools.register(defineTool({ name: 'relay_team_status', description: '读取当前会话的 TeamRelay 子任务结果。运行中最多等待 10 秒，不发送或重试任务；unknown 不得视为完成。',"
+      },
+      {
+        "file": "lib/tools.js",
+        "line": 176,
+        "text": "ctx.tools.register(defineTool({"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/adapters/claude/runner.js",
+        "line": 1,
+        "text": "import { spawn } from \"node:child_process\";"
+      },
+      {
+        "file": "lib/adapters/claude/runner.js",
+        "line": 72,
+        "text": "const child = spawn(launch.command, launch.args, {"
+      },
+      {
+        "file": "lib/adapters/codex/proxy.js",
+        "line": 1,
+        "text": "import { spawn } from 'node:child_process';"
+      },
+      {
+        "file": "lib/adapters/codex/proxy.js",
+        "line": 11,
+        "text": "const child = spawn(launch.command, launch.args, { ...(childEnv ? { env: childEnv } : {}), stdio: ['pipe', 'pipe', 'pipe'], windowsHide: true });"
+      },
+      {
+        "file": "lib/adapters/codex/stdio.js",
+        "line": 1,
+        "text": "import { spawn } from 'node:child_process';"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [
+    "lib/client.js",
+    "lib/client/agy-automations-image.js"
+  ],
+  "binaryFiles": [],
+  "requiredServices": [
+    "connection",
+    "schedule",
+    "sessionController",
+    "sessionQuery",
+    "sessions",
+    "tools",
+    "workspaceRegistry"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

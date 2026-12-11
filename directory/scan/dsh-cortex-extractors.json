@@ -1,7 +1,7 @@
 {
   "name": "dsh-cortex-extractors",
-  "version": "0.3.8",
-  "scannedAt": "2026-12-11T00:31:35.902Z",
+  "version": "0.3.9",
+  "scannedAt": "2026-12-11T16:22:03.617Z",
   "icon": "dsh-cortex-extractors.svg",
   "network": {
     "hit": false,
@@ -11,24 +11,29 @@
     "hit": true,
     "evidence": [
       {
+        "file": "index.js",
+        "line": 2,
+        "text": "import { readFileSync } from 'node:fs';"
+      },
+      {
+        "file": "index.js",
+        "line": 12,
+        "text": "const OWN_PACKAGE = JSON.parse(readFileSync(fileURLToPath(new URL('./package.json', import.meta.url)), 'utf8'));"
+      },
+      {
         "file": "lib/extractor.js",
         "line": 3,
         "text": "import fs from 'node:fs';"
       },
       {
         "file": "lib/extractor.js",
-        "line": 160,
+        "line": 197,
         "text": "fs.mkdirSync(tempDir, { recursive: true });"
       },
       {
         "file": "lib/extractor.js",
-        "line": 173,
+        "line": 210,
         "text": "let text = fs.readFileSync(output, 'utf8');"
-      },
-      {
-        "file": "lib/extractor.js",
-        "line": 181,
-        "text": "try { fs.rmSync(output, { force: true }); } catch { /* best-effort cleanup */ }"
       }
     ]
   },
@@ -37,13 +42,18 @@
     "evidence": [
       {
         "file": "index.js",
-        "line": 6,
+        "line": 8,
         "text": "export const inject = ['tools'];"
       },
       {
         "file": "index.js",
-        "line": 97,
+        "line": 128,
         "text": "const disposeTool = ctx.tools.register({"
+      },
+      {
+        "file": "index.js",
+        "line": 163,
+        "text": "const disposeStatus = ctx.tools.register({"
       }
     ]
   },

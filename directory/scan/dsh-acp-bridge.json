@@ -1,0 +1,89 @@
+{
+  "name": "dsh-acp-bridge",
+  "version": "0.1.1",
+  "scannedAt": "2026-12-11T16:22:04.480Z",
+  "icon": "dsh-acp-bridge.png",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "dist/bridge-client.js",
+        "line": 34,
+        "text": "const res = await fetch(`${ep.baseUrl}/health`, {"
+      },
+      {
+        "file": "dist/bridge-client.js",
+        "line": 54,
+        "text": "const res = await fetch(`${ep.baseUrl}${path}`, {"
+      },
+      {
+        "file": "dist/bridge-client.js",
+        "line": 151,
+        "text": "const res = await fetch(`${ep.baseUrl}/sessions/${encodeURIComponent(params.sessionId)}/prompt`, {"
+      },
+      {
+        "file": "dist/host-service.js",
+        "line": 3,
+        "text": "import http from 'node:http';"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "dist/bridge-client.js",
+        "line": 1,
+        "text": "import { readFile } from 'node:fs/promises';"
+      },
+      {
+        "file": "dist/bridge-client.js",
+        "line": 18,
+        "text": "const raw = await readFile(this.discoveryPath, 'utf8');"
+      },
+      {
+        "file": "dist/host-service.js",
+        "line": 2,
+        "text": "import { mkdir, realpath, unlink, writeFile } from 'node:fs/promises';"
+      },
+      {
+        "file": "dist/host-service.js",
+        "line": 140,
+        "text": "await mkdir(getDshHome(), { recursive: true });"
+      },
+      {
+        "file": "dist/host-service.js",
+        "line": 141,
+        "text": "await writeFile(this.discoveryPath, JSON.stringify(info, null, 2), 'utf8');"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": false,
+    "evidence": []
+  },
+  "childProcess": {
+    "hit": false,
+    "evidence": []
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 2,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "agents",
+    "sessionPersistence",
+    "sessions"
+  ],
+  "setupHints": [
+    {
+      "file": "README.md",
+      "line": 33,
+      "text": "npm install -g dsh-acp-bridge"
+    }
+  ],
+  "skippedEntries": []
+}

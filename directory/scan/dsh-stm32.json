@@ -1,7 +1,7 @@
 {
   "name": "dsh-stm32",
-  "version": "0.1.10",
-  "scannedAt": "2026-11-21T20:46:22.650Z",
+  "version": "0.1.12",
+  "scannedAt": "2026-12-11T16:21:57.415Z",
   "icon": null,
   "network": {
     "hit": true,
@@ -12,30 +12,40 @@
         "text": "response = await fetch(url, init);"
       },
       {
+        "file": "client/client.js",
+        "line": 6684,
+        "text": "const response = await fetch(url, { method: \"GET\", credentials: \"same-origin\", signal: controller.signal });"
+      },
+      {
         "file": "lib/client.js",
         "line": 80,
         "text": "response = await fetch(url, init);"
       },
       {
+        "file": "lib/client.js",
+        "line": 6684,
+        "text": "const response = await fetch(url, { method: \"GET\", credentials: \"same-origin\", signal: controller.signal });"
+      },
+      {
         "file": "lib/engine/download.js",
         "line": 152,
         "text": "const response = await fetch(url, { signal: controller.signal, redirect: \"follow\" });"
-      },
-      {
-        "file": "lib/engine/msys2-install.js",
-        "line": 1069,
-        "text": "\"，curl -C - 断点续传、10 s 内不足 1 KB/s 就换源；缓存已有且是有效 exe 直接复用，命令示例：curl.exe -L --fail -C - -o \" +"
-      },
-      {
-        "file": "lib/engine/msys2-install.js",
-        "line": 1301,
-        "text": "* 同一个源内部的续传是安全的：curl -C - 续的是同一条线路上的同一个文件。"
       }
     ]
   },
   "fileSystem": {
     "hit": true,
     "evidence": [
+      {
+        "file": "client/client.js",
+        "line": 8829,
+        "text": "\"fs\","
+      },
+      {
+        "file": "lib/client.js",
+        "line": 8829,
+        "text": "\"fs\","
+      },
       {
         "file": "lib/data/chips.js",
         "line": 17,
@@ -50,16 +60,6 @@
         "file": "lib/data/clock-db.js",
         "line": 19,
         "text": "import { existsSync, readFileSync } from \"node:fs\";"
-      },
-      {
-        "file": "lib/data/clock-db.js",
-        "line": 27,
-        "text": "return readFileSync(file, \"utf8\");"
-      },
-      {
-        "file": "lib/data/clock-db.js",
-        "line": 87,
-        "text": "const text = readFileSync(file, \"utf8\");"
       }
     ]
   },
@@ -73,7 +73,7 @@
       },
       {
         "file": "lib/index.js",
-        "line": 55,
+        "line": 57,
         "text": "export const inject = [\"tools\", \"subprocess\", \"jobs\"];"
       },
       {
@@ -102,24 +102,24 @@
         "text": "import { execFileSync } from \"node:child_process\";"
       },
       {
-        "file": "lib/engine/debug-session.js",
-        "line": 300,
-        "text": "const handle = subprocess.spawn({"
-      },
-      {
-        "file": "lib/engine/debug.js",
-        "line": 226,
-        "text": "const openOcdHandle = subprocess.spawn({"
-      },
-      {
-        "file": "lib/engine/ecad/pcb/ipc-open.js",
-        "line": 10,
+        "file": "lib/engine/bluetooth-ble-client.js",
+        "line": 1,
         "text": "import { spawn } from \"node:child_process\";"
       },
       {
-        "file": "lib/engine/ecad/pcb/ipc-open.js",
-        "line": 15,
-        "text": "const child = spawn(spec.exe, [spec.boardFile], { cwd: spec.cwd, detached: true, stdio: \"ignore\" });"
+        "file": "lib/engine/bluetooth-ble-client.js",
+        "line": 156,
+        "text": "const child = spawn(\"python\", [\"-u\", file], { windowsHide: true, env: process.env });"
+      },
+      {
+        "file": "lib/engine/bluetooth-ble.js",
+        "line": 1,
+        "text": "import { spawn } from \"node:child_process\";"
+      },
+      {
+        "file": "lib/engine/bluetooth-ble.js",
+        "line": 292,
+        "text": "    const child = spawn(\"powershell\", [\"-NoProfile\", \"-ExecutionPolicy\", \"Bypass\", \"-File\", file, \"-Seconds\", String(session.seconds), \"-Mode\", \"scanstream\"], {"
       }
     ]
   },
@@ -129,6 +129,8 @@
   },
   "dependencies": 0,
   "minifiedFiles": [
+    "client/vendor/cm6/cm6.min.js",
+    "client/vendor/uplot/uPlot.iife.min.js",
     "lib/skill/stm32-workflow.js"
   ],
   "binaryFiles": [],
@@ -137,12 +139,6 @@
     "subprocess",
     "tools"
   ],
-  "setupHints": [
-    {
-      "file": "README.md",
-      "line": 269,
-      "text": "\"D:/app/KiCad/10.0/bin/python.exe\" -m pip install numpy scipy shapely"
-    }
-  ],
+  "setupHints": [],
   "skippedEntries": []
 }

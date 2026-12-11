@@ -1,14 +1,14 @@
 {
   "name": "dsh-cortex-memory",
-  "version": "0.5.4",
-  "scannedAt": "2026-12-11T00:31:29.412Z",
+  "version": "0.5.8",
+  "scannedAt": "2026-12-11T16:21:49.109Z",
   "icon": "dsh-cortex-memory.svg",
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "client.js",
-        "line": 762,
+        "line": 798,
         "text": "const response = await fetch(`${API}${path}`, { cache: 'no-store', credentials: 'same-origin', ...init, headers });"
       },
       {
@@ -32,19 +32,19 @@
         "text": "rmSync(dir, { recursive: true, force: true });"
       },
       {
-        "file": "bench/governance.mjs",
+        "file": "bench/e2e.mjs",
         "line": 20,
-        "text": "import { mkdtempSync, rmSync, statSync } from 'node:fs';"
+        "text": "import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';"
       },
       {
-        "file": "bench/governance.mjs",
-        "line": 216,
-        "text": "rmSync(dir, { recursive: true, force: true });"
+        "file": "bench/e2e.mjs",
+        "line": 51,
+        "text": "try { rmSync(dir, { recursive: true, force: true }); } catch { /* best effort */ }"
       },
       {
-        "file": "bench/governance.mjs",
-        "line": 260,
-        "text": "const { mkdirSync, writeFileSync } = await import('node:fs');"
+        "file": "bench/e2e.mjs",
+        "line": 136,
+        "text": "const samples = JSON.parse(readFileSync(path, 'utf8'));"
       }
     ]
   },
@@ -58,7 +58,7 @@
       },
       {
         "file": "index.js",
-        "line": 195,
+        "line": 202,
         "text": "for (const tool of createToolDefinitions(cortex)) disposers.push(ctx.tools.register(tool));"
       }
     ]
@@ -68,13 +68,23 @@
     "evidence": [
       {
         "file": "scripts/release.mjs",
-        "line": 16,
+        "line": 19,
         "text": "import { execSync } from 'node:child_process';"
       },
       {
         "file": "scripts/release.mjs",
-        "line": 94,
+        "line": 118,
         "text": "const out = execSync(`npm pack --pack-destination \"${releaseDir}\" --silent`, {"
+      },
+      {
+        "file": "scripts/release.mjs",
+        "line": 186,
+        "text": "execSync(`tar -a -c -f \"${zipPath}\" -C \"${dir}\" .`, { stdio: 'pipe' });"
+      },
+      {
+        "file": "scripts/release.mjs",
+        "line": 188,
+        "text": "execSync("
       }
     ]
   },

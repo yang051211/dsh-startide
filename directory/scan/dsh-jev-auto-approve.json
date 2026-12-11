@@ -1,7 +1,7 @@
 {
   "name": "dsh-jev-auto-approve",
-  "version": "0.4.0",
-  "scannedAt": "2026-12-05T22:00:03.217Z",
+  "version": "0.5.0",
+  "scannedAt": "2026-12-11T16:21:59.710Z",
   "icon": "dsh-jev-auto-approve.svg",
   "network": {
     "hit": true,
@@ -24,28 +24,39 @@
       {
         "file": "lib/index.js",
         "line": 1,
-        "text": "import { appendFile, mkdir, readFile } from 'node:fs/promises';"
+        "text": "import { appendFile, mkdir, readFile, realpath, stat } from 'node:fs/promises';"
       },
       {
         "file": "lib/index.js",
-        "line": 201,
+        "line": 349,
         "text": "const key = keyFromText(await readFile(file, 'utf8'));"
       },
       {
         "file": "lib/index.js",
-        "line": 212,
+        "line": 360,
         "text": "await mkdir(dirname(file), { recursive: true });"
       },
       {
         "file": "lib/index.js",
-        "line": 213,
+        "line": 361,
         "text": "await appendFile(file, `${JSON.stringify({ ts: new Date().toISOString(), ...entry })}\\n`, 'utf8');"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 372,
+        "text": "const raw = await readFile(file, 'utf8');"
       }
     ]
   },
   "agentTools": {
-    "hit": false,
-    "evidence": []
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 168,
+        "text": "const tools = ctx.get?.('tools') ?? ctx.tools;"
+      }
+    ]
   },
   "childProcess": {
     "hit": false,

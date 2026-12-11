@@ -1,7 +1,7 @@
 {
   "name": "dsh-serial-debugger",
-  "version": "1.1.8",
-  "scannedAt": "2026-12-04T22:15:42.760Z",
+  "version": "1.2.0",
+  "scannedAt": "2026-12-11T16:21:53.690Z",
   "icon": null,
   "network": {
     "hit": true,
@@ -23,20 +23,31 @@
     "evidence": []
   },
   "agentTools": {
-    "hit": false,
-    "evidence": []
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 15,
+        "text": "* `ctx.tools.register` (the read-only `serial_debugger` tool), plus `ctx.effect`"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 658,
+        "text": "return toolsCtx.tools.register(serialToolDefinition(service))"
+      }
+    ]
   },
   "childProcess": {
     "hit": true,
     "evidence": [
       {
         "file": "lib/index.js",
-        "line": 17,
+        "line": 19,
         "text": "import { spawn } from 'node:child_process'"
       },
       {
         "file": "lib/index.js",
-        "line": 239,
+        "line": 243,
         "text": "child = spawn(bridge.command, bridge.args, { stdio: ['pipe', 'pipe', 'pipe'], windowsHide: true })"
       }
     ]

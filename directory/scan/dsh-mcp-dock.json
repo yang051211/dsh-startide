@@ -1,7 +1,7 @@
 {
   "name": "dsh-mcp-dock",
-  "version": "0.1.2",
-  "scannedAt": "2026-12-10T04:43:20.130Z",
+  "version": "0.1.9",
+  "scannedAt": "2026-12-11T16:21:55.945Z",
   "icon": null,
   "network": {
     "hit": true,
@@ -13,22 +13,22 @@
       },
       {
         "file": "lib/dock.mjs",
-        "line": 293,
+        "line": 370,
         "text": "const res = await fetch(\"https://pypi.org/pypi/\" + encodeURIComponent(s.package) + \"/json\");"
       },
       {
         "file": "lib/dock.mjs",
-        "line": 297,
+        "line": 374,
         "text": "const res = await fetch(\"https://registry.npmjs.org/\" + encodeURIComponent(s.package).replace(\"%40\", \"@\") + \"/latest\");"
       },
       {
         "file": "lib/dock.mjs",
-        "line": 313,
+        "line": 390,
         "text": "const res = await fetch(url, { headers: { accept: \"application/json\" } });"
       },
       {
         "file": "lib/dock.mjs",
-        "line": 319,
+        "line": 396,
         "text": "const res = await fetch(REGISTRY + \"/\" + encodeURIComponent(name) + \"/versions/latest\", { headers: { accept: \"application/json\" } });"
       }
     ]
@@ -43,23 +43,23 @@
       },
       {
         "file": "lib/dock.mjs",
-        "line": 44,
+        "line": 80,
         "text": "const readManifest = () => JSON.parse(fs.readFileSync(MANIFEST, \"utf8\"));"
       },
       {
         "file": "lib/dock.mjs",
-        "line": 45,
-        "text": "const writeManifest = (m) => { m.updatedAt = new Date().toISOString(); fs.writeFileSync(MANIFEST, JSON.stringify(m, null, 2) + \"\\n\"); };"
+        "line": 88,
+        "text": "const disk = JSON.parse(fs.readFileSync(MANIFEST, \"utf8\"));"
       },
       {
         "file": "lib/dock.mjs",
-        "line": 90,
+        "line": 95,
+        "text": "fs.writeFileSync(tmp, JSON.stringify(out, null, 2) + \"\\n\");"
+      },
+      {
+        "file": "lib/dock.mjs",
+        "line": 167,
         "text": "fs.mkdirSync(dir, { recursive: true });"
-      },
-      {
-        "file": "lib/dock.mjs",
-        "line": 170,
-        "text": "const body = fs.readFileSync(f, \"utf8\");"
       }
     ]
   },
@@ -68,7 +68,7 @@
     "evidence": [
       {
         "file": "lib/dock.mjs",
-        "line": 240,
+        "line": 317,
         "text": "lines.push(\"      name: '@deepseek-ai/dsh-mcp-client'\");"
       }
     ]
@@ -83,23 +83,23 @@
       },
       {
         "file": "lib/dock.mjs",
-        "line": 36,
+        "line": 72,
         "text": "const r = spawnSync(\"where.exe\", [cmd], { env: BASE_ENV(), windowsHide: true, encoding: \"utf8\" });"
       },
       {
         "file": "lib/dock.mjs",
-        "line": 76,
+        "line": 153,
         "text": "const r = spawnSync(cmd, args, { stdio: \"inherit\", env: { ...BASE_ENV(), ...(opts.env || {}) }, cwd: opts.cwd, windowsHide: true });"
       },
       {
         "file": "lib/dock.mjs",
-        "line": 438,
+        "line": 515,
         "text": "const child = spawn(sp.command, sp.args, { env: { ...BASE_ENV(), ...(s.env || {}) }, windowsHide: true, shell: sp.command === \"npx\" || sp.command === \"uvx\" });"
       },
       {
         "file": "lib/dock.mjs",
-        "line": 483,
-        "text": "const child = spawn(sp.command, sp.args, { env: { ...BASE_ENV(), ...(s.env || {}) }, windowsHide: true, shell: sp.command === \"npx\" || sp.command === \"uvx\" });"
+        "line": 526,
+        "text": "spawnSync(\"taskkill\", [\"/F\", \"/T\", \"/PID\", String(child.pid)], { windowsHide: true, stdio: \"ignore\" });"
       }
     ]
   },

@@ -1,15 +1,20 @@
 {
   "name": "dsh-cli-doctor",
-  "version": "0.3.0",
-  "scannedAt": "2026-11-10T20:53:59.332Z",
-  "icon": null,
+  "version": "0.4.0",
+  "scannedAt": "2026-12-11T16:22:01.680Z",
+  "icon": "dsh-cli-doctor.svg",
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "bin/check.js",
-        "line": 52,
+        "line": 93,
         "text": "const res = await fetch(url, { signal: ctrl.signal, redirect: 'follow' });"
+      },
+      {
+        "file": "bin/check.js",
+        "line": 114,
+        "text": "const res = await fetch(url, { method, signal: ctrl.signal, redirect: 'follow' });"
       }
     ]
   },
@@ -18,61 +23,67 @@
     "evidence": [
       {
         "file": "bin/check.js",
-        "line": 17,
+        "line": 22,
         "text": "const fs = require('fs');"
       },
       {
         "file": "bin/check.js",
-        "line": 155,
+        "line": 233,
         "text": "const pkg = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'package.json'), 'utf8'));"
       },
       {
         "file": "bin/check.js",
-        "line": 286,
+        "line": 376,
         "text": "const pj = JSON.parse(fs.readFileSync(path.join(root, name, 'package.json'), 'utf8'));"
       },
       {
         "file": "bin/check.js",
-        "line": 587,
+        "line": 725,
         "text": "const cfg = JSON.parse(fs.readFileSync(path.join(home(), '.config', 'cli-doctor', 'self-updating.json'), 'utf8'));"
       },
       {
         "file": "src/host/index.js",
-        "line": 62,
+        "line": 86,
         "text": "} from 'node:fs'"
       }
     ]
   },
   "agentTools": {
-    "hit": false,
-    "evidence": []
+    "hit": true,
+    "evidence": [
+      {
+        "file": "src/host/index.js",
+        "line": 1632,
+        "text": "const dispose = toolsCtx.tools.register(createAgentToolDefinition(state))"
+      }
+    ]
   },
   "childProcess": {
     "hit": true,
     "evidence": [
       {
         "file": "bin/check.js",
-        "line": 16,
+        "line": 21,
         "text": "const { spawnSync } = require('child_process');"
       },
       {
         "file": "bin/check.js",
-        "line": 24,
+        "line": 29,
         "text": "const r = spawnSync(cmd, args, {"
       },
       {
         "file": "src/host/index.js",
-        "line": 52,
+        "line": 76,
         "text": "import { spawn } from 'node:child_process'"
       },
       {
         "file": "src/host/index.js",
-        "line": 700,
-        "text": "child = options.spawn(options.execPath, [options.checkPath, ...diagnosisArgs(mode)], {"
+        "line": 940,
+        "text": "child = options.spawn(options.execPath, [options.checkPath, ...diagnosisArgs(mode, options)], {"
       },
       {
         "file": "src/host/index.js",
-        "line": 829,
+        "line": 1117,
         "text": "spawn('taskkill', ['/T', '/F', '/PID', String(pid)], { stdio: 'ignore' }).on?.('error', () => {})"
       }
     ]
@@ -81,7 +92,7 @@
     "hit": false,
     "evidence": []
   },
-  "dependencies": 0,
+  "dependencies": 1,
   "minifiedFiles": [],
   "binaryFiles": [],
   "requiredServices": [

@@ -1,25 +1,67 @@
 {
   "name": "@oakzhong/dsh-redis-client",
-  "version": "1.2.14",
-  "scannedAt": "2026-12-11T00:31:27.179Z",
+  "version": "1.3.4",
+  "scannedAt": "2026-12-11T16:21:47.394Z",
   "icon": "oakzhong__dsh-redis-client.svg",
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "client.js",
-        "line": 81,
+        "line": 79,
         "text": "const res = await fetch(API + path, {"
       }
     ]
   },
   "fileSystem": {
-    "hit": false,
-    "evidence": []
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 9,
+        "text": "import { readFile, writeFile, mkdir, rename } from 'node:fs/promises'"
+      },
+      {
+        "file": "index.js",
+        "line": 10,
+        "text": "import { existsSync } from 'node:fs'"
+      },
+      {
+        "file": "index.js",
+        "line": 315,
+        "text": "const d = JSON.parse(await readFile(p, 'utf8'))"
+      },
+      {
+        "file": "index.js",
+        "line": 321,
+        "text": "await mkdir(dirname(p), { recursive: true })"
+      },
+      {
+        "file": "index.js",
+        "line": 323,
+        "text": "await writeFile(tmp, JSON.stringify({ version: 1, connections: normalizeConns(connections), activeId }, null, 2), 'utf8')"
+      }
+    ]
   },
   "agentTools": {
-    "hit": false,
-    "evidence": []
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 15,
+        "text": "export const inject = ['connection', 'credentials', 'tools']"
+      },
+      {
+        "file": "index.js",
+        "line": 558,
+        "text": "const tools = ctx.tools"
+      },
+      {
+        "file": "index.js",
+        "line": 563,
+        "text": "try { const d = tools.register({ name, description, parameters, output, execute }); if (typeof d === 'function') disposers.push(d) }"
+      }
+    ]
   },
   "childProcess": {
     "hit": false,
@@ -34,7 +76,8 @@
   "binaryFiles": [],
   "requiredServices": [
     "connection",
-    "credentials"
+    "credentials",
+    "tools"
   ],
   "setupHints": [],
   "skippedEntries": []
