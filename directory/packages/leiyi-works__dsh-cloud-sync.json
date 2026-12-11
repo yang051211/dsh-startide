@@ -1,11 +1,11 @@
 {
   "name": "@leiyi-works/dsh-cloud-sync",
-  "latest": "0.16.14",
-  "published": 1796715678,
+  "latest": "0.16.15",
+  "published": 1796998683,
   "created": 1794651866,
-  "modified": "2026-12-08T07:41:18.517Z",
+  "modified": "2026-12-11T14:18:03.967Z",
   "displayName": null,
-  "description": "cloud-sync 0.16.14：修「别的机器聊过的一段永远到不了本机」——2026-12-05/08 实测「益生元方案」：12/5 20:07 本机停在 turn 231，外星人笔电 20:22–21:11 继续聊了 3 轮并推上云；本机 12/6 19:42 打开这个会话，先补了 end-seed、74 秒后就发了新消息，本地日志从此「比云端新且从同一 seq 分叉」；而会话日志仲裁只在「一边是另一边的严格前缀」时取更长的一份，分叉后一律按 mtime 判本机赢——那 3 轮再也没回来。现在 DS",
+  "description": "cloud-sync 0.16.15：会话日志守卫改为「先按内容裁决、再决定要不要重启」——0.16.14 的覆盖前比对排在守卫之后，守卫一命中就缓存+锁输入+请求重启，所以本机与云端内容完全一致（2026-12-11 实测 SHA256 相同）也会白重启一次整机；现在只有本机日志是云端那份的严格前缀（真落后）才走补齐重启，内容相同 / 本机更完整 / 已分叉一律本轮跳过覆盖（不锁输入、不重启），启动快检也只在严格前缀时才补。真跨机补齐该重启照旧。 cloud-sync 0.16.14：修「别的机器聊过的",
   "author": "leiyi-works",
   "keywords": [
     "dsh-plugin",
@@ -21,6 +21,11 @@
   "isBundle": true,
   "deprecated": false,
   "versions": [
+    {
+      "version": "0.16.15",
+      "publishTimestamp": 1796998683,
+      "enginesDsh": null
+    },
     {
       "version": "0.16.14",
       "publishTimestamp": 1796715678,
@@ -164,11 +169,6 @@
     {
       "version": "0.15.12",
       "publishTimestamp": 1795870185,
-      "enginesDsh": null
-    },
-    {
-      "version": "0.15.11",
-      "publishTimestamp": 1795869842,
       "enginesDsh": null
     }
   ]
