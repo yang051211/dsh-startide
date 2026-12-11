@@ -1,0 +1,113 @@
+{
+  "name": "dsh-pet-fairy",
+  "version": "0.5.2",
+  "scannedAt": "2026-12-11T00:31:29.531Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/client.v5.js",
+        "line": 884,
+        "text": "fetch(\"/fairy/prefs\", {"
+      },
+      {
+        "file": "lib/client.v5.js",
+        "line": 892,
+        "text": "return fetch(\"/fairy/prefs\", { cache: \"no-store\" })"
+      },
+      {
+        "file": "lib/client.v5.js",
+        "line": 1522,
+        "text": "fetch(\"/fairy/state?src=poll\", { cache: \"no-store\" })"
+      },
+      {
+        "file": "lib/client.v5.js",
+        "line": 2173,
+        "text": "fetch(\"/fairy/state\", { cache: \"no-store\" })"
+      },
+      {
+        "file": "lib/client.v5.js",
+        "line": 2181,
+        "text": "fetch(\"/fairy/state?src=watchdog\", { cache: \"no-store\" })"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 10,
+        "text": "import fs from \"node:fs\";"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 30,
+        "text": "fs.appendFileSync(LOG, `${new Date().toISOString()} ${message}\\n`);"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 249,
+        "text": "fs.writeFileSync(BRIDGE, JSON.stringify({"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 257,
+        "text": "try { fs.appendFileSync(LOG, \"bridge write failed \" + String(error?.message ?? error) + \"\\n\"); } catch {}"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 386,
+        "text": "try { cur = JSON.parse(fs.readFileSync(PREFS, \"utf8\")); } catch {}"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 35,
+        "text": "export const inject = [\"webServer\", \"tools\"];"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 118,
+        "text": "if (ctx.tools && typeof ctx.tools.register === \"function\") {"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 119,
+        "text": "ctx.tools.register(mk(TOOL_NOW));"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 120,
+        "text": "ctx.tools.register(mk(TOOL_CTX));"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 123,
+        "text": "log(\"ctx.tools 不可用，跳过工具注册\");"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": false,
+    "evidence": []
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "tools",
+    "webServer"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

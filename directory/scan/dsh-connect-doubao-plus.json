@@ -1,0 +1,110 @@
+{
+  "name": "dsh-connect-doubao-plus",
+  "version": "1.1.1",
+  "scannedAt": "2026-12-11T00:31:24.795Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/cli-doctor.js",
+        "line": 126,
+        "text": "const health = await fetch(`${base}/healthz`, { headers: authed });"
+      },
+      {
+        "file": "lib/cli-doctor.js",
+        "line": 127,
+        "text": "const unauthorized = await fetch(`${base}/healthz`, { headers: { Authorization: \"Bearer wrong-secret\" } });"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 669,
+        "text": "const view = await readJson(await fetch(DOUBAO_ACCOUNTS_PATH));"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 678,
+        "text": "const body = await readJson(await fetch(`${DOUBAO_ACTIVITY_PATH}?limit=30${errorsOnly ? \"&errors=1\" : \"\"}`));"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 687,
+        "text": "await fetch(DOUBAO_QUOTA_PATH).catch(() => void 0);"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/cli-doctor.js",
+        "line": 4,
+        "text": "import { mkdirSync, readFileSync, writeFileSync } from \"node:fs\";"
+      },
+      {
+        "file": "lib/cli-doctor.js",
+        "line": 300,
+        "text": "existing = JSON.parse(readFileSync(path, \"utf8\"));"
+      },
+      {
+        "file": "lib/cli-doctor.js",
+        "line": 302,
+        "text": "mkdirSync(dirname(path), { recursive: true });"
+      },
+      {
+        "file": "lib/cli-doctor.js",
+        "line": 303,
+        "text": "writeFileSync(path, JSON.stringify({"
+      },
+      {
+        "file": "lib/doubao-status-DE3wCVZu.js",
+        "line": 2,
+        "text": "eSync, chmodSync, createWriteStream, existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, statSync, unlinkSync, writeFileSync } from \"node:fs\";"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": false,
+    "evidence": []
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/doubao-status-DE3wCVZu.js",
+        "line": 9,
+        "text": "import { spawn } from \"node:child_process\";"
+      },
+      {
+        "file": "lib/doubao-status-DE3wCVZu.js",
+        "line": 3696,
+        "text": "child = spawn(executable, ["
+      },
+      {
+        "file": "lib/doubao-store-DQwxlaj2.js",
+        "line": 6,
+        "text": "import { spawn, spawnSync } from \"node:child_process\";"
+      },
+      {
+        "file": "lib/doubao-store-DQwxlaj2.js",
+        "line": 570,
+        "text": "* a blocking PowerShell spawn (≈0.8 s warm, seconds on a cold machine, with an"
+      },
+      {
+        "file": "lib/doubao-store-DQwxlaj2.js",
+        "line": 667,
+        "text": "const result = spawnSync(\"powershell.exe\", ["
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [],
+  "setupHints": [],
+  "skippedEntries": []
+}

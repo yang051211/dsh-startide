@@ -1,0 +1,118 @@
+{
+  "name": "dsh-housekeeper",
+  "version": "0.5.14",
+  "scannedAt": "2026-12-11T00:31:28.771Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/client.js",
+        "line": 27,
+        "text": "const res = await fetch(API + path, { headers: { accept: \"application/json\" }, cache: \"no-store\" });"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 34,
+        "text": "const res = await fetch(API + path, {"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 168,
+        "text": "const res = await fetch(HOUSE_API + \"/schedule\", {"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 201,
+        "text": "const res = await fetch(HOUSE_API + \"/restart/ui-ticket\", { method: \"POST\" });"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 244,
+        "text": "const res = await fetch(HOUSE_API + \"/config\", {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/config-guard.js",
+        "line": 12,
+        "text": "import { existsSync, readFileSync } from 'node:fs'"
+      },
+      {
+        "file": "lib/config-guard.js",
+        "line": 52,
+        "text": "const source = readFileSync(configFile, 'utf8')"
+      },
+      {
+        "file": "lib/config-guard.js",
+        "line": 68,
+        "text": "patchText = readFileSync(patchFile, 'utf8')"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 13,
+        "text": "import { appendFileSync, existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs'"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 20,
+        "text": "return JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')).version"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/restart/tool.js",
+        "line": 180,
+        "text": "const dispose = tools.register(definition)"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/relaunch-helper.mjs",
+        "line": 19,
+        "text": "import { spawn, spawnSync } from 'node:child_process'"
+      },
+      {
+        "file": "lib/relaunch-helper.mjs",
+        "line": 60,
+        "text": "const out = spawnSync('tasklist', ['/FO', 'CSV', '/NH'], {"
+      },
+      {
+        "file": "lib/relaunch-helper.mjs",
+        "line": 77,
+        "text": "spawnSync('taskkill', args, { windowsHide: true, stdio: 'ignore' })"
+      },
+      {
+        "file": "lib/relaunch-helper.mjs",
+        "line": 93,
+        "text": "spawnSync('schtasks', ['/delete', '/tn', name, '/f'], { windowsHide: true, stdio: 'ignore' })"
+      },
+      {
+        "file": "lib/relaunch-helper.mjs",
+        "line": 256,
+        "text": "child = spawn(target.cmd, args, {"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "webServer"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

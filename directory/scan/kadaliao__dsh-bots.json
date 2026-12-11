@@ -1,7 +1,7 @@
 {
   "name": "@kadaliao/dsh-bots",
-  "version": "0.24.2",
-  "scannedAt": "2026-12-09T13:06:13.460Z",
+  "version": "0.25.2",
+  "scannedAt": "2026-12-11T00:31:25.224Z",
   "icon": "kadaliao__dsh-bots.svg",
   "network": {
     "hit": true,
@@ -18,17 +18,17 @@
       },
       {
         "file": "client.js",
-        "line": 5442,
+        "line": 5487,
         "text": "(deliveredHost ??= fetch('api/present.host', { cache: 'no-store', credentials: 'same-origin' })"
       },
       {
         "file": "client.js",
-        "line": 5489,
+        "line": 5534,
         "text": "fetch(`api/present.open?${coords}`, { method: 'POST', cache: 'no-store', credentials: 'same-origin' })"
       },
       {
         "file": "client.js",
-        "line": 5494,
+        "line": 5539,
         "text": "fetch(download, { method: 'HEAD', cache: 'no-store', credentials: 'same-origin' })"
       }
     ]
@@ -43,22 +43,22 @@
       },
       {
         "file": "index.js",
-        "line": 187,
+        "line": 189,
         "text": "const { mkdtempSync } = await import('node:fs');"
       },
       {
         "file": "index.js",
-        "line": 207,
+        "line": 209,
         "text": "writeFileSync(tgz, Buffer.from(await bin.arrayBuffer()));"
       },
       {
         "file": "index.js",
-        "line": 217,
+        "line": 219,
         "text": "rmSync(work, { recursive: true, force: true });"
       },
       {
         "file": "index.js",
-        "line": 338,
+        "line": 340,
         "text": "mkdirSync(dir, { recursive: true });"
       }
     ]
@@ -68,27 +68,27 @@
     "evidence": [
       {
         "file": "index.js",
-        "line": 104,
+        "line": 106,
         "text": "const mcpClient = (await harnessModule('@deepseek-ai/dsh-mcp-client')) ?? null;"
       },
       {
         "file": "index.js",
-        "line": 112,
+        "line": 114,
         "text": "export const inject = ['tools'];"
       },
       {
         "file": "index.js",
-        "line": 436,
+        "line": 438,
         "text": "for (const d of ctx.tools?.definitions?.(scope) ?? []) {"
       },
       {
         "file": "index.js",
-        "line": 449,
+        "line": 451,
         "text": "const hidden = ctx.tools?.view?.(scope)?.restrictableNames;"
       },
       {
         "file": "index.js",
-        "line": 585,
+        "line": 587,
         "text": "const view = ctx.tools?.view?.(scopeOf(actx));"
       }
     ]
@@ -98,28 +98,28 @@
     "evidence": [
       {
         "file": "index.js",
-        "line": 189,
+        "line": 191,
         "text": "const { execFile } = await import('node:child_process');"
       },
       {
         "file": "index.js",
-        "line": 192,
+        "line": 194,
         "text": "execFile(cmd, args, { timeout: 120_000, maxBuffer: 4 * 1024 * 1024, ...opts }, (error, stdout, stderr) =>"
       },
       {
-        "file": "lib/mobile.mjs",
-        "line": 23,
-        "text": "import { execFileSync } from 'node:child_process';"
+        "file": "lib/cli-agents.mjs",
+        "line": 31,
+        "text": "import { execFile as nodeExecFile, spawn as nodeSpawn } from 'node:child_process';"
       },
       {
-        "file": "lib/push.mjs",
-        "line": 331,
-        "text": "const { execFile } = await import('node:child_process');"
+        "file": "lib/cli-agents.mjs",
+        "line": 425,
+        "text": "  const child = spawn(bin, args, { cwd, env: { ...envFor(bin, env), MCP_TOOL_TIMEOUT: '86400000', ENABLE_TOOL_SEARCH: 'false' }, stdio: ['pipe', 'pipe', 'pipe']"
       },
       {
-        "file": "lib/push.mjs",
-        "line": 333,
-        "text": "execFile('ioreg', ['-c', 'IOHIDSystem', '-d', '4', '-r', '-k', 'HIDIdleTime'], { timeout: 2000 }, (error, out) => {"
+        "file": "lib/cli-agents.mjs",
+        "line": 578,
+        "text": "const child = spawn(bin, ['acp', '--process-per-session'], { cwd, env: envFor(bin, env), stdio: ['pipe', 'pipe', 'pipe'] });"
       }
     ]
   },

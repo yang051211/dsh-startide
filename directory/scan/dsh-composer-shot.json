@@ -1,0 +1,103 @@
+{
+  "name": "dsh-composer-shot",
+  "version": "1.0.4",
+  "scannedAt": "2026-12-11T00:31:35.588Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/client.js",
+        "line": 265,
+        "text": "fetch('/dsh-shot/ping', { method: 'GET', credentials: 'same-origin' })"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 288,
+        "text": "await fetch('/dsh-shot/cancel', { method: 'POST', credentials: 'same-origin' });"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 302,
+        "text": "const response = await fetch('/dsh-shot/capture', {"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 350,
+        "text": "void fetch('/dsh-shot/capture', {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 16,
+        "text": "import fs from 'node:fs';"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 17,
+        "text": "import fsp from 'node:fs/promises';"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 32,
+        "text": "const manifest = JSON.parse(fs.readFileSync(path.join(HERE, '..', 'package.json'), 'utf8'));"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 139,
+        "text": "const source = await fsp.readFile(CS_PATH);"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 142,
+        "text": "const stamp = (await fsp.readFile(STAMP_PATH, 'utf8')).trim();"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": false,
+    "evidence": []
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 14,
+        "text": "import { spawn } from 'node:child_process';"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 114,
+        "text": "child = spawn(file, args, { windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'], ...options });"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 181,
+        "text": "const killer = spawn('taskkill', ['/pid', String(child.pid), '/t', '/f'], { windowsHide: true, stdio: 'ignore' });"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 279,
+        "text": "const child = spawn(exe, args, { windowsHide: false, stdio: ['ignore', 'pipe', 'pipe'] });"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "connection",
+    "webServer"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

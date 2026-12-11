@@ -1,7 +1,7 @@
 {
   "name": "dsh-design-studio",
-  "version": "2.7.0",
-  "scannedAt": "2026-12-09T13:06:08.912Z",
+  "version": "2.8.4",
+  "scannedAt": "2026-12-11T00:31:21.792Z",
   "icon": "dsh-design-studio.svg",
   "network": {
     "hit": true,
@@ -13,22 +13,22 @@
       },
       {
         "file": "lib/client.js",
-        "line": 7151,
-        "text": "            const r = await fetch(`${API}state?session=${encodeURIComponent(sid)}${anSig ? `&an=${encodeURIComponent(anSig)}` : ''}`, { credentials: 'same-origi"
+        "line": 7838,
+        "text": "            const r = await fetch(`${API}state?session=${encodeURIComponent(sid)}&panel=${panelOpen(p) ? '1' : '0'}&cid=${CLIENT_ID}${anSig ? `&an=${encodeURICo"
       },
       {
         "file": "lib/client.js",
-        "line": 7391,
+        "line": 8118,
         "text": "const r = await fetch(API + path, {"
       },
       {
         "file": "lib/client.js",
-        "line": 10591,
+        "line": 11476,
         "text": "fetch(url, { credentials: 'same-origin', cache: 'no-cache' })"
       },
       {
         "file": "lib/client.js",
-        "line": 13284,
+        "line": 14197,
         "text": "const r = await fetch(API + path, { credentials: 'same-origin' })"
       }
     ]
@@ -58,8 +58,8 @@
       },
       {
         "file": "lib/browser.js",
-        "line": 66,
-        "text": "try { if (now - fs.statSync(p).mtimeMs > STALE_MS) fs.rmSync(p, { recursive: true, force: true }) } catch { /* 下次再说 */ }"
+        "line": 55,
+        "text": "m = executable.exec(readFile(plistPath, 'utf8'))"
       }
     ]
   },
@@ -84,12 +84,17 @@
       {
         "file": "lib/browser.js",
         "line": 12,
-        "text": "import { spawn, execFile } from 'node:child_process'"
+        "text": "import { spawn, execFile, execFileSync } from 'node:child_process'"
       },
       {
         "file": "lib/browser.js",
-        "line": 196,
+        "line": 336,
         "text": "execFile('taskkill', ['/pid', String(p.pid), '/T', '/F'], (err) => {"
+      },
+      {
+        "file": "lib/design-transactions.js",
+        "line": 4,
+        "text": "import { execFileSync } from 'node:child_process'"
       },
       {
         "file": "lib/embedded-shot.js",
@@ -100,11 +105,6 @@
         "file": "lib/embedded-shot.js",
         "line": 35,
         "text": "execFile(bin, args, { cwd, timeout, env, maxBuffer: 8 * 1024 * 1024, windowsHide: true, killSignal: 'SIGKILL' }, (err, stdout, stderr) => {"
-      },
-      {
-        "file": "lib/embedded-shot.js",
-        "line": 64,
-        "text": "const r = spawnSync(bin, ['--version'], { timeout: 10000, encoding: 'utf8', windowsHide: true })"
       }
     ]
   },

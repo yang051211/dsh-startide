@@ -1,14 +1,14 @@
 {
   "name": "@yangzhenchen/dsh-balance",
-  "version": "0.4.16",
-  "scannedAt": "2026-12-02T04:26:32.431Z",
+  "version": "0.4.24",
+  "scannedAt": "2026-12-11T00:31:34.920Z",
   "icon": null,
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "lib/client.js",
-        "line": 813,
+        "line": 824,
         "text": "return fetch(url, options).then(async (response) => {"
       }
     ]
@@ -16,6 +16,16 @@
   "fileSystem": {
     "hit": true,
     "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 12,
+        "text": "import { readFileSync } from \"node:fs\";"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 27,
+        "text": "return JSON.parse(readFileSync(new URL(\"../package.json\", import.meta.url), \"utf8\")).version ?? \"\";"
+      },
       {
         "file": "scripts/enable-bundle.mjs",
         "line": 9,
@@ -30,16 +40,6 @@
         "file": "scripts/enable-bundle.mjs",
         "line": 64,
         "text": "fs.writeFileSync(file, `${JSON.stringify(manifest, void 0, 2)}\\n`, 'utf8');"
-      },
-      {
-        "file": "scripts/repair-profile.mjs",
-        "line": 11,
-        "text": "import fs from 'node:fs';"
-      },
-      {
-        "file": "scripts/repair-profile.mjs",
-        "line": 33,
-        "text": "const raw = fs.readFileSync(file);"
       }
     ]
   },

@@ -1,0 +1,95 @@
+{
+  "name": "dsh-magpie-win",
+  "version": "1.4.3",
+  "scannedAt": "2026-12-11T00:31:35.789Z",
+  "icon": "dsh-magpie-win.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/client.js",
+        "line": 56,
+        "text": "const response = await fetch(routeUrl(`${ROUTE}/${path}`), init)"
+      },
+      {
+        "file": "lib/core.js",
+        "line": 443,
+        "text": "const metaRes = await fetch(LATEST_API, { signal: AbortSignal.timeout(60000) })"
+      },
+      {
+        "file": "lib/core.js",
+        "line": 474,
+        "text": "const res = await fetch(url, { signal: controller.signal, redirect: 'follow' })"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/core.js",
+        "line": 8,
+        "text": "} from 'node:fs'"
+      },
+      {
+        "file": "lib/core.js",
+        "line": 151,
+        "text": "return readFileSync(LOG_FILE, 'utf8').split(/\\r?\\n/).slice(-200).join('\\n')"
+      },
+      {
+        "file": "lib/core.js",
+        "line": 178,
+        "text": "mkdirSync(STATE_DIR, { recursive: true })"
+      },
+      {
+        "file": "lib/core.js",
+        "line": 179,
+        "text": "writeFileSync(LOG_FILE, '')"
+      },
+      {
+        "file": "lib/core.js",
+        "line": 190,
+        "text": "mkdirSync(STATE_DIR, { recursive: true })"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": false,
+    "evidence": []
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/core.js",
+        "line": 2,
+        "text": "import { spawn, spawnSync } from 'node:child_process'"
+      },
+      {
+        "file": "lib/core.js",
+        "line": 254,
+        "text": "const result = spawnSync(cmd, args, {"
+      },
+      {
+        "file": "lib/core.js",
+        "line": 286,
+        "text": "proc = spawn(cmd, args, { env: baseEnv(), stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true })"
+      },
+      {
+        "file": "lib/core.js",
+        "line": 731,
+        "text": "child = deps.spawn(BIN, args, { env: baseEnv(mode), stdio: ['ignore', fd, fd], windowsHide: true })"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [],
+  "setupHints": [],
+  "skippedEntries": []
+}

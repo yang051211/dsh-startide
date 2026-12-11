@@ -1,0 +1,102 @@
+{
+  "name": "dsh-plugin-bwm-friend",
+  "version": "0.8.51",
+  "scannedAt": "2026-12-11T00:31:35.328Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/client.js",
+        "line": 599,
+        "text": "const p = fetch(BWM_HEALTH_URL, { signal: ctrl.signal, cache: 'no-store' })"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 611,
+        "text": "const p = fetch(BWM_MARKET_URL, { signal: ctrl.signal, cache: 'no-store' })"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 1601,
+        "text": "fetch('/bwm-friend/_diag', {"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 1669,
+        "text": "const res = await fetch(SETTINGS_URL);"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 1678,
+        "text": "await fetch(SETTINGS_URL, {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 4,
+        "text": "import { readFile, writeFile, mkdir, readdir, stat, rename, open as fsOpen } from 'node:fs/promises';"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 5,
+        "text": "import { readFileSync, readdirSync, statSync, lstatSync, createReadStream, watch, existsSync } from 'node:fs';"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 105,
+        "text": "await mkdir(LOG_DIR, { recursive: true });"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 107,
+        "text": "await writeFile(LOG_PATH, JSON.stringify({ ts: new Date().toISOString(), ev, ...fields }) + '\\n', { flag: 'a' });"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 150,
+        "text": "const parsed = JSON.parse(await readFile(CONFIG_PATH, 'utf8'));"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": false,
+    "evidence": []
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 7,
+        "text": "import { execFileSync, execFile } from 'node:child_process';"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 449,
+        "text": "execFile('security', ['add-generic-password', '-U', '-s', KC_SERVICE, '-a', account, '-w', String(value)],"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 458,
+        "text": "execFile('security', ['delete-generic-password', '-s', KC_SERVICE, '-a', account], { timeout: 2000 }, () => {});"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 1,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "webServer"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

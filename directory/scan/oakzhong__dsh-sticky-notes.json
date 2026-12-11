@@ -1,19 +1,67 @@
 {
   "name": "@oakzhong/dsh-sticky-notes",
-  "version": "1.1.19",
-  "scannedAt": "2026-12-10T04:43:02.771Z",
+  "version": "1.1.27",
+  "scannedAt": "2026-12-11T00:31:24.028Z",
   "icon": "oakzhong__dsh-sticky-notes.svg",
   "network": {
-    "hit": false,
-    "evidence": []
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 132,
+        "text": "const res = await fetch('/api/dsh-sticky-notes/' + path, {"
+      }
+    ]
   },
   "fileSystem": {
-    "hit": false,
-    "evidence": []
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 8,
+        "text": "import { readFile, writeFile, mkdir, rename } from 'node:fs/promises'"
+      },
+      {
+        "file": "index.js",
+        "line": 9,
+        "text": "import { existsSync, writeFileSync } from 'node:fs'"
+      },
+      {
+        "file": "index.js",
+        "line": 60,
+        "text": "const data = JSON.parse(await readFile(p, 'utf8'))"
+      },
+      {
+        "file": "index.js",
+        "line": 67,
+        "text": "await mkdir(dirname(p), { recursive: true })"
+      },
+      {
+        "file": "index.js",
+        "line": 69,
+        "text": "await writeFile(tmp, JSON.stringify({ version: 1, notes }, null, 2), 'utf8')"
+      }
+    ]
   },
   "agentTools": {
-    "hit": false,
-    "evidence": []
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 14,
+        "text": "export const inject = ['connection', 'tools']"
+      },
+      {
+        "file": "index.js",
+        "line": 153,
+        "text": "const tools = ctx.tools"
+      },
+      {
+        "file": "index.js",
+        "line": 180,
+        "text": "try { const d = tools.register(def); if (typeof d === 'function') disposers.push(d) }"
+      }
+    ]
   },
   "childProcess": {
     "hit": false,
@@ -26,7 +74,10 @@
   "dependencies": 0,
   "minifiedFiles": [],
   "binaryFiles": [],
-  "requiredServices": [],
+  "requiredServices": [
+    "connection",
+    "tools"
+  ],
   "setupHints": [],
   "skippedEntries": []
 }

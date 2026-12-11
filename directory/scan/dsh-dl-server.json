@@ -1,7 +1,7 @@
 {
   "name": "dsh-dl-server",
-  "version": "0.9.9",
-  "scannedAt": "2026-12-10T04:43:00.077Z",
+  "version": "0.9.19",
+  "scannedAt": "2026-12-11T00:31:22.579Z",
   "icon": "dsh-dl-server.png",
   "network": {
     "hit": true,
@@ -23,7 +23,7 @@
       },
       {
         "file": "lib/index.js",
-        "line": 205,
+        "line": 224,
         "text": "'over curl/wget — it segments, resumes, and keeps downloading across turns. ' +"
       },
       {
@@ -36,6 +36,11 @@
   "fileSystem": {
     "hit": true,
     "evidence": [
+      {
+        "file": "lib/access.js",
+        "line": 15,
+        "text": "import fs from 'node:fs/promises'"
+      },
       {
         "file": "lib/bootlog.js",
         "line": 1,
@@ -55,11 +60,6 @@
         "file": "lib/engine/index.js",
         "line": 15,
         "text": "import fs from 'node:fs/promises'"
-      },
-      {
-        "file": "lib/engine/index.js",
-        "line": 19,
-        "text": "import { createReadStream } from 'node:fs'"
       }
     ]
   },
@@ -68,27 +68,27 @@
     "evidence": [
       {
         "file": "lib/index.js",
-        "line": 13,
-        "text": "export const inject = ['tools', 'storageDomain']"
+        "line": 24,
+        "text": "export const inject = ['tools', 'storageDomain', 'sessions', 'sandboxPolicy']"
       },
       {
         "file": "lib/tools.js",
-        "line": 138,
+        "line": 142,
         "text": "tools.register({"
       },
       {
         "file": "lib/tools.js",
-        "line": 268,
+        "line": 284,
         "text": "tools.register({"
       },
       {
         "file": "lib/tools.js",
-        "line": 294,
+        "line": 342,
         "text": "tools.register({"
       },
       {
         "file": "lib/tools.js",
-        "line": 328,
+        "line": 376,
         "text": "tools.register({"
       }
     ]
@@ -116,6 +116,8 @@
   "minifiedFiles": [],
   "binaryFiles": [],
   "requiredServices": [
+    "sandboxPolicy",
+    "sessions",
     "storageDomain",
     "tools"
   ],

@@ -1,14 +1,14 @@
 {
   "name": "dsh-annals",
-  "version": "0.8.1",
-  "scannedAt": "2026-12-10T04:43:12.952Z",
+  "version": "0.9.0",
+  "scannedAt": "2026-12-11T00:31:32.198Z",
   "icon": null,
   "network": {
     "hit": true,
     "evidence": [
       {
-        "file": "lib/index.js",
-        "line": 3047,
+        "file": "lib/core/detection.js",
+        "line": 70,
         "text": "/** `Invoke-WebRequest/-RestMethod ... -OutFile x` —— 下载落盘。左边界避免命中搜索词。 */"
       }
     ]
@@ -18,28 +18,28 @@
     "evidence": [
       {
         "file": "assets/build-index.mjs",
-        "line": 33,
-        "text": "import { readdirSync, readFileSync, writeFileSync } from 'node:fs';"
+        "line": 34,
+        "text": "import { existsSync, readdirSync, readFileSync, writeFileSync, statSync } from 'node:fs';"
       },
       {
         "file": "assets/build-index.mjs",
-        "line": 339,
+        "line": 494,
+        "text": "vocabKeys = parseVocab(readFileSync(vocabPath, 'utf8')).normalized;"
+      },
+      {
+        "file": "assets/build-index.mjs",
+        "line": 559,
         "text": "raw = readFileSync(fullPath, 'utf8');"
       },
       {
         "file": "assets/build-index.mjs",
-        "line": 402,
+        "line": 622,
         "text": "writeFileSync(fullPath, outText, 'utf8');"
       },
       {
         "file": "assets/build-index.mjs",
-        "line": 964,
-        "text": "writeFileSync(OUT, out.join('\\n'), 'utf8');"
-      },
-      {
-        "file": "lib/index.js",
-        "line": 30,
-        "text": "import { appendFileSync, existsSync, mkdirSync, readFileSync, readdirSync, statSync } from 'node:fs';"
+        "line": 1091,
+        "text": "writeFileSync(fullPath, outText3, 'utf8');"
       }
     ]
   },
@@ -48,34 +48,60 @@
     "evidence": [
       {
         "file": "lib/index.js",
-        "line": 53,
+        "line": 65,
         "text": "export const inject = ['skills', 'systemPrompt', 'tools', 'fs', 'shell', 'workingDirectory', 'agentPresets'];"
       },
       {
-        "file": "lib/index.js",
-        "line": 2003,
+        "file": "lib/tools/ignore.js",
+        "line": 22,
         "text": "ctx.effect(() => ctx.tools.register({"
       },
       {
-        "file": "lib/index.js",
-        "line": 2055,
+        "file": "lib/tools/init.js",
+        "line": 22,
         "text": "ctx.effect(() => ctx.tools.register({"
       },
       {
-        "file": "lib/index.js",
-        "line": 2142,
+        "file": "lib/tools/links.js",
+        "line": 22,
         "text": "ctx.effect(() => ctx.tools.register({"
       },
       {
-        "file": "lib/index.js",
-        "line": 2267,
+        "file": "lib/tools/query.js",
+        "line": 22,
         "text": "ctx.effect(() => ctx.tools.register({"
       }
     ]
   },
   "childProcess": {
-    "hit": false,
-    "evidence": []
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/project-keys.js",
+        "line": 20,
+        "text": "import { spawnSync } from 'node:child_process';"
+      },
+      {
+        "file": "lib/project-keys.js",
+        "line": 148,
+        "text": "const r = spawnSync(process.execPath, [buildPath], { cwd, encoding: 'utf8' });"
+      },
+      {
+        "file": "lib/project-keys.js",
+        "line": 162,
+        "text": "const inRepo = spawnSync('git', ['-C', dir, 'rev-parse', '--is-inside-work-tree'], { encoding: 'utf8' });"
+      },
+      {
+        "file": "lib/project-keys.js",
+        "line": 164,
+        "text": "spawnSync('git', ['-C', dir, 'add', '-A'], { encoding: 'utf8' });"
+      },
+      {
+        "file": "lib/project-keys.js",
+        "line": 166,
+        "text": "const c = spawnSync('git', ['-C', dir, 'commit', '-m', msg], { encoding: 'utf8' });"
+      }
+    ]
   },
   "installScripts": {
     "hit": false,

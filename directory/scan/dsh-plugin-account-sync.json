@@ -1,0 +1,110 @@
+{
+  "name": "dsh-plugin-account-sync",
+  "version": "0.1.0",
+  "scannedAt": "2026-12-11T00:31:35.263Z",
+  "icon": "dsh-plugin-account-sync.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 149,
+        "text": "const res = await fetch(API_BASE + path, init);"
+      },
+      {
+        "file": "lib/transport/lan.js",
+        "line": 5,
+        "text": "import http from 'node:http'"
+      },
+      {
+        "file": "lib/transport/lan.js",
+        "line": 254,
+        "text": "const response = await fetch(url, { method: options.method || 'GET', headers, body, signal: controller.signal })"
+      },
+      {
+        "file": "lib/transport/webdav.js",
+        "line": 4,
+        "text": "import http from 'node:http'"
+      },
+      {
+        "file": "lib/transport/webdav.js",
+        "line": 5,
+        "text": "import https from 'node:https'"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/engine.js",
+        "line": 7,
+        "text": "import fs from 'node:fs/promises'"
+      },
+      {
+        "file": "lib/local.js",
+        "line": 2,
+        "text": "import fs from 'node:fs/promises'"
+      },
+      {
+        "file": "lib/local.js",
+        "line": 87,
+        "text": "const buffer = await fs.readFile(target)"
+      },
+      {
+        "file": "lib/state.js",
+        "line": 4,
+        "text": "import fs from 'node:fs/promises'"
+      },
+      {
+        "file": "lib/state.js",
+        "line": 220,
+        "text": ".then(() => fs.appendFile(this.logPath, payload, 'utf8'))"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": false,
+    "evidence": []
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/engine.js",
+        "line": 6,
+        "text": "import { spawn } from 'node:child_process'"
+      },
+      {
+        "file": "lib/engine.js",
+        "line": 548,
+        "text": "const child = spawn('explorer.exe', [dir], { detached: true, stdio: 'ignore' })"
+      },
+      {
+        "file": "lib/engine.js",
+        "line": 552,
+        "text": "spawn('open', [dir], { detached: true, stdio: 'ignore' }).unref()"
+      },
+      {
+        "file": "lib/engine.js",
+        "line": 554,
+        "text": "spawn('xdg-open', [dir], { detached: true, stdio: 'ignore' }).unref()"
+      },
+      {
+        "file": "lib/transport/git.js",
+        "line": 47,
+        "text": "handle = subprocess.spawn(spec)"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [],
+  "setupHints": [],
+  "skippedEntries": []
+}

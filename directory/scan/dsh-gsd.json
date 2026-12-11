@@ -1,0 +1,132 @@
+{
+  "name": "dsh-gsd",
+  "version": "1.24.0-1.dsh022",
+  "scannedAt": "2026-12-11T00:31:33.459Z",
+  "icon": "dsh-gsd.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "gsd-core/bin/gsd-tools.cjs",
+        "line": 1801,
+        "text": "const res = await fetch(url, {"
+      },
+      {
+        "file": "gsd-core/bin/lib/capability-source.cjs",
+        "line": 32,
+        "text": "const node_https_1 = __importDefault(require(\"node:https\"));"
+      },
+      {
+        "file": "gsd-core/bin/lib/commands.cjs",
+        "line": 3154,
+        "text": "response = await fetch("
+      },
+      {
+        "file": "gsd-core/bin/lib/opencode-version.cjs",
+        "line": 484,
+        "text": "'OpenCode 2 (`curl -fsSL https://opencode.ai/v2/install | bash`, or `npm install -g @opencode/cli`) and re-run the GSD installer. ' +"
+      },
+      {
+        "file": "gsd-core/bin/lib/package-legitimacy.cjs",
+        "line": 53,
+        "text": "const https = __importStar(require(\"node:https\"));"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "gsd-core/bin/ensure-runtime-build.cjs",
+        "line": 29,
+        "text": "const fs = require('fs');"
+      },
+      {
+        "file": "gsd-core/bin/ensure-runtime-build.cjs",
+        "line": 139,
+        "text": "fs.mkdirSync(libDir, { recursive: true });"
+      },
+      {
+        "file": "gsd-core/bin/ensure-runtime-build.cjs",
+        "line": 206,
+        "text": "const cfg = JSON.parse(fs.readFileSync(tsconfigPath, 'utf8'));"
+      },
+      {
+        "file": "gsd-core/bin/ensure-runtime-build.cjs",
+        "line": 214,
+        "text": "fs.rmSync(path.resolve(packageRoot, rel), { force: true });"
+      },
+      {
+        "file": "gsd-core/bin/ensure-runtime-build.cjs",
+        "line": 223,
+        "text": "fs.mkdirSync(lockDir); // atomic — throws EEXIST if a peer holds it"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "context-budget-tool.js",
+        "line": 41,
+        "text": "* 注册 `read_context_budget` 工具。调用方（index.js）负责 `ctx.tools` 就绪；"
+      },
+      {
+        "file": "context-budget-tool.js",
+        "line": 51,
+        "text": "return ctx.tools.register(defineTool({"
+      },
+      {
+        "file": "index.js",
+        "line": 17,
+        "text": "export const inject = ['skills', 'tools']"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "gsd-core/bin/check-latest-version.cjs",
+        "line": 113,
+        "text": "const r = spawn();"
+      },
+      {
+        "file": "gsd-core/bin/ensure-runtime-build.cjs",
+        "line": 31,
+        "text": "const { spawnSync } = require('child_process');"
+      },
+      {
+        "file": "gsd-core/bin/ensure-runtime-build.cjs",
+        "line": 100,
+        "text": "* @param {function} [opts.spawn]       Override spawnSync (for tests)."
+      },
+      {
+        "file": "gsd-core/bin/ensure-runtime-build.cjs",
+        "line": 171,
+        "text": "const res = spawn(process.execPath, [tscScript, '-p', tsconfig], {"
+      },
+      {
+        "file": "gsd-core/bin/gsd-tools.cjs",
+        "line": 1689,
+        "text": "const cp = require('node:child_process');"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 2,
+  "minifiedFiles": [
+    "gsd-core/bin/lib/capability-registry.cjs",
+    "gsd-core/bin/lib/vendor/re2js.cjs"
+  ],
+  "binaryFiles": [],
+  "requiredServices": [
+    "skills",
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

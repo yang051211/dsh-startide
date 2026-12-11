@@ -1,0 +1,97 @@
+{
+  "name": "dsh-atom-memory",
+  "version": "0.2.5",
+  "scannedAt": "2026-12-11T00:31:36.596Z",
+  "icon": "dsh-atom-memory.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 396,
+        "text": "return fetch(path, { ...init, cache: 'no-store', credentials: 'same-origin' }).then(async (response) => {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "src/profile.js",
+        "line": 11,
+        "text": "import { mkdir, readFile, rename, stat, writeFile } from 'node:fs/promises';"
+      },
+      {
+        "file": "src/profile.js",
+        "line": 85,
+        "text": "const [text, info] = await Promise.all([readFile(path, 'utf8'), stat(path)]);"
+      },
+      {
+        "file": "src/profile.js",
+        "line": 123,
+        "text": "await mkdir(dirname(path), { recursive: true });"
+      },
+      {
+        "file": "src/profile.js",
+        "line": 125,
+        "text": "await writeFile(temp, text, 'utf8');"
+      },
+      {
+        "file": "src/store.js",
+        "line": 17,
+        "text": "import { existsSync } from 'node:fs';"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 19,
+        "text": "* (`ctx.tools.restrict()` in `src/memory-tools.js`) and the model is given four tools instead:"
+      },
+      {
+        "file": "index.js",
+        "line": 59,
+        "text": "export const inject = ['mcpManager', 'tools', 'agents', 'systemPrompt', 'webServer', 'configEditor'];"
+      },
+      {
+        "file": "index.js",
+        "line": 144,
+        "text": "// coverage. It is installed per agent because `restrict()` also governs `ctx.tools.execute`,"
+      },
+      {
+        "file": "src/memory-tools.js",
+        "line": 12,
+        "text": "* `ctx.tools.restrict()`, and this module registers four tools that speak the model's language"
+      },
+      {
+        "file": "src/memory-tools.js",
+        "line": 32,
+        "text": "* mask on the root scope would hide them from the hooks too — `ctx.tools.execute` resolves"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": false,
+    "evidence": []
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "agents",
+    "configEditor",
+    "mcpManager",
+    "systemPrompt",
+    "tools",
+    "webServer"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

@@ -1,19 +1,19 @@
 {
   "name": "dsh-sweeper",
-  "version": "1.5.52",
-  "scannedAt": "2026-12-10T04:42:57.868Z",
+  "version": "1.7.4",
+  "scannedAt": "2026-12-11T00:31:20.175Z",
   "icon": "dsh-sweeper.svg",
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "lib/client.js",
-        "line": 297,
+        "line": 324,
         "text": "const post = (path, body) => fetch(API + path, {"
       },
       {
         "file": "lib/client.js",
-        "line": 306,
+        "line": 333,
         "text": "const getJSON = (path) => fetch(API + path, { cache: 'no-store' })"
       }
     ]
@@ -32,6 +32,11 @@
         "text": "const raw = JSON.parse(readFileSync(joinPath(joinPath(dshHome(), 'storages'), 'workspace.json'), 'utf8'))"
       },
       {
+        "file": "lib/disk.js",
+        "line": 12,
+        "text": "import { lstat, readdir, realpath } from 'node:fs/promises'"
+      },
+      {
         "file": "lib/fs-tools.js",
         "line": 8,
         "text": "import fs from 'node:fs'"
@@ -40,11 +45,6 @@
         "file": "lib/index.js",
         "line": 18,
         "text": "import { existsSync, lstatSync, mkdirSync, readFileSync, statSync, unlinkSync, writeFileSync } from 'node:fs'"
-      },
-      {
-        "file": "lib/index.js",
-        "line": 957,
-        "text": "try { triggerCfg = JSON.parse(readFileSync(trigger, 'utf8')) || {} } catch (err) { triggerCfg = {} }"
       }
     ]
   },

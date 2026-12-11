@@ -1,0 +1,90 @@
+{
+  "name": "dsh-intranet-skill-hub",
+  "version": "1.0.11",
+  "scannedAt": "2026-12-11T00:31:26.249Z",
+  "icon": "dsh-intranet-skill-hub.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 143,
+        "text": "const res = await fetch(`${API}${path}`, {"
+      },
+      {
+        "file": "client.js",
+        "line": 439,
+        "text": "const res = await fetch(`${API}/download?name=${encodeURIComponent(name)}`, { cache: 'no-store' })"
+      },
+      {
+        "file": "index.js",
+        "line": 111,
+        "text": "const res = await fetch(url, { ...options, signal: options.signal })"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 2,
+        "text": "import { readFileSync } from 'node:fs'"
+      },
+      {
+        "file": "index.js",
+        "line": 3,
+        "text": "import { copyFile, mkdir, readdir, readFile, rename, rm, stat, writeFile } from 'node:fs/promises'"
+      },
+      {
+        "file": "index.js",
+        "line": 84,
+        "text": "const parsed = JSON.parse(readFileSync(configFilePath(), 'utf8'))"
+      },
+      {
+        "file": "index.js",
+        "line": 94,
+        "text": "await mkdir(join(file, '..'), { recursive: true })"
+      },
+      {
+        "file": "index.js",
+        "line": 95,
+        "text": "await writeFile(file, JSON.stringify(merged, null, 2), 'utf8')"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 766,
+        "text": "export const inject = ['tools', 'credentials', 'webServer', 'connection']"
+      },
+      {
+        "file": "index.js",
+        "line": 817,
+        "text": "ctx.effect(() => ctx.tools.register(tool), 'skill-hub skill_hub tool')"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": false,
+    "evidence": []
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "connection",
+    "credentials",
+    "tools",
+    "webServer"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

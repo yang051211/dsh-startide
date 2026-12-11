@@ -1,0 +1,114 @@
+{
+  "name": "dsh-web-update",
+  "version": "1.0.2",
+  "scannedAt": "2026-12-11T00:31:34.939Z",
+  "icon": "dsh-web-update.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 112,
+        "text": "const response = await fetch(API_STATE, { cache: 'no-store', headers: { accept: 'application/json' } })"
+      },
+      {
+        "file": "client.js",
+        "line": 118,
+        "text": "const response = await fetch(API_UPDATE, { method: 'POST', cache: 'no-store', headers: { accept: 'application/json' } })"
+      },
+      {
+        "file": "client.js",
+        "line": 190,
+        "text": "const response = await fetch(API_STATE, { cache: 'no-store', headers: { accept: 'application/json' } })"
+      },
+      {
+        "file": "host/update.js",
+        "line": 183,
+        "text": "const response = await fetch(url, {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "host/restart.js",
+        "line": 18,
+        "text": "import { chmodSync, mkdirSync, writeFileSync } from 'node:fs'"
+      },
+      {
+        "file": "host/restart.js",
+        "line": 201,
+        "text": "mkdirSync(request.stateDir, { recursive: true })"
+      },
+      {
+        "file": "host/restart.js",
+        "line": 203,
+        "text": "writeFileSync(scriptPath, request.script, { encoding: 'utf8', mode: 0o755 })"
+      },
+      {
+        "file": "host/update.js",
+        "line": 8,
+        "text": "import { existsSync, readFileSync, realpathSync, statSync } from 'node:fs'"
+      },
+      {
+        "file": "host/update.js",
+        "line": 86,
+        "text": "return JSON.parse(readFileSync(path.join(directory, 'package.json'), 'utf8'))"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": false,
+    "evidence": []
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "host/restart.js",
+        "line": 17,
+        "text": "import { spawn } from 'node:child_process'"
+      },
+      {
+        "file": "host/restart.js",
+        "line": 198,
+        "text": "* @returns {{scriptPath: string, child: import('node:child_process').ChildProcess}} spawned helper"
+      },
+      {
+        "file": "host/restart.js",
+        "line": 209,
+        "text": "const child = spawn('/bin/bash', [scriptPath], {"
+      },
+      {
+        "file": "host/update.js",
+        "line": 7,
+        "text": "import { spawn } from 'node:child_process'"
+      },
+      {
+        "file": "host/update.js",
+        "line": 209,
+        "text": "ring[], cwd?: string, env?: NodeJS.ProcessEnv, onSpawn?: (child: import('node:child_process').ChildProcess) => void, logLimit?: number}} request install request"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "timer",
+    "webServer"
+  ],
+  "setupHints": [
+    {
+      "file": "README.md",
+      "line": 84,
+      "text": "— `POST /dsh-web-update/update` spawns `npm install -g …`, streams the log tail into the dialog, then verifies the installed `package.json` really reports the t"
+    }
+  ],
+  "skippedEntries": []
+}

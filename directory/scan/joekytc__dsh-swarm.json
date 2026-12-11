@@ -1,7 +1,7 @@
 {
   "name": "@joekytc/dsh-swarm",
-  "version": "0.5.1",
-  "scannedAt": "2026-10-26T10:12:53.823Z",
+  "version": "0.5.3",
+  "scannedAt": "2026-12-11T00:31:34.775Z",
   "icon": null,
   "network": {
     "hit": true,
@@ -13,7 +13,7 @@
       },
       {
         "file": "lib/client.js",
-        "line": 1836,
+        "line": 7329,
         "text": "if (!storeRef.current) storeRef.current = createConfigStore(fetchImpl ?? ((...args) => fetch(...args)));"
       },
       {
@@ -23,7 +23,7 @@
       },
       {
         "file": "lib/wiki/wiki-vault-client.js",
-        "line": 20,
+        "line": 23,
         "text": "res = await fetch(url, {"
       },
       {
@@ -37,29 +37,29 @@
     "hit": true,
     "evidence": [
       {
-        "file": "lib/dispatcher/agent-runner.js",
-        "line": 2,
-        "text": "import { writeFileSync } from 'node:fs';"
-      },
-      {
-        "file": "lib/dispatcher/agent-runner.js",
-        "line": 45,
-        "text": "writeFileSync(join(storageDir, 'dispatcher.log'), new Date().toISOString() + ' ' + msg + '\\n', { flag: 'a' });"
-      },
-      {
-        "file": "lib/dispatcher/chain-auditor.js",
-        "line": 2,
-        "text": "import { readdirSync } from 'node:fs';"
-      },
-      {
-        "file": "lib/dispatcher/dispatcher.js",
+        "file": "lib/dispatcher/acceptance-wake-journal.js",
         "line": 1,
-        "text": "import { readFileSync, writeFileSync } from 'node:fs';"
+        "text": "import { readFileSync, renameSync, unlinkSync, writeFileSync } from 'node:fs';"
       },
       {
-        "file": "lib/dispatcher/dispatcher.js",
-        "line": 48,
-        "text": "const raw = JSON.parse(readFileSync(stateFile, 'utf8'));"
+        "file": "lib/dispatcher/acceptance-wake-journal.js",
+        "line": 62,
+        "text": "raw = readFileSync(this.stateFile, 'utf8');"
+      },
+      {
+        "file": "lib/dispatcher/acceptance-wake-journal.js",
+        "line": 102,
+        "text": "writeFileSync(temp, JSON.stringify(valid), { encoding: 'utf8', flag: 'wx', mode: 0o600 });"
+      },
+      {
+        "file": "lib/dispatcher/acceptance-wake-journal.js",
+        "line": 104,
+        "text": "parseState(JSON.parse(readFileSync(temp, 'utf8')));"
+      },
+      {
+        "file": "lib/dispatcher/acceptance-wake-journal.js",
+        "line": 111,
+        "text": "unlinkSync(temp);"
       }
     ]
   },
@@ -67,9 +67,14 @@
     "hit": true,
     "evidence": [
       {
-        "file": "lib/dispatcher/agent-runner.js",
-        "line": 649,
+        "file": "lib/dispatcher/session-identity.js",
+        "line": 107,
         "text": "// 标记缺失/不匹配 → 绝不盲用。工具注册表（live.ctx.tools，与 installRoleTools 同一访问路径）："
+      },
+      {
+        "file": "lib/index.js",
+        "line": 22,
+        "text": "export const inject = ['tools'];"
       },
       {
         "file": "lib/roles/clean-fs-tools.js",
@@ -78,18 +83,13 @@
       },
       {
         "file": "lib/roles/toolsets.js",
-        "line": 291,
+        "line": 415,
         "text": "/** 工具注册表解析：直取 ctx.tools（官方语义），失败回退 ctx.get('tools')（cordis 服务路径，"
       },
       {
-        "file": "personas/kanban-d/agent.cordis.yml",
-        "line": 10,
-        "text": "# MCP（2026-09-09）：文件尾留 dsh-mcp-client 模板行（默认注释，接入 server 时填参启用）。"
-      },
-      {
-        "file": "personas/kanban-d/agent.cordis.yml",
-        "line": 157,
-        "text": "# 宿主已装 @deepseek-ai/dsh-mcp-client（MCP client bridge）：每 server 一个插件实例，"
+        "file": "lib/tools/main-session-tools.js",
+        "line": 1403,
+        "text": "throw new Error('main-session tool scope unavailable: agent.ctx.tools is required');"
       }
     ]
   },
@@ -102,24 +102,24 @@
         "text": "import { execFileSync } from 'node:child_process';"
       },
       {
-        "file": "lib/dispatcher/merge-gate.js",
-        "line": 2,
+        "file": "lib/dispatcher/git-default-branch.js",
+        "line": 1,
         "text": "import { execFileSync } from 'node:child_process';"
       },
       {
-        "file": "lib/routes/kanban-http.js",
-        "line": 2,
-        "text": "import { execFile } from 'node:child_process';"
+        "file": "lib/dispatcher/merge-git.js",
+        "line": 3,
+        "text": "import { execFileSync } from 'node:child_process';"
       },
       {
-        "file": "lib/routes/kanban-http.js",
-        "line": 24,
-        "text": "const child = execFile('npm', ['install', '-g', OCR_PACKAGE], { timeout: 600_000 }, (err, stdout, stderr) => {"
+        "file": "lib/dispatcher/model-candidates.js",
+        "line": 63,
+        "text": "const spawned = await opts.spawn(candidate);"
       },
       {
-        "file": "lib/services/gate-runner.js",
-        "line": 7,
-        "text": "import { spawn } from 'node:child_process';"
+        "file": "lib/dispatcher/session-admission.js",
+        "line": 40,
+        "text": "import { execFileSync } from 'node:child_process';"
       }
     ]
   },
@@ -136,16 +136,18 @@
     "skills/llm-wiki-skill/deps/rough.min.js"
   ],
   "binaryFiles": [],
-  "requiredServices": [],
+  "requiredServices": [
+    "tools"
+  ],
   "setupHints": [
     {
       "file": "README.md",
-      "line": 199,
+      "line": 196,
       "text": "- or run `npm install -g @alibaba-group/open-code-review` in a terminal, then verify with `ocr --version`."
     },
     {
       "file": "README.zh-CN.md",
-      "line": 200,
+      "line": 213,
       "text": "- 或在终端执行 `npm install -g @alibaba-group/open-code-review`，装后用 `ocr --version` 验证。"
     }
   ],

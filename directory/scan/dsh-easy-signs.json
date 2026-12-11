@@ -1,0 +1,69 @@
+{
+  "name": "dsh-easy-signs",
+  "version": "0.5.3",
+  "scannedAt": "2026-12-11T00:31:36.877Z",
+  "icon": "dsh-easy-signs.svg",
+  "network": {
+    "hit": false,
+    "evidence": []
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 25,
+        "text": "import { appendFileSync } from 'node:fs'"
+      },
+      {
+        "file": "index.js",
+        "line": 751,
+        "text": "      try { appendFileSync(join(tmpdir(), 'dsh-easy.log'), new Date().toISOString() + ' register ' + BOARD_NAME + ' failed: ' + String((error && error.stack) ||"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 32,
+        "text": "export const inject = ['tools']"
+      },
+      {
+        "file": "index.js",
+        "line": 693,
+        "text": "return Boolean(ctx.tools && typeof ctx.tools.get === 'function' && ctx.tools.get(BOARD_NAME))"
+      },
+      {
+        "file": "index.js",
+        "line": 748,
+        "text": "ctx.effect(() => ctx.tools.register(boardDefinition(states, log)))"
+      },
+      {
+        "file": "test/harness.mjs",
+        "line": 444,
+        "text": "const board = ctx.tools.registered.find(item => item.name === 'easy_board')"
+      },
+      {
+        "file": "test/harness.mjs",
+        "line": 445,
+        "text": "check('⑱ 现场板已注册', Boolean(board), JSON.stringify(ctx.tools.registered.map(item => item.name)))"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": false,
+    "evidence": []
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [],
+  "setupHints": [],
+  "skippedEntries": []
+}

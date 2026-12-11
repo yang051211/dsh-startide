@@ -1,0 +1,105 @@
+{
+  "name": "dsh-xiaobenben",
+  "version": "0.2.4",
+  "scannedAt": "2026-12-11T00:31:35.735Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "desktop/main.cjs",
+        "line": 60,
+        "text": "return net.fetch(pathToFileURL(f).toString())"
+      },
+      {
+        "file": "desktop/main.cjs",
+        "line": 65,
+        "text": "return net.fetch(pathToFileURL(path.join(ROOT, rel)).toString())"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 12,
+        "text": "const res = await fetch(`api/xiaobenben.${name}`, {"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 9101,
+        "text": "\t\t\tif (!seen.has(name)) seen.set(name, fetch(asset(`xiaobenben/${name}.png`), { credentials: \"same-origin\" }).then((r) => r.ok ? r.blob() : null).then((b) => b "
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "desktop/main.cjs",
+        "line": 5,
+        "text": "const fs = require('node:fs')"
+      },
+      {
+        "file": "desktop/main.cjs",
+        "line": 21,
+        "text": "function claudeOn() { try { return !!JSON.parse(fs.readFileSync(path.join(STATE_DIR, 'state.json'), 'utf8')).sources?.claude } catch { return false } }"
+      },
+      {
+        "file": "desktop/main.cjs",
+        "line": 40,
+        "text": "const old = JSON.parse(fs.readFileSync(f, 'utf8')).shown || {}"
+      },
+      {
+        "file": "desktop/main.cjs",
+        "line": 44,
+        "text": "fs.writeFileSync(f, JSON.stringify(fb)); return new Response('ok')"
+      },
+      {
+        "file": "desktop/main.cjs",
+        "line": 47,
+        "text": "      try { return new Response(fs.readFileSync(f), { headers: { 'content-type': 'application/json' } }) } catch { return new Response('null', { headers: { 'con"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": false,
+    "evidence": []
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "src/desktop.js",
+        "line": 11,
+        "text": "import { execFile, spawn } from 'node:child_process'"
+      },
+      {
+        "file": "src/desktop.js",
+        "line": 53,
+        "text": "this.launch = launch || (bin => this.#spawn(bin))"
+      },
+      {
+        "file": "src/desktop.js",
+        "line": 101,
+        "text": "#spawn(bin) {"
+      },
+      {
+        "file": "src/desktop.js",
+        "line": 102,
+        "text": "const child = spawn(bin, [MAIN], {"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 2,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "agentDefaultModel",
+    "connection",
+    "llm",
+    "sessionQuery"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

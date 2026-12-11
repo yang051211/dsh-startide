@@ -1,7 +1,7 @@
 {
   "name": "dsh-protorig-panel",
-  "version": "0.4.24",
-  "scannedAt": "2026-12-07T09:55:29.887Z",
+  "version": "0.4.25",
+  "scannedAt": "2026-12-11T00:31:34.230Z",
   "icon": null,
   "network": {
     "hit": true,
@@ -68,27 +68,27 @@
     "evidence": [
       {
         "file": "src/tools.mjs",
-        "line": 981,
+        "line": 1119,
         "text": "disposers.push(sctx.tools.register(flashTool({ flash, firmware })));"
       },
       {
         "file": "src/tools.mjs",
-        "line": 982,
+        "line": 1120,
         "text": "disposers.push(sctx.tools.register(faceTool({ panel })));"
       },
       {
         "file": "src/tools.mjs",
-        "line": 983,
+        "line": 1121,
         "text": "disposers.push(sctx.tools.register(panelTool({ panel })));"
       },
       {
         "file": "src/tools.mjs",
-        "line": 984,
+        "line": 1122,
         "text": "disposers.push(sctx.tools.register(connTool({ panel })));"
       },
       {
         "file": "src/tools.mjs",
-        "line": 985,
+        "line": 1123,
         "text": "disposers.push(sctx.tools.register(stateTool({ panel })));"
       }
     ]
@@ -96,6 +96,11 @@
   "childProcess": {
     "hit": true,
     "evidence": [
+      {
+        "file": "src/firmware-build.mjs",
+        "line": 17,
+        "text": "import { spawn } from 'node:child_process';"
+      },
       {
         "file": "src/flash-mac.mjs",
         "line": 31,
@@ -108,18 +113,13 @@
       },
       {
         "file": "src/flash.mjs",
-        "line": 316,
+        "line": 328,
         "text": "/** 解析 PowerShell 绝对路径：DSH 宿主的 PATH 可能不含 System32，spawn('powershell.exe') 会 ENOENT。 */"
       },
       {
         "file": "src/flash.mjs",
-        "line": 577,
+        "line": 649,
         "text": "spawn('taskkill', ['/PID', String(child.pid), '/T', '/F'], { windowsHide: true, stdio: 'ignore' });"
-      },
-      {
-        "file": "src/metrics/gpu.cjs",
-        "line": 4,
-        "text": "const { execFile } = require('node:child_process');"
       }
     ]
   },
@@ -131,12 +131,6 @@
   "minifiedFiles": [],
   "binaryFiles": [],
   "requiredServices": [],
-  "setupHints": [
-    {
-      "file": "README.md",
-      "line": 63,
-      "text": "npm i -g dsh-protorig-panel@0.4.23"
-    }
-  ],
+  "setupHints": [],
   "skippedEntries": []
 }

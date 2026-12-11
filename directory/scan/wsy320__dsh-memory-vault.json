@@ -1,0 +1,99 @@
+{
+  "name": "@wsy320/dsh-memory-vault",
+  "version": "0.5.1",
+  "scannedAt": "2026-12-11T00:31:34.013Z",
+  "icon": "wsy320__dsh-memory-vault.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 150,
+        "text": "fetch(ENDPOINT, {"
+      },
+      {
+        "file": "client.js",
+        "line": 207,
+        "text": "fetch(ENDPOINT, {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 22,
+        "text": "import { existsSync } from 'node:fs'"
+      },
+      {
+        "file": "lib/create.js",
+        "line": 15,
+        "text": "import { existsSync } from 'node:fs'"
+      },
+      {
+        "file": "lib/create.js",
+        "line": 16,
+        "text": "import { mkdir, readdir, stat, writeFile } from 'node:fs/promises'"
+      },
+      {
+        "file": "lib/create.js",
+        "line": 153,
+        "text": "await mkdir(target, { recursive: true })"
+      },
+      {
+        "file": "lib/create.js",
+        "line": 155,
+        "text": "await mkdir(join(target, folder), { recursive: true })"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 39,
+        "text": "export const inject = ['tools', 'systemPrompt']"
+      },
+      {
+        "file": "index.js",
+        "line": 353,
+        "text": "tools.push(ctx.tools.register(definition))"
+      },
+      {
+        "file": "lib/tools.js",
+        "line": 46,
+        "text": "* @returns the definitions, ready for `ctx.tools.register`."
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/git.js",
+        "line": 20,
+        "text": "import { spawn } from 'node:child_process'"
+      },
+      {
+        "file": "lib/git.js",
+        "line": 40,
+        "text": "const child = spawn('git', ['-C', vault, ...args], {"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 1,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "systemPrompt",
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}
