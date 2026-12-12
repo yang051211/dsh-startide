@@ -1,0 +1,142 @@
+{
+  "name": "ld-vibe-harness",
+  "version": "0.5.0",
+  "scannedAt": "2026-12-12T11:07:44.554Z",
+  "icon": "ld-vibe-harness.png",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "adapters/antigravity/installer.js",
+        "line": 89,
+        "text": "const res = await fetch(`http://${hostAddr}:${runtime.port}/admin/reload-web`, {"
+      },
+      {
+        "file": "hooks/_client.mjs",
+        "line": 46,
+        "text": "const res = await fetch(`http://${host}:${runtime.port}/hooks/${route}`, {"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 465,
+        "text": "fetch(ldvhWebOrigin + path, { method: \"GET\", mode: \"no-cors\", cache: \"no-store\" })"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 479,
+        "text": "fetch(ldvhWebOrigin + \"/ldvh/api/health\", { method: \"GET\", cache: \"no-store\" })"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 496,
+        "text": "return fetch(\"/ldvh/api/health\", { method: \"GET\", cache: \"no-store\" })"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "adapters/_fs.js",
+        "line": 1,
+        "text": "import { cp, lstat, mkdir, readFile, realpath, rm, symlink, unlink } from \"node:fs/promises\";"
+      },
+      {
+        "file": "adapters/_fs.js",
+        "line": 23,
+        "text": "return JSON.parse(await readFile(path, \"utf8\"));"
+      },
+      {
+        "file": "adapters/_fs.js",
+        "line": 31,
+        "text": "await rm(to, { recursive: true, force: true });"
+      },
+      {
+        "file": "adapters/_fs.js",
+        "line": 32,
+        "text": "await mkdir(dirname(to), { recursive: true });"
+      },
+      {
+        "file": "adapters/_fs.js",
+        "line": 37,
+        "text": "await mkdir(dirname(to), { recursive: true });"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "adapters/dsh/index.js",
+        "line": 24,
+        "text": "export const inject = [\"tools\", \"systemPrompt\"];"
+      },
+      {
+        "file": "adapters/dsh/index.js",
+        "line": 163,
+        "text": "disposers.push(ctx.tools.register({"
+      },
+      {
+        "file": "lib/goal-tools.js",
+        "line": 318,
+        "text": "disposers.push(ctx.tools.register(toolDescriptorFor(operationKey, operation, handlers[operationKey])));"
+      },
+      {
+        "file": "lib/host-seams.js",
+        "line": 172,
+        "text": "return { consumed: false, detail: \"ctx.tools.guard is unavailable in this composition\" };"
+      },
+      {
+        "file": "lib/host-seams.js",
+        "line": 193,
+        "text": "mark(\"ctx.tools.guard\", { detail: \"monotonic guard over write-shaped ldvh_ tools (deny by returning a reason string)\" });"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "adapters/codex/native-plugin.js",
+        "line": 1,
+        "text": "import { execFile } from \"node:child_process\";"
+      },
+      {
+        "file": "hooks/hook-engine.js",
+        "line": 1,
+        "text": "import { execFile } from \"node:child_process\";"
+      },
+      {
+        "file": "lib/directory-picker.js",
+        "line": 1,
+        "text": "import { execFile } from \"node:child_process\";"
+      },
+      {
+        "file": "lib/git-gate-runner.js",
+        "line": 7,
+        "text": "import { execFile } from \"node:child_process\";"
+      },
+      {
+        "file": "lib/governed-projects.js",
+        "line": 4,
+        "text": "import { execFile } from \"node:child_process\";"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 7,
+  "minifiedFiles": [
+    "lib/client.js",
+    "web/dist/assets/index-D9DQ2lrL.js"
+  ],
+  "binaryFiles": [],
+  "requiredServices": [
+    "systemPrompt",
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

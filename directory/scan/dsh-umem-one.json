@@ -1,38 +1,44 @@
 {
   "name": "dsh-umem-one",
-  "version": "0.2.5",
-  "scannedAt": "2026-12-08T20:04:43.883Z",
+  "version": "0.3.0",
+  "scannedAt": "2026-12-12T11:07:36.456Z",
   "icon": null,
   "network": {
-    "hit": false,
-    "evidence": []
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/memory/prescreen.mjs",
+        "line": 33,
+        "text": "if (/^(curl -s|@?jupyter|aistudio@|Loading checkpoint|\\$\\s)/.test(short)) {"
+      }
+    ]
   },
   "fileSystem": {
     "hit": true,
     "evidence": [
       {
         "file": "lib/index.mjs",
-        "line": 6,
-        "text": "import { existsSync, mkdirSync, readFileSync, writeFileSync, statSync, openSync, closeSync } from 'node:fs'"
+        "line": 5,
+        "text": "import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync, statSync, openSync, closeSync, readdirSync } from 'node:fs'"
       },
       {
         "file": "lib/index.mjs",
-        "line": 45,
+        "line": 48,
         "text": "const raw = JSON.parse(readFileSync(settingsFile(), 'utf8'))"
       },
       {
         "file": "lib/index.mjs",
-        "line": 80,
+        "line": 83,
         "text": "mkdirSync(dir, { recursive: true })"
       },
       {
         "file": "lib/index.mjs",
-        "line": 97,
+        "line": 100,
         "text": "mkdirSync(path.dirname(settingsFile()), { recursive: true })"
       },
       {
         "file": "lib/index.mjs",
-        "line": 98,
+        "line": 101,
         "text": "writeFileSync(settingsFile(), JSON.stringify(s, null, 2) + '\\n', 'utf8')"
       }
     ]
@@ -42,27 +48,27 @@
     "evidence": [
       {
         "file": "lib/index.mjs",
-        "line": 297,
+        "line": 300,
         "text": "inject: ['tools', 'systemPrompt', 'commands'],"
       },
       {
         "file": "lib/index.mjs",
-        "line": 768,
+        "line": 1142,
         "text": "ctx.tools.register(defineTool({"
       },
       {
         "file": "lib/index.mjs",
-        "line": 817,
+        "line": 1192,
         "text": "ctx.tools.register(defineTool({"
       },
       {
         "file": "lib/index.mjs",
-        "line": 862,
+        "line": 1216,
         "text": "ctx.tools.register(defineTool({"
       },
       {
         "file": "lib/index.mjs",
-        "line": 884,
+        "line": 1261,
         "text": "ctx.tools.register(defineTool({"
       }
     ]
@@ -72,13 +78,13 @@
     "evidence": [
       {
         "file": "lib/index.mjs",
-        "line": 9,
+        "line": 12,
         "text": "import { spawn } from 'node:child_process'"
       },
       {
         "file": "lib/index.mjs",
-        "line": 545,
-        "text": "spawn(process.execPath, [path.join(HERE, '..', 'selflearn', 'run_cycle.mjs')], {"
+        "line": 759,
+        "text": "spawn(process.execPath, [path.join(homeDir(), 'profiles', 'web', 'memory', 'selflearn', 'run_cycle.mjs')], {"
       },
       {
         "file": "selflearn/run_cycle.mjs",

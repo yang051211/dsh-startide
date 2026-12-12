@@ -1,0 +1,112 @@
+{
+  "name": "dsh-remote-keymap",
+  "version": "0.5.7",
+  "scannedAt": "2026-12-12T11:07:36.626Z",
+  "icon": "dsh-remote-keymap.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "bin/install-daemon.mjs",
+        "line": 138,
+        "text": "const res = await fetch(`http://127.0.0.1:${PORT}/healthz`)"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 283,
+        "text": "fetch('http://127.0.0.1:8940/key', {"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 2160,
+        "text": "return fetch(`${DAEMON_URL.replace('/events', '/healthz')}`, { cache: 'no-store' })"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 2429,
+        "text": "fetch(`${DAEMON_URL.replace('/events', '/since')}?seq=${since}&boot=${this.boot || ''}`, { cache: 'no-store' })"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 2578,
+        "text": "fetch(`${DAEMON_URL.replace('/events', '/healthz')}`, { cache: 'no-store' })"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "bin/install-daemon.mjs",
+        "line": 18,
+        "text": "import { copyFileSync, mkdirSync, writeFileSync, rmSync, existsSync, readFileSync } from 'node:fs'"
+      },
+      {
+        "file": "bin/install-daemon.mjs",
+        "line": 47,
+        "text": "say(readFileSync(fileURLToPath(import.meta.url), 'utf8').split('*/')[0].replace(/^\\/\\*\\*?/, '').replace(/^ ?\\* ?/gm, '').trim())"
+      },
+      {
+        "file": "bin/install-daemon.mjs",
+        "line": 61,
+        "text": "if (existsSync(UNIT)) rmSync(UNIT, { force: true })"
+      },
+      {
+        "file": "bin/install-daemon.mjs",
+        "line": 63,
+        "text": "if (existsSync(HOME_DIR)) rmSync(HOME_DIR, { recursive: true, force: true })"
+      },
+      {
+        "file": "bin/install-daemon.mjs",
+        "line": 75,
+        "text": "mkdirSync(HOME_DIR, { recursive: true })"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": false,
+    "evidence": []
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "bin/install-daemon.mjs",
+        "line": 17,
+        "text": "import { execFileSync, spawnSync } from 'node:child_process'"
+      },
+      {
+        "file": "bin/install-daemon.mjs",
+        "line": 59,
+        "text": "spawnSync('systemctl', ['--user', 'stop', 'remotekeyd.service'], { stdio: 'ignore' })"
+      },
+      {
+        "file": "bin/install-daemon.mjs",
+        "line": 60,
+        "text": "spawnSync('systemctl', ['--user', 'disable', 'remotekeyd.service'], { stdio: 'ignore' })"
+      },
+      {
+        "file": "bin/install-daemon.mjs",
+        "line": 62,
+        "text": "spawnSync('systemctl', ['--user', 'daemon-reload'], { stdio: 'ignore' })"
+      },
+      {
+        "file": "bin/install-daemon.mjs",
+        "line": 70,
+        "text": "const py = spawnSync('python3', ['--version'], { encoding: 'utf8' })"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [
+    "lib/client.js"
+  ],
+  "binaryFiles": [],
+  "requiredServices": [],
+  "setupHints": [],
+  "skippedEntries": []
+}

@@ -1,15 +1,15 @@
 {
   "name": "dsh-plugin-aipp",
-  "version": "0.1.21",
-  "scannedAt": "2026-12-11T00:31:24.854Z",
+  "version": "0.1.24",
+  "scannedAt": "2026-12-12T11:07:35.121Z",
   "icon": "dsh-plugin-aipp.svg",
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "client.js",
-        "line": 30,
-        "text": "return fetch(PUBLISHER_URL + \"health\", { mode: \"no-cors\", signal })"
+        "line": 39,
+        "text": "return fetch(PUBLISHER_URL + \"health\", { signal, cache: \"no-store\" })"
       },
       {
         "file": "glue/index.js",
@@ -18,13 +18,18 @@
       },
       {
         "file": "scripts/deploy_publisher.ps1",
-        "line": 35,
+        "line": 44,
         "text": "Invoke-WebRequest \"https://codeload.github.com/baihui3311/dsh-aipp/tar.gz/refs/heads/main\" `"
       },
       {
         "file": "scripts/deploy_publisher.ps1",
-        "line": 78,
+        "line": 97,
         "text": "$h = Invoke-RestMethod \"http://127.0.0.1:$Port/health\" -TimeoutSec 5"
+      },
+      {
+        "file": "scripts/m10_doctor.ps1",
+        "line": 68,
+        "text": "$h = Invoke-RestMethod $healthUrl -TimeoutSec 8"
       }
     ]
   },
@@ -33,23 +38,28 @@
     "evidence": [
       {
         "file": "cordis.patch.yml",
-        "line": 28,
-        "text": "> { const fs = process.getBuiltinModule('node:fs'); const path = process.getBuiltinModule('node:path'); const okHome = (d) => d && fs.existsSync(path.join(d, 'b"
-      },
-      {
-        "file": "cordis.patch.yml",
         "line": 35,
-        "text": "> { const fs = process.getBuiltinModule('node:fs'); const path = process.getBuiltinModule('node:path'); const cands = []; const home = (process.env.M10_PUBLISHE"
+        "text": "> { const fs = process.getBuiltinModule('node:fs'); const path = process.getBuiltinModule('node:path'); const pkg = path.join(profileContext.dir, 'node_modules'"
       },
       {
-        "file": "launcher.mjs",
-        "line": 17,
-        "text": "import { existsSync, readFileSync } from 'node:fs';"
+        "file": "server/exporters.js",
+        "line": 3,
+        "text": "import { mkdirSync, writeFileSync } from 'node:fs'"
       },
       {
-        "file": "launcher.mjs",
+        "file": "server/exporters.js",
+        "line": 11,
+        "text": "  writeFileSync(file, `<!DOCTYPE html><html><head><meta charset=\"utf-8\"><title>${esc(title)}</title><style>table{border-collapse:collapse}th,td{border:1px solid"
+      },
+      {
+        "file": "server/exporters.js",
+        "line": 20,
+        "text": "await wb.xlsx.writeFile(file)"
+      },
+      {
+        "file": "server/exporters.js",
         "line": 36,
-        "text": "const v = readFileSync(cfg, 'utf8').trim();"
+        "text": "writeFileSync(file, await Packer.toBuffer(doc))"
       }
     ]
   },
@@ -63,17 +73,17 @@
       },
       {
         "file": "cordis.patch.yml",
-        "line": 9,
-        "text": "#   dsh-mcp-client 子进程清洗环境后该变量丢失，无 node 的机器上 17 个工具全部不可达"
+        "line": 15,
+        "text": "#   shim；patch env 显式回注该变量——0.1.15 发现 dsh-mcp-client 子进程清洗环境"
       },
       {
         "file": "cordis.patch.yml",
-        "line": 23,
+        "line": 27,
         "text": "name: '@deepseek-ai/dsh-mcp-client'"
       },
       {
         "file": "server/index.js",
-        "line": 22,
+        "line": 27,
         "text": "// 官方形态是 cordis.patch.yml 插入 @deepseek-ai/dsh-mcp-client（见同目录 patch，"
       }
     ]
@@ -82,19 +92,14 @@
     "hit": true,
     "evidence": [
       {
-        "file": "launcher.mjs",
-        "line": 18,
-        "text": "import { spawn } from 'node:child_process';"
+        "file": "server/dpapi.js",
+        "line": 4,
+        "text": "import { spawnSync } from 'node:child_process'"
       },
       {
-        "file": "launcher.mjs",
-        "line": 88,
-        "text": "const probe = spawn(pyExe, ['-c', \"import sqlite3;print(len(sqlite3.connect(r'\" + dbFile + \"').execute('select name from sqlite_master').fetchall()))\"], {"
-      },
-      {
-        "file": "launcher.mjs",
-        "line": 106,
-        "text": "const child = spawn(pyExe, ['-X', 'utf8', '-m', 'app.mcp_stdio'], {"
+        "file": "server/dpapi.js",
+        "line": 7,
+        "text": "const r = spawnSync('powershell.exe',"
       }
     ]
   },
@@ -102,11 +107,12 @@
     "hit": false,
     "evidence": []
   },
-  "dependencies": 0,
+  "dependencies": 9,
   "minifiedFiles": [],
   "binaryFiles": [],
   "requiredServices": [
-    "agentPresets"
+    "agentPresets",
+    "webServer"
   ],
   "setupHints": [],
   "skippedEntries": []

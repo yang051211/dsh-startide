@@ -1,7 +1,7 @@
 {
   "name": "dsh-ego-browser",
-  "version": "0.9.14",
-  "scannedAt": "2026-11-11T08:04:46.332Z",
+  "version": "0.17.0",
+  "scannedAt": "2026-12-12T11:07:31.410Z",
   "icon": "dsh-ego-browser.png",
   "network": {
     "hit": true,
@@ -13,12 +13,12 @@
       },
       {
         "file": "bin/ego-cast-worker.mjs",
-        "line": 5387,
-        "text": "const response = await fetch(`http://127.0.0.1:${state.port}/json/version`, { signal: AbortSignal.timeout(1500) });"
+        "line": 5728,
+        "text": "const response = await fetch(`http://127.0.0.1:${port}/json/version`, { signal: AbortSignal.timeout(timeoutMs) });"
       },
       {
         "file": "bin/ego-cast-worker.mjs",
-        "line": 5404,
+        "line": 6179,
         "text": "const response = await fetch(`http://127.0.0.1:${active.port}/json/list`, { signal: AbortSignal.timeout(1500) });"
       },
       {
@@ -44,22 +44,22 @@
       {
         "file": "bin/ego-cast-worker.mjs",
         "line": 8,
-        "text": "import { access } from \"node:fs/promises\";"
+        "text": "import { access, readFile, stat } from \"node:fs/promises\";"
       },
       {
         "file": "bin/ego-cast-worker.mjs",
-        "line": 5374,
-        "text": "return JSON.parse(await import(\"node:fs/promises\").then((fs) => fs.readFile(BROWSER_STATE_FILE, \"utf8\")));"
+        "line": 5630,
+        "text": "return parseTaskSpaces(JSON.parse(await readFile(join(stateDir, \"task-spaces.json\"), \"utf8\")));"
       },
       {
         "file": "bin/ego-cast-worker.mjs",
-        "line": 5600,
-        "text": "rmSync(CAST_STATE_FILE, { force: true });"
+        "line": 5753,
+        "text": "entry = parseDevToolsActivePortFile(await readFile(join(profileDir, \"DevToolsActivePort\"), \"utf8\"));"
       },
       {
         "file": "bin/ego-cast-worker.mjs",
-        "line": 5963,
-        "text": "mkdirSync(STATE_DIR, { recursive: true });"
+        "line": 5768,
+        "text": "const port = JSON.parse(await readFile(stateFile, \"utf8\"))?.port;"
       }
     ]
   },
@@ -68,22 +68,27 @@
     "evidence": [
       {
         "file": "lib/index.js",
-        "line": 5091,
+        "line": 5833,
         "text": "const inject = [\"tools\", \"subprocess\"];"
       },
       {
         "file": "lib/index.js",
-        "line": 6407,
-        "text": "const dispose = ctx.tools.register(tool);"
+        "line": 7574,
+        "text": "const dispose = ctx.tools.register(tool, autoLazy ? { when: () => autoToolsActivated } : void 0);"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 9225,
+        "text": "const registry = ctx.tools;"
       },
       {
         "file": "runtime/ego-browser/dist/out/index.js",
-        "line": 6597,
+        "line": 6601,
         "text": "www.google.com/search?q=test'); console.log(ctx.tools); const results = await site.runTool('google', 'search_and_extract', { query: 'openai', maxResults: 5 })\","
       },
       {
         "file": "runtime/ego-browser/dist/out/index.js",
-        "line": 6622,
+        "line": 6626,
         "text": "const ctx = await site.learnContext('https://x.com/home'); console.log(ctx.tools); const post = await site.runBrowserTool('x-com', 'post_from_active_element')\","
       }
     ]
@@ -94,27 +99,27 @@
       {
         "file": "bin/ego-cast-worker.mjs",
         "line": 7,
-        "text": "import { execFile, execFileSync, spawn } from \"node:child_process\";"
+        "text": "import { execFile as execFile$1, execFileSync, spawn } from \"node:child_process\";"
       },
       {
         "file": "bin/ego-cast-worker.mjs",
-        "line": 4730,
+        "line": 4814,
         "text": "child = spawn(path, argv, {"
       },
       {
         "file": "bin/ego-cast-worker.mjs",
-        "line": 4945,
+        "line": 5029,
         "text": "const child = this.spawn(path, argv, {"
       },
       {
         "file": "lib/index.js",
         "line": 4,
-        "text": "import { execFile, execFileSync, spawn } from \"node:child_process\";"
+        "text": "import { execFile as execFile$1, execFileSync, spawn } from \"node:child_process\";"
       },
       {
         "file": "lib/index.js",
-        "line": 492,
-        "text": "srcHandle = deps.subprocess.spawn({"
+        "line": 327,
+        "text": "const { stdout } = await execFile(\"powershell.exe\", ["
       }
     ]
   },

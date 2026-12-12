@@ -1,34 +1,34 @@
 {
   "name": "@goodandready/dsh-voice",
-  "version": "0.9.62",
-  "scannedAt": "2026-12-04T22:15:39.630Z",
+  "version": "0.10.2",
+  "scannedAt": "2026-12-12T11:07:37.044Z",
   "icon": null,
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "lib/client.js",
-        "line": 423,
+        "line": 475,
         "text": "return fetch('/dsh-voice/status', { cache: 'no-store', ...opts })"
       },
       {
         "file": "lib/client.js",
-        "line": 426,
+        "line": 478,
         "text": "return fetch('/dsh-voice/config', { cache: 'no-store' })"
       },
       {
         "file": "lib/client.js",
-        "line": 429,
+        "line": 481,
         "text": "return fetch('/dsh-voice/config', {"
       },
       {
         "file": "lib/client.js",
-        "line": 436,
+        "line": 488,
         "text": "return fetch('/dsh-voice/transcribe', {"
       },
       {
         "file": "lib/client.js",
-        "line": 444,
+        "line": 496,
         "text": "return fetch('/dsh-voice/polish', {"
       }
     ]
@@ -42,24 +42,24 @@
         "text": "import { realpath } from 'node:fs/promises'"
       },
       {
-        "file": "lib/host-routes.js",
-        "line": 1,
-        "text": "import { readFileSync } from 'node:fs'"
+        "file": "lib/glossary-store.js",
+        "line": 2,
+        "text": "import fs from 'node:fs'"
       },
       {
-        "file": "lib/host-routes.js",
-        "line": 20,
-        "text": "const pkg = JSON.parse(readFileSync(manifestPath, 'utf8'))"
+        "file": "lib/glossary-store.js",
+        "line": 35,
+        "text": "const parsed = JSON.parse(fs.readFileSync(target, 'utf8'))"
       },
       {
-        "file": "lib/sensevoice-installer.js",
-        "line": 4,
-        "text": "import { createWriteStream, createReadStream, existsSync, readdirSync } from 'node:fs'"
+        "file": "lib/glossary-store.js",
+        "line": 45,
+        "text": "if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true })"
       },
       {
-        "file": "lib/sensevoice-installer.js",
-        "line": 6,
-        "text": "import { mkdir, unlink } from 'node:fs/promises'"
+        "file": "lib/glossary-store.js",
+        "line": 46,
+        "text": "fs.writeFileSync(target, JSON.stringify(data), 'utf8')"
       }
     ]
   },
@@ -73,7 +73,7 @@
       },
       {
         "file": "lib/tool.js",
-        "line": 13,
+        "line": 7,
         "text": "return ctx.tools.register("
       }
     ]
@@ -83,12 +83,12 @@
     "evidence": [
       {
         "file": "lib/sensevoice-installer.js",
-        "line": 9,
+        "line": 8,
         "text": "import { spawn } from 'node:child_process'"
       },
       {
         "file": "lib/sensevoice-installer.js",
-        "line": 203,
+        "line": 155,
         "text": "const child = spawn('tar', ['--no-same-owner', '-xjf', archivePath, '-C', targetDir], { windowsHide: true })"
       },
       {

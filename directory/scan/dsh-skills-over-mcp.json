@@ -1,0 +1,92 @@
+{
+  "name": "dsh-skills-over-mcp",
+  "version": "3.6.0",
+  "scannedAt": "2026-12-12T11:07:36.356Z",
+  "icon": "dsh-skills-over-mcp.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/client.js",
+        "line": 746,
+        "text": "fetch(`${SKILL_PATH}?name=${encodeURIComponent(name)}${query}`).then((r) => r.json()).then((data) => {"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 1551,
+        "text": "const answer = await (await fetch(ACT_PATH, {"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 1709,
+        "text": "const response = await fetch(CONFIG_PATH, {"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 2074,
+        "text": "const response = await fetch(CACHE_PATH);"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 2093,
+        "text": "const answer = await (await fetch(CACHE_PATH + query, { method: \"DELETE\" })).json().catch(() => ({}));"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "audit.js",
+        "line": 20,
+        "text": "import { appendFile } from 'node:fs/promises'"
+      },
+      {
+        "file": "audit.js",
+        "line": 178,
+        "text": "await appendFile(this.file, `${JSON.stringify(entry)}\\n`)"
+      },
+      {
+        "file": "index.js",
+        "line": 14,
+        "text": "import { chmod, mkdir, readdir, readFile, rm, stat, utimes, writeFile } from 'node:fs/promises'"
+      },
+      {
+        "file": "index.js",
+        "line": 610,
+        "text": "for (const entry of doomed) await rm(entry.path, { recursive: true, force: true })"
+      },
+      {
+        "file": "index.js",
+        "line": 1578,
+        "text": "await mkdir(cacheDir, { recursive: true })"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": false,
+    "evidence": []
+  },
+  "childProcess": {
+    "hit": false,
+    "evidence": []
+  },
+  "installScripts": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "package.json",
+        "line": 0,
+        "text": "scripts.prepare: tsdown"
+      }
+    ]
+  },
+  "dependencies": 3,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "skills"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}
