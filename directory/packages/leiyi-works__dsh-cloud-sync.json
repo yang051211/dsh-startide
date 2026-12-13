@@ -1,11 +1,11 @@
 {
   "name": "@leiyi-works/dsh-cloud-sync",
-  "latest": "0.16.15",
-  "published": 1796998683,
+  "latest": "0.16.16",
+  "published": 1797149020,
   "created": 1794651866,
-  "modified": "2026-12-11T14:18:03.967Z",
+  "modified": "2026-12-13T08:03:40.900Z",
   "displayName": null,
-  "description": "cloud-sync 0.16.15：会话日志守卫改为「先按内容裁决、再决定要不要重启」——0.16.14 的覆盖前比对排在守卫之后，守卫一命中就缓存+锁输入+请求重启，所以本机与云端内容完全一致（2026-12-11 实测 SHA256 相同）也会白重启一次整机；现在只有本机日志是云端那份的严格前缀（真落后）才走补齐重启，内容相同 / 本机更完整 / 已分叉一律本轮跳过覆盖（不锁输入、不重启），启动快检也只在严格前缀时才补。真跨机补齐该重启照旧。 cloud-sync 0.16.14：修「别的机器聊过的",
+  "description": "cloud-sync 0.16.16：DSH 本体版本门改成「按最新版本对齐」——旧规则要求同类系统构建版本字符串完全相等，官方桌面版分批自动更新时，任何一台先升级就全员互拦；而且机队版本记录要 push 成功才写/上传、push 又被这道门拦着，所以把所有机器都升级完也解不开（2026-12-13 实测：台式机升到 0.3.0-rc.1 后与两台 0.2.2-rc.5 互相卡死）。现在：本机比机队最新版本新 → 照常同步（新 DSH 读旧数据是正常升级路径）；本机落后 → 才拦截并提示升级本机，升级后自",
   "author": "leiyi-works",
   "keywords": [
     "dsh-plugin",
@@ -21,6 +21,11 @@
   "isBundle": true,
   "deprecated": false,
   "versions": [
+    {
+      "version": "0.16.16",
+      "publishTimestamp": 1797149020,
+      "enginesDsh": null
+    },
     {
       "version": "0.16.15",
       "publishTimestamp": 1796998683,
@@ -164,11 +169,6 @@
     {
       "version": "0.15.13",
       "publishTimestamp": 1795871747,
-      "enginesDsh": null
-    },
-    {
-      "version": "0.15.12",
-      "publishTimestamp": 1795870185,
       "enginesDsh": null
     }
   ]
