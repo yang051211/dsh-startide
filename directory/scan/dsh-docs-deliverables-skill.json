@@ -1,7 +1,7 @@
 {
   "name": "dsh-docs-deliverables-skill",
-  "version": "0.1.0",
-  "scannedAt": "2026-11-21T20:46:14.667Z",
+  "version": "0.3.3",
+  "scannedAt": "2026-12-13T23:18:34.646Z",
   "icon": null,
   "network": {
     "hit": false,
@@ -11,29 +11,71 @@
     "hit": true,
     "evidence": [
       {
-        "file": "src/index.js",
-        "line": 23,
+        "file": "scripts/check-anchor-map.mjs",
+        "line": 22,
         "text": "import fs from 'node:fs'"
       },
       {
-        "file": "src/index.js",
-        "line": 65,
-        "text": "text = fs.readFileSync(file, 'utf8')"
+        "file": "scripts/check-anchor-map.mjs",
+        "line": 42,
+        "text": "const text = fs.readFileSync(file, 'utf8').replace(/\\r\\n/g, '\\n')"
       },
       {
-        "file": "src/index.js",
-        "line": 98,
-        "text": "const { body } = splitFrontmatter(fs.readFileSync(candidate.locator, 'utf8'))"
+        "file": "scripts/check-surface-classes.mjs",
+        "line": 37,
+        "text": "import fs from 'node:fs'"
+      },
+      {
+        "file": "scripts/check-surface-classes.mjs",
+        "line": 101,
+        "text": "const text = fs.readFileSync(file, 'utf8')"
+      },
+      {
+        "file": "scripts/verify-layout.mjs",
+        "line": 4,
+        "text": "import fs from 'node:fs'"
       }
     ]
   },
   "agentTools": {
-    "hit": false,
-    "evidence": []
+    "hit": true,
+    "evidence": [
+      {
+        "file": "skills/dsh-plugin-peer-adapt/references/host-matrix.yaml",
+        "line": 22,
+        "text": "契约 `ToolDefinition.environment`→`host`/`ctx.tools.setEnvironments`→`setHosts`/持久 `data.environment`→`data.host`/投影 `workingDirectoryHost`+`toolExecHost`/daemon "
+      }
+    ]
   },
   "childProcess": {
-    "hit": false,
-    "evidence": []
+    "hit": true,
+    "evidence": [
+      {
+        "file": "scripts/check-anchor-map.mjs",
+        "line": 24,
+        "text": "import { spawnSync } from 'node:child_process'"
+      },
+      {
+        "file": "scripts/check-anchor-map.mjs",
+        "line": 50,
+        "text": "const res = spawnSync(cmd, ['-c', probe, file], { encoding: 'utf8' })"
+      },
+      {
+        "file": "skills/dsh-version-docs-sync/scripts/sync.mjs",
+        "line": 29,
+        "text": "import { spawnSync } from 'node:child_process'"
+      },
+      {
+        "file": "skills/dsh-version-docs-sync/scripts/sync.mjs",
+        "line": 47,
+        "text": "const res = spawnSync('git', ['-C', repo, ...args], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 })"
+      },
+      {
+        "file": "skills/dsh-version-docs-sync/scripts/sync.mjs",
+        "line": 219,
+        "text": "const r = spawnSync('git', ['hash-object', abs], { encoding: 'utf8' })"
+      }
+    ]
   },
   "installScripts": {
     "hit": false,

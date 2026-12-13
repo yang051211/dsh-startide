@@ -1,29 +1,29 @@
 {
   "name": "@martindye/dsh-model-dial",
-  "version": "1.0.3",
-  "scannedAt": "2026-11-29T21:59:27.405Z",
+  "version": "1.0.4",
+  "scannedAt": "2026-12-13T23:18:50.077Z",
   "icon": null,
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "lib/index.js",
-        "line": 238,
-        "text": "const res = await fetch(SLOTS_URL, { signal: AbortSignal.timeout(2500) });"
+        "line": 266,
+        "text": "const res = await fetch(SLOTS_URL, { signal: AbortSignal.any([this.lifetime.signal, AbortSignal.timeout(6e4)]) });"
       },
       {
         "file": "lib/index.js",
-        "line": 256,
+        "line": 284,
         "text": "const res = await fetch(MANAGER_URL, { signal: AbortSignal.timeout(2500) });"
       },
       {
         "file": "src/index.ts",
-        "line": 117,
-        "text": "const res = await fetch(SLOTS_URL, { signal: AbortSignal.timeout(2500) })"
+        "line": 148,
+        "text": "const res = await fetch(SLOTS_URL, { signal: AbortSignal.any([this.lifetime.signal, AbortSignal.timeout(60000)]) })"
       },
       {
         "file": "src/index.ts",
-        "line": 136,
+        "line": 167,
         "text": "const res = await fetch(MANAGER_URL, { signal: AbortSignal.timeout(2500) })"
       }
     ]

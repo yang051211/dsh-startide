@@ -1,14 +1,14 @@
 {
   "name": "dsh-botgroup",
-  "version": "0.7.8",
-  "scannedAt": "2026-12-04T09:21:13.985Z",
+  "version": "0.7.10",
+  "scannedAt": "2026-12-13T23:18:39.858Z",
   "icon": "dsh-botgroup.svg",
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "lib/client.js",
-        "line": 316,
+        "line": 322,
         "text": "1. 在云电脑终端执行：curl -fsSL https://code.kimi.com/kimi-code/install.sh | bash"
       },
       {
@@ -33,17 +33,17 @@
       },
       {
         "file": "lib/host/capabilities/service.js",
-        "line": 113,
+        "line": 131,
         "text": "await unlink(file);"
       },
       {
         "file": "lib/host/capabilities/service.js",
-        "line": 131,
+        "line": 149,
         "text": "await writeFile(temporary, r.content, { flag: 'wx', mode: 0o600 });"
       },
       {
         "file": "lib/host/capabilities/service.js",
-        "line": 137,
+        "line": 155,
         "text": "await unlink(temporary).catch(() => { });"
       },
       {
@@ -58,34 +58,39 @@
     "evidence": [
       {
         "file": "lib/host/bot-context.js",
-        "line": 44,
+        "line": 51,
         "text": "export const inject = ['dshBots', 'tools', 'llm', 'systemPrompt', 'agents'];"
       },
       {
         "file": "lib/host/bot-context.js",
-        "line": 225,
+        "line": 237,
+        "text": "const workspaceRoot = !child && typeof agent.ctx.tools.setRoot === 'function';"
+      },
+      {
+        "file": "lib/host/bot-context.js",
+        "line": 252,
         "text": "releases.push(agent.ctx.tools.restrict({ deny: inheritedDeny }));"
       },
       {
         "file": "lib/host/bot-context.js",
-        "line": 229,
+        "line": 256,
         "text": "releases.push(agent.ctx.tools.guard(exec => denied.has(exec.name) && agent.ctx.tools.get(exec.name, agent) !== undefined"
       },
       {
         "file": "lib/host/bot-context.js",
-        "line": 232,
+        "line": 259,
         "text": "if (denied.has(exec.name) && agent.ctx.tools.get(exec.name, agent) !== undefined)"
-      },
-      {
-        "file": "lib/host/bot-context.js",
-        "line": 246,
-        "text": "releases.push(agent.ctx.tools.restrict({ allow: [] }));"
       }
     ]
   },
   "childProcess": {
     "hit": true,
     "evidence": [
+      {
+        "file": "lib/host/home-volume.js",
+        "line": 1,
+        "text": "import { execFile } from 'node:child_process';"
+      },
       {
         "file": "lib/host/proactive/coordinator-client.js",
         "line": 47,
@@ -104,11 +109,6 @@
       {
         "file": "lib/host/proactive/repair.js",
         "line": 90,
-        "text": "const handle = runtime.spawn({"
-      },
-      {
-        "file": "lib/host/proactive/workspace-process.js",
-        "line": 25,
         "text": "const handle = runtime.spawn({"
       }
     ]

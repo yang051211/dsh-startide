@@ -1,0 +1,149 @@
+{
+  "name": "dsh-auditor",
+  "version": "0.1.11",
+  "scannedAt": "2026-12-13T23:18:42.294Z",
+  "icon": "dsh-auditor.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 445,
+        "text": "const get = (path, params) => fetch(`${API}${path}${qs({ ...params, sid: getSessionId() })}`, {"
+      },
+      {
+        "file": "client.js",
+        "line": 452,
+        "text": "return fetch(`${API}${path}`, {"
+      },
+      {
+        "file": "client.js",
+        "line": 459,
+        "text": "return fetch(`${API}/upload${qs({ name: file.name, sid: getSessionId() })}`, {"
+      },
+      {
+        "file": "src/env.js",
+        "line": 493,
+        "text": "const response = await fetch(url)"
+      },
+      {
+        "file": "src/http.js",
+        "line": 25,
+        "text": "* 一个 `fetch('/plugin/journal/...')` 比引入一套 typert 远程调用简单得多，"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "src/cli.js",
+        "line": 2,
+        "text": "import { existsSync } from 'node:fs'"
+      },
+      {
+        "file": "src/env.js",
+        "line": 2,
+        "text": "import { cpSync, existsSync, mkdirSync, renameSync, writeFileSync, rmSync } from 'node:fs'"
+      },
+      {
+        "file": "src/env.js",
+        "line": 485,
+        "text": "mkdirSync(root, { recursive: true })"
+      },
+      {
+        "file": "src/env.js",
+        "line": 503,
+        "text": "writeFileSync(installer, buffer)"
+      },
+      {
+        "file": "src/env.js",
+        "line": 513,
+        "text": "try { rmSync(installer, { force: true }) } catch { /* 删不掉也不影响 */ }"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 26,
+        "text": "export const inject = ['tools']"
+      },
+      {
+        "file": "index.js",
+        "line": 48,
+        "text": "const disposers = createTools(ops).map((tool) => ctx.tools.register(tool))"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "src/cli.js",
+        "line": 1,
+        "text": "import { spawn } from 'node:child_process'"
+      },
+      {
+        "file": "src/cli.js",
+        "line": 79,
+        "text": "child = spawn(python, [script, ...args], {"
+      },
+      {
+        "file": "src/cli.js",
+        "line": 220,
+        "text": "spawn('taskkill', ['/pid', String(child.pid), '/T', '/F'], {"
+      },
+      {
+        "file": "src/env.js",
+        "line": 1,
+        "text": "import { spawn, execFile } from 'node:child_process'"
+      },
+      {
+        "file": "src/env.js",
+        "line": 251,
+        "text": "child = spawn(python, ['-c', PROBE], { cwd, windowsHide: true })"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "tools"
+  ],
+  "setupHints": [
+    {
+      "file": "README.md",
+      "line": 131,
+      "text": "pip install -r requirements.txt -i https://mirrors.aliyun.com/pypi/simple/"
+    },
+    {
+      "file": "README.md",
+      "line": 134,
+      "text": "pip install torch --index-url https://download.pytorch.org/whl/cpu"
+    },
+    {
+      "file": "README.md",
+      "line": 135,
+      "text": "pip install -r requirements-nn.txt -i https://mirrors.aliyun.com/pypi/simple/"
+    },
+    {
+      "file": "README.md",
+      "line": 153,
+      "text": "> **注意**：`pip install torch` 若不加 `--index-url .../whl/cpu`，装到的是 **CUDA 版**（2.4GB 下载 / 4GB 占用），"
+    },
+    {
+      "file": "README.md",
+      "line": 163,
+      "text": "pip install torch --index-url https://download.pytorch.org/whl/cu126"
+    }
+  ],
+  "skippedEntries": []
+}

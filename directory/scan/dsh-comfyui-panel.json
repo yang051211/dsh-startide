@@ -1,35 +1,35 @@
 {
   "name": "dsh-comfyui-panel",
-  "version": "0.15.0",
-  "scannedAt": "2026-12-09T13:06:16.416Z",
+  "version": "0.17.1",
+  "scannedAt": "2026-12-13T23:18:37.140Z",
   "icon": "dsh-comfyui-panel.svg",
   "network": {
     "hit": true,
     "evidence": [
       {
-        "file": "client.js",
-        "line": 1532,
-        "text": "const response = await fetch(`${STATE_URL}?${params}`, { cache: 'no-store', signal })"
+        "file": "civitai.js",
+        "line": 42,
+        "text": "const bytes = await readBytes(await fetch(url, { signal, redirect: 'error' }))"
+      },
+      {
+        "file": "civitai.js",
+        "line": 114,
+        "text": "const response = await fetch(url, { signal, headers, redirect: 'manual' })"
       },
       {
         "file": "client.js",
-        "line": 3345,
-        "text": "const response = await fetch(`${STATE_URL}?sessionId=${encodeURIComponent(sessionId)}`, {"
+        "line": 541,
+        "text": "const response = await fetch(`${STATE_URL}?sessionId=${encodeURIComponent(sessionId)}`, { cache: \"no-store\" });"
       },
       {
         "file": "client.js",
-        "line": 3377,
-        "text": "const response = await fetch(SERVICE_URL)"
+        "line": 4272,
+        "text": "const response = await fetch(`/api/comfyui/library${query}`, {"
       },
       {
         "file": "client.js",
-        "line": 3406,
-        "text": "const response = await fetch(SERVICE_URL, {"
-      },
-      {
-        "file": "client.js",
-        "line": 3561,
-        "text": "const response = await fetch(COMMAND_POLL_URL, {"
+        "line": 5293,
+        "text": "const response = await fetch(`${STATE_URL2}?${params}`, { cache: \"no-store\", signal });"
       }
     ]
   },
@@ -37,29 +37,29 @@
     "hit": true,
     "evidence": [
       {
+        "file": "execution.js",
+        "line": 4,
+        "text": "import { mkdtemp, writeFile } from 'node:fs/promises'"
+      },
+      {
+        "file": "execution.js",
+        "line": 1753,
+        "text": "await writeFile(path, result.bytes, { flag: 'wx' })"
+      },
+      {
         "file": "index.js",
-        "line": 22,
+        "line": 18,
         "text": "import { mkdir, mkdtemp, readFile, stat, writeFile } from 'node:fs/promises'"
       },
       {
-        "file": "index.js",
-        "line": 1712,
-        "text": "await mkdir(directory, { recursive: true })"
+        "file": "service.js",
+        "line": 15,
+        "text": "import { existsSync, readFileSync, realpathSync, statSync } from 'node:fs'"
       },
       {
-        "file": "index.js",
-        "line": 1714,
-        "text": "await writeFile(file, bytes)"
-      },
-      {
-        "file": "index.js",
-        "line": 2353,
-        "text": "await mkdir(dirname(target), { recursive: true })"
-      },
-      {
-        "file": "index.js",
-        "line": 2354,
-        "text": "await writeFile(target, text)"
+        "file": "service.js",
+        "line": 133,
+        "text": "return readFileSync(path, 'utf8')"
       }
     ]
   },
@@ -68,27 +68,27 @@
     "evidence": [
       {
         "file": "index.js",
-        "line": 47,
+        "line": 54,
         "text": "export const inject = ['webServer', 'connection', 'tools']"
       },
       {
         "file": "index.js",
-        "line": 1040,
+        "line": 950,
         "text": "add(() => sessionCtx.tools.register(statusTool(sessionId)))"
       },
       {
         "file": "index.js",
-        "line": 1041,
+        "line": 951,
         "text": "add(() => sessionCtx.tools.register(graphReadTool(sessionId)))"
       },
       {
         "file": "index.js",
-        "line": 1042,
+        "line": 952,
         "text": "add(() => sessionCtx.tools.register(runTool(sessionId)))"
       },
       {
         "file": "index.js",
-        "line": 1043,
+        "line": 953,
         "text": "add(() => sessionCtx.tools.register(cancelTool(sessionId)))"
       }
     ]
@@ -105,11 +105,6 @@
         "file": "supervisor.js",
         "line": 14,
         "text": "import { spawn } from 'node:child_process'"
-      },
-      {
-        "file": "supervisor.js",
-        "line": 312,
-        "text": "proc = spawn(config.command, config.args, {"
       }
     ]
   },
@@ -117,7 +112,7 @@
     "hit": false,
     "evidence": []
   },
-  "dependencies": 0,
+  "dependencies": 1,
   "minifiedFiles": [],
   "binaryFiles": [],
   "requiredServices": [

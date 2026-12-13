@@ -1,14 +1,14 @@
 {
   "name": "@jieai/dsh-malong-bridge",
-  "version": "0.6.4",
-  "scannedAt": "2026-11-18T09:00:21.236Z",
+  "version": "0.7.5",
+  "scannedAt": "2026-12-13T23:18:43.809Z",
   "icon": null,
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "server/code-index.js",
-        "line": 11,
+        "line": 12,
         "text": "import { createServer } from 'node:http'"
       },
       {
@@ -33,28 +33,28 @@
     "evidence": [
       {
         "file": "dsh-bridge.mjs",
-        "line": 16,
+        "line": 21,
         "text": "import { existsSync, mkdirSync, readFileSync } from \"node:fs\""
       },
       {
         "file": "dsh-bridge.mjs",
-        "line": 25,
+        "line": 30,
         "text": "return JSON.parse(readFileSync(pkgUrl, \"utf-8\")).version || \"unknown\""
       },
       {
         "file": "dsh-bridge.mjs",
-        "line": 28,
+        "line": 33,
         "text": "return JSON.parse(readFileSync(new URL(\"./../package.json\", import.meta.url), \"utf-8\")).version || \"unknown\""
       },
       {
         "file": "dsh-bridge.mjs",
-        "line": 123,
+        "line": 128,
         "text": "mkdirSync(stateDir, { recursive: true })"
       },
       {
-        "file": "server/code-index.js",
-        "line": 7,
-        "text": "import { readFileSync, writeFileSync, existsSync, unlinkSync, renameSync, watch, chmodSync, statSync, mkdirSync, realpathSync } from 'node:fs'"
+        "file": "server/build-info.js",
+        "line": 12,
+        "text": "import { readFileSync } from 'node:fs'"
       }
     ]
   },
@@ -63,22 +63,27 @@
     "evidence": [
       {
         "file": "dsh-bridge.mjs",
-        "line": 9,
+        "line": 14,
         "text": "// No dependency on dsh-mcp-client; does not modify dsh node_modules; dsh upgrades are safe."
       },
       {
         "file": "dsh-bridge.mjs",
-        "line": 50,
+        "line": 55,
         "text": "export const inject = [\"tools\"]"
       },
       {
         "file": "dsh-bridge.mjs",
-        "line": 67,
+        "line": 72,
         "text": "/** Output shape required by dsh tool registration (equivalent to dsh-mcp-client's createOutput, with a native text projection). */"
       },
       {
         "file": "dsh-bridge.mjs",
-        "line": 368,
+        "line": 355,
+        "text": "// 复验 P1 根因：bridge 只 inject=[\"tools\"]，直接访问 ctx.workingDirectory 不可达，"
+      },
+      {
+        "file": "dsh-bridge.mjs",
+        "line": 438,
         "text": "ctx.tools.register({"
       }
     ]
@@ -88,17 +93,17 @@
     "evidence": [
       {
         "file": "dsh-bridge.mjs",
-        "line": 13,
+        "line": 18,
         "text": "import { spawn } from \"node:child_process\""
       },
       {
         "file": "dsh-bridge.mjs",
-        "line": 160,
+        "line": 165,
         "text": "//   spawn(node, [serverPath, '--workspace', ..., '--max-old-space-size=512'])"
       },
       {
         "file": "dsh-bridge.mjs",
-        "line": 165,
+        "line": 170,
         "text": "const c = spawn(process.execPath, ['--max-old-space-size=512', serverPath, \"--workspace\", stateDir], {"
       },
       {

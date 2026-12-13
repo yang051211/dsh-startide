@@ -1,14 +1,14 @@
 {
   "name": "dsh-sw-cad",
-  "version": "3.3.2",
-  "scannedAt": "2026-12-04T22:15:37.638Z",
+  "version": "3.3.4",
+  "scannedAt": "2026-12-13T23:18:33.086Z",
   "icon": null,
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "install.ps1",
-        "line": 198,
+        "line": 201,
         "text": "Invoke-WebRequest -Uri $SkillZip -OutFile $tmp -UseBasicParsing"
       }
     ]
@@ -28,17 +28,17 @@
       },
       {
         "file": "install.ps1",
-        "line": 339,
+        "line": 357,
         "text": "const fs = require(\"fs\");"
       },
       {
         "file": "install.ps1",
-        "line": 343,
+        "line": 361,
         "text": "const pkg = JSON.parse(fs.readFileSync(pkgPath, \"utf8\"));"
       },
       {
         "file": "install.ps1",
-        "line": 350,
+        "line": 368,
         "text": "fs.writeFileSync(pkgPath, JSON.stringify(pkg, null, 2) + \"\\n\");"
       }
     ]
@@ -52,9 +52,24 @@
         "text": "# @deepseek-ai/dsh-mcp-client rows with absolute paths:"
       },
       {
-        "file": "lib/index.js",
-        "line": 18,
-        "text": "import * as McpClient from \"@deepseek-ai/dsh-mcp-client\";"
+        "file": "lib/mcp-client.mjs",
+        "line": 3,
+        "text": "// Two facts make the bare `import \"@deepseek-ai/dsh-mcp-client\"` the wrong tool"
+      },
+      {
+        "file": "lib/mcp-client.mjs",
+        "line": 10,
+        "text": "//      (`<DSH_INSTALL_DIR>/../dsh-mcp-client`), which plain module resolution"
+      },
+      {
+        "file": "lib/mcp-client.mjs",
+        "line": 24,
+        "text": "const SPEC = \"@deepseek-ai/dsh-mcp-client\";"
+      },
+      {
+        "file": "lib/mcp-client.mjs",
+        "line": 30,
+        "text": "// Override for tests and CI: point this at a dsh-mcp-client package directory or"
       }
     ]
   },
@@ -120,7 +135,7 @@
     {
       "file": "README.md",
       "line": 133,
-      "text": "(PyPI, pinned to `1.0.1` in [`lib/upstream.json`](lib/upstream.json)). `bootstrap.ps1` and `dsh-sw-cad install`"
+      "text": "(PyPI, pinned to `1.1.1` in [`lib/upstream.json`](lib/upstream.json)). `bootstrap.ps1` and `dsh-sw-cad install`"
     }
   ],
   "skippedEntries": []

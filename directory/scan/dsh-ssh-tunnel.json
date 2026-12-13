@@ -1,15 +1,20 @@
 {
   "name": "dsh-ssh-tunnel",
-  "version": "1.3.0",
-  "scannedAt": "2026-11-24T23:54:29.478Z",
+  "version": "1.4.0",
+  "scannedAt": "2026-12-13T23:18:40.279Z",
   "icon": "dsh-ssh-tunnel.svg",
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "lib/client.js",
-        "line": 257,
+        "line": 272,
         "text": "const response = await fetch(API + \"/\" + method, {"
+      },
+      {
+        "file": "lib/vendor/ssh2-client.cjs",
+        "line": 2,
+        "text": "/\")+1):d=\"\",l=function(O){try{var V=new XMLHttpRequest;return V.open(\"GET\",O,!1),V.send(null),V.responseText}catch(We){if(O=Xt(O)){V=[];for(var _e=0;_e<O.length"
       }
     ]
   },
@@ -23,7 +28,7 @@
       },
       {
         "file": "lib/index.js",
-        "line": 22,
+        "line": 21,
         "text": "} from 'node:fs'"
       },
       {
@@ -48,39 +53,46 @@
     "evidence": [
       {
         "file": "lib/index.js",
-        "line": 77,
+        "line": 78,
         "text": "// Register a raw JSON-Schema tool definition via ctx.tools.register instead of defineTool."
       },
       {
         "file": "lib/index.js",
         "line": 87,
-        "text": "export const inject = ['webServer', 'connection', 'sessions', 'tools']"
+        "text": "export const inject = ['webServer', 'sessions', 'tools']"
       },
       {
         "file": "lib/index.js",
-        "line": 1421,
+        "line": 1431,
         "text": "if (!ctx.tools || typeof ctx.tools.register !== 'function') {"
       },
       {
         "file": "lib/index.js",
-        "line": 1720,
+        "line": 1758,
         "text": "const dispose = ctx.tools.register(tool)"
       }
     ]
   },
   "childProcess": {
-    "hit": false,
-    "evidence": []
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/vendor/ssh2-client.cjs",
+        "line": 15,
+        "text": "re(\"fs\"),{execFile:Qh,spawn:Ph}=require(\"child_process\"),{isParsedKey:Mf,parseKey:Ar}=Dn(),{makeBufferParser:Hh,readUInt32BE:Qs,writeUInt32BE:vt,writeUInt32LE:q"
+      }
+    ]
   },
   "installScripts": {
     "hit": false,
     "evidence": []
   },
-  "dependencies": 3,
-  "minifiedFiles": [],
+  "dependencies": 2,
+  "minifiedFiles": [
+    "lib/vendor/ssh2-client.cjs"
+  ],
   "binaryFiles": [],
   "requiredServices": [
-    "connection",
     "sessions",
     "tools",
     "webServer"

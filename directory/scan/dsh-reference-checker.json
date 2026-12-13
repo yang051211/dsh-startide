@@ -1,20 +1,20 @@
 {
   "name": "dsh-reference-checker",
-  "version": "1.1.1",
-  "scannedAt": "2026-10-31T22:51:47.536Z",
+  "version": "1.3.0",
+  "scannedAt": "2026-12-13T23:18:37.576Z",
   "icon": null,
   "network": {
     "hit": true,
     "evidence": [
       {
-        "file": "lib/host.mjs",
-        "line": 38,
-        "text": "import http from 'node:http';"
+        "file": "lib/transport.mjs",
+        "line": 21,
+        "text": "import https from 'node:https';"
       },
       {
-        "file": "lib/host.mjs",
-        "line": 39,
-        "text": "import https from 'node:https';"
+        "file": "lib/transport.mjs",
+        "line": 202,
+        "text": ": (...args) => https.request(...args);"
       }
     ]
   },
@@ -22,19 +22,9 @@
     "hit": true,
     "evidence": [
       {
-        "file": "lib/host.mjs",
-        "line": 41,
-        "text": "import { readFileSync, statSync } from 'node:fs';"
-      },
-      {
-        "file": "lib/host.mjs",
-        "line": 363,
-        "text": "const buf = readFileSync(absPath);"
-      },
-      {
-        "file": "lib/host.mjs",
-        "line": 385,
-        "text": "return decodeTextSmart(readFileSync(absPath));"
+        "file": "lib/extract.mjs",
+        "line": 6,
+        "text": "import { closeSync, fstatSync, openSync, readSync, realpathSync, statSync } from 'node:fs';"
       }
     ]
   },
@@ -43,12 +33,12 @@
     "evidence": [
       {
         "file": "lib/host.mjs",
-        "line": 45,
+        "line": 66,
         "text": "export const inject = ['tools'];"
       },
       {
         "file": "lib/host.mjs",
-        "line": 152,
+        "line": 210,
         "text": "ctx.tools.register({"
       }
     ]

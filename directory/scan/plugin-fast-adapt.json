@@ -1,30 +1,20 @@
 {
   "name": "plugin-fast-adapt",
-  "version": "0.6.2",
-  "scannedAt": "2026-12-04T09:21:11.266Z",
+  "version": "0.7.0",
+  "scannedAt": "2026-12-13T23:18:35.442Z",
   "icon": null,
   "network": {
     "hit": true,
     "evidence": [
       {
-        "file": "scripts/guide-sync.mjs",
-        "line": 83,
-        "text": "const doFetch = fetcher || ((url, init) => fetch(url, init))"
-      },
-      {
-        "file": "scripts/lib/pr-gate.mjs",
-        "line": 101,
-        "text": "const doFetch = fetcher || ((url, init) => fetch(url, init))"
-      },
-      {
         "file": "scripts/lib/types-diff.mjs",
-        "line": 481,
+        "line": 213,
         "text": "const doFetch = fetcher || ((url, init) => fetch(url, init))"
       },
       {
         "file": "scripts/scaffold.mjs",
-        "line": 323,
-        "text": "res = await fetch(baseUrl + '/chat/completions', {"
+        "line": 81,
+        "text": "  let res\\n    try {\\n      res = await fetch(baseUrl + '/chat/completions', {\\n        method: 'POST',\\n        headers: { 'content-type': 'application/json', "
       }
     ]
   },
@@ -33,28 +23,28 @@
     "evidence": [
       {
         "file": "scripts/code-scan.mjs",
-        "line": 12,
+        "line": 3,
         "text": "import fs from 'node:fs'"
       },
       {
         "file": "scripts/code-scan.mjs",
-        "line": 234,
-        "text": "const source = fs.readFileSync(file, 'utf8')"
+        "line": 122,
+        "text": "const source = fs.readFileSync(file, 'utf8'), sourceLines = source.split('\\n')"
       },
       {
         "file": "scripts/codemod.mjs",
-        "line": 20,
+        "line": 3,
         "text": "import fs from 'node:fs'"
-      },
-      {
-        "file": "scripts/codemod.mjs",
-        "line": 83,
-        "text": "pkg = JSON.parse(fs.readFileSync(pkgPath, 'utf8'))"
       },
       {
         "file": "scripts/env-doctor.mjs",
-        "line": 16,
+        "line": 3,
         "text": "import fs from 'node:fs'"
+      },
+      {
+        "file": "scripts/env-doctor.mjs",
+        "line": 51,
+        "text": "try { overlayText = fs.readFileSync(path.join(dshDir(), 'profiles', profile, 'cordis.patch.yml'), 'utf8') } catch {}"
       }
     ]
   },
@@ -63,27 +53,27 @@
     "evidence": [
       {
         "file": "lib/index.js",
-        "line": 27,
+        "line": 12,
         "text": "export const inject = ['tools']"
       },
       {
         "file": "lib/index.js",
-        "line": 91,
+        "line": 50,
         "text": "if (ctx.tools?.register) {"
       },
       {
         "file": "lib/index.js",
-        "line": 92,
+        "line": 51,
         "text": "ctx.tools.register({"
       },
       {
         "file": "lib/index.js",
-        "line": 129,
+        "line": 65,
         "text": "ctx.tools.register({"
       },
       {
         "file": "lib/index.js",
-        "line": 169,
+        "line": 80,
         "text": "ctx.tools.register({"
       }
     ]
@@ -92,28 +82,28 @@
     "hit": true,
     "evidence": [
       {
-        "file": "scripts/cli.mjs",
-        "line": 7,
-        "text": "import { spawnSync } from 'node:child_process'"
-      },
-      {
-        "file": "scripts/cli.mjs",
-        "line": 77,
-        "text": "const result = spawnSync(process.execPath, [path.join(here, resolved.script), ...resolved.args], {"
-      },
-      {
         "file": "scripts/env-doctor.mjs",
-        "line": 19,
-        "text": "import { execFileSync } from 'node:child_process'"
-      },
-      {
-        "file": "scripts/fix-peer-deps.mjs",
-        "line": 17,
+        "line": 6,
         "text": "import { execFileSync } from 'node:child_process'"
       },
       {
         "file": "scripts/guide-sync.mjs",
-        "line": 15,
+        "line": 6,
+        "text": "import { execFileSync } from 'node:child_process'"
+      },
+      {
+        "file": "scripts/lib/fixtures.mjs",
+        "line": 2,
+        "text": "import { execFileSync } from 'node:child_process'"
+      },
+      {
+        "file": "scripts/lib/host-discovery.mjs",
+        "line": 5,
+        "text": "import { execFileSync } from 'node:child_process'"
+      },
+      {
+        "file": "scripts/lib/pr-gate.mjs",
+        "line": 2,
         "text": "import { execFileSync } from 'node:child_process'"
       }
     ]

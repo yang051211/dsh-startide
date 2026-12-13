@@ -1,7 +1,7 @@
 {
   "name": "dsh-session-bridge",
-  "version": "0.9.0",
-  "scannedAt": "2026-11-18T21:46:03.917Z",
+  "version": "0.9.1",
+  "scannedAt": "2026-12-13T23:18:39.228Z",
   "icon": null,
   "network": {
     "hit": true,
@@ -39,7 +39,7 @@
       {
         "file": "lib/index.js",
         "line": 2,
-        "text": "import { mkdir, readFile, stat, writeFile } from \"node:fs/promises\";"
+        "text": "import { mkdir, readFile, realpath, stat, writeFile } from \"node:fs/promises\";"
       },
       {
         "file": "lib/index.js",
@@ -48,17 +48,17 @@
       },
       {
         "file": "lib/index.js",
-        "line": 85,
+        "line": 86,
         "text": "const raw = await readFile(recordFilePath(), \"utf8\");"
       },
       {
         "file": "lib/index.js",
-        "line": 165,
+        "line": 166,
         "text": "await mkdir(dirname(path), { recursive: true });"
       },
       {
         "file": "lib/index.js",
-        "line": 166,
+        "line": 167,
         "text": "await writeFile(path, JSON.stringify([...this.records.values()], null, 2), \"utf8\");"
       }
     ]
@@ -68,28 +68,28 @@
     "evidence": [
       {
         "file": "lib/index.js",
-        "line": 11701,
-        "text": "}), { label: \"tools.register()\" });"
+        "line": 13385,
+        "text": "/** Composable tool registries and the batches `ctx.tools.execute()` runs. @module */"
       },
       {
         "file": "lib/index.js",
-        "line": 11983,
-        "text": "env.ctx.tools.register(defineTool({"
+        "line": 14364,
+        "text": "this.tools = ctx.tools;"
       },
       {
         "file": "lib/index.js",
-        "line": 12081,
-        "text": "env.ctx.tools.register(defineTool({"
+        "line": 15563,
+        "text": "* `ctx.tools`: routes scoped tool contributions to the root registry each"
       },
       {
         "file": "lib/index.js",
-        "line": 12153,
-        "text": "env.ctx.tools.register(defineTool({"
+        "line": 15588,
+        "text": "/** Whether `ctx.tools` is calling into a root, which must not read `ctx.tools`. */"
       },
       {
         "file": "lib/index.js",
-        "line": 12240,
-        "text": "env.ctx.tools.register(defineTool({"
+        "line": 15628,
+        "text": "if (guidance === void 0) return this.layers.effect(this.ctx, (layer) => layer.tools.insert(tool.name, tool), { label: \"tools.register()\" });"
       }
     ]
   },
@@ -126,6 +126,8 @@
   "minifiedFiles": [],
   "binaryFiles": [],
   "requiredServices": [
+    "sessionPersistence",
+    "storageDomain",
     "systemPrompt"
   ],
   "setupHints": [],

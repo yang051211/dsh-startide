@@ -1,0 +1,92 @@
+{
+  "name": "@vladimirkuzen/dsh-guardrails",
+  "version": "1.5.4",
+  "scannedAt": "2026-12-13T23:18:43.984Z",
+  "icon": "vladimirkuzen__dsh-guardrails.svg",
+  "network": {
+    "hit": false,
+    "evidence": []
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 31,
+        "text": "import { appendFileSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';"
+      },
+      {
+        "file": "index.js",
+        "line": 51,
+        "text": "const VERSION = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8')).version;"
+      },
+      {
+        "file": "index.js",
+        "line": 105,
+        "text": "const text = readFileSync(path, 'utf8');"
+      },
+      {
+        "file": "index.js",
+        "line": 116,
+        "text": "mkdirSync(dir, { recursive: true });"
+      },
+      {
+        "file": "index.js",
+        "line": 119,
+        "text": "appendFileSync(join(dir, `audit-${day}.jsonl`), `${JSON.stringify(record)}\\n`, 'utf8');"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 48,
+        "text": "export const inject = ['tools'];"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/notify.js",
+        "line": 12,
+        "text": "import { spawn as nodeSpawn } from 'node:child_process';"
+      },
+      {
+        "file": "lib/notify.js",
+        "line": 116,
+        "text": "const child = spawn('powershell.exe', ['-NoProfile', '-NonInteractive', '-Command', SOUND_COMMAND], {"
+      },
+      {
+        "file": "lib/toast.js",
+        "line": 12,
+        "text": "import { spawn as nodeSpawn } from 'node:child_process';"
+      },
+      {
+        "file": "lib/toast.js",
+        "line": 104,
+        "text": "const child = spawn('powershell.exe', toastArgs(toastScript(toastXml(), aumid)), {"
+      },
+      {
+        "file": "tools/notify-setup.mjs",
+        "line": 17,
+        "text": "import { spawnSync } from 'node:child_process';"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

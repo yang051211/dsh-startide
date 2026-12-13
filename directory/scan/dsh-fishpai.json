@@ -1,7 +1,7 @@
 {
   "name": "dsh-fishpai",
-  "version": "2.2.1",
-  "scannedAt": "2026-11-26T23:01:14.330Z",
+  "version": "2.3.0",
+  "scannedAt": "2026-12-13T23:18:40.563Z",
   "icon": "dsh-fishpai.svg",
   "network": {
     "hit": true,
@@ -53,28 +53,13 @@
     "evidence": [
       {
         "file": "plugin/host/lazy-tools.mjs",
-        "line": 3,
-        "text": "* `fishpai` 技能后，才经 ctx.tools.register 注册全部 fishpai_* 工具，此后新组装的"
+        "line": 9,
+        "text": "ctx.tools.include(registry)"
       },
       {
-        "file": "plugin/host/tools.mjs",
-        "line": 4,
-        "text": "* 用 **raw JSON-Schema 注册**（`ctx.tools.register({name, description, parameters, output, execute})`），"
-      },
-      {
-        "file": "plugin/host/tools.mjs",
-        "line": 167,
-        "text": "* @param {object} ctx 宿主 cordis 上下文（需要 ctx.tools）"
-      },
-      {
-        "file": "plugin/host/tools.mjs",
-        "line": 178,
-        "text": "const dispose = ctx.tools.register(tool)"
-      },
-      {
-        "file": "plugin/host/tools.mjs",
-        "line": 609,
-        "text": "// 走 `register()` 而不是直接 `ctx.tools.register()`：它把卸载函数收进 disposers，"
+        "file": "plugin/index.mjs",
+        "line": 24,
+        "text": "export const inject = ['webServer', 'sessions', 'agents', 'tools', 'skills']"
       }
     ]
   },
@@ -93,7 +78,7 @@
   ],
   "binaryFiles": [],
   "requiredServices": [
-    "connection",
+    "agents",
     "sessions",
     "skills",
     "tools",

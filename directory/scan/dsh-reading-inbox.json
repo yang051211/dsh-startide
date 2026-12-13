@@ -1,15 +1,15 @@
 {
   "name": "dsh-reading-inbox",
-  "version": "0.147.1",
-  "scannedAt": "2026-12-08T20:04:32.205Z",
+  "version": "0.149.0",
+  "scannedAt": "2026-12-13T23:18:27.967Z",
   "icon": null,
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "extension/background.js",
-        "line": 63,
-        "text": "const response = await fetch(buildImportHtmlUrl(base), {"
+        "line": 97,
+        "text": "response = await fetch(buildImportHtmlUrl(base), options)"
       },
       {
         "file": "extension/options.js",
@@ -28,7 +28,7 @@
       },
       {
         "file": "web/app.js",
-        "line": 1421,
+        "line": 1426,
         "text": "const response = await fetch(`./api/export?format=${encodeURIComponent(format)}&ids=${encodeURIComponent(ids.join(','))}`)"
       }
     ]
@@ -36,6 +36,11 @@
   "fileSystem": {
     "hit": true,
     "evidence": [
+      {
+        "file": "src/config.js",
+        "line": 1,
+        "text": "import { existsSync, readdirSync } from 'node:fs'"
+      },
       {
         "file": "src/routes.js",
         "line": 1,
@@ -55,11 +60,6 @@
         "file": "src/store.js",
         "line": 491,
         "text": "await writeFile(temporary, `${JSON.stringify(value, null, pretty ? 2 : 0)}\\n`, 'utf8')"
-      },
-      {
-        "file": "src/store.js",
-        "line": 558,
-        "text": "await mkdir(this.clipsDir, { recursive: true })"
       }
     ]
   },

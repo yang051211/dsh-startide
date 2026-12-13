@@ -1,7 +1,7 @@
 {
   "name": "@klarkxy/dsh-dev-index",
-  "version": "0.3.8",
-  "scannedAt": "2026-12-03T09:11:13.319Z",
+  "version": "0.3.10",
+  "scannedAt": "2026-12-13T23:18:39.970Z",
   "icon": "klarkxy__dsh-dev-index.svg",
   "network": {
     "hit": true,
@@ -48,13 +48,23 @@
       },
       {
         "file": "lib/index.js",
-        "line": 34,
-        "text": "ctx.tools.register(docsTool(client, logger), creatorOnly);"
+        "line": 36,
+        "text": "if (typeof ctx.tools.setRoot === \"function\") {"
       },
       {
         "file": "lib/index.js",
         "line": 39,
-        "text": "ctx.tools.register(pluginsTool(registry, github, logger), creatorOnly);"
+        "text": "if (typeof ctx.tools.include !== \"function\") {"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 42,
+        "text": "const include = ctx.tools.include.bind(ctx.tools);"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 52,
+        "text": "ctx.effect(() => ctx.tools.register(tool, creatorOnly), \"dsh-dev-index.creator-tool\");"
       }
     ]
   },

@@ -1,7 +1,7 @@
 {
   "name": "dsh-ppt-studio",
-  "version": "1.2.7",
-  "scannedAt": "2026-11-18T21:46:00.452Z",
+  "version": "1.2.8",
+  "scannedAt": "2026-12-13T23:18:39.154Z",
   "icon": null,
   "network": {
     "hit": true,
@@ -65,6 +65,16 @@
         "file": "lib/tools.js",
         "line": 205,
         "text": "const reg = (tool) => ctx.effect(() => ctx.tools.register(defineTool(tool)), `ppt-studio: ${tool.name}`)"
+      },
+      {
+        "file": "scripts/smoke.mjs",
+        "line": 3301,
+        "text": "// 否则 ctx.tools.register() 直接 TypeError ⇒ 22 个工具全部消失。这里用假 ctx 真实注册一遍。"
+      },
+      {
+        "file": "scripts/verify-preset-scope.mjs",
+        "line": 42,
+        "text": "*    改读选中根注册表的条目；这正是 `ToolStep.capture(ctx.tools, agent).declarations` 的来源。"
       }
     ]
   },
@@ -78,7 +88,7 @@
       },
       {
         "file": "lib/capabilities.js",
-        "line": 208,
+        "line": 210,
         "text": "const r = spawnSync(cmd, ['-c', 'print(1)'], { encoding: 'utf8', timeout: 15000 })"
       },
       {

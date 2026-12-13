@@ -1,0 +1,100 @@
+{
+  "name": "dsh-nexus-reader",
+  "version": "2.1.0",
+  "scannedAt": "2026-12-13T23:18:30.547Z",
+  "icon": "dsh-nexus-reader.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 17,
+        "text": "const response = await fetch(base + path, {"
+      },
+      {
+        "file": "index.js",
+        "line": 350,
+        "text": "const response = await fetch(url, {"
+      },
+      {
+        "file": "index.js",
+        "line": 579,
+        "text": "const response = await fetch(url, { signal: exec.signal })"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 3,
+        "text": "import { mkdir, readFile, rename, unlink, writeFile } from 'node:fs/promises'"
+      },
+      {
+        "file": "index.js",
+        "line": 27,
+        "text": "const text = await readFile(storageFile(), 'utf8')"
+      },
+      {
+        "file": "index.js",
+        "line": 41,
+        "text": "await mkdir(dirname(file), { recursive: true, mode: 0o700 })"
+      },
+      {
+        "file": "index.js",
+        "line": 43,
+        "text": "await writeFile(temp, JSON.stringify(payload), { mode: 0o600 })"
+      },
+      {
+        "file": "index.js",
+        "line": 50,
+        "text": "await unlink(file)"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 8,
+        "text": "export const inject = ['tools', 'webServer', 'attachments']"
+      },
+      {
+        "file": "index.js",
+        "line": 797,
+        "text": "ctx.tools.register({"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 1,
+        "text": "import { execFile } from 'node:child_process'"
+      },
+      {
+        "file": "index.js",
+        "line": 94,
+        "text": "const child = execFile(file, args, {"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "attachments",
+    "tools",
+    "webServer"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

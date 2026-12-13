@@ -1,0 +1,114 @@
+{
+  "name": "dsh-union-taskboard",
+  "version": "0.6.1",
+  "scannedAt": "2026-12-13T23:18:28.602Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 203,
+        "text": "const response = await fetch(API + '/state' + query, { headers: { accept: 'application/json' } })"
+      },
+      {
+        "file": "client.js",
+        "line": 225,
+        "text": "const response = await fetch(API + '/task', {"
+      },
+      {
+        "file": "client.js",
+        "line": 525,
+        "text": "const response = await fetch(API + '/scan', { method: 'POST' })"
+      },
+      {
+        "file": "client.js",
+        "line": 542,
+        "text": "fetch(API + '/plans', { headers: { accept: 'application/json' } }).then(response => response.json()),"
+      },
+      {
+        "file": "client.js",
+        "line": 543,
+        "text": "fetch(API + '/sessions', { headers: { accept: 'application/json' } }).then(response => response.json()),"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "src/db.js",
+        "line": 1,
+        "text": "import fs from 'node:fs'"
+      },
+      {
+        "file": "src/db.js",
+        "line": 103,
+        "text": "if (dbPath !== ':memory:') fs.mkdirSync(path.dirname(dbPath), { recursive: true })"
+      },
+      {
+        "file": "src/plan-scan.js",
+        "line": 1,
+        "text": "import fs from 'node:fs'"
+      },
+      {
+        "file": "src/plan-scan.js",
+        "line": 84,
+        "text": "const tasksText = io.readFileSync(tasksPath, 'utf8')"
+      },
+      {
+        "file": "src/plan-scan.js",
+        "line": 89,
+        "text": "checklist = parseChecklist(io.readFileSync(checklistPath, 'utf8'))"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 21,
+        "text": "export const inject = ['tools', 'webServer', 'agents']"
+      },
+      {
+        "file": "index.js",
+        "line": 245,
+        "text": "disposeTools = registerTools({ tools: ctx.tools, services })"
+      },
+      {
+        "file": "src/tools.js",
+        "line": 94,
+        "text": "disposers.push(tools.register({"
+      },
+      {
+        "file": "src/tools.js",
+        "line": 132,
+        "text": "disposers.push(tools.register({"
+      },
+      {
+        "file": "src/tools.js",
+        "line": 169,
+        "text": "disposers.push(tools.register({"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": false,
+    "evidence": []
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 1,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "agents",
+    "tools",
+    "webServer"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

@@ -1,20 +1,15 @@
 {
   "name": "dsh-rugu",
-  "version": "0.1.4",
-  "scannedAt": "2026-12-06T22:01:34.984Z",
+  "version": "0.1.5",
+  "scannedAt": "2026-12-13T23:18:38.827Z",
   "icon": "dsh-rugu.svg",
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "src/admin/ui/base.js",
-        "line": 296,
+        "line": 301,
         "text": "r = await fetch(url, { credentials: 'same-origin', cache: 'no-store', ...init, headers: { 'x-pm-admin': TOKEN, ...(init.headers ?? {}) } });"
-      },
-      {
-        "file": "src/admin/ui/settings.js",
-        "line": 1012,
-        "text": "const r = await fetch(`admin.export?name=${encodeURIComponent(name)}`, { credentials: 'same-origin', headers: { 'x-pm-admin': token } });"
       }
     ]
   },
@@ -82,6 +77,16 @@
     "hit": true,
     "evidence": [
       {
+        "file": "src/admin/files.js",
+        "line": 12,
+        "text": "import { spawn as spawnDefault } from 'node:child_process';"
+      },
+      {
+        "file": "src/admin/files.js",
+        "line": 64,
+        "text": "child = spawn(c.cmd, c.args, { detached: true, stdio: 'ignore', windowsHide: false, windowsVerbatimArguments: c.verbatim });"
+      },
+      {
         "file": "src/host/embedding-setup.js",
         "line": 10,
         "text": "import { execFile as execFileCb } from 'node:child_process';"
@@ -95,16 +100,6 @@
         "file": "src/host/gpu/sampler.js",
         "line": 6,
         "text": "import { execFile as execFileCb } from 'node:child_process';"
-      },
-      {
-        "file": "src/host/gpu/sampler.js",
-        "line": 42,
-        "text": "execFile('nvidia-smi', ['--query-gpu=memory.used,memory.total,memory.free,utilization.gpu', '--format=csv,noheader,nounits'],"
-      },
-      {
-        "file": "src/ports/rerank.js",
-        "line": 5,
-        "text": "import { spawn as spawnCb } from 'node:child_process';"
       }
     ]
   },

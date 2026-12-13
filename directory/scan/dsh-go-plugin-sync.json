@@ -1,15 +1,20 @@
 {
   "name": "dsh-go-plugin-sync",
-  "version": "0.6.2",
-  "scannedAt": "2026-12-09T13:06:12.128Z",
+  "version": "0.6.4",
+  "scannedAt": "2026-12-13T23:18:30.370Z",
   "icon": null,
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "lib/client.js",
-        "line": 44,
+        "line": 110,
         "text": "return fetch(`${API}/${path}`, options).then((response) => response.json())"
+      },
+      {
+        "file": "lib/solutions-source.js",
+        "line": 82,
+        "text": "const res = await fetch(url, { signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) })"
       }
     ]
   },
@@ -17,29 +22,29 @@
     "hit": true,
     "evidence": [
       {
+        "file": "lib/dsh-version.js",
+        "line": 5,
+        "text": "import { readFileSync } from 'node:fs'"
+      },
+      {
+        "file": "lib/dsh-version.js",
+        "line": 13,
+        "text": "const json = JSON.parse(readFileSync(path, 'utf8'))"
+      },
+      {
         "file": "lib/index.js",
         "line": 17,
         "text": "} from 'node:fs'"
       },
       {
         "file": "lib/index.js",
-        "line": 72,
+        "line": 74,
         "text": "try { return JSON.parse(readFileSync(path, 'utf8')) } catch { return undefined }"
       },
       {
         "file": "lib/index.js",
-        "line": 76,
+        "line": 78,
         "text": "mkdirSync(storeDir(), { recursive: true })"
-      },
-      {
-        "file": "lib/index.js",
-        "line": 88,
-        "text": "writeFileSync(uiStateFile(), JSON.stringify({ clearedAt: new Date().toISOString() }) + '\\n')"
-      },
-      {
-        "file": "lib/index.js",
-        "line": 93,
-        "text": "try { unlinkSync(uiStateFile()) } catch {}"
       }
     ]
   },
@@ -57,22 +62,22 @@
       },
       {
         "file": "lib/index.js",
-        "line": 781,
+        "line": 783,
         "text": "spawn('taskkill', ['/PID', String(pid), '/T', '/F'], { stdio: 'ignore' })"
       },
       {
         "file": "lib/index.js",
-        "line": 829,
+        "line": 831,
         "text": "const child = spawn('/bin/sh', [taskScriptPath()], { detached: true, stdio: 'ignore', env: process.env })"
       },
       {
         "file": "lib/index.js",
-        "line": 872,
+        "line": 874,
         "text": "const child = spawn(process.execPath, [taskRunnerPath(), taskSpecPath()], { detached: true, stdio: 'ignore', env: process.env })"
       },
       {
         "file": "lib/index.js",
-        "line": 889,
+        "line": 891,
         "text": "const { spawn } = require('node:child_process')"
       }
     ]

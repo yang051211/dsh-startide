@@ -1,7 +1,139 @@
 {
   "name": "dsh-mo-anything",
-  "version": "0.3.0",
-  "scannedAt": "2026-12-10T04:43:11.460Z",
-  "error": "tarball https://registry.npmjs.org/dsh-mo-anything/-/dsh-mo-anything-0.3.0.tgz too large (166426227 bytes announced)",
-  "attempts": 3
+  "version": "0.4.1",
+  "scannedAt": "2026-12-13T23:18:39.605Z",
+  "icon": "dsh-mo-anything.png",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/client.js",
+        "line": 1414,
+        "text": "const response = await fetch(url, { ...options, signal });"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 13341,
+        "text": "fetch(src + '?metadata=duration', { signal: controller.signal }).then((res) => res.ok ? res.json() : null)"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 13593,
+        "text": "return fetch('/api/mo-image/update', {"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 1847,
+        "text": "async fetch(url, init, apiBase) {"
+      },
+      {
+        "file": "lib/media-plugin.js",
+        "line": 262,
+        "text": "fetch: (url, init) => host.fetch(url, init, connection.baseUrl)"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/audio-read-tool.js",
+        "line": 2,
+        "text": "import { mkdir, rm, writeFile } from 'node:fs/promises';"
+      },
+      {
+        "file": "lib/audio-read-tool.js",
+        "line": 68,
+        "text": "await mkdir(directory, { recursive: true });"
+      },
+      {
+        "file": "lib/audio-read-tool.js",
+        "line": 72,
+        "text": "await writeFile(file, (text || '未识别到语音。') + '\\n', { flag: 'wx', signal });"
+      },
+      {
+        "file": "lib/audio-read-tool.js",
+        "line": 75,
+        "text": "if (error.code !== 'EEXIST') await rm(file, { force: true }).catch(() => {});"
+      },
+      {
+        "file": "lib/config-store.js",
+        "line": 7,
+        "text": "import { readFileSync, statSync } from 'node:fs';"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/config-guard.js",
+        "line": 4,
+        "text": "* 通过 ctx.tools.guard() 注册到宿主，任何工具调用只要“目标”指向插件配置文件"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 750,
+        "text": "const available = settingsRegistered && (typeof ctx.tools.get !== 'function'"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 751,
+        "text": "|| !!ctx.tools.get('mo_image_settings', context?.scope ?? context?.agent, context?.toolSet));"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 826,
+        "text": "export const inject = ['webServer', 'tools'];"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 1089,
+        "text": "if (ctx.tools && typeof ctx.tools.guard === 'function') {"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/audio-inference.js",
+        "line": 1,
+        "text": "import { fork } from 'node:child_process';"
+      },
+      {
+        "file": "lib/local-media.js",
+        "line": 1,
+        "text": "import { spawn } from 'node:child_process';"
+      },
+      {
+        "file": "lib/local-media.js",
+        "line": 108,
+        "text": "child = subprocess.spawn({ argv: [command, ...args], cwd, signal: deadline, graceMs: 1000,"
+      },
+      {
+        "file": "lib/local-media.js",
+        "line": 114,
+        "text": "child = spawn(command, args, { cwd, signal: deadline, windowsHide: true,"
+      },
+      {
+        "file": "lib/proxy.js",
+        "line": 7,
+        "text": "import { execFile } from 'node:child_process';"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "tools",
+    "webServer"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
 }

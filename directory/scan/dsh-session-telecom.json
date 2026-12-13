@@ -1,7 +1,7 @@
 {
   "name": "dsh-session-telecom",
-  "version": "1.5.0",
-  "scannedAt": "2026-11-28T21:37:54.457Z",
+  "version": "1.8.1",
+  "scannedAt": "2026-12-13T23:18:43.696Z",
   "icon": null,
   "network": {
     "hit": true,
@@ -28,22 +28,22 @@
       },
       {
         "file": "lib/index.js",
-        "line": 422,
+        "line": 432,
         "text": "const pkg = JSON.parse(readFileSync(join(here, '..', 'package.json'), 'utf8'));"
       },
       {
-        "file": "lib/restart.js",
+        "file": "lib/recovery.js",
         "line": 2,
-        "text": "import { existsSync, linkSync, mkdirSync, readFileSync, renameSync, unlinkSync, writeFileSync } from 'node:fs';"
+        "text": "import { existsSync, linkSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, unlinkSync, writeFileSync } from 'node:fs';"
       },
       {
-        "file": "lib/restart.js",
-        "line": 19,
+        "file": "lib/recovery.js",
+        "line": 14,
         "text": "writeFileSync(temp, JSON.stringify(value), { flag: 'wx', mode: 0o600, flush: true });"
       },
       {
-        "file": "lib/restart.js",
-        "line": 23,
+        "file": "lib/recovery.js",
+        "line": 18,
         "text": "if (existsSync(temp)) unlinkSync(temp);"
       }
     ]
@@ -53,17 +53,17 @@
     "evidence": [
       {
         "file": "lib/tool.js",
-        "line": 135,
+        "line": 137,
         "text": "* @returns {object} 可直接 `ctx.tools.register(...)` 的工具定义。"
       },
       {
         "file": "lib/tool.js",
-        "line": 492,
+        "line": 496,
         "text": "dispose = tools.register(tool);"
       },
       {
         "file": "lib/tool.js",
-        "line": 493,
+        "line": 497,
         "text": "if (toolkit?.restart) disposeRestart = tools.register(createRestartTool(factory, toolkit.restart));"
       }
     ]
@@ -78,7 +78,12 @@
       },
       {
         "file": "lib/restart-windows.js",
-        "line": 41,
+        "line": 42,
+        "text": "const child = execFile(powershell(), ["
+      },
+      {
+        "file": "lib/restart-windows.js",
+        "line": 66,
         "text": "const child = execFile(powershell(), ["
       }
     ]

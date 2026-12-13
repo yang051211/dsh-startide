@@ -1,35 +1,35 @@
 {
   "name": "dsh-redline",
-  "version": "1.14.0",
-  "scannedAt": "2026-12-12T11:07:36.499Z",
+  "version": "1.15.0",
+  "scannedAt": "2026-12-13T23:18:31.711Z",
   "icon": "dsh-redline.png",
   "network": {
     "hit": true,
     "evidence": [
       {
-        "file": "lib/bridge.js",
-        "line": 68,
-        "text": "const response = await fetch(target, {"
+        "file": "lib/asset-cache.test.mjs",
+        "line": 152,
+        "text": "const ov1 = await fetch(`${base}/.lr/overlay.js`);"
       },
       {
-        "file": "lib/client.js",
-        "line": 38,
-        "text": "const response = await fetch(`${API_BASE}/.lr/client-ping`, {"
+        "file": "lib/asset-cache.test.mjs",
+        "line": 160,
+        "text": "const ov304 = await fetch(`${base}/.lr/overlay.js`, { headers: { \"if-none-match\": ovEtag } });"
       },
       {
-        "file": "lib/client.js",
-        "line": 130,
-        "text": "const r = await fetch(API_BASE + \"/.lr/settings\", { cache: \"no-store\", headers: authHeaders() });"
+        "file": "lib/asset-cache.test.mjs",
+        "line": 164,
+        "text": "const ovHead = await fetch(`${base}/.lr/overlay.js`, { method: \"HEAD\" });"
       },
       {
-        "file": "lib/client.js",
-        "line": 139,
-        "text": "      const r = await fetch(API_BASE + \"/.lr/settings\", { method: \"POST\", headers: authHeaders({ \"content-type\": \"application/json\" }), body: JSON.stringify({ s"
+        "file": "lib/asset-cache.test.mjs",
+        "line": 170,
+        "text": "const ch1 = await fetch(`${base}/.lr/chunks/draw.js`);"
       },
       {
-        "file": "lib/client.js",
-        "line": 366,
-        "text": "const response = await fetch(updateRoute(), { cache: \"no-store\" });"
+        "file": "lib/asset-cache.test.mjs",
+        "line": 174,
+        "text": "const ch304 = await fetch(`${base}/.lr/chunks/draw.js`, { headers: { \"if-none-match\": chEtag } });"
       }
     ]
   },
@@ -37,29 +37,29 @@
     "hit": true,
     "evidence": [
       {
-        "file": "lib/index.js",
-        "line": 3,
-        "text": "import { readFile, writeFile, mkdir, rm } from \"node:fs/promises\";"
+        "file": "lib/asset-cache.js",
+        "line": 5,
+        "text": "import { readFile, stat } from \"node:fs/promises\";"
       },
       {
-        "file": "lib/index.js",
+        "file": "lib/asset-cache.test.mjs",
         "line": 4,
-        "text": "import { copyFileSync, readFileSync, mkdirSync, writeFileSync, chmodSync, statSync } from \"node:fs\";"
+        "text": "import { mkdtemp, writeFile, rm, utimes, unlink } from \"node:fs/promises\";"
       },
       {
-        "file": "lib/index.js",
-        "line": 19,
-        "text": "try { return JSON.parse(readFileSync(path.join(PLUGIN_DIR, \"package.json\"), \"utf8\")).name ?? \"dsh-redline\"; } catch { return \"dsh-redline\"; }"
+        "file": "lib/asset-cache.test.mjs",
+        "line": 43,
+        "text": "await writeFile(file, \"/* v1 */ console.log(1);\", \"utf8\");"
       },
       {
-        "file": "lib/index.js",
-        "line": 35,
-        "text": "try { return JSON.parse(readFileSync(path.join(PLUGIN_DIR, \"package.json\"), \"utf8\")).version ?? null; } catch { return null; }"
+        "file": "lib/asset-cache.test.mjs",
+        "line": 58,
+        "text": "await writeFile(file, \"/* v2 */ console.log(2);\", \"utf8\");"
       },
       {
-        "file": "lib/index.js",
-        "line": 45,
-        "text": "return JSON.parse(readFileSync(path.join(PLUGIN_DIR, \"package.json\"), \"utf8\"));"
+        "file": "lib/asset-cache.test.mjs",
+        "line": 68,
+        "text": "await unlink(file);"
       }
     ]
   },
@@ -77,6 +77,13 @@
   },
   "dependencies": 0,
   "minifiedFiles": [
+    "lib/chunks/locale-de.js",
+    "lib/chunks/locale-es.js",
+    "lib/chunks/locale-fr.js",
+    "lib/chunks/locale-ja.js",
+    "lib/chunks/locale-pt.js",
+    "lib/chunks/locale-ru.js",
+    "lib/chunks/locale-zh.js",
     "lib/overlay.js",
     "vendor/html2canvas.min.js"
   ],

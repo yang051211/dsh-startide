@@ -1,14 +1,14 @@
 {
   "name": "@honorshine/dsh-desktop-notify",
-  "version": "0.2.5",
-  "scannedAt": "2026-12-13T06:04:45.059Z",
+  "version": "0.3.0",
+  "scannedAt": "2026-12-13T23:18:47.440Z",
   "icon": "honorshine__dsh-desktop-notify.svg",
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "client.js",
-        "line": 490,
+        "line": 502,
         "text": "const response = await fetch(url, {"
       }
     ]
@@ -16,6 +16,11 @@
   "fileSystem": {
     "hit": true,
     "evidence": [
+      {
+        "file": "lib/notifier.js",
+        "line": 1,
+        "text": "import { statSync } from 'node:fs'"
+      },
       {
         "file": "lib/sound.js",
         "line": 2,
@@ -28,18 +33,13 @@
       },
       {
         "file": "lib/winrt.js",
-        "line": 250,
+        "line": 251,
         "text": "mkdirSync(this.#dir, { recursive: true })"
       },
       {
         "file": "lib/winrt.js",
-        "line": 578,
+        "line": 622,
         "text": "rmSync(this.#dir, { recursive: true, force: true })"
-      },
-      {
-        "file": "lib/winrt.js",
-        "line": 602,
-        "text": "unlinkSync(file)"
       }
     ]
   },
@@ -57,23 +57,23 @@
       },
       {
         "file": "index.js",
-        "line": 653,
+        "line": 710,
         "text": "? spawn('cmd.exe', ['/c', 'start', '', url], options)"
       },
       {
         "file": "index.js",
-        "line": 654,
+        "line": 711,
         "text": ": spawn('open', [url], options)"
+      },
+      {
+        "file": "lib/macos.js",
+        "line": 1,
+        "text": "import { execFile } from 'node:child_process'"
       },
       {
         "file": "lib/routes.js",
         "line": 1,
         "text": "import { spawn } from 'node:child_process'"
-      },
-      {
-        "file": "lib/routes.js",
-        "line": 261,
-        "text": "const child = spawn(command, args, { stdio: 'ignore', windowsHide: true, detached: true })"
       }
     ]
   },
