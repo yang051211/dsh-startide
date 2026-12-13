@@ -1,0 +1,114 @@
+{
+  "name": "dsh-go-memo",
+  "version": "0.11.0",
+  "scannedAt": "2026-12-13T06:04:31.787Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/extractor.mjs",
+        "line": 152,
+        "text": "const res = await fetch(`${api.baseURL.replace(/\\/+$/, '')}/chat/completions`, {"
+      },
+      {
+        "file": "lib/extractor.mjs",
+        "line": 378,
+        "text": "const res = await fetch(`${api.baseURL.replace(/\\/+$/, '')}/chat/completions`, {"
+      },
+      {
+        "file": "scripts/fetch-model.mjs",
+        "line": 37,
+        "text": "const res = await fetch(url, { redirect: 'follow' })"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/cards.mjs",
+        "line": 42,
+        "text": "import fs from 'node:fs'"
+      },
+      {
+        "file": "lib/cards.mjs",
+        "line": 100,
+        "text": "const meta = JSON.parse(fs.readFileSync(path.join(dir, 'embeddings.json'), 'utf8'))"
+      },
+      {
+        "file": "lib/cards.mjs",
+        "line": 101,
+        "text": "const buf = fs.readFileSync(path.join(dir, 'embeddings.bin'))"
+      },
+      {
+        "file": "lib/cards.mjs",
+        "line": 289,
+        "text": "fs.mkdirSync(memoRoot(env), { recursive: true })"
+      },
+      {
+        "file": "lib/cards.mjs",
+        "line": 292,
+        "text": "fs.writeFileSync(tmp, out.map((c) => JSON.stringify(c)).join('\\n') + '\\n')"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 8,
+        "text": "//         ctx.tools.register、ctx.inject(['dshGo'])（面板）。"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 37,
+        "text": "export const inject = ['tools']"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 332,
+        "text": "registerTools(ctx.tools, { env, warn, session: currentSession, config: getConfig })"
+      },
+      {
+        "file": "lib/tools.js",
+        "line": 33,
+        "text": "tools.register(definition)"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/embed.mjs",
+        "line": 10,
+        "text": "import { spawn } from 'node:child_process'"
+      },
+      {
+        "file": "lib/embed.mjs",
+        "line": 99,
+        "text": "c = spawn(env.DSH_MEMO_PYTHON || 'python3', ['-u', script, modelDir(env)], {"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "tools"
+  ],
+  "setupHints": [
+    {
+      "file": "README.md",
+      "line": 42,
+      "text": "pip install onnxruntime          # 推理运行时，约 63MB"
+    }
+  ],
+  "skippedEntries": []
+}

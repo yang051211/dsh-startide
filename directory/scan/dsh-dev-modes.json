@@ -1,7 +1,7 @@
 {
   "name": "dsh-dev-modes",
-  "version": "1.3.0",
-  "scannedAt": "2026-12-12T11:07:44.523Z",
+  "version": "1.6.4",
+  "scannedAt": "2026-12-13T06:04:36.207Z",
   "icon": "dsh-dev-modes.svg",
   "network": {
     "hit": true,
@@ -37,29 +37,50 @@
         "text": "const text = readFileSync(file, 'utf8');"
       },
       {
-        "file": "quiet-run/index.js",
+        "file": "mcp-gate/index.js",
         "line": 1,
         "text": "import fs from 'node:fs';"
       },
       {
-        "file": "quiet-run/index.js",
-        "line": 25,
-        "text": "fs.mkdirSync(STORE_DIR, { recursive: true });"
+        "file": "mcp-gate/index.js",
+        "line": 92,
+        "text": "const parsed = JSON.parse(fs.readFileSync(STORE_FILE, 'utf8'));"
       },
       {
-        "file": "quiet-run/index.js",
-        "line": 26,
-        "text": "fs.appendFileSync(LOG_FILE, JSON.stringify({ t: Date.now(), ...entry }) + '\\n', 'utf8');"
+        "file": "mcp-gate/index.js",
+        "line": 98,
+        "text": "const legacy = JSON.parse(fs.readFileSync(LEGACY_FILE, 'utf8'));"
       }
     ]
   },
   "agentTools": {
-    "hit": false,
-    "evidence": []
+    "hit": true,
+    "evidence": [
+      {
+        "file": "mcp-gate/index.js",
+        "line": 13,
+        "text": "*   `agent.ctx.tools.restrict({ deny: 工具名 })` 只隐藏**那个会话**的工具声明，"
+      },
+      {
+        "file": "mcp-gate/index.js",
+        "line": 288,
+        "text": "if (agent && agent.ctx && agent.ctx.tools) {"
+      }
+    ]
   },
   "childProcess": {
     "hit": true,
     "evidence": [
+      {
+        "file": "notify/index.js",
+        "line": 4,
+        "text": "import { execFile } from 'node:child_process';"
+      },
+      {
+        "file": "notify/index.js",
+        "line": 147,
+        "text": "execFile('powershell.exe', args, { windowsHide: true, timeout: 20_000 }, (err, stdout, stderr) => {"
+      },
       {
         "file": "quiet-run/index.js",
         "line": 4,
@@ -67,7 +88,7 @@
       },
       {
         "file": "quiet-run/index.js",
-        "line": 114,
+        "line": 115,
         "text": "const child = spawn("
       }
     ]

@@ -1,41 +1,46 @@
 {
   "name": "dsh-marker",
-  "version": "1.0.0",
-  "scannedAt": "2026-11-29T08:59:36.794Z",
+  "version": "1.1.0",
+  "scannedAt": "2026-12-13T06:04:42.999Z",
   "icon": "dsh-marker.svg",
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "client.js",
-        "line": 350,
+        "line": 377,
         "text": "const request = fetch(`${window.location.origin}${ITEM_PATH}?id=${encodeURIComponent(id)}`, {"
       },
       {
         "file": "client.js",
-        "line": 568,
+        "line": 612,
         "text": "await fetch(`${window.location.origin}${QUEUE_ACK_PATH}`, {"
       },
       {
         "file": "client.js",
-        "line": 585,
+        "line": 629,
         "text": "const response = await fetch(`${window.location.origin}${FOCUS_PATH}`, {"
       },
       {
         "file": "client.js",
-        "line": 630,
+        "line": 674,
         "text": "const response = await fetch(url, { credentials: 'same-origin', cache: 'no-store' })"
       },
       {
-        "file": "src/locator.js",
-        "line": 18,
-        "text": "import { createServer } from 'node:http'"
+        "file": "client.js",
+        "line": 934,
+        "text": "cachedWebviewBundlePromise = fetch(`${window.location.origin}${WEBVIEW_BUNDLE_PATH}`, {"
       }
     ]
   },
   "fileSystem": {
     "hit": true,
     "evidence": [
+      {
+        "file": "src/dirs.js",
+        "line": 14,
+        "text": "import { readdir as fsReaddir, stat as fsStat } from 'node:fs/promises'"
+      },
       {
         "file": "src/discovery.js",
         "line": 23,
@@ -55,11 +60,6 @@
         "file": "src/discovery.js",
         "line": 326,
         "text": "await mkdir(home, { recursive: true })"
-      },
-      {
-        "file": "src/discovery.js",
-        "line": 339,
-        "text": "const parsed = JSON.parse(await readFile(recordPath, 'utf8'))"
       }
     ]
   },
@@ -68,12 +68,12 @@
     "evidence": [
       {
         "file": "index.js",
-        "line": 34,
+        "line": 36,
         "text": "export const inject = ['tools']"
       },
       {
         "file": "index.js",
-        "line": 131,
+        "line": 150,
         "text": "ctx.effect(() => ctx.tools.register(tool), `dsh-marker: ${tool.name}`)"
       }
     ]

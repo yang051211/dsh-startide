@@ -1,7 +1,7 @@
 {
   "name": "dsh-astryx",
-  "version": "0.3.1",
-  "scannedAt": "2026-12-01T03:57:43.244Z",
+  "version": "0.4.0",
+  "scannedAt": "2026-12-13T06:04:46.430Z",
   "icon": "dsh-astryx.svg",
   "network": {
     "hit": true,
@@ -17,6 +17,21 @@
     "hit": true,
     "evidence": [
       {
+        "file": "index.js",
+        "line": 10,
+        "text": "import { appendFileSync, mkdirSync } from 'node:fs'"
+      },
+      {
+        "file": "index.js",
+        "line": 28,
+        "text": "mkdirSync(dirname(file), { recursive: true })"
+      },
+      {
+        "file": "index.js",
+        "line": 29,
+        "text": "appendFileSync(file, `${new Date().toISOString()} ${message}\\n`)"
+      },
+      {
         "file": "scripts/sync-skill.mjs",
         "line": 5,
         "text": "import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'"
@@ -25,21 +40,6 @@
         "file": "scripts/sync-skill.mjs",
         "line": 17,
         "text": "return createHash('sha256').update(readFileSync(path)).digest('hex')"
-      },
-      {
-        "file": "scripts/sync-skill.mjs",
-        "line": 21,
-        "text": "const lock = JSON.parse(readFileSync(LOCK, 'utf8'))"
-      },
-      {
-        "file": "scripts/sync-skill.mjs",
-        "line": 36,
-        "text": "mkdirSync(dirname(VENDORED), { recursive: true })"
-      },
-      {
-        "file": "scripts/sync-skill.mjs",
-        "line": 39,
-        "text": "writeFileSync(LOCK, `${JSON.stringify({"
       }
     ]
   },
@@ -48,13 +48,13 @@
     "evidence": [
       {
         "file": "index.js",
-        "line": 51,
-        "text": "ctx.effect(() => tools.register(tool), `dsh-astryx ${tool.name}`)"
+        "line": 81,
+        "text": "log('ctx.tools is unavailable; the Astryx reports were not registered')"
       },
       {
         "file": "index.js",
-        "line": 54,
-        "text": "log('ctx.tools is unavailable; the Astryx reports were not registered')"
+        "line": 87,
+        "text": "scoped.effect(() => tools.register(tool), `dsh-astryx ${tool.name}`)"
       },
       {
         "file": "src/patchScan.js",

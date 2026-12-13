@@ -1,14 +1,14 @@
 {
   "name": "dsh-dudu",
-  "version": "0.4.0",
-  "scannedAt": "2026-12-04T09:21:14.995Z",
+  "version": "0.5.0",
+  "scannedAt": "2026-12-13T06:04:44.055Z",
   "icon": "dsh-dudu.png",
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "client.js",
-        "line": 80,
+        "line": 84,
         "text": "const response = await fetch(path, {"
       },
       {
@@ -24,7 +24,7 @@
       {
         "file": "dist/client.js",
         "line": 20,
-        "text": "FaceSet:()=>document.fonts,fetch:(t,e)=>fetch(t,e),parseXML:t=>new DOMParser().parseFromString(t,\"text/xml\")}});var _me,ut,so=A(()=>{Cme();_me=kme,ut={get(){ret"
+        "text": "FaceSet:()=>document.fonts,fetch:(t,e)=>fetch(t,e),parseXML:t=>new DOMParser().parseFromString(t,\"text/xml\")}});var nge,ht,lo=A(()=>{rge();nge=tge,ht={get(){ret"
       },
       {
         "file": "dist/client.js",
@@ -37,29 +37,29 @@
     "hit": true,
     "evidence": [
       {
+        "file": "dist/answer-log.mjs",
+        "line": 7,
+        "text": "import { appendFile, chmod, mkdir, rename, stat, unlink } from 'node:fs/promises';"
+      },
+      {
+        "file": "dist/answer-log.mjs",
+        "line": 27,
+        "text": "await mkdir(directory, { recursive: true, mode: 0o700 });"
+      },
+      {
+        "file": "dist/answer-log.mjs",
+        "line": 33,
+        "text": "await unlink(file + '.1').catch((error) => { if (error.code !== 'ENOENT') throw error; });"
+      },
+      {
+        "file": "dist/answer-log.mjs",
+        "line": 36,
+        "text": "await appendFile(file, text, { mode: 0o600 });"
+      },
+      {
         "file": "dist/apns.mjs",
         "line": 3,
         "text": "import { readFile } from 'node:fs/promises';"
-      },
-      {
-        "file": "dist/apns.mjs",
-        "line": 17,
-        "text": "try { config = JSON.parse(await readFile(join(folder, 'apns.json'), 'utf8')); }"
-      },
-      {
-        "file": "dist/apns.mjs",
-        "line": 25,
-        "text": "const key = createPrivateKey(await readFile(config.privateKeyFile));"
-      },
-      {
-        "file": "dist/assistant/collectors/migrate.mjs",
-        "line": 10,
-        "text": "import { existsSync } from 'node:fs';"
-      },
-      {
-        "file": "dist/assistant/connectors/cli.mjs",
-        "line": 10,
-        "text": "import { accessSync, constants, statSync } from 'node:fs';"
       }
     ]
   },
@@ -127,7 +127,7 @@
     "hit": false,
     "evidence": []
   },
-  "dependencies": 1,
+  "dependencies": 2,
   "minifiedFiles": [
     "dist/client.js",
     "dist/phone/settings.js",
@@ -135,7 +135,14 @@
     "dist/providers/oar-runtimes.mjs",
     "dist/providers/quota/system-proxy.mjs"
   ],
-  "binaryFiles": [],
+  "binaryFiles": [
+    "dist/relay-enrollment/darwin-arm64",
+    "dist/relay-enrollment/darwin-x64",
+    "dist/relay-enrollment/linux-arm64",
+    "dist/relay-enrollment/linux-x64",
+    "dist/relay-enrollment/win32-arm64.exe",
+    "dist/relay-enrollment/win32-x64.exe"
+  ],
   "requiredServices": [],
   "setupHints": [],
   "skippedEntries": []

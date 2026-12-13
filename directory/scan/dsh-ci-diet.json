@@ -1,14 +1,24 @@
 {
   "name": "dsh-ci-diet",
-  "version": "0.19.0",
-  "scannedAt": "2026-12-11T00:31:34.107Z",
-  "icon": null,
+  "version": "0.27.0",
+  "scannedAt": "2026-12-13T06:04:38.910Z",
+  "icon": "dsh-ci-diet.svg",
   "network": {
     "hit": true,
     "evidence": [
       {
-        "file": "dist/dsh/host/review.js",
-        "line": 347,
+        "file": "dist/adapters/github/transport.js",
+        "line": 208,
+        "text": "const response = await fetch(url, {"
+      },
+      {
+        "file": "dist/core/rules/repeated-runs.js",
+        "line": 15,
+        "text": "if (/refresh|sync|fetch[-_ ]?data|curl |wget |update[-_ ]?(data|feed)/i.test(text))"
+      },
+      {
+        "file": "dist/dsh/host/browser.js",
+        "line": 38,
         "text": "scope.effect(() => connection.fetch.register({ path: REVIEW_CHANNEL + \"/\" + REVIEW_ENDPOINT, methods: [\"POST\"], requestBody: \"buffered\", async fetch(request) {"
       }
     ]
@@ -23,23 +33,23 @@
       },
       {
         "file": "dist/cli/billing.js",
+        "line": 2,
+        "text": "import { closeSync, constants, fstatSync, openSync, readSync, realpathSync } from \"node:fs\";"
+      },
+      {
+        "file": "dist/cli/context.js",
         "line": 1,
-        "text": "import { closeSync, constants, fstatSync, openSync, readSync, realpathSync, writeFileSync } from \"node:fs\";"
+        "text": "import { closeSync, fstatSync, lstatSync, openSync, unlinkSync, realpathSync, mkdirSync, mkdtempSync, renameSync, rmSync, writeFileSync } from \"node:fs\";"
       },
       {
-        "file": "dist/cli/billing.js",
-        "line": 117,
-        "text": "writeFileSync(resolve(root, out), output, { flag: \"wx\", mode: 0o600 });"
+        "file": "dist/cli/context.js",
+        "line": 46,
+        "text": "mkdirSync(directory, { recursive: true });"
       },
       {
-        "file": "dist/cli/compare.js",
-        "line": 1,
-        "text": "import { writeFileSync } from \"node:fs\";"
-      },
-      {
-        "file": "dist/cli/compare.js",
-        "line": 76,
-        "text": "writeFileSync(resolve(cwd, out), output, { flag: \"wx\" });"
+        "file": "dist/cli/context.js",
+        "line": 50,
+        "text": "writeFileSync(temporary, content, { encoding: \"utf8\", flag: \"wx\" });"
       }
     ]
   },
@@ -63,12 +73,12 @@
       },
       {
         "file": "dist/dsh/host/plugin.js",
-        "line": 323,
+        "line": 330,
         "text": "ctx.tools.register(defineTool({"
       },
       {
         "file": "dist/dsh/host/plugin.js",
-        "line": 373,
+        "line": 380,
         "text": "ctx.tools.register(defineTool({"
       }
     ]
@@ -92,14 +102,14 @@
         "text": "execFile(\"gh\", [...args], { timeout: timeoutMs, maxBuffer: 32 * 1024 * 1024, windowsHide: true, signal }, (error, stdout, stderr) => {"
       },
       {
-        "file": "dist/core/rules/npm-cache.js",
-        "line": 3,
-        "text": "import { execFileSync } from \"node:child_process\";"
+        "file": "dist/cli/doctor.js",
+        "line": 1,
+        "text": "import { execFile } from \"node:child_process\";"
       },
       {
-        "file": "dist/core/scan/binding.js",
-        "line": 1,
-        "text": "import { execFileSync } from \"node:child_process\";"
+        "file": "dist/cli/doctor.js",
+        "line": 27,
+        "text": "execFile(file, [...args], { cwd, env: { ...env, GH_PROMPT_DISABLED: \"1\", GH_NO_UPDATE_NOTIFIER: \"1\" },"
       }
     ]
   },
@@ -107,7 +117,7 @@
     "hit": false,
     "evidence": []
   },
-  "dependencies": 3,
+  "dependencies": 4,
   "minifiedFiles": [
     "dist/core/contracts/schema-json.generated.js"
   ],

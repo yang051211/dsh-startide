@@ -1,14 +1,14 @@
 {
   "name": "dsh-plugin-lark-bridge",
-  "version": "0.4.22",
-  "scannedAt": "2026-12-11T16:21:49.513Z",
+  "version": "0.4.23",
+  "scannedAt": "2026-12-13T06:04:33.706Z",
   "icon": "dsh-plugin-lark-bridge.svg",
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "dist/client.js",
-        "line": 47,
+        "line": 46,
         "text": "const text = await (await fetch(endpoint(path), {"
       }
     ]
@@ -18,27 +18,27 @@
     "evidence": [
       {
         "file": "dist/index.mjs",
-        "line": 8,
+        "line": 9,
         "text": "import { mkdir, readFile, rm, stat, writeFile } from \"node:fs/promises\";"
       },
       {
         "file": "dist/index.mjs",
-        "line": 1546,
+        "line": 1549,
         "text": "const text = await readFile(this.file, \"utf8\");"
       },
       {
         "file": "dist/index.mjs",
-        "line": 1634,
+        "line": 1637,
         "text": "await mkdir(dirname(this.file), { recursive: true });"
       },
       {
         "file": "dist/index.mjs",
-        "line": 1636,
+        "line": 1639,
         "text": "await writeFile(tmp, `${JSON.stringify(state, null, 2)}\\n`, \"utf8\");"
       },
       {
         "file": "dist/index.mjs",
-        "line": 1637,
+        "line": 1640,
         "text": "await rm(this.file, { force: true });"
       }
     ]
@@ -48,17 +48,17 @@
     "evidence": [
       {
         "file": "dist/index.mjs",
-        "line": 2295,
-        "text": "const unregisterTool = ctx.tools.register(notifyTool, { when: ({ agent }) => isBridgeAgent(agent) });"
+        "line": 2315,
+        "text": "ctx.effect(() => ctx.tools.include(notifyRegistry), `${PLUGIN_LABEL}: notify tool`);"
       },
       {
         "file": "dist/lark-super-agent.mjs",
-        "line": 1014,
-        "text": "const unregister = ctx.tools.register(buildSendReportTool(service), { when: async ({ agent }) => {"
+        "line": 1039,
+        "text": "ctx.effect(() => ctx.tools.include(reportRegistry), \"lark-super-agent: send_report tool\");"
       },
       {
         "file": "dist/lark-super-agent.mjs",
-        "line": 1871,
+        "line": 1901,
         "text": "const inject = [\"tools\"];"
       },
       {
@@ -78,27 +78,27 @@
     "evidence": [
       {
         "file": "dist/index.mjs",
-        "line": 2,
+        "line": 3,
         "text": "import { spawn } from \"node:child_process\";"
       },
       {
         "file": "dist/index.mjs",
-        "line": 157,
+        "line": 158,
         "text": "spawn(\"taskkill\", ["
       },
       {
         "file": "dist/index.mjs",
-        "line": 281,
+        "line": 282,
         "text": "spawn(args) {"
       },
       {
         "file": "dist/index.mjs",
-        "line": 626,
+        "line": 627,
         "text": "this.spawn();"
       },
       {
         "file": "dist/index.mjs",
-        "line": 653,
+        "line": 654,
         "text": "spawn() {"
       }
     ]

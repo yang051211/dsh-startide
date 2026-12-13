@@ -1,7 +1,7 @@
 {
   "name": "better-dsh",
-  "version": "0.3.6-e",
-  "scannedAt": "2026-11-28T21:37:56.217Z",
+  "version": "0.3.6",
+  "scannedAt": "2026-12-13T06:04:41.532Z",
   "icon": null,
   "network": {
     "hit": true,
@@ -23,7 +23,7 @@
       },
       {
         "file": "lib/index.js",
-        "line": 10,
+        "line": 9,
         "text": "import { createServer } from \"node:http\";"
       },
       {
@@ -68,28 +68,28 @@
     "evidence": [
       {
         "file": "lib/index.js",
-        "line": 1957,
+        "line": 1393,
         "text": "const inject = [\"tools\"];"
       },
       {
         "file": "lib/index.js",
-        "line": 2527,
+        "line": 1924,
         "text": "epl: ctx.systemPrompt is required beside ctx.tools (the tools service itself depends on it) — this composition mounted tools without a system prompt registry\");"
       },
       {
         "file": "lib/index.js",
-        "line": 2550,
+        "line": 1935,
         "text": "runtimeCtx.tools.register(createRunCellTool(registry, pipeline, {"
       },
       {
         "file": "lib/index.js",
-        "line": 2559,
-        "text": "})) runtimeCtx.tools.register(bridgeTool);"
+        "line": 1941,
+        "text": "runtimeCtx.tools.register(createLlmCompletionTool({ requireLlm: () => runtimeCtx.get(\"llm\") }));"
       },
       {
-        "file": "lib/index.js",
-        "line": 2560,
-        "text": "runtimeCtx.tools.register(createLlmCompletionTool({ requireLlm: () => runtimeCtx.get(\"llm\") }));"
+        "file": "lib/remote/plugin.js",
+        "line": 5525,
+        "text": "registered.push(tools.register(createRemoteTool(driver, { getSessionKey: () => agent.id })));"
       }
     ]
   },
@@ -98,12 +98,12 @@
     "evidence": [
       {
         "file": "lib/index.js",
-        "line": 9,
+        "line": 8,
         "text": "import { spawn } from \"node:child_process\";"
       },
       {
         "file": "lib/index.js",
-        "line": 365,
+        "line": 364,
         "text": "const child = spawn(this.options.python, [\"-u\", fileURLToPath(new URL(\"./omp-python/runner.py\", import.meta.url))], {"
       },
       {

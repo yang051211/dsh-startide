@@ -1,0 +1,87 @@
+{
+  "name": "dsh-print-screen",
+  "version": "0.5.0",
+  "scannedAt": "2026-12-13T06:04:42.421Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 109,
+        "text": "const response = await fetch(ENDPOINT, {"
+      },
+      {
+        "file": "client.js",
+        "line": 277,
+        "text": "await fetch(RECORD_ENDPOINT, {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 16,
+        "text": "import { mkdtemp, readFile, rm, stat, writeFile } from \"node:fs/promises\";"
+      },
+      {
+        "file": "index.js",
+        "line": 112,
+        "text": "await writeFile(target, buffer, { flag: \"wx\" });"
+      },
+      {
+        "file": "index.js",
+        "line": 196,
+        "text": "const parsed = JSON.parse(await readFile(file, \"utf8\"));"
+      },
+      {
+        "file": "index.js",
+        "line": 202,
+        "text": "await writeFile(file, `${JSON.stringify(list, null, 2)}\\n`, \"utf8\");"
+      },
+      {
+        "file": "index.js",
+        "line": 364,
+        "text": "const buffer = await readFile(file);"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": false,
+    "evidence": []
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 15,
+        "text": "import { spawn } from \"node:child_process\";"
+      },
+      {
+        "file": "index.js",
+        "line": 210,
+        "text": "/** @type {{ child: import(\"node:child_process\").ChildProcess, pending: Map<string, {resolve: Function, reject: Function}>, ready: Promise<boolean>, dead: boole"
+      },
+      {
+        "file": "index.js",
+        "line": 215,
+        "text": "const child = spawn("
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "webServer"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

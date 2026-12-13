@@ -1,40 +1,82 @@
 {
   "name": "@oakzhong/dsh-tree-new-bee-api-client",
-  "version": "1.3.11",
-  "scannedAt": "2026-12-11T00:31:28.544Z",
+  "version": "1.4.0",
+  "scannedAt": "2026-12-13T06:04:28.343Z",
   "icon": "oakzhong__dsh-tree-new-bee-api-client.svg",
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "client.js",
-        "line": 36,
+        "line": 33,
         "text": "{ key: 'X-Requested-With', value: 'XMLHttpRequest', desc: 'Ajax 标识' },"
       },
       {
         "file": "client.js",
-        "line": 417,
+        "line": 424,
         "text": "const res = await fetch(API + path, {"
       },
       {
         "file": "client.js",
-        "line": 991,
+        "line": 1006,
         "text": "const res = await fetch(swaggerUrl.trim())"
       },
       {
         "file": "index.js",
-        "line": 73,
+        "line": 149,
         "text": "try { res = await fetch(url, init) }"
       }
     ]
   },
   "fileSystem": {
-    "hit": false,
-    "evidence": []
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 5,
+        "text": "import { readFile, writeFile, mkdir, rename } from 'node:fs/promises'"
+      },
+      {
+        "file": "index.js",
+        "line": 6,
+        "text": "import { existsSync } from 'node:fs'"
+      },
+      {
+        "file": "index.js",
+        "line": 49,
+        "text": "const d = JSON.parse(await readFile(p, 'utf8'))"
+      },
+      {
+        "file": "index.js",
+        "line": 59,
+        "text": "await mkdir(dirname(p), { recursive: true })"
+      },
+      {
+        "file": "index.js",
+        "line": 61,
+        "text": "await writeFile(tmp, JSON.stringify({ version: 1, collection, environments, activeEnvId }, null, 2), 'utf8')"
+      }
+    ]
   },
   "agentTools": {
-    "hit": false,
-    "evidence": []
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 11,
+        "text": "export const inject = ['connection', 'tools']"
+      },
+      {
+        "file": "index.js",
+        "line": 214,
+        "text": "if (ctx.tools) {"
+      },
+      {
+        "file": "index.js",
+        "line": 217,
+        "text": "try { const d = ctx.tools.register({ name, description, parameters, output, execute }); if (typeof d === 'function') disposers.push(d) }"
+      }
+    ]
   },
   "childProcess": {
     "hit": false,
@@ -48,7 +90,8 @@
   "minifiedFiles": [],
   "binaryFiles": [],
   "requiredServices": [
-    "connection"
+    "connection",
+    "tools"
   ],
   "setupHints": [],
   "skippedEntries": []

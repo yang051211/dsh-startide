@@ -1,11 +1,21 @@
 {
   "name": "dsh-lan-link",
-  "version": "0.3.1",
-  "scannedAt": "2026-11-11T08:05:00.841Z",
+  "version": "0.4.0",
+  "scannedAt": "2026-12-13T06:04:46.290Z",
   "icon": null,
   "network": {
     "hit": true,
     "evidence": [
+      {
+        "file": "lib/client.js",
+        "line": 536,
+        "text": "const body = await readJson(await fetch(`${API}/state`, { headers: { accept: \"application/json\" } }));"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 578,
+        "text": "const body = await readJson(await fetch(`${API}/config`, {"
+      },
       {
         "file": "lib/gateway.js",
         "line": 1,
@@ -20,16 +30,6 @@
         "file": "lib/gateway.js",
         "line": 300,
         "text": "const upstream = http.request({"
-      },
-      {
-        "file": "lib/gateway.js",
-        "line": 450,
-        "text": "const html = await (await fetch(`http://${upstreamAuthority}/`, {"
-      },
-      {
-        "file": "lib/gateway.js",
-        "line": 468,
-        "text": "return (await (await fetch(`http://${upstreamAuthority}/${bundleUrl.replaceAll(\"&amp;\", \"&\")}`, { headers: {"
       }
     ]
   },
@@ -39,27 +39,27 @@
       {
         "file": "lib/index.js",
         "line": 1,
-        "text": "import { chmod, mkdir, writeFile } from \"node:fs/promises\";"
+        "text": "import { chmod, mkdir, readFile, rename, unlink, writeFile } from \"node:fs/promises\";"
       },
       {
         "file": "lib/index.js",
-        "line": 808,
+        "line": 1168,
         "text": "await mkdir(directory, {"
       },
       {
         "file": "lib/index.js",
-        "line": 812,
-        "text": "await writeFile(fileName, text, { mode: 384 });"
+        "line": 1173,
+        "text": "await writeFile(temporary, text, { mode: 384 });"
       },
       {
-        "file": "scripts/live-smoke.ts",
-        "line": 17,
-        "text": "import { readFileSync } from 'node:fs'"
+        "file": "lib/index.js",
+        "line": 1454,
+        "text": "if (!(await readFile(fileName, \"utf8\")).includes(ownerMarker)) return;"
       },
       {
-        "file": "scripts/live-smoke.ts",
-        "line": 56,
-        "text": "return readFileSync(linkFile, 'utf8')"
+        "file": "lib/index.js",
+        "line": 1455,
+        "text": "await unlink(fileName);"
       }
     ]
   },

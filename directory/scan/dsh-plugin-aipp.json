@@ -1,7 +1,7 @@
 {
   "name": "dsh-plugin-aipp",
-  "version": "0.1.24",
-  "scannedAt": "2026-12-12T11:07:35.121Z",
+  "version": "0.1.32",
+  "scannedAt": "2026-12-13T06:04:26.213Z",
   "icon": "dsh-plugin-aipp.svg",
   "network": {
     "hit": true,
@@ -17,19 +17,19 @@
         "text": "const r = await fetch(url)"
       },
       {
-        "file": "scripts/deploy_publisher.ps1",
-        "line": 44,
-        "text": "Invoke-WebRequest \"https://codeload.github.com/baihui3311/dsh-aipp/tar.gz/refs/heads/main\" `"
-      },
-      {
-        "file": "scripts/deploy_publisher.ps1",
-        "line": 97,
-        "text": "$h = Invoke-RestMethod \"http://127.0.0.1:$Port/health\" -TimeoutSec 5"
-      },
-      {
         "file": "scripts/m10_doctor.ps1",
         "line": 68,
         "text": "$h = Invoke-RestMethod $healthUrl -TimeoutSec 8"
+      },
+      {
+        "file": "scripts/m10_doctor.ps1",
+        "line": 80,
+        "text": "$homeResp = Invoke-WebRequest \"http://127.0.0.1:$Port/\" -UseBasicParsing -TimeoutSec 8"
+      },
+      {
+        "file": "scripts/m10_doctor.ps1",
+        "line": 88,
+        "text": "$b = Invoke-WebRequest (\"http://127.0.0.1:$Port/?beacon=\" + [DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds()) -UseBasicParsing -TimeoutSec 8"
       }
     ]
   },

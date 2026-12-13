@@ -1,25 +1,35 @@
 {
   "name": "@eiko_oc/dsh-playwright",
-  "version": "0.4.3",
-  "scannedAt": "2026-12-12T11:07:34.841Z",
+  "version": "0.6.0",
+  "scannedAt": "2026-12-13T06:04:25.828Z",
   "icon": null,
   "network": {
     "hit": true,
     "evidence": [
       {
-        "file": "bin/launch.mjs",
-        "line": 193,
-        "text": "const res = await fetch(`http://127.0.0.1:${port}/json/version`, { signal: AbortSignal.timeout(750) });"
+        "file": "bin/isolated.mjs",
+        "line": 191,
+        "text": "const res = await fetch(`http://127.0.0.1:${port}/json/version`, { redirect: 'error', signal: AbortSignal.timeout(Math.min(timeoutMs, 750)) });"
       },
       {
-        "file": "bin/launch.mjs",
+        "file": "bin/isolated.mjs",
         "line": 206,
         "text": "const ws = new WebSocket(version.webSocketDebuggerUrl);"
       },
       {
-        "file": "bin/launch.mjs",
-        "line": 374,
+        "file": "bin/isolated.mjs",
+        "line": 355,
         "text": "const ws = new WebSocket(version.webSocketDebuggerUrl);"
+      },
+      {
+        "file": "extension/background.js",
+        "line": 36,
+        "text": "const ws = new WebSocket(endpoint);"
+      },
+      {
+        "file": "extension/lib/channel.js",
+        "line": 9,
+        "text": "const ws = new WebSocket(url);"
       }
     ]
   },
@@ -27,29 +37,29 @@
     "hit": true,
     "evidence": [
       {
-        "file": "bin/launch.mjs",
-        "line": 29,
-        "text": "import { copyFileSync, existsSync, mkdirSync, readFileSync, renameSync, unlinkSync, writeFileSync } from 'node:fs';"
+        "file": "bin/extension-bridge.cjs",
+        "line": 5,
+        "text": "const { readFileSync, writeFileSync, mkdirSync, linkSync, unlinkSync } = require('node:fs');"
       },
       {
-        "file": "bin/launch.mjs",
-        "line": 42,
-        "text": "const mcpPkg = JSON.parse(readFileSync(join(mcpDir, 'package.json'), 'utf8'));"
+        "file": "bin/extension-bridge.cjs",
+        "line": 17,
+        "text": "mkdirSync(dir, { recursive: true, mode: 0o700 });"
       },
       {
-        "file": "bin/launch.mjs",
-        "line": 110,
-        "text": "const pid = Number(readFileSync(join(dir, 'dsh-playwright.lock'), 'utf8').split('\\n')[0]);"
+        "file": "bin/extension-bridge.cjs",
+        "line": 19,
+        "text": "try { return createPrivateKey(readFileSync(file)); } catch (err) {"
       },
       {
-        "file": "bin/launch.mjs",
-        "line": 130,
-        "text": "if (!existsSync(cur)) { try { mkdirSync(cur); } catch (e) { if (e.code !== 'EEXIST') throw e; } }"
+        "file": "bin/extension-bridge.cjs",
+        "line": 26,
+        "text": "writeFileSync(staged, pair.privateKey.export({format:'pem',type:'pkcs8'}), {flag:'wx',mode:0o600});"
       },
       {
-        "file": "bin/launch.mjs",
-        "line": 137,
-        "text": "if (!sharedMode) writeFileSync(join(profileDir, 'dsh-playwright.lock'), `${process.pid}\\n${new Date().toISOString()}\\n`);"
+        "file": "bin/extension-bridge.cjs",
+        "line": 31,
+        "text": "return createPrivateKey(readFileSync(file));"
       }
     ]
   },
@@ -58,13 +68,28 @@
     "evidence": [
       {
         "file": "lib/index.js",
-        "line": 119,
-        "text": "const mcpClientPromise = import('@deepseek-ai/dsh-mcp-client')"
+        "line": 113,
+        "text": "const install = import('@deepseek-ai/dsh-mcp-client').then(mcp => {"
       },
       {
-        "file": "lib/index.js",
-        "line": 122,
-        "text": "ctx.logger?.warn?.(`dsh-playwright: cannot load dsh-mcp-client: ${error?.message ?? error}`);"
+        "file": "lib/lazy.js",
+        "line": 80,
+        "text": "const resolve = createRequire(import.meta.resolve('@deepseek-ai/dsh-mcp-client')).resolve;"
+      },
+      {
+        "file": "lib/lazy.js",
+        "line": 89,
+        "text": "const client = new Client({name:'dsh-mcp-client',version:'0.0.1'},"
+      },
+      {
+        "file": "lib/lazy.js",
+        "line": 114,
+        "text": "inject:['tools'],"
+      },
+      {
+        "file": "lib/lazy.js",
+        "line": 127,
+        "text": "ctx.tools.register(definition);"
       }
     ]
   },
@@ -72,18 +97,28 @@
     "hit": true,
     "evidence": [
       {
-        "file": "bin/launch.mjs",
+        "file": "bin/extension-bridge.cjs",
+        "line": 8,
+        "text": "const { spawn } = require('node:child_process');"
+      },
+      {
+        "file": "bin/extension-bridge.cjs",
+        "line": 47,
+        "text": "const child = spawn(relay._executablePath, args, { stdio:'ignore', windowsHide:true, detached:true });"
+      },
+      {
+        "file": "bin/isolated.mjs",
         "line": 28,
         "text": "import { spawn } from 'node:child_process';"
       },
       {
-        "file": "bin/launch.mjs",
-        "line": 427,
+        "file": "bin/isolated.mjs",
+        "line": 408,
         "text": "const chrome = spawn(chromeExe, ["
       },
       {
-        "file": "bin/launch.mjs",
-        "line": 554,
+        "file": "bin/isolated.mjs",
+        "line": 538,
         "text": "const child = spawn(process.execPath, [entry, ...preset, ...process.argv.slice(2)], {"
       }
     ]

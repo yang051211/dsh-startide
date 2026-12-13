@@ -1,0 +1,106 @@
+{
+  "name": "oxrail-dsh",
+  "version": "0.2.11",
+  "scannedAt": "2026-12-13T06:04:47.375Z",
+  "icon": "oxrail-dsh.png",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "chrome-extension/background.js",
+        "line": 136,
+        "text": "const response = await fetch(chrome.runtime.getURL(DEV_CONFIG_FILE));"
+      },
+      {
+        "file": "chrome-extension/background.js",
+        "line": 163,
+        "text": "const response = await fetch("
+      },
+      {
+        "file": "chrome-extension/background.js",
+        "line": 243,
+        "text": "next = new WebSocket(url);"
+      },
+      {
+        "file": "runtime/mcp.mjs",
+        "line": 2251,
+        "text": "import { createServer } from \"node:http\";"
+      },
+      {
+        "file": "runtime/mcp.mjs",
+        "line": 5960,
+        "text": "const reply = await fetch(${JSON.stringify(candidate.src)});"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "cordis.patch.yml",
+        "line": 31,
+        "text": "> { const fs = process.getBuiltinModule('node:fs'); const path = process.getBuiltinModule('node:path'); const packaged = path.join('runtime', 'mcp.mjs'); const "
+      },
+      {
+        "file": "runtime/mcp.mjs",
+        "line": 1283,
+        "text": "} from \"node:fs\";"
+      },
+      {
+        "file": "runtime/mcp.mjs",
+        "line": 1392,
+        "text": "rmSync(path.join(userDataDir, DEVTOOLS_PORT_FILE), { force: true });"
+      },
+      {
+        "file": "runtime/mcp.mjs",
+        "line": 1397,
+        "text": "text = readFileSync(path.join(userDataDir, DEVTOOLS_PORT_FILE), \"utf8\");"
+      },
+      {
+        "file": "runtime/mcp.mjs",
+        "line": 1498,
+        "text": "mkdirSync(root, { recursive: true, mode: 448 });"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "cordis.patch.yml",
+        "line": 26,
+        "text": "name: \"@deepseek-ai/dsh-mcp-client\""
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "runtime/mcp.mjs",
+        "line": 1271,
+        "text": "import { execFileSync, spawn } from \"node:child_process\";"
+      },
+      {
+        "file": "runtime/mcp.mjs",
+        "line": 1750,
+        "text": "child = spawn(binary.path, args, {"
+      },
+      {
+        "file": "runtime/mcp.mjs",
+        "line": 1905,
+        "text": "import { spawn as spawn2 } from \"node:child_process\";"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [],
+  "setupHints": [],
+  "skippedEntries": []
+}
