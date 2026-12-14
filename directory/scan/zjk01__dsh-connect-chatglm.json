@@ -1,0 +1,81 @@
+{
+  "name": "@zjk01/dsh-connect-chatglm",
+  "version": "0.1.6",
+  "scannedAt": "2026-12-14T15:53:39.716Z",
+  "icon": "zjk01__dsh-connect-chatglm.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/chat.js",
+        "line": 39,
+        "text": "import { createServer } from \"node:http\";"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 444,
+        "text": "const response = await fetch(STATUS_PATH, { headers: { accept: \"application/json\" } });"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 523,
+        "text": "const response = await fetch(`${ACTION_PATH}?action=${encodeURIComponent(action)}`, {"
+      },
+      {
+        "file": "lib/credentials.js",
+        "line": 136,
+        "text": "const response = await fetch(`${API_ORIGIN}/chatglm/user-api/user/refresh`, {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/credentials.js",
+        "line": 17,
+        "text": "import { copyFileSync, mkdirSync, readFileSync, renameSync, writeFileSync } from \"node:fs\";"
+      },
+      {
+        "file": "lib/credentials.js",
+        "line": 101,
+        "text": "const parsed = JSON.parse(readFileSync(tokenCachePath(), \"utf8\"));"
+      },
+      {
+        "file": "lib/credentials.js",
+        "line": 112,
+        "text": "mkdirSync(stateDir(), { recursive: true });"
+      },
+      {
+        "file": "lib/credentials.js",
+        "line": 115,
+        "text": "writeFileSync(temporary, JSON.stringify(state, undefined, \"\\t\"), \"utf8\");"
+      },
+      {
+        "file": "lib/settings.js",
+        "line": 10,
+        "text": "import { mkdir, readFile, rename, writeFile } from \"node:fs/promises\";"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": false,
+    "evidence": []
+  },
+  "childProcess": {
+    "hit": false,
+    "evidence": []
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "llm"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

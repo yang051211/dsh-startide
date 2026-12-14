@@ -1,11 +1,16 @@
 {
   "name": "dsh-codex-style-computer-use",
-  "version": "3.1.3",
-  "scannedAt": "2026-12-08T20:04:42.926Z",
+  "version": "4.0.6",
+  "scannedAt": "2026-12-14T15:53:45.856Z",
   "icon": "dsh-codex-style-computer-use.svg",
   "network": {
     "hit": true,
     "evidence": [
+      {
+        "file": "build/windows-foreground/Build.ps1",
+        "line": 21,
+        "text": "else { Invoke-WebRequest -Uri $url -OutFile $out }"
+      },
       {
         "file": "client.js",
         "line": 92,
@@ -25,11 +30,6 @@
         "file": "lib/browser/bridge.js",
         "line": 20,
         "text": "import http from 'node:http'"
-      },
-      {
-        "file": "lib/browser/extension/background.js",
-        "line": 308,
-        "text": "const connection = new WebSocket(`ws://127.0.0.1:${port}/extension`, protocols)"
       }
     ]
   },
@@ -104,7 +104,7 @@
       {
         "file": "lib/attention-native.js",
         "line": 37,
-        "text": "const child = spawn(binary, [this.journal], { windowsHide: true, stdio: ['pipe', 'pipe', 'pipe'] })"
+        "text": "const child = spawn(path.resolve(binary), [path.resolve(this.journal)], {"
       },
       {
         "file": "lib/core/index.js",
@@ -114,11 +114,11 @@
       {
         "file": "lib/core/index.js",
         "line": 212,
-        "text": "this.proc = spawn(this.workerExe, [], { env, windowsHide: true, stdio: ['pipe', 'pipe', 'pipe'] })"
+        "text": "this.proc = spawn(binary, [], { cwd: dirname(binary), env, windowsHide: true, stdio: ['pipe', 'pipe', 'pipe'] })"
       },
       {
         "file": "lib/core/index.js",
-        "line": 1340,
+        "line": 1357,
         "text": "*  is exactly why this is an op and not a Node-side spawn (see worker.cs Launch). */"
       }
     ]

@@ -1,34 +1,34 @@
 {
   "name": "dsh-union-taskboard",
-  "version": "0.6.1",
-  "scannedAt": "2026-12-13T23:18:28.602Z",
+  "version": "0.9.0",
+  "scannedAt": "2026-12-14T15:53:29.187Z",
   "icon": null,
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "client.js",
-        "line": 203,
+        "line": 64,
         "text": "const response = await fetch(API + '/state' + query, { headers: { accept: 'application/json' } })"
       },
       {
         "file": "client.js",
-        "line": 225,
-        "text": "const response = await fetch(API + '/task', {"
+        "line": 169,
+        "text": "      const response = await fetch(API + '/task', { method: 'POST', headers: { 'content-type': 'application/json', accept: 'application/json' }, body: JSON.stri"
       },
       {
         "file": "client.js",
-        "line": 525,
+        "line": 682,
         "text": "const response = await fetch(API + '/scan', { method: 'POST' })"
       },
       {
         "file": "client.js",
-        "line": 542,
+        "line": 698,
         "text": "fetch(API + '/plans', { headers: { accept: 'application/json' } }).then(response => response.json()),"
       },
       {
         "file": "client.js",
-        "line": 543,
+        "line": 699,
         "text": "fetch(API + '/sessions', { headers: { accept: 'application/json' } }).then(response => response.json()),"
       }
     ]
@@ -37,29 +37,29 @@
     "hit": true,
     "evidence": [
       {
-        "file": "src/db.js",
+        "file": "lib/src/archive.js",
         "line": 1,
-        "text": "import fs from 'node:fs'"
+        "text": "import fs from 'node:fs';"
       },
       {
-        "file": "src/db.js",
-        "line": 103,
-        "text": "if (dbPath !== ':memory:') fs.mkdirSync(path.dirname(dbPath), { recursive: true })"
+        "file": "lib/src/archive.js",
+        "line": 58,
+        "text": "io.mkdirSync(path.dirname(to), { recursive: true });"
       },
       {
-        "file": "src/plan-scan.js",
+        "file": "lib/src/archive.js",
+        "line": 114,
+        "text": "io.mkdirSync(path.dirname(to), { recursive: true });"
+      },
+      {
+        "file": "lib/src/db.js",
         "line": 1,
-        "text": "import fs from 'node:fs'"
+        "text": "import fs from 'node:fs';"
       },
       {
-        "file": "src/plan-scan.js",
-        "line": 84,
-        "text": "const tasksText = io.readFileSync(tasksPath, 'utf8')"
-      },
-      {
-        "file": "src/plan-scan.js",
-        "line": 89,
-        "text": "checklist = parseChecklist(io.readFileSync(checklistPath, 'utf8'))"
+        "file": "lib/src/db.js",
+        "line": 125,
+        "text": "fs.mkdirSync(path.dirname(dbPath), { recursive: true });"
       }
     ]
   },
@@ -68,28 +68,28 @@
     "evidence": [
       {
         "file": "index.js",
-        "line": 21,
+        "line": 26,
         "text": "export const inject = ['tools', 'webServer', 'agents']"
       },
       {
         "file": "index.js",
-        "line": 245,
-        "text": "disposeTools = registerTools({ tools: ctx.tools, services })"
+        "line": 424,
+        "text": "disposeTools = registerTools({ tools: ctx.tools, services, ctx, log })"
       },
       {
-        "file": "src/tools.js",
-        "line": 94,
-        "text": "disposers.push(tools.register({"
+        "file": "lib/index.js",
+        "line": 24,
+        "text": "export const inject = ['tools', 'webServer', 'agents'];"
       },
       {
-        "file": "src/tools.js",
-        "line": 132,
-        "text": "disposers.push(tools.register({"
+        "file": "lib/index.js",
+        "line": 461,
+        "text": "disposeTools = registerTools({ tools: ctx.tools, services, ctx, log });"
       },
       {
-        "file": "src/tools.js",
-        "line": 169,
-        "text": "disposers.push(tools.register({"
+        "file": "lib/src/tools.js",
+        "line": 60,
+        "text": "* Host shape probe: does `tools.register(def, {when})` take a second argument?"
       }
     ]
   },
@@ -102,7 +102,9 @@
     "evidence": []
   },
   "dependencies": 1,
-  "minifiedFiles": [],
+  "minifiedFiles": [
+    "client.js"
+  ],
   "binaryFiles": [],
   "requiredServices": [
     "agents",

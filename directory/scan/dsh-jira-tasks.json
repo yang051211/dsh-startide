@@ -1,57 +1,89 @@
 {
   "name": "dsh-jira-tasks",
-  "version": "1.4.0",
-  "scannedAt": "2026-11-04T20:39:23.567Z",
+  "version": "1.5.0",
+  "scannedAt": "2026-12-14T15:54:01.712Z",
   "icon": null,
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "lib/client.js",
-        "line": 202,
+        "line": 288,
         "text": "return fetch(\"/jira/api/search\", {"
       },
       {
         "file": "lib/client.js",
-        "line": 211,
-        "text": "return fetch(\"/jira/api/test\", {"
-      },
-      {
-        "file": "lib/client.js",
-        "line": 222,
+        "line": 312,
         "text": "return fetch(path, {"
       },
       {
         "file": "lib/index.js",
-        "line": 224,
+        "line": 268,
         "text": "* 检索复用。认证头同样经 stdin（curl --config -）传入，不出现在命令行。"
       }
     ]
   },
   "fileSystem": {
-    "hit": false,
-    "evidence": []
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 19,
+        "text": "import { mkdtemp, rm, writeFile } from 'node:fs/promises';"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 1116,
+        "text": "await writeFile(bodyFile, JSON.stringify(body), { mode: 0o600 });"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 1148,
+        "text": "if (tempDir) { try { await rm(tempDir, { recursive: true, force: true }); } catch (e) { /* ignore */ } }"
+      }
+    ]
   },
   "agentTools": {
-    "hit": false,
-    "evidence": []
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 1519,
+        "text": "if (typeof ctx.inject === 'function') ctx.inject(['tools'], (toolsCtx) => {"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 1522,
+        "text": "toolsCtx.effect(() => tools.register({"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 1561,
+        "text": "toolsCtx.effect(() => tools.register({"
+      }
+    ]
   },
   "childProcess": {
     "hit": true,
     "evidence": [
       {
         "file": "lib/index.js",
-        "line": 198,
+        "line": 242,
         "text": "const handle = subprocess.spawn({"
       },
       {
         "file": "lib/index.js",
-        "line": 244,
+        "line": 288,
         "text": "const handle = subprocess.spawn({"
       },
       {
         "file": "lib/index.js",
-        "line": 311,
+        "line": 356,
+        "text": "const handle = subprocess.spawn({"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 1121,
         "text": "const handle = subprocess.spawn({"
       }
     ]

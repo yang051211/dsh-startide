@@ -1,35 +1,35 @@
 {
   "name": "dsh-progress-union",
-  "version": "0.18.2",
-  "scannedAt": "2026-12-13T23:18:23.438Z",
+  "version": "0.26.1",
+  "scannedAt": "2026-12-14T15:53:23.793Z",
   "icon": null,
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "client.js",
-        "line": 1430,
+        "line": 1521,
         "text": "const response = await fetch(`${API}/action`, {"
       },
       {
         "file": "client.js",
-        "line": 1442,
+        "line": 1532,
         "text": "const response = await fetch(`${API}/active`, {"
       },
       {
         "file": "client.js",
-        "line": 1464,
+        "line": 1549,
         "text": "const response = await fetch(`${API}/goal`, {"
       },
       {
         "file": "client.js",
-        "line": 1916,
-        "text": "const response = await fetch(`${API}/ops`, {"
+        "line": 1593,
+        "text": "const response = await fetch("
       },
       {
         "file": "client.js",
-        "line": 1931,
-        "text": "const response = await fetch(`${API}/ops/providers`, { method: 'GET', credentials: 'same-origin' })"
+        "line": 1648,
+        "text": "const response = await fetch(STATUS_API, { credentials: \"same-origin\", cache: \"no-store\" });"
       }
     ]
   },
@@ -38,28 +38,28 @@
     "evidence": [
       {
         "file": "archive.js",
-        "line": 18,
-        "text": "import fs from 'node:fs'"
+        "line": 21,
+        "text": "import fs from 'node:fs';"
       },
       {
         "file": "archive.js",
-        "line": 149,
-        "text": "return JSON.parse(fs.readFileSync(file, 'utf8'))"
+        "line": 151,
+        "text": "return JSON.parse(fs.readFileSync(file, 'utf8'));"
       },
       {
         "file": "archive.js",
-        "line": 167,
-        "text": "fs.writeFileSync(tmp, JSON.stringify(index))"
+        "line": 171,
+        "text": "fs.writeFileSync(tmp, JSON.stringify(index));"
       },
       {
         "file": "archive.js",
-        "line": 200,
-        "text": "fs.mkdirSync(dir, { recursive: true })"
+        "line": 206,
+        "text": "fs.mkdirSync(dirPath, { recursive: true });"
       },
       {
         "file": "archive.js",
-        "line": 219,
-        "text": "fs.writeFileSync(tmp, JSON.stringify(record))"
+        "line": 223,
+        "text": "fs.writeFileSync(tmp, JSON.stringify(record));"
       }
     ]
   },
@@ -67,35 +67,50 @@
     "hit": true,
     "evidence": [
       {
-        "file": "index.js",
-        "line": 343,
-        "text": "export const inject = ['tools', 'systemPrompt', 'webServer', 'agents', 'commands', 'llm', 'settings']"
+        "file": "host/bindings.js",
+        "line": 7,
+        "text": "ctx.effect(() => tools.register({"
+      },
+      {
+        "file": "host/bindings.js",
+        "line": 198,
+        "text": "ctx.effect(() => tools.register({"
       },
       {
         "file": "index.js",
-        "line": 8338,
+        "line": 252,
+        "text": "export const inject = ['tools', 'systemPrompt', 'webServer', 'agents', 'commands', 'llm', 'settings'];"
+      },
+      {
+        "file": "src/host/bindings.ts",
+        "line": 113,
         "text": "tools.register({"
       },
       {
-        "file": "index.js",
-        "line": 8588,
+        "file": "src/host/bindings.ts",
+        "line": 314,
         "text": "tools.register({"
-      },
-      {
-        "file": "test/fixtures/board-ea8965ab.json",
-        "line": 1584,
-        "text": "\"current\": \"已修：自检 ctx.tools.get 走 selectRoot 抛错 → 守卫式探测（yes/no/unknown）；rc.1 冒烟 FAIL not-activated → OK 303，rc.5 同绿\","
-      },
-      {
-        "file": "test/fixtures/board-ea8965ab.json",
-        "line": 1854,
-        "text": "\"current\": \"自检 ctx.tools.get 走 selectRoot 抛错 → 守卫式探测；rc.1 冒烟转 OK 303，rc.5 同绿\","
       }
     ]
   },
   "childProcess": {
     "hit": true,
     "evidence": [
+      {
+        "file": "scripts/assert-pack.mjs",
+        "line": 18,
+        "text": "import { execFileSync } from 'node:child_process'"
+      },
+      {
+        "file": "scripts/typecheck.mjs",
+        "line": 14,
+        "text": "import { spawnSync } from 'node:child_process'"
+      },
+      {
+        "file": "scripts/typecheck.mjs",
+        "line": 41,
+        "text": "const res = spawnSync(process.execPath, [TSC_ENTRY, '-p', project, '--noEmit'], {"
+      },
       {
         "file": "test/verify-live.test.mjs",
         "line": 10,
@@ -105,17 +120,18 @@
         "file": "test/verify-live.test.mjs",
         "line": 31,
         "text": "const res = spawnSync(process.execPath, [SCRIPT, ...extra], {"
-      },
-      {
-        "file": "test/version-single-source.test.mjs",
-        "line": 14,
-        "text": "import { execFileSync } from 'node:child_process'"
       }
     ]
   },
   "installScripts": {
-    "hit": false,
-    "evidence": []
+    "hit": true,
+    "evidence": [
+      {
+        "file": "package.json",
+        "line": 0,
+        "text": "scripts.prepare: npm run build"
+      }
+    ]
   },
   "dependencies": 1,
   "minifiedFiles": [],

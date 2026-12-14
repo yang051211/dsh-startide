@@ -1,7 +1,7 @@
 {
   "name": "dsh-plugin-everything",
-  "version": "1.1.2",
-  "scannedAt": "2026-12-13T06:04:43.585Z",
+  "version": "1.2.2",
+  "scannedAt": "2026-12-14T15:53:57.038Z",
   "icon": "dsh-plugin-everything.svg",
   "network": {
     "hit": false,
@@ -10,11 +10,6 @@
   "fileSystem": {
     "hit": true,
     "evidence": [
-      {
-        "file": "index.js",
-        "line": 19,
-        "text": "import fs from 'node:fs';"
-      },
       {
         "file": "vendor/koffi/src/koffi/index.cjs",
         "line": 159,
@@ -32,18 +27,13 @@
     "evidence": [
       {
         "file": "index.js",
-        "line": 50,
+        "line": 7,
         "text": "export const inject = ['tools'];"
       },
       {
         "file": "index.js",
-        "line": 512,
-        "text": "ctx.effect(() => ctx.tools.register(searchTool), 'everything search tool');"
-      },
-      {
-        "file": "index.js",
-        "line": 513,
-        "text": "ctx.effect(() => ctx.tools.register(statusTool), 'everything status tool');"
+        "line": 138,
+        "text": "ctx.effect(() => ctx.tools.register(tool), tool.name);"
       }
     ]
   },
@@ -51,14 +41,19 @@
     "hit": true,
     "evidence": [
       {
-        "file": "index.js",
-        "line": 18,
+        "file": "lib/bridge.js",
+        "line": 1,
+        "text": "import { fork } from 'node:child_process';"
+      },
+      {
+        "file": "lib/service.js",
+        "line": 1,
         "text": "import { spawn } from 'node:child_process';"
       },
       {
-        "file": "index.js",
-        "line": 204,
-        "text": "const child = spawn(executable, [], { detached: true, stdio: 'ignore', windowsHide: false });"
+        "file": "lib/service.js",
+        "line": 21,
+        "text": "const child = spawn(executable, [], { detached: true, stdio: 'ignore' });"
       }
     ]
   },

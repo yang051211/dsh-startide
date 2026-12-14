@@ -1,7 +1,7 @@
 {
   "name": "dsh-fish-soul",
-  "version": "0.19.53",
-  "scannedAt": "2026-12-13T23:18:25.788Z",
+  "version": "0.19.55",
+  "scannedAt": "2026-12-14T15:53:25.217Z",
   "icon": null,
   "network": {
     "hit": true,
@@ -67,29 +67,29 @@
     "hit": true,
     "evidence": [
       {
-        "file": "lib/hostdeps.mjs",
-        "line": 244,
-        "text": "// \"unsupported JSON schema: parameters.type must be a value schema object\"。ctx.tools.register 本身收"
+        "file": "lib/agent-tools.js",
+        "line": 6,
+        "text": "* 条件可见性改由 `AgentToolRegistry` 引入到 `ctx.tools`、再对每个 Agent 调 `set(agent, names)` 表达。"
       },
       {
-        "file": "lib/index-tools.js",
-        "line": 24,
-        "text": "return ctx.effect(() => (when ? ctx.tools.register(def, { when }) : ctx.tools.register(def)), label);"
+        "file": "lib/agent-tools.js",
+        "line": 15,
+        "text": "* 插件只能自己记住「哪个 Agent 能看到哪些工具」，再通过 `ctx.tools.include()` 交给宿主解析。"
       },
       {
-        "file": "lib/index-tools.js",
-        "line": 364,
-        "text": "if (typeof ctx.tools.guard !== 'function') {"
+        "file": "lib/agent-tools.js",
+        "line": 18,
+        "text": "/** 宿主 `ctx.tools.include()` 需要的读接口（`Pick<ToolRegistry, 'get' | 'getAll'>`）。 */"
       },
       {
-        "file": "lib/index-tools.js",
-        "line": 384,
-        "text": "try { return typeof ctx.tools?.get !== 'function' || ctx.tools.get(name) !== undefined; } catch { return false; }"
+        "file": "lib/gateway-session.js",
+        "line": 234,
+        "text": "// 宿主 0.3.0：ctx.tools.definitions() / .list() 已移除，只剩 getAll(scope)（返回工具定义数组，名字在 .name 上）。"
       },
       {
-        "file": "lib/index-tools.js",
-        "line": 387,
-        "text": "const off = ctx.tools.guard((exec) => {"
+        "file": "lib/gateway-session.js",
+        "line": 291,
+        "text": "* 宿主 0.3.0 起 ctx.tools.definitions() / .list() 已移除，只剩 getAll(scope)。"
       }
     ]
   },

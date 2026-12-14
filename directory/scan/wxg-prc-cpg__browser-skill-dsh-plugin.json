@@ -1,7 +1,7 @@
 {
   "name": "@wxg-prc-cpg/browser-skill-dsh-plugin",
-  "version": "0.6.0",
-  "scannedAt": "2026-11-30T10:00:51.198Z",
+  "version": "0.7.0",
+  "scannedAt": "2026-12-14T15:53:25.400Z",
   "icon": null,
   "network": {
     "hit": true,
@@ -38,13 +38,28 @@
     "evidence": [
       {
         "file": "bin/install-bsk.mjs",
-        "line": 13,
-        "text": "import { existsSync } from \"node:fs\";"
+        "line": 14,
+        "text": "import { existsSync, readFileSync } from \"node:fs\";"
+      },
+      {
+        "file": "bin/install-bsk.mjs",
+        "line": 132,
+        "text": "const pkg = JSON.parse(readFileSync(join(pkgRoot, \"package.json\"), \"utf8\"));"
       },
       {
         "file": "lib/env.mjs",
         "line": 1,
         "text": "import { accessSync, constants, statSync } from \"node:fs\";"
+      },
+      {
+        "file": "lib/version.mjs",
+        "line": 6,
+        "text": "import { readFileSync } from \"node:fs\";"
+      },
+      {
+        "file": "lib/version.mjs",
+        "line": 137,
+        "text": "const manifest = JSON.parse(readFileSync(join(pkgRoot, \"package.json\"), \"utf8\"));"
       }
     ]
   },
@@ -57,22 +72,27 @@
     "evidence": [
       {
         "file": "bin/install-bsk.mjs",
-        "line": 12,
+        "line": 13,
         "text": "import { spawnSync } from \"node:child_process\";"
       },
       {
         "file": "bin/install-bsk.mjs",
-        "line": 40,
+        "line": 157,
         "text": "const res = spawnSync(candidate, [\"--version\"], {"
       },
       {
         "file": "bin/install-bsk.mjs",
-        "line": 80,
+        "line": 205,
+        "text": "const res = spawnSync(executable, [\"update\", \"-y\"], {"
+      },
+      {
+        "file": "bin/install-bsk.mjs",
+        "line": 227,
         "text": "const res = spawnSync(shell, [\"-NoProfile\", \"-ExecutionPolicy\", \"Bypass\", \"-File\", script], {"
       },
       {
         "file": "bin/install-bsk.mjs",
-        "line": 100,
+        "line": 247,
         "text": "const res = spawnSync(\"sh\", [script], { stdio: \"inherit\" });"
       }
     ]

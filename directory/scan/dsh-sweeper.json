@@ -1,19 +1,19 @@
 {
   "name": "dsh-sweeper",
-  "version": "1.7.16",
-  "scannedAt": "2026-12-12T11:07:30.547Z",
+  "version": "1.8.0",
+  "scannedAt": "2026-12-14T15:53:23.950Z",
   "icon": "dsh-sweeper.svg",
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "lib/client.js",
-        "line": 325,
+        "line": 334,
         "text": "const post = (path, body) => fetch(API + path, {"
       },
       {
         "file": "lib/client.js",
-        "line": 334,
+        "line": 343,
         "text": "const getJSON = (path) => fetch(API + path, { cache: 'no-store' })"
       }
     ]
@@ -32,19 +32,19 @@
         "text": "const raw = JSON.parse(readFileSync(joinPath(joinPath(dshHome(), 'storages'), 'workspace.json'), 'utf8'))"
       },
       {
-        "file": "lib/disk.js",
-        "line": 12,
-        "text": "import { lstat, readdir, realpath } from 'node:fs/promises'"
+        "file": "lib/disk-state.js",
+        "line": 1,
+        "text": "import { existsSync, readFileSync, renameSync, writeFileSync, unlinkSync } from 'node:fs'"
       },
       {
-        "file": "lib/fs-tools.js",
-        "line": 8,
-        "text": "import fs from 'node:fs'"
+        "file": "lib/disk-state.js",
+        "line": 105,
+        "text": "writeFileSync(tmp, text, 'utf8')"
       },
       {
-        "file": "lib/index.js",
-        "line": 18,
-        "text": "import { existsSync, lstatSync, mkdirSync, readFileSync, statSync, unlinkSync, writeFileSync } from 'node:fs'"
+        "file": "lib/disk-state.js",
+        "line": 109,
+        "text": "try { if (existsSync(tmp)) unlinkSync(tmp) } catch { /* ignore */ }"
       }
     ]
   },

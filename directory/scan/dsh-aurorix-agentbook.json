@@ -1,15 +1,15 @@
 {
   "name": "dsh-aurorix-agentbook",
-  "version": "1.15.3",
-  "scannedAt": "2026-12-13T23:18:29.542Z",
-  "icon": null,
+  "version": "1.17.0",
+  "scannedAt": "2026-12-14T15:53:31.240Z",
+  "icon": "dsh-aurorix-agentbook.svg",
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "lib/web.js",
-        "line": 241,
-        "text": "const r = await fetch('/aurorix/api/' + encodeURIComponent(name) + query, { ...opt, credentials:'same-origin' });"
+        "line": 260,
+        "text": "const r = await fetch('/aurorix/api/' + encodeURIComponent(name) + suffix, { ...opt, signal, credentials:'same-origin', cache:'no-store' })"
       }
     ]
   },
@@ -18,7 +18,7 @@
     "evidence": [
       {
         "file": "lib/abook.js",
-        "line": 22,
+        "line": 23,
         "text": "import { existsSync } from 'node:fs'"
       },
       {
@@ -48,28 +48,28 @@
     "evidence": [
       {
         "file": "lib/host.js",
-        "line": 356,
+        "line": 357,
         "text": "const recall = scope.tools.register({"
       },
       {
         "file": "lib/host.js",
-        "line": 410,
+        "line": 390,
         "text": "const remember = scope.tools.register({"
       },
       {
         "file": "lib/host.js",
-        "line": 470,
+        "line": 433,
+        "text": "const batch = scope.tools.register({"
+      },
+      {
+        "file": "lib/host.js",
+        "line": 467,
         "text": "const runCmd = scope.tools.register({"
       },
       {
         "file": "lib/host.js",
-        "line": 570,
+        "line": 541,
         "text": "const spec = scope.tools.register({"
-      },
-      {
-        "file": "lib/host.js",
-        "line": 612,
-        "text": "const sh = scope.tools.register({"
       }
     ]
   },
@@ -83,18 +83,8 @@
       },
       {
         "file": "lib/abook.js",
-        "line": 52,
+        "line": 53,
         "text": "try { child = spawn(bin, args, { stdio: ['pipe', 'pipe', 'pipe'] }) }"
-      },
-      {
-        "file": "lib/host.js",
-        "line": 8,
-        "text": "import { spawn } from 'node:child_process'"
-      },
-      {
-        "file": "lib/host.js",
-        "line": 665,
-        "text": "const child = spawn(SHELL.name, SHELL.build(command), { cwd, env })"
       }
     ]
   },

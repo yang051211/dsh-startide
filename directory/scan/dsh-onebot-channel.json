@@ -1,35 +1,35 @@
 {
   "name": "dsh-onebot-channel",
-  "version": "0.15.2",
-  "scannedAt": "2026-11-01T19:08:51.429Z",
+  "version": "0.24.4",
+  "scannedAt": "2026-12-14T15:53:58.986Z",
   "icon": "dsh-onebot-channel.svg",
   "network": {
     "hit": true,
     "evidence": [
       {
-        "file": "lib/client.js",
-        "line": 29,
-        "text": "return fetch(API + path, { cache: 'no-store' }).then(readJson)"
+        "file": "lib/breeze-net.js",
+        "line": 59,
+        "text": "const { EnvHttpProxyAgent } = await import('undici')"
       },
       {
         "file": "lib/client.js",
-        "line": 33,
+        "line": 38,
+        "text": "return fetch(API + path, {"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 45,
         "text": "return fetch(API + path, {"
       },
       {
         "file": "lib/images.js",
-        "line": 162,
-        "text": "const response = await fetch(seg.url, {"
+        "line": 199,
+        "text": "const response = await fetch(target, {"
       },
       {
         "file": "lib/onebot.js",
-        "line": 23,
+        "line": 31,
         "text": "const response = await fetch(config.onebotHttp, {"
-      },
-      {
-        "file": "lib/sendapi.js",
-        "line": 11,
-        "text": "import { createServer } from 'node:http'"
       }
     ]
   },
@@ -38,28 +38,28 @@
     "evidence": [
       {
         "file": "lib/api.js",
-        "line": 15,
-        "text": "import { readFileSync } from 'node:fs'"
+        "line": 33,
+        "text": "import { readFileSync, existsSync, realpathSync, statSync } from 'node:fs'"
       },
       {
         "file": "lib/api.js",
-        "line": 37,
+        "line": 35,
+        "text": "import { readFile } from 'node:fs/promises'"
+      },
+      {
+        "file": "lib/api.js",
+        "line": 81,
         "text": "readFileSync(join(dirname(fileURLToPath(import.meta.url)), '..', 'package.json'), 'utf8')"
       },
       {
-        "file": "lib/archive.js",
-        "line": 24,
-        "text": "import { readFileSync } from 'node:fs'"
+        "file": "lib/api.js",
+        "line": 986,
+        "text": "text = readFileSync(file, 'utf8')"
       },
       {
-        "file": "lib/archive.js",
-        "line": 48,
-        "text": "const data = JSON.parse(readFileSync(WORKSPACE_FILE, 'utf8'))"
-      },
-      {
-        "file": "lib/closure.js",
-        "line": 17,
-        "text": "import { readFileSync, writeFileSync, existsSync } from 'node:fs'"
+        "file": "lib/api.js",
+        "line": 1226,
+        "text": "const buf = readFileSync(LOAD_LOG).subarray(size - take)"
       }
     ]
   },
@@ -67,28 +67,28 @@
     "hit": true,
     "evidence": [
       {
+        "file": "lib/config.js",
+        "line": 1195,
+        "text": "* 为什么不用 `ctx.tools.restrict({deny})`：它必须传 scoped 的 `agent.ctx`，"
+      },
+      {
+        "file": "lib/env.js",
+        "line": 155,
+        "text": "// 为什么包在这里而不是逐个改 execute：全仓库有 15 处 `tools.register(...)`，"
+      },
+      {
         "file": "lib/index.js",
-        "line": 65,
+        "line": 70,
         "text": "// 必须声明 inject：cordis 里没 inject 的服务，读 ctx.agents / ctx.tools 会直接抛"
       },
       {
-        "file": "lib/index.js",
-        "line": 69,
-        "text": "export const inject = ['agents', 'tools', 'webServer', 'llm', 'sessions', 'attachments']"
-      },
-      {
         "file": "lib/tool.js",
-        "line": 37,
+        "line": 239,
         "text": "const disposeTool = tools.register("
       },
       {
         "file": "lib/tool.js",
-        "line": 179,
-        "text": "const disposeTool = tools.register({"
-      },
-      {
-        "file": "lib/tool.js",
-        "line": 269,
+        "line": 552,
         "text": "const disposeTool = tools.register({"
       }
     ]
@@ -96,6 +96,11 @@
   "childProcess": {
     "hit": true,
     "evidence": [
+      {
+        "file": "lib/breeze-net.js",
+        "line": 2,
+        "text": "import { execFile } from 'node:child_process'"
+      },
       {
         "file": "lib/snowluma.js",
         "line": 22,
@@ -107,13 +112,15 @@
     "hit": false,
     "evidence": []
   },
-  "dependencies": 0,
+  "dependencies": 1,
   "minifiedFiles": [],
   "binaryFiles": [],
   "requiredServices": [
+    "agentPresets",
     "agents",
     "attachments",
     "llm",
+    "sessionTitle",
     "sessions",
     "tools",
     "webServer"

@@ -1,7 +1,7 @@
 {
   "name": "@sunshaobei/dsh-codex-auth",
-  "version": "3.1.4",
-  "scannedAt": "2026-10-26T10:14:26.518Z",
+  "version": "3.1.6",
+  "scannedAt": "2026-12-14T15:54:00.312Z",
   "icon": null,
   "network": {
     "hit": true,
@@ -34,8 +34,34 @@
     ]
   },
   "fileSystem": {
-    "hit": false,
-    "evidence": []
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 33,
+        "text": "import { readFile, stat, writeFile, rename, unlink } from 'node:fs/promises';"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 343,
+        "text": "cached = codexCacheModels(JSON.parse(await readFile(file, 'utf8')));"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 358,
+        "text": "managed = JSON.parse(await readFile(marker, 'utf8'));"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 373,
+        "text": "await writeFile(temp, JSON.stringify(managed), { mode: 0o600, flag: 'wx' });"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 377,
+        "text": "await unlink(temp).catch(() => { });"
+      }
+    ]
   },
   "agentTools": {
     "hit": false,
@@ -51,7 +77,7 @@
       },
       {
         "file": "lib/index.js",
-        "line": 98,
+        "line": 101,
         "text": "execFile(command, args, (error) => error ? reject(error) : resolve());"
       },
       {
@@ -61,7 +87,7 @@
       },
       {
         "file": "src/index.ts",
-        "line": 98,
+        "line": 101,
         "text": "execFile(command, args, (error) => error ? reject(error) : resolve());"
       }
     ]

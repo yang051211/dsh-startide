@@ -1,0 +1,100 @@
+{
+  "name": "dsh-vmix-director",
+  "version": "1.1.17",
+  "scannedAt": "2026-12-14T15:53:28.743Z",
+  "icon": "dsh-vmix-director.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 1261,
+        "text": "fetch(OUTPUT_ORIGIN + '/state', {"
+      },
+      {
+        "file": "client.js",
+        "line": 2251,
+        "text": "fetch(OUTPUT_ORIGIN + '/config', {"
+      },
+      {
+        "file": "client.js",
+        "line": 2261,
+        "text": "fetch(OUTPUT_ORIGIN + '/automation/sync')"
+      },
+      {
+        "file": "client.js",
+        "line": 2307,
+        "text": "fetch(OUTPUT_ORIGIN + '/config')"
+      },
+      {
+        "file": "client.js",
+        "line": 2349,
+        "text": "fetch(OUTPUT_ORIGIN + '/config', {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 23,
+        "text": "Sync, readFileSync, writeFileSync, unlinkSync, statSync, createReadStream, createWriteStream, renameSync, rmSync, readdirSync, promises as fsp } from 'node:fs';"
+      },
+      {
+        "file": "index.js",
+        "line": 43,
+        "text": "try { mkdirSync(MEDIA_DIR, { recursive: true }); } catch (_) { /* ignore */ }"
+      },
+      {
+        "file": "index.js",
+        "line": 51,
+        "text": "try { pathMap = JSON.parse(readFileSync(MEDIA_PATHS_FILE, 'utf8')) || {}; } catch (_) { pathMap = {}; }"
+      },
+      {
+        "file": "index.js",
+        "line": 52,
+        "text": "function savePathMap() { try { writeFileSync(MEDIA_PATHS_FILE, JSON.stringify(pathMap), 'utf8'); } catch (_) {} }"
+      },
+      {
+        "file": "index.js",
+        "line": 663,
+        "text": "const txt = readFileSync(f, 'utf8');"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": false,
+    "evidence": []
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 22,
+        "text": "import { spawn, execFileSync } from 'node:child_process';"
+      },
+      {
+        "file": "index.js",
+        "line": 922,
+        "text": "const child = spawn(edge, args, { detached: true, stdio: 'ignore', windowsHide: false });"
+      },
+      {
+        "file": "index.js",
+        "line": 1039,
+        "text": "const cp = spawn(cmd, args, { stdio: 'ignore', windowsHide: true });"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [],
+  "setupHints": [],
+  "skippedEntries": []
+}

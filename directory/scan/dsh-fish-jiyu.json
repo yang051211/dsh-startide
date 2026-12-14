@@ -1,0 +1,124 @@
+{
+  "name": "dsh-fish-jiyu",
+  "version": "1.5.5",
+  "scannedAt": "2026-12-14T15:53:49.302Z",
+  "icon": "dsh-fish-jiyu.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "test/operation-ledger.test.mjs",
+        "line": 79,
+        "text": "[1, call('c1', 'bash', { command: 'curl --token abc123 https://example.test' })],"
+      },
+      {
+        "file": "test/operation-ledger.test.mjs",
+        "line": 141,
+        "text": "[1, call('c1', 'bash', { command: 'curl -H \"Authorization: Bearer abc123\" https://example.test' })],"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 15,
+        "text": "import { appendFileSync, mkdirSync, writeFileSync } from 'node:fs'"
+      },
+      {
+        "file": "index.js",
+        "line": 40,
+        "text": "writeFileSync(path.join(import.meta.dirname, 'loaded.txt'), text, 'utf8')"
+      },
+      {
+        "file": "index.js",
+        "line": 54,
+        "text": "mkdirSync(dir, { recursive: true })"
+      },
+      {
+        "file": "index.js",
+        "line": 56,
+        "text": "writeFileSync(path.join(dir, 'load-error.txt'), text, 'utf8')"
+      },
+      {
+        "file": "index.js",
+        "line": 553,
+        "text": "mkdirSync(dir, { recursive: true })"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/hold.js",
+        "line": 73,
+        "text": "tools.register({"
+      },
+      {
+        "file": "lib/inspect.js",
+        "line": 20,
+        "text": "tools.register({"
+      },
+      {
+        "file": "lib/recall.js",
+        "line": 392,
+        "text": "if (typeof ctx?.effect === 'function') ctx.effect(() => tools.register(definition))"
+      },
+      {
+        "file": "lib/recall.js",
+        "line": 393,
+        "text": "else tools.register(definition)"
+      },
+      {
+        "file": "tool.js",
+        "line": 6,
+        "text": "* 声明 inject: ['tools']，在 apply 里用 ctx.effect 注册。"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "scripts/extract-keywords-data.mjs",
+        "line": 12,
+        "text": "import { execFileSync } from 'node:child_process'"
+      },
+      {
+        "file": "scripts/setup.mjs",
+        "line": 362,
+        "text": "const { execFileSync } = require('node:child_process')"
+      },
+      {
+        "file": "scripts/setup.mjs",
+        "line": 383,
+        "text": "const { execFileSync } = require('node:child_process')"
+      },
+      {
+        "file": "scripts/test.mjs",
+        "line": 4,
+        "text": "import { spawnSync } from 'node:child_process'"
+      },
+      {
+        "file": "scripts/test.mjs",
+        "line": 23,
+        "text": "const result = spawnSync(process.execPath, args, { cwd: root, stdio: 'inherit' })"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "tools",
+    "webServer"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}
