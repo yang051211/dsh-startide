@@ -1,0 +1,85 @@
+{
+  "name": "dsh-desk-todo",
+  "version": "2.0.2",
+  "scannedAt": "2026-12-15T15:32:34.700Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 19,
+        "text": "import http from 'node:http';"
+      },
+      {
+        "file": "win/desk-todo.ps1",
+        "line": 718,
+        "text": "$r = Invoke-RestMethod -Uri \"http://127.0.0.1:$($script:ApiPort)/parse\" -Method Post -Body $body -ContentType 'application/json' -TimeoutSec 3"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "app/main.js",
+        "line": 2,
+        "text": "const fs = require('fs');"
+      },
+      {
+        "file": "app/main.js",
+        "line": 19,
+        "text": "try { return JSON.parse(fs.readFileSync(DATA_FILE, 'utf8')); }"
+      },
+      {
+        "file": "app/main.js",
+        "line": 23,
+        "text": "try { fs.writeFileSync(DATA_FILE, JSON.stringify(d, null, 2)); data = d; } catch (e) { console.error(e); }"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 16,
+        "text": "import fs from 'node:fs';"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 51,
+        "text": "fs.mkdirSync(dataDir(), { recursive: true });"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": false,
+    "evidence": []
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 20,
+        "text": "import { spawn } from 'node:child_process';"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 145,
+        "text": "child = spawn(electronPath, [appDir, '--no-sandbox'], { env, stdio: 'ignore' });"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 150,
+        "text": "child = spawn('powershell.exe', ["
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [],
+  "setupHints": [],
+  "skippedEntries": []
+}

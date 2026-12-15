@@ -1,0 +1,79 @@
+{
+  "name": "dsh-evidence-plugin",
+  "version": "0.3.0",
+  "scannedAt": "2026-12-15T15:32:34.573Z",
+  "icon": null,
+  "network": {
+    "hit": false,
+    "evidence": []
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/ledger.js",
+        "line": 8,
+        "text": "import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from \"node:fs\";"
+      },
+      {
+        "file": "lib/ledger.js",
+        "line": 21,
+        "text": "mkdirSync(join(root, \"evidence\"), { recursive: true });"
+      },
+      {
+        "file": "lib/ledger.js",
+        "line": 24,
+        "text": "return existsSync(this.headFile) ? readFileSync(this.headFile, \"utf8\").trim() : GENESIS;"
+      },
+      {
+        "file": "lib/ledger.js",
+        "line": 29,
+        "text": "return readFileSync(this.file, \"utf8\")"
+      },
+      {
+        "file": "lib/ledger.js",
+        "line": 40,
+        "text": "appendFileSync(this.file, JSON.stringify(row) + \"\\n\");"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": false,
+    "evidence": []
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/git.js",
+        "line": 1,
+        "text": "import { spawnSync } from \"node:child_process\";"
+      },
+      {
+        "file": "lib/git.js",
+        "line": 3,
+        "text": "return spawnSync(\"git\", [\"-C\", root, ...args], { encoding: \"utf8\" }).stdout ?? \"\";"
+      },
+      {
+        "file": "src/git.ts",
+        "line": 1,
+        "text": "import { spawnSync } from \"node:child_process\";"
+      },
+      {
+        "file": "src/git.ts",
+        "line": 4,
+        "text": "return spawnSync(\"git\", [\"-C\", root, ...args], { encoding: \"utf8\" }).stdout ?? \"\";"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 1,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [],
+  "setupHints": [],
+  "skippedEntries": []
+}

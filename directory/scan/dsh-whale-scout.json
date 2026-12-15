@@ -1,0 +1,115 @@
+{
+  "name": "dsh-whale-scout",
+  "version": "0.5.0",
+  "scannedAt": "2026-12-15T15:32:36.339Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 28,
+        "text": "const jget = async (p) => asJson(await fetch(API + p, { credentials: 'same-origin' }))"
+      },
+      {
+        "file": "client.js",
+        "line": 29,
+        "text": "const jpost = async (p, body) => asJson(await fetch(API + p, {"
+      },
+      {
+        "file": "lib/tts.mjs",
+        "line": 93,
+        "text": "const res = await fetch('https://api.minimaxi.com/v1/t2a_v2', {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 38,
+        "text": "c, copyFileSync, existsSync, mkdirSync, openSync, closeSync, readdirSync, readFileSync, renameSync, rmSync, statSync, unlinkSync, writeFileSync } from 'node:fs'"
+      },
+      {
+        "file": "index.js",
+        "line": 411,
+        "text": "const j = JSON.parse(readFileSync(lockPath, 'utf8'))"
+      },
+      {
+        "file": "index.js",
+        "line": 420,
+        "text": "writeFileSync(lockPath, payload, { flag: 'wx' })"
+      },
+      {
+        "file": "index.js",
+        "line": 425,
+        "text": "try { unlinkSync(lockPath) } catch { /* 别人抢先删了，正好 */ }"
+      },
+      {
+        "file": "index.js",
+        "line": 426,
+        "text": "try { writeFileSync(lockPath, payload, { flag: 'wx' }); return true } catch { return false }"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 80,
+        "text": "export const inject = ['webServer', 'tools', 'settings']"
+      },
+      {
+        "file": "index.js",
+        "line": 1376,
+        "text": "const tool = (spec) => ctx.tools.register(defineTool({"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 37,
+        "text": "import { spawn, spawnSync } from 'node:child_process'"
+      },
+      {
+        "file": "index.js",
+        "line": 747,
+        "text": "const r = spawnSync('ffmpeg', ['-y', '-i', src, '-vf', 'crop=480:480:225:0,scale=256:256', dst],"
+      },
+      {
+        "file": "index.js",
+        "line": 3252,
+        "text": "child = spawn(dsh.command, args, {"
+      },
+      {
+        "file": "index.js",
+        "line": 4497,
+        "text": "try { child = spawn(cmd, args, { detached: true, stdio: 'ignore' }) } catch (e) { resolvePromise(String(e?.message ?? e)); return }"
+      },
+      {
+        "file": "index.js",
+        "line": 4523,
+        "text": "try { child = spawn(cmd, args, { detached: true, stdio: 'ignore', windowsHide: false }) } catch (e) { finish(String(e?.message ?? e)); return }"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 1,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "settings",
+    "tools",
+    "webServer"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

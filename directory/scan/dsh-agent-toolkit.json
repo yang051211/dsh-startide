@@ -1,7 +1,7 @@
 {
   "name": "dsh-agent-toolkit",
-  "version": "0.4.18",
-  "scannedAt": "2026-12-08T20:04:50.949Z",
+  "version": "0.4.20",
+  "scannedAt": "2026-12-15T15:32:30.908Z",
   "icon": null,
   "network": {
     "hit": true,
@@ -53,12 +53,12 @@
       },
       {
         "file": "lib/index.js",
-        "line": 2026,
+        "line": 2030,
         "text": "unlinkSync(join(dir, name));"
       },
       {
         "file": "lib/index.js",
-        "line": 2032,
+        "line": 2036,
         "text": "mkdirSync(dir, { recursive: true });"
       }
     ]
@@ -68,28 +68,28 @@
     "evidence": [
       {
         "file": "lib/index.js",
-        "line": 441,
-        "text": "const global = new Set(ctx.tools.schemas().map((s) => s.name));"
+        "line": 436,
+        "text": "const tools = ctx.tools;"
       },
       {
         "file": "lib/index.js",
-        "line": 442,
-        "text": "return ctx.tools.schemas(key).map((s) => s.name).filter((n) => !global.has(n) && n !== RUN_CODE_NAME).sort();"
+        "line": 447,
+        "text": "return typeof ctx.tools.schemas === \"function\";"
       },
       {
         "file": "lib/index.js",
-        "line": 449,
-        "text": "return ctx.tools.schemas().map((s) => s.name).filter((n) => n !== RUN_CODE_NAME);"
-      },
-      {
-        "file": "lib/index.js",
-        "line": 1388,
+        "line": 1392,
         "text": "* @returns defineTool 产物，交给 ctx.tools.register。"
       },
       {
         "file": "lib/index.js",
-        "line": 1595,
+        "line": 1599,
         "text": "if (disposeTool === void 0) disposeTool = ctx.tools.register(createDelegateTool(toolName, {"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 1630,
+        "text": "text: (context) => teamSectionText(config.toolName, registry.list(), ctx.tools.get(config.toolName, context.scope) !== void 0)"
       }
     ]
   },

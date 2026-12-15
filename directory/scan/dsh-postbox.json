@@ -1,0 +1,113 @@
+{
+  "name": "dsh-postbox",
+  "version": "0.2.5",
+  "scannedAt": "2026-12-15T15:32:34.967Z",
+  "icon": "dsh-postbox.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 731,
+        "text": "const res = await fetch(`${BAR_PREFIX}${action}`, opts);"
+      },
+      {
+        "file": "lib/oauth.js",
+        "line": 24,
+        "text": "let fetchImpl = (...args) => globalThis.fetch(...args);"
+      },
+      {
+        "file": "lib/oauth.js",
+        "line": 26,
+        "text": "fetchImpl = typeof fn === \"function\" ? fn : (...args) => globalThis.fetch(...args);"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 25,
+        "text": "import fs from \"node:fs\";"
+      },
+      {
+        "file": "index.js",
+        "line": 75,
+        "text": "const pkg = JSON.parse(fs.readFileSync(path.join(dir, \"package.json\"), \"utf8\"));"
+      },
+      {
+        "file": "index.js",
+        "line": 282,
+        "text": "fs.mkdirSync(dir, { recursive: true });"
+      },
+      {
+        "file": "index.js",
+        "line": 535,
+        "text": "fs.writeFileSync(pendingPath(acc.alias), JSON.stringify({"
+      },
+      {
+        "file": "index.js",
+        "line": 548,
+        "text": "const st = JSON.parse(fs.readFileSync(p, \"utf8\"));"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 67,
+        "text": "export const inject = [\"tools\"];"
+      },
+      {
+        "file": "index.js",
+        "line": 320,
+        "text": "ctx.tools.register(defineTool({"
+      },
+      {
+        "file": "index.js",
+        "line": 750,
+        "text": "const authDispose = ctx.tools.register(defineTool({"
+      },
+      {
+        "file": "index.js",
+        "line": 826,
+        "text": "const foldersDispose = ctx.tools.register(defineTool({"
+      },
+      {
+        "file": "index.js",
+        "line": 857,
+        "text": "const resyncDispose = ctx.tools.register(defineTool({"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/oauth.js",
+        "line": 20,
+        "text": "import { execFileSync } from \"node:child_process\";"
+      },
+      {
+        "file": "lib/update.js",
+        "line": 31,
+        "text": "import { spawn } from \"node:child_process\";"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 1,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

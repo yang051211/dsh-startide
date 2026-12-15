@@ -1,0 +1,87 @@
+{
+  "name": "dsh-update-hub",
+  "version": "0.1.1",
+  "scannedAt": "2026-12-15T15:32:34.694Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/client.js",
+        "line": 226,
+        "text": "return fetch(RPC_BASE + '/' + method, {"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 212,
+        "text": "const response = await fetch(registryPath(name) + '/latest', {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 21,
+        "text": "import { appendFileSync, existsSync, mkdirSync, readFileSync, readdirSync, renameSync, writeFileSync } from 'node:fs'"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 72,
+        "text": "try { mkdirSync(dir, { recursive: true }) } catch (error) { void error }"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 108,
+        "text": "try { return JSON.parse(readFileSync(file, 'utf8')) } catch (error) { void error; return fallback }"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 113,
+        "text": "writeFileSync(tmp, JSON.stringify(value, null, 2) + '\\n', 'utf8')"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 886,
+        "text": "appendFileSync(join(dataDir(), 'client-diag.ndjson'), JSON.stringify(Object.assign({ at: new Date().toISOString() }, payload)) + '\\n')"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": false,
+    "evidence": []
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 20,
+        "text": "import { spawn } from 'node:child_process'"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 511,
+        "text": "spawn('taskkill', ['/pid', String(child.pid), '/T', '/F'], { windowsHide: true, stdio: 'ignore' })"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 535,
+        "text": "const child = spawn(tool.node, [tool.pnpm, ...args], {"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "connection"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

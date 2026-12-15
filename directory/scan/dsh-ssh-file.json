@@ -1,0 +1,75 @@
+{
+  "name": "dsh-ssh-file",
+  "version": "1.2.3",
+  "scannedAt": "2026-12-15T15:32:35.748Z",
+  "icon": "dsh-ssh-file.svg",
+  "network": {
+    "hit": false,
+    "evidence": []
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 13,
+        "text": "import { appendFileSync, mkdirSync } from 'node:fs';"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 14,
+        "text": "import { mkdir as fsMkdir } from 'node:fs/promises';"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 124,
+        "text": "mkdirSync(DEBUG_LOG_DIR, { recursive: true });"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 125,
+        "text": "appendFileSync(DEBUG_LOG_PATH, `${new Date().toISOString()} ${message}\\n`, 'utf8');"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 640,
+        "text": "await this.sftpCall(sftp.sftp, (cb) => sftp.sftp.mkdir(remotePath, cb));"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 221,
+        "text": "static inject = ['tools', 'storageDomain', 'credentials', 'systemPrompt', 'agents'];"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 1006,
+        "text": "const entry = (name, description, parameters, outputSchema, render, execute) => ctx.tools.register(defineTool({"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": false,
+    "evidence": []
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 2,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "agents",
+    "credentials",
+    "storageDomain",
+    "systemPrompt",
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

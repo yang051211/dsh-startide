@@ -1,0 +1,91 @@
+{
+  "name": "dsh-coexist-plugin",
+  "version": "0.1.2",
+  "scannedAt": "2026-12-15T15:32:35.620Z",
+  "icon": "dsh-coexist-plugin.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/client.js",
+        "line": 51,
+        "text": "const res = await fetch('/coexist-api/' + method, {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 1,
+        "text": "import { appendFileSync, mkdirSync } from 'node:fs'"
+      },
+      {
+        "file": "index.js",
+        "line": 20,
+        "text": "mkdirSync(path.dirname(logFile), { recursive: true })"
+      },
+      {
+        "file": "index.js",
+        "line": 21,
+        "text": "appendFileSync(logFile, `[${new Date().toISOString()}] ${message}\\n`)"
+      },
+      {
+        "file": "src/cleanup.js",
+        "line": 1,
+        "text": "import fs from 'node:fs'"
+      },
+      {
+        "file": "src/cleanup.js",
+        "line": 2,
+        "text": "import fsp from 'node:fs/promises'"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "src/aliasing.js",
+        "line": 52,
+        "text": "* 包装 ctx.tools.register：同名工具不再抛错，而是注册成一个稳定的别名，"
+      },
+      {
+        "file": "src/aliasing.js",
+        "line": 68,
+        "text": "return { installed: false, reason: 'ctx.tools.register is not available' }"
+      },
+      {
+        "file": "src/aliasing.js",
+        "line": 189,
+        "text": "log(ctx, 'warn', '[coexist] ctx.tools.register is not writable; coexistence disabled for this session')"
+      },
+      {
+        "file": "src/aliasing.js",
+        "line": 190,
+        "text": "return { installed: false, reason: 'ctx.tools.register is not writable' }"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "src/ui.js",
+        "line": 7,
+        "text": "import { execFile } from 'node:child_process'"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 1,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [],
+  "setupHints": [],
+  "skippedEntries": []
+}
