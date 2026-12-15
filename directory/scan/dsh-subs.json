@@ -1,0 +1,135 @@
+{
+  "name": "dsh-subs",
+  "version": "0.1.12",
+  "scannedAt": "2026-12-15T15:32:07.602Z",
+  "icon": "dsh-subs.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/client.js",
+        "line": 64,
+        "text": "const r = await fetch(path, { headers: { accept: 'application/json' } })"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 74,
+        "text": "const r = await fetch(path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 288,
+        "text": "const r = await fetch(`${API}/models`).then((x) => x.json())"
+      },
+      {
+        "file": "lib/models.js",
+        "line": 134,
+        "text": "const res = await fetch(fileUrl(model.repo, file))"
+      },
+      {
+        "file": "scripts/publish-npm.ps1",
+        "line": 41,
+        "text": "$cur = Invoke-RestMethod -Uri $path -Headers $headers -TimeoutSec 60"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/atomic.js",
+        "line": 8,
+        "text": "import { rename, unlink, writeFile } from 'node:fs/promises'"
+      },
+      {
+        "file": "lib/atomic.js",
+        "line": 15,
+        "text": "await writeFile(tmp, text, 'utf8')"
+      },
+      {
+        "file": "lib/atomic.js",
+        "line": 22,
+        "text": "await unlink(tmp).catch(() => {})"
+      },
+      {
+        "file": "lib/config.js",
+        "line": 1,
+        "text": "import { existsSync } from 'node:fs'"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 1,
+        "text": "import { readFileSync } from 'node:fs'"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 19,
+        "text": "export const inject = ['tools', 'llm', 'webServer', 'attachments', 'sessionController', 'agents', 'workspaceRegistry']"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 91,
+        "text": "ctx.effect(() => ctx.tools.register(tool), `dsh-subs: ${tool.name}`)"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/runner.js",
+        "line": 1,
+        "text": "import { spawn } from 'node:child_process'"
+      },
+      {
+        "file": "lib/runner.js",
+        "line": 108,
+        "text": "const child = spawn(python, buildArgs(config, argv), {"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "agents",
+    "attachments",
+    "llm",
+    "sessionController",
+    "tools",
+    "webServer",
+    "workspaceRegistry"
+  ],
+  "setupHints": [
+    {
+      "file": "README.md",
+      "line": 49,
+      "text": "<python> -m pip install faster-whisper ctranslate2 onnxruntime rapidocr-onnxruntime opencv-python av numpy imageio-ffmpeg"
+    },
+    {
+      "file": "README.md",
+      "line": 50,
+      "text": "<python> -m pip install yt-dlp        # only for video_fetch"
+    },
+    {
+      "file": "README.md",
+      "line": 51,
+      "text": "<python> -m pip install soundcard     # only for live subtitles"
+    },
+    {
+      "file": "README.md",
+      "line": 52,
+      "text": "<python> -m pip install demucs        # only for vocal separation (heavy: pulls torch)"
+    }
+  ],
+  "skippedEntries": []
+}

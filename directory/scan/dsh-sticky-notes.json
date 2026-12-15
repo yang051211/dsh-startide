@@ -1,15 +1,15 @@
 {
   "name": "dsh-sticky-notes",
-  "version": "1.0.3",
-  "scannedAt": "2026-10-26T10:07:31.710Z",
+  "version": "1.1.0",
+  "scannedAt": "2026-12-15T15:32:22.445Z",
   "icon": null,
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "lib/client.js",
-        "line": 12,
-        "text": "const api = (endpoint, payload) => fetch('/api/paopaocat-notes', {"
+        "line": 240,
+        "text": "response = await fetch(API_ROUTE, {"
       }
     ]
   },
@@ -17,24 +17,24 @@
     "hit": true,
     "evidence": [
       {
-        "file": "lib/index.js",
-        "line": 1,
-        "text": "import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs'"
+        "file": "lib/store.js",
+        "line": 8,
+        "text": "} from 'node:fs'"
       },
       {
-        "file": "lib/index.js",
-        "line": 14,
-        "text": "const text = readFileSync(NOTES_PATH, 'utf-8')"
+        "file": "lib/store.js",
+        "line": 112,
+        "text": "text = readFileSync(filePath, 'utf8')"
       },
       {
-        "file": "lib/index.js",
-        "line": 23,
-        "text": "if (!existsSync(dirname(NOTES_PATH))) mkdirSync(dirname(NOTES_PATH), { recursive: true })"
+        "file": "lib/store.js",
+        "line": 142,
+        "text": "if (!existsSync(dir)) mkdirSync(dir, { recursive: true })"
       },
       {
-        "file": "lib/index.js",
-        "line": 24,
-        "text": "writeFileSync(NOTES_PATH, JSON.stringify({ notes, savedPos }, null, 2))"
+        "file": "lib/store.js",
+        "line": 144,
+        "text": "writeFileSync(tmp, JSON.stringify({ notes, savedPos }, null, 2), { encoding: 'utf8', mode: 0o600 })"
       }
     ]
   },

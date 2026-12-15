@@ -1,19 +1,19 @@
 {
   "name": "dsh-session-sync",
-  "version": "0.3.9",
-  "scannedAt": "2026-12-10T04:43:09.718Z",
+  "version": "0.3.19",
+  "scannedAt": "2026-12-15T15:31:59.632Z",
   "icon": "dsh-session-sync.svg",
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "lib/encrypted.mjs",
-        "line": 517,
+        "line": 706,
         "text": "const fetched = await this.#git.fetch({ signal: opts.signal })"
       },
       {
         "file": "lib/engine.mjs",
-        "line": 268,
+        "line": 448,
         "text": "const fetched = await this.#deps.git.fetch({ signal: opts.signal })"
       },
       {
@@ -27,29 +27,29 @@
     "hit": true,
     "evidence": [
       {
-        "file": "lib/encrypted.mjs",
-        "line": 17,
+        "file": "index.mjs",
+        "line": 21,
         "text": "import { promises as fs } from 'node:fs'"
       },
       {
-        "file": "lib/encrypted.mjs",
-        "line": 63,
-        "text": "map.set(rel, await fs.readFile(path.join(root, ...rel.split('/'))))"
+        "file": "index.mjs",
+        "line": 810,
+        "text": "const raw = await fs.readFile(workspaceStorageFile, 'utf8')"
       },
       {
-        "file": "lib/encrypted.mjs",
-        "line": 71,
-        "text": "if (!map.has(rel)) await fs.unlink(path.join(root, ...rel.split('/')))"
+        "file": "lib/archive-status.mjs",
+        "line": 21,
+        "text": "import { promises as fs } from 'node:fs'"
       },
       {
-        "file": "lib/encrypted.mjs",
-        "line": 75,
-        "text": "await fs.mkdir(path.dirname(target), { recursive: true })"
+        "file": "lib/archive-status.mjs",
+        "line": 140,
+        "text": "raw = await fs.readFile(file, 'utf8')"
       },
       {
-        "file": "lib/encrypted.mjs",
-        "line": 76,
-        "text": "await fs.writeFile(target, content)"
+        "file": "lib/archive-status.mjs",
+        "line": 180,
+        "text": "previousRaw = await fs.readFile(target, 'utf8')"
       }
     ]
   },
@@ -58,18 +58,23 @@
     "evidence": [
       {
         "file": "index.mjs",
-        "line": 955,
+        "line": 1138,
         "text": "toolCtx.tools.register(makeSyncStatusTool(engine, ensureMeta))"
       },
       {
         "file": "index.mjs",
-        "line": 956,
+        "line": 1139,
         "text": "toolCtx.tools.register(makeSyncPullTool({ engine, ctx, confirmVia: resolved.confirmVia, eventGate, logger }))"
       },
       {
         "file": "index.mjs",
-        "line": 957,
+        "line": 1140,
         "text": "toolCtx.tools.register(makeSyncPushTool({ engine, ctx, confirmVia: resolved.confirmVia, eventGate, logger }))"
+      },
+      {
+        "file": "index.mjs",
+        "line": 1141,
+        "text": "toolCtx.tools.register(makeSyncPruneTool({ engine, ctx, confirmVia: resolved.confirmVia, eventGate, logger }))"
       }
     ]
   },
@@ -78,12 +83,12 @@
     "evidence": [
       {
         "file": "index.mjs",
-        "line": 279,
+        "line": 305,
         "text": "const handle = subprocess.spawn({"
       },
       {
         "file": "index.mjs",
-        "line": 343,
+        "line": 369,
         "text": "const handle = subprocess.spawn({"
       }
     ]

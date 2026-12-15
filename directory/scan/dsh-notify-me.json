@@ -1,7 +1,7 @@
 {
   "name": "dsh-notify-me",
-  "version": "1.28.11",
-  "scannedAt": "2026-12-13T23:18:26.063Z",
+  "version": "1.28.12",
+  "scannedAt": "2026-12-15T15:31:51.357Z",
   "icon": null,
   "network": {
     "hit": true,
@@ -54,11 +54,11 @@
       {
         "file": "lib/mac-notify.js",
         "line": 18,
-        "text": "import { existsSync, readFileSync, unlinkSync } from \"node:fs\";"
+        "text": "import { accessSync, chmodSync, constants as fsConstants, existsSync, readFileSync, unlinkSync } from \"node:fs\";"
       },
       {
         "file": "lib/mac-notify.js",
-        "line": 129,
+        "line": 149,
         "text": "const parsed = JSON.parse(readFileSync(clickFile, \"utf8\"));"
       }
     ]
@@ -87,7 +87,7 @@
       },
       {
         "file": "lib/mac-notify.js",
-        "line": 73,
+        "line": 93,
         "text": "* @param spawnFn - child_process.spawn (injectable so the smoke test runs on"
       },
       {
@@ -103,12 +103,14 @@
   },
   "dependencies": 0,
   "minifiedFiles": [],
-  "binaryFiles": [],
+  "binaryFiles": [
+    "macos/DSH Notify.app/Contents/MacOS/dsh-notify"
+  ],
   "requiredServices": [],
   "setupHints": [
     {
       "file": "README.md",
-      "line": 367,
+      "line": 368,
       "text": "离验证（`0.3.0-alpha.1`、`0.3.0-rc.1` 各一套独立 `DSH_HOME` 与 profile）：两版都是 94 个启动条目、插件在 index 80，`/plugins/??dsh-notify-me/client.js&rev=…` 返 200（alpha.1 363,369 B / rc."
     }
   ],

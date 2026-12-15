@@ -1,19 +1,19 @@
 {
   "name": "dsh-plugin-slim",
-  "version": "0.3.0",
-  "scannedAt": "2026-12-13T23:18:30.001Z",
+  "version": "0.4.1",
+  "scannedAt": "2026-12-15T15:31:56.208Z",
   "icon": "dsh-plugin-slim.svg",
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "client.js",
-        "line": 897,
-        "text": "return fetch(API_BASE + path, {"
+        "line": 2527,
+        "text": "return fetch(API_BASE + path, fetchInit).then(function (response) {"
       },
       {
         "file": "lib/attribution.js",
-        "line": 994,
+        "line": 1139,
         "text": "* - null: no registration evidence (plain fetch()/const read = 1 never matches)."
       }
     ]
@@ -23,22 +23,22 @@
     "evidence": [
       {
         "file": "lib/attribution.js",
-        "line": 40,
-        "text": "import { readFile as fsReadFile, readdir as fsReaddir, stat as fsStat } from 'node:fs/promises'"
+        "line": 45,
+        "text": "import { lstat as fsLstat, readFile as fsReadFile, readdir as fsReaddir, realpath as fsRealpath, stat as fsStat } from 'node:fs/promises'"
       },
       {
         "file": "lib/attribution.js",
-        "line": 1087,
+        "line": 1232,
         "text": "const raw = await io.readFile(file, 'utf8')"
       },
       {
         "file": "lib/checkup.js",
-        "line": 24,
+        "line": 29,
         "text": "import { readFileSync } from 'node:fs'"
       },
       {
         "file": "lib/checkup.js",
-        "line": 76,
+        "line": 90,
         "text": "const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'))"
       },
       {
@@ -53,18 +53,23 @@
     "evidence": [
       {
         "file": "lib/attribution.js",
-        "line": 25,
+        "line": 29,
         "text": "*   registerTool / tools.register (and direct assignments of those) stay exact,"
       },
       {
         "file": "lib/attribution.js",
-        "line": 310,
+        "line": 455,
         "text": "* tools.register(defineTool({...})), 'heuristic' when the object is handed to"
       },
       {
         "file": "lib/attribution.js",
-        "line": 957,
+        "line": 1102,
         "text": "* cannot be statically determined (defineTool(variable), tools.register(fn()),"
+      },
+      {
+        "file": "lib/attribution.js",
+        "line": 2278,
+        "text": "* context: only `tools.register({ ... })`, `defineTool({ ... })` and"
       }
     ]
   },
@@ -77,9 +82,7 @@
     "evidence": []
   },
   "dependencies": 1,
-  "minifiedFiles": [
-    "client.js"
-  ],
+  "minifiedFiles": [],
   "binaryFiles": [],
   "requiredServices": [],
   "setupHints": [],

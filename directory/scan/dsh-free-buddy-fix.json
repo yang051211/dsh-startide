@@ -1,0 +1,66 @@
+{
+  "name": "dsh-free-buddy-fix",
+  "version": "0.4.0",
+  "scannedAt": "2026-12-15T15:31:56.316Z",
+  "icon": "dsh-free-buddy-fix.svg",
+  "network": {
+    "hit": false,
+    "evidence": []
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 34,
+        "text": "import { appendFile } from 'node:fs/promises'"
+      },
+      {
+        "file": "index.js",
+        "line": 93,
+        "text": "void appendFile(TRACE_FILE, `${new Date().toISOString()} ${line}\\n`).catch(() => {})"
+      },
+      {
+        "file": "lib/wb-intl-guard.js",
+        "line": 17,
+        "text": "import { appendFileSync, mkdirSync } from 'node:fs'"
+      },
+      {
+        "file": "lib/wb-intl-guard.js",
+        "line": 294,
+        "text": "mkdirSync(dirname(logPath), { recursive: true })"
+      },
+      {
+        "file": "lib/wb-intl-guard.js",
+        "line": 297,
+        "text": "appendFileSync(logPath, `${JSON.stringify({ at: new Date().toISOString(), ...record })}\\n`, 'utf8')"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": false,
+    "evidence": []
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "scripts/make-index.mjs",
+        "line": 21,
+        "text": "import { execFileSync } from 'node:child_process'"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "llm"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

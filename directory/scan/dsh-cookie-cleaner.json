@@ -1,7 +1,7 @@
 {
   "name": "dsh-cookie-cleaner",
-  "version": "0.8.3",
-  "scannedAt": "2026-12-13T23:18:24.520Z",
+  "version": "0.8.25",
+  "scannedAt": "2026-12-15T15:31:49.102Z",
   "icon": null,
   "network": {
     "hit": true,
@@ -63,8 +63,34 @@
     "evidence": []
   },
   "childProcess": {
-    "hit": false,
-    "evidence": []
+    "hit": true,
+    "evidence": [
+      {
+        "file": "scripts/release-slice.mjs",
+        "line": 30,
+        "text": "import { spawnSync } from 'node:child_process';"
+      },
+      {
+        "file": "scripts/release-slice.mjs",
+        "line": 65,
+        "text": "const res = spawnSync(cmd, argv, { cwd: ROOT, stdio: 'inherit', shell: process.platform === 'win32' });"
+      },
+      {
+        "file": "scripts/release-slice.mjs",
+        "line": 74,
+        "text": "const res = spawnSync(cmd, argv, { cwd: ROOT, encoding: 'utf8', shell: process.platform === 'win32' });"
+      },
+      {
+        "file": "scripts/release-slice.mjs",
+        "line": 82,
+        "text": "const res = spawnSync('git', ['commit', '-F', file], {"
+      },
+      {
+        "file": "scripts/release-slice.mjs",
+        "line": 320,
+        "text": "const res = spawnSync('npm', ['publish', '--tag', tag, '--registry', REGISTRY], {"
+      }
+    ]
   },
   "installScripts": {
     "hit": false,

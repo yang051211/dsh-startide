@@ -1,23 +1,55 @@
 {
   "name": "dsh-check-pack",
-  "version": "0.2.6",
-  "scannedAt": "2026-12-11T00:31:34.929Z",
+  "version": "0.2.14",
+  "scannedAt": "2026-12-15T15:32:21.842Z",
   "icon": "dsh-check-pack.png",
   "network": {
     "hit": false,
     "evidence": []
   },
   "fileSystem": {
-    "hit": false,
-    "evidence": []
+    "hit": true,
+    "evidence": [
+      {
+        "file": "install-pack.sh",
+        "line": 66,
+        "text": "import { readFileSync } from 'node:fs'"
+      },
+      {
+        "file": "install-pack.sh",
+        "line": 70,
+        "text": "const doc = JSON.parse(readFileSync(join(root, 'packs/packs.json'), 'utf8'))"
+      },
+      {
+        "file": "install-pack.sh",
+        "line": 71,
+        "text": "const checkers = JSON.parse(readFileSync(join(root, 'checkers.json'), 'utf8'))"
+      },
+      {
+        "file": "scripts/check-domain-packs.mjs",
+        "line": 3,
+        "text": "import { readFileSync } from 'node:fs'"
+      },
+      {
+        "file": "scripts/check-domain-packs.mjs",
+        "line": 8,
+        "text": "const read = (file) => readFileSync(join(root, file), 'utf8')"
+      }
+    ]
   },
   "agentTools": {
     "hit": false,
     "evidence": []
   },
   "childProcess": {
-    "hit": false,
-    "evidence": []
+    "hit": true,
+    "evidence": [
+      {
+        "file": "verify.mjs",
+        "line": 3,
+        "text": "import { execFileSync } from 'node:child_process'"
+      }
+    ]
   },
   "installScripts": {
     "hit": false,

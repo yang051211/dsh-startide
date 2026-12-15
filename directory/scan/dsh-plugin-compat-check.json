@@ -1,7 +1,7 @@
 {
   "name": "dsh-plugin-compat-check",
-  "version": "0.2.7",
-  "scannedAt": "2026-11-24T01:02:46.818Z",
+  "version": "0.2.8",
+  "scannedAt": "2026-12-15T15:32:20.740Z",
   "icon": null,
   "network": {
     "hit": true,
@@ -33,23 +33,23 @@
       },
       {
         "file": "index.js",
-        "line": 451,
+        "line": 455,
         "text": "readFileSync(join(dir, \"package.json\"), \"utf8\"),"
       },
       {
         "file": "index.js",
-        "line": 829,
+        "line": 837,
         "text": "const raw = readFileSync(file, \"utf8\");"
+      },
+      {
+        "file": "kernel/lib/bundle-selection.mjs",
+        "line": 3,
+        "text": "import fs from \"node:fs\";"
       },
       {
         "file": "kernel/lib/extract.mjs",
         "line": 2,
         "text": "import fs from \"node:fs\";"
-      },
-      {
-        "file": "kernel/lib/extract.mjs",
-        "line": 432,
-        "text": "fs.readFileSync(join(REPO_ROOT, \"rules/dsh-api-catalog.json\"), \"utf8\"),"
       }
     ]
   },
@@ -58,7 +58,7 @@
     "evidence": [
       {
         "file": "index.js",
-        "line": 703,
+        "line": 705,
         "text": "const dispose = scope.tools.register({"
       },
       {
@@ -70,18 +70,22 @@
         "file": "kernel/rules/dsh-0.2.2-rc.3-review.json",
         "line": 1108,
         "text": "\"@deepseek-ai/dsh-mcp-client\": \"0.2.2-rc.3\","
+      },
+      {
+        "file": "kernel/rules/dsh-0.3.0-rc.2-semantics-review.json",
+        "line": 156,
+        "text": "\"message\": \"旧工具集合 API 已移除。用 ToolStep.capture(ctx.tools, agent) 捕获当步声明，PTC 根只声明 run_code。\""
+      },
+      {
+        "file": "kernel/rules/dsh-0.3.0-rc.2-semantics-review.json",
+        "line": 160,
+        "text": "\"message\": \"旧工具集合 API 已移除。用 ToolStep.capture(ctx.tools, agent) 捕获当步声明，PTC 根只声明 run_code。\""
       }
     ]
   },
   "childProcess": {
-    "hit": true,
-    "evidence": [
-      {
-        "file": "scripts/prepublish-check.mjs",
-        "line": 4,
-        "text": "import { execFileSync } from 'node:child_process';"
-      }
-    ]
+    "hit": false,
+    "evidence": []
   },
   "installScripts": {
     "hit": false,

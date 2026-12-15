@@ -1,0 +1,93 @@
+{
+  "name": "dsh-plugin-cua-hub",
+  "version": "0.2.7",
+  "scannedAt": "2026-12-15T15:32:16.170Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/installer.mjs",
+        "line": 116,
+        "text": "const res = await fetch(url, { redirect: \"follow\" });"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 1,
+        "text": "import { readFileSync } from \"node:fs\";"
+      },
+      {
+        "file": "index.js",
+        "line": 11,
+        "text": "readFileSync(path.join(__dirname, \"package.json\"), \"utf8\"),"
+      },
+      {
+        "file": "lib/installer.mjs",
+        "line": 10,
+        "text": "} from \"node:fs\";"
+      },
+      {
+        "file": "lib/installer.mjs",
+        "line": 211,
+        "text": "mkdirSync(resolvedCache, { recursive: true });"
+      },
+      {
+        "file": "lib/installer.mjs",
+        "line": 246,
+        "text": "mkdirSync(tmpDir, { recursive: true });"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 16,
+        "text": "export const inject = [\"tools\"];"
+      },
+      {
+        "file": "index.js",
+        "line": 39,
+        "text": "ctx.tools.register(defineTool(spec));"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/installer.mjs",
+        "line": 1,
+        "text": "import { execFileSync } from \"node:child_process\";"
+      },
+      {
+        "file": "lib/mcp-client.mjs",
+        "line": 1,
+        "text": "import { spawn } from \"node:child_process\";"
+      },
+      {
+        "file": "lib/mcp-client.mjs",
+        "line": 133,
+        "text": "const child = spawn(resolved, args, {"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

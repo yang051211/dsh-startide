@@ -1,7 +1,7 @@
 {
   "name": "dsh-laya",
-  "version": "0.1.12",
-  "scannedAt": "2026-12-11T16:22:00.006Z",
+  "version": "0.1.20",
+  "scannedAt": "2026-12-15T15:32:13.217Z",
   "icon": "dsh-laya.png",
   "network": {
     "hit": true,
@@ -19,7 +19,7 @@
       {
         "file": "sidecar.js",
         "line": 24,
-        "text": "import { existsSync } from 'node:fs'"
+        "text": "import { accessSync, constants as fsConstants, existsSync } from 'node:fs'"
       }
     ]
   },
@@ -53,7 +53,7 @@
       },
       {
         "file": "sidecar.js",
-        "line": 124,
+        "line": 137,
         "text": "const child = spawn(plan.file, plan.argv, {"
       }
     ]
@@ -70,29 +70,24 @@
   ],
   "setupHints": [
     {
-      "file": "README.en.md",
-      "line": 68,
+      "file": "README.md",
+      "line": 74,
       "text": "pip install \"laya-mcp[mcp]\""
     },
     {
-      "file": "README.en.md",
-      "line": 180,
-      "text": "nd downloads nothing — a tool that ran `pip install` and then fetched a 650 MB checkpoint behind your back would be hostile, and that has not changed. But *laun"
+      "file": "README.md",
+      "line": 186,
+      "text": "n` 存在是因为替代方案更糟。插件仍然什么都不安装、什么都不下载——一个偷偷 `pip install` 再取回 650 MB checkpoint 的工具是充满敌意的，这一点没有变。但*启动一个你已经装好的 sidecar* 是另一回事；没有它，每个会话都要先在终端里手动起一个 Python 进程，而那个进程一消失就"
     },
     {
-      "file": "README.en.md",
-      "line": 249,
-      "text": "Node plugin. A plugin that quietly ran `pip install` and downloaded weights would be hostile however convenient, so this one is a client only; even `lifecycle: "
+      "file": "README.md",
+      "line": 255,
+      "text": "aya 是 PyTorch，权重是几百 MB 的 checkpoint，住不进一个 Node 插件。一个偷偷 `pip install` 再下载权重的插件无论多方便都是充满敌意的，所以本插件只做客户端；`lifecycle: spawn` 也只启动你**已经装好**的命令，且 `spawnCommand` 没有默认值。"
     },
     {
-      "file": "README.en.md",
-      "line": 262,
-      "text": "plugin contains no weights and runs no `pip install`; `lifecycle: spawn` only launches a command the operator names explicitly, and `spawnCommand` has no defaul"
-    },
-    {
-      "file": "README.es.md",
-      "line": 68,
-      "text": "pip install \"laya-mcp[mcp]\""
+      "file": "README.md",
+      "line": 268,
+      "text": "- **不安装、不下载。** 本插件不含模型权重，也不跑 `pip install`；`lifecycle: spawn` 只启动操作者显式命名的命令，`spawnCommand` 没有默认值，不会去猜解释器。"
     }
   ],
   "skippedEntries": []

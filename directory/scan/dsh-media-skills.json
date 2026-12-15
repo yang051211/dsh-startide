@@ -1,14 +1,14 @@
 {
   "name": "dsh-media-skills",
-  "version": "0.7.1",
-  "scannedAt": "2026-11-05T08:16:59.490Z",
+  "version": "0.8.0",
+  "scannedAt": "2026-12-15T15:32:12.062Z",
   "icon": null,
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "client.js",
-        "line": 337,
+        "line": 372,
         "text": "const response = await fetch(`/media${path}`, { headers: { 'content-type': 'application/json' }, ...init })"
       }
     ]
@@ -17,29 +17,29 @@
     "hit": true,
     "evidence": [
       {
+        "file": "desktop.js",
+        "line": 7,
+        "text": "import { accessSync, constants, readFileSync, realpathSync } from 'node:fs'"
+      },
+      {
+        "file": "desktop.js",
+        "line": 8,
+        "text": "import { mkdtemp, rm } from 'node:fs/promises'"
+      },
+      {
+        "file": "desktop.js",
+        "line": 29,
+        "text": "const pkg = JSON.parse(readFileSync(join(base, 'package.json'), 'utf8'))"
+      },
+      {
+        "file": "desktop.js",
+        "line": 123,
+        "text": "} finally { await rm(cwd, { recursive: true, force: true }) }"
+      },
+      {
         "file": "index.js",
         "line": 21,
         "text": "import { createReadStream, mkdirSync, readFileSync, rmSync, statSync, writeFileSync, chmodSync } from 'node:fs'"
-      },
-      {
-        "file": "index.js",
-        "line": 22,
-        "text": "import { readFile } from 'node:fs/promises'"
-      },
-      {
-        "file": "index.js",
-        "line": 55,
-        "text": "const metadata = frontmatter(readFileSync(body, 'utf8'))"
-      },
-      {
-        "file": "index.js",
-        "line": 79,
-        "text": "const raw = await readFile(locator.body, { encoding: 'utf8', signal: options.signal })"
-      },
-      {
-        "file": "index.js",
-        "line": 161,
-        "text": "for (const line of readFileSync(file, 'utf8').split(/\\r?\\n/)) {"
       }
     ]
   },
@@ -51,24 +51,29 @@
     "hit": true,
     "evidence": [
       {
+        "file": "desktop.js",
+        "line": 6,
+        "text": "import { spawn } from 'node:child_process'"
+      },
+      {
+        "file": "desktop.js",
+        "line": 86,
+        "text": "const child = spawn(cli.node, ["
+      },
+      {
         "file": "index.js",
         "line": 25,
         "text": "import { spawn } from 'node:child_process'"
       },
       {
         "file": "index.js",
-        "line": 401,
-        "text": "const child = spawn('python3', [script, prompt, out, size], { cwd: dirname(script), env: { ...process.env, ...env } })"
+        "line": 426,
+        "text": "const child = spawn('python3', [script, prompt, out, size], { cwd: dirname(script), env: { ...childEnv, ...env } })"
       },
       {
         "file": "scripts/check-python.mjs",
         "line": 1,
         "text": "import { spawnSync } from 'node:child_process'"
-      },
-      {
-        "file": "scripts/check-python.mjs",
-        "line": 8,
-        "text": "const result = spawnSync(process.env.PYTHON ?? 'python3', ['-m', 'py_compile', ...files], {"
       }
     ]
   },
@@ -82,6 +87,12 @@
   "requiredServices": [
     "skills"
   ],
-  "setupHints": [],
+  "setupHints": [
+    {
+      "file": "README.md",
+      "line": 55,
+      "text": "npm install -g @bytedance/doubao-cli"
+    }
+  ],
   "skippedEntries": []
 }

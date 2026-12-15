@@ -1,30 +1,35 @@
 {
   "name": "web-forager",
-  "version": "1.3.3",
-  "scannedAt": "2026-12-10T04:43:17.064Z",
+  "version": "1.3.4",
+  "scannedAt": "2026-12-15T15:32:15.804Z",
   "icon": null,
   "network": {
     "hit": true,
     "evidence": [
       {
-        "file": "browser/lib/bili-api.js",
-        "line": 33,
-        "text": "const response = await fetch(HOME, { headers: { \"user-agent\": UA }, redirect: \"follow\" });"
+        "file": "browser/bridges/playwright-bridge.js",
+        "line": 166,
+        "text": "const response = await route.fetch({ maxRedirects: 0 });"
       },
       {
         "file": "browser/lib/bili-api.js",
-        "line": 64,
-        "text": "const response = await fetch(url, {"
+        "line": 11,
+        "text": "const https = require(\"node:https\");"
       },
       {
-        "file": "browser/lib/robots.js",
-        "line": 12,
+        "file": "browser/lib/bili-api.js",
+        "line": 57,
+        "text": "const request = https.request(options, (response) => {"
+      },
+      {
+        "file": "browser/lib/pinning-proxy.js",
+        "line": 11,
         "text": "const http = require(\"node:http\");"
       },
       {
-        "file": "browser/lib/robots.js",
-        "line": 13,
-        "text": "const https = require(\"node:https\");"
+        "file": "browser/lib/pinning-proxy.js",
+        "line": 205,
+        "text": "upstream = http.request("
       }
     ]
   },
@@ -33,28 +38,28 @@
     "evidence": [
       {
         "file": "browser/bridges/playwright-bridge.js",
-        "line": 17,
+        "line": 18,
         "text": "const fs = require(\"node:fs\");"
       },
       {
         "file": "browser/bridges/playwright-bridge.js",
-        "line": 144,
+        "line": 254,
         "text": "fs.mkdirSync(profile, { recursive: true, mode: 0o700 });"
       },
       {
         "file": "browser/bridges/playwright-bridge.js",
-        "line": 228,
+        "line": 427,
         "text": "fs.mkdirSync(dir, { recursive: true });"
       },
       {
-        "file": "browser/lib/bridge.js",
-        "line": 15,
-        "text": "const fs = require(\"node:fs\");"
+        "file": "browser/bridges/playwright-bridge.js",
+        "line": 435,
+        "text": "fs.writeFileSync(file, \"\", { mode: 0o600, flag: \"wx\" });"
       },
       {
-        "file": "browser/lib/doctor.js",
-        "line": 10,
-        "text": "const fs = require(\"node:fs\");"
+        "file": "browser/bridges/playwright-bridge.js",
+        "line": 438,
+        "text": "fs.rmSync(file, { force: true });"
       }
     ]
   },
@@ -87,14 +92,19 @@
         "text": "const child = spawn(file, args, { shell: false, stdio: [\"pipe\", \"pipe\", \"pipe\"] });"
       },
       {
-        "file": "browser/mcp_server.js",
-        "line": 5,
-        "text": "const { spawn } = require(\"node:child_process\");"
+        "file": "browser/lib/permissions.js",
+        "line": 8,
+        "text": "const { spawnSync } = require(\"node:child_process\");"
       },
       {
-        "file": "browser/mcp_server.js",
-        "line": 124,
-        "text": "const child = spawn(process.execPath, argv, {"
+        "file": "browser/lib/permissions.js",
+        "line": 26,
+        "text": "const result = spawnSync(\"icacls\", args, { stdio: \"ignore\" });"
+      },
+      {
+        "file": "browser/lib/permissions.js",
+        "line": 45,
+        "text": "const result = spawnSync("
       }
     ]
   },
@@ -109,12 +119,12 @@
   "setupHints": [
     {
       "file": "README.md",
-      "line": 163,
+      "line": 67,
       "text": "pip install -r requirements.txt"
     },
     {
       "file": "README.md",
-      "line": 442,
+      "line": 277,
       "text": "pip install playwright && playwright install chromium"
     }
   ],

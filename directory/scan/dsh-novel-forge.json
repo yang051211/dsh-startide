@@ -1,7 +1,7 @@
 {
   "name": "dsh-novel-forge",
-  "version": "1.15.7",
-  "scannedAt": "2026-12-14T15:53:29.535Z",
+  "version": "1.15.8",
+  "scannedAt": "2026-12-15T15:31:53.537Z",
   "icon": null,
   "network": {
     "hit": true,
@@ -27,24 +27,24 @@
         "text": "export function probeServices(ctx, names = ['llm', 'subagents', 'agents', 'sessions', 'systemPrompt', 'tools', 'fs']) {"
       },
       {
-        "file": "lib/host-config.js",
-        "line": 374,
-        "text": "const existingText = fsImpl.existsSync(patchPath) ? fsImpl.readFileSync(patchPath, 'utf8') : '';"
+        "file": "lib/fsio.js",
+        "line": 286,
+        "text": "? await ctx.fs.writeFile(t, payload, it, sig)"
       },
       {
-        "file": "lib/host-config.js",
-        "line": 403,
-        "text": "fsImpl.writeFileSync(tmp, next, 'utf8');"
+        "file": "lib/fsio.js",
+        "line": 287,
+        "text": ": await ctx.fs.writeFile(t, payload, it, sig, policy)));"
       },
       {
-        "file": "lib/host-config.js",
-        "line": 419,
-        "text": "for (const n of names.slice(0, -5)) f.unlinkSync(`${dir}/${n}`);"
+        "file": "lib/fsio.js",
+        "line": 486,
+        "text": "? await ctx.fs.writeFile(t, payload, it, sig)"
       },
       {
-        "file": "lib/index-store.js",
-        "line": 11,
-        "text": "import { mkdirSync, statSync } from 'node:fs';"
+        "file": "lib/fsio.js",
+        "line": 487,
+        "text": ": await ctx.fs.writeFile(t, payload, it, sig, policy)));"
       }
     ]
   },
@@ -53,27 +53,27 @@
     "evidence": [
       {
         "file": "lib/index.js",
-        "line": 83,
+        "line": 84,
         "text": "export const inject = ['tools', 'fs', 'systemPrompt', 'subagents', 'agents', 'sessions'];"
       },
       {
         "file": "lib/index.js",
-        "line": 406,
+        "line": 389,
         "text": "ctx.tools.register(defineProjectTool(ctx, config, { engine }));"
       },
       {
         "file": "lib/index.js",
-        "line": 407,
+        "line": 390,
         "text": "ctx.tools.register(defineOutlineTool(ctx, config));"
       },
       {
         "file": "lib/index.js",
-        "line": 408,
+        "line": 391,
         "text": "ctx.tools.register(defineCharacterTool(ctx, config));"
       },
       {
         "file": "lib/index.js",
-        "line": 409,
+        "line": 392,
         "text": "ctx.tools.register(defineWorldbookTool(ctx, config));"
       }
     ]

@@ -1,19 +1,19 @@
 {
   "name": "dsh-codex-subscription",
-  "version": "3.3.1",
-  "scannedAt": "2026-12-14T15:53:25.558Z",
+  "version": "3.3.3",
+  "scannedAt": "2026-12-15T15:31:50.786Z",
   "icon": "dsh-codex-subscription.webp",
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "lib/client.js",
-        "line": 22981,
+        "line": 22270,
         "text": "const response = await fetch(src, { signal: lifetime.signal });"
       },
       {
         "file": "lib/client.js",
-        "line": 22997,
+        "line": 22286,
         "text": "const blob = typeof src === \"function\" ? await src({ signal }) : await fetch(src, { signal }).then((response) => {"
       },
       {
@@ -68,28 +68,28 @@
     "evidence": [
       {
         "file": "lib/index.js",
-        "line": 21083,
+        "line": 21157,
         "text": "const scopedTools = (agent) => agent?.ctx?.get?.(\"tools\") ?? (Object.hasOwn(agent?.ctx ?? {}, \"tools\") ? agent.ctx.tools : void 0);"
       },
       {
         "file": "lib/index.js",
-        "line": 22606,
+        "line": 21362,
+        "text": "const tools = typeof ctx.get === \"function\" ? ctx.get(\"tools\") : ctx.tools;"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 21420,
+        "text": "}) : tools.register(tool, { when: ({ agent }) => active(agent, false) });"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 22898,
         "text": "ctx.effect(() => watchImageTool(settings, () => ctx.tools.register(createCodexImageTool({"
       },
       {
         "file": "lib/index.js",
-        "line": 22655,
+        "line": 22947,
         "text": "}).map((tool) => ctx.tools.register(tool));"
-      },
-      {
-        "file": "lib/index.js",
-        "line": 22902,
-        "text": "etch && value.imageEditing) dispose ??= ctx.tools.register(createSketchAgentTool(sketchBridge, ctx.attachments, (sessionId) => ctx.get?.(\"sessions\")?.get?.(sess"
-      },
-      {
-        "file": "lib/index.js",
-        "line": 22924,
-        "text": "const desktopVoice = withEndCallTool(remoteBridge.desktopVoice, (tool) => ctx.tools.register(tool));"
       }
     ]
   },
@@ -103,12 +103,12 @@
       },
       {
         "file": "lib/index.js",
-        "line": 19476,
+        "line": 19514,
         "text": "subprocess: { spawn: (spec) => authenticatedSubagentChild(ctx.subprocess.spawn({"
       },
       {
         "file": "lib/index.js",
-        "line": 21457,
+        "line": 21739,
         "text": "const child = spawn(python, [path], {"
       }
     ]

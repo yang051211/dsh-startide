@@ -1,35 +1,35 @@
 {
   "name": "dsh-workbench-host",
-  "version": "0.41.0",
-  "scannedAt": "2026-12-14T15:53:25.938Z",
+  "version": "0.46.3",
+  "scannedAt": "2026-12-15T15:31:51.632Z",
   "icon": null,
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "client/client.js",
-        "line": 17230,
+        "line": 8451,
+        "text": "const response = patch ? await fetch(endpoint, {"
+      },
+      {
+        "file": "client/client.js",
+        "line": 8455,
+        "text": "}) : await fetch(endpoint + \"?sessionId=\" + encodeURIComponent(sid));"
+      },
+      {
+        "file": "client/client.js",
+        "line": 13396,
+        "text": "fetch(require_api_base().API_BASE + \"/data/clear\", {"
+      },
+      {
+        "file": "client/client.js",
+        "line": 13447,
         "text": "fetch(url).then(function(r) {"
       },
       {
         "file": "client/client.js",
-        "line": 17274,
-        "text": "fetch(\"/workbench/api/backup/import\", {"
-      },
-      {
-        "file": "client/client.js",
-        "line": 20803,
-        "text": "fetch(\"/workbench/api/data/clear\", {"
-      },
-      {
-        "file": "client/client.js",
-        "line": 20854,
-        "text": "fetch(url).then(function(r) {"
-      },
-      {
-        "file": "client/client.js",
-        "line": 20901,
-        "text": "          fetch(\"/workbench/api/backup/import\", { method: \"POST\", headers: { \"content-type\": \"application/zip\", \"x-wb-backup-policy\": JSON.stringify(policyMap) "
+        "line": 13494,
+        "text": "          fetch(require_api_base().API_BASE + \"/backup/import\", { method: \"POST\", headers: { \"content-type\": \"application/zip\", \"x-wb-backup-policy\": JSON.strin"
       }
     ]
   },
@@ -37,29 +37,29 @@
     "hit": true,
     "evidence": [
       {
-        "file": "lib/core/db.js",
-        "line": 2,
-        "text": "import { mkdirSync } from \"node:fs\";"
+        "file": "lib/config/credentials.js",
+        "line": 5,
+        "text": "import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from \"node:fs\";"
       },
       {
-        "file": "lib/core/db.js",
-        "line": 155,
-        "text": "mkdirSync(dirname(file), { recursive: true });"
+        "file": "lib/config/credentials.js",
+        "line": 10,
+        "text": "const creds = JSON.parse(readFileSync(join(home, \"cloud-creds.json\"), \"utf8\"));"
       },
       {
-        "file": "lib/index.js",
-        "line": 12,
-        "text": "import { readFileSync, writeFileSync, mkdirSync, existsSync, rmSync } from \"node:fs\";"
+        "file": "lib/config/credentials.js",
+        "line": 21,
+        "text": "mkdirSync(home, { recursive: true });"
       },
       {
-        "file": "lib/index.js",
-        "line": 62,
-        "text": "const creds = JSON.parse(readFileSync(join(WB_HOME, \"cloud-creds.json\"), \"utf8\"));"
+        "file": "lib/config/credentials.js",
+        "line": 23,
+        "text": "writeFileSync(join(home, \"cloud-creds.json\"), JSON.stringify(creds), { mode: 0o600 });"
       },
       {
-        "file": "lib/index.js",
-        "line": 72,
-        "text": "mkdirSync(WB_HOME, { recursive: true });"
+        "file": "lib/config/credentials.js",
+        "line": 26,
+        "text": "rmSync(join(home, \"cloud-creds.json\"));"
       }
     ]
   },
@@ -68,7 +68,7 @@
     "evidence": [
       {
         "file": "lib/index.js",
-        "line": 42,
+        "line": 44,
         "text": "export const inject = [\"webServer\", \"tools\", \"connection\"];"
       },
       {
@@ -84,11 +84,16 @@
       {
         "file": "lib/resources/kernel/open.js",
         "line": 7,
-        "text": "import { spawn } from \"node:child_process\";"
+        "text": "import { execFile, spawn } from \"node:child_process\";"
       },
       {
         "file": "lib/resources/kernel/open.js",
-        "line": 119,
+        "line": 93,
+        "text": "execFile(command, args, { timeout, maxBuffer: 2 * 1024 * 1024, windowsHide: true }, (err, stdout, stderr) => {"
+      },
+      {
+        "file": "lib/resources/kernel/open.js",
+        "line": 368,
         "text": "child = spawn(command, args, { detached: true, stdio: \"ignore\", windowsHide: true });"
       }
     ]

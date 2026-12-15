@@ -1,14 +1,14 @@
 {
   "name": "plugin-fast-adapt",
-  "version": "0.7.0",
-  "scannedAt": "2026-12-13T23:18:35.442Z",
+  "version": "0.7.2",
+  "scannedAt": "2026-12-15T15:32:06.934Z",
   "icon": null,
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "scripts/lib/types-diff.mjs",
-        "line": 213,
+        "line": 229,
         "text": "const doFetch = fetcher || ((url, init) => fetch(url, init))"
       },
       {
@@ -27,11 +27,6 @@
         "text": "import fs from 'node:fs'"
       },
       {
-        "file": "scripts/code-scan.mjs",
-        "line": 122,
-        "text": "const source = fs.readFileSync(file, 'utf8'), sourceLines = source.split('\\n')"
-      },
-      {
         "file": "scripts/codemod.mjs",
         "line": 3,
         "text": "import fs from 'node:fs'"
@@ -43,8 +38,13 @@
       },
       {
         "file": "scripts/env-doctor.mjs",
-        "line": 51,
+        "line": 52,
         "text": "try { overlayText = fs.readFileSync(path.join(dshDir(), 'profiles', profile, 'cordis.patch.yml'), 'utf8') } catch {}"
+      },
+      {
+        "file": "scripts/env-doctor.mjs",
+        "line": 134,
+        "text": "try { const text = fs.readFileSync(file, 'utf8'); return { file, entries: parsePatchEntries(text), text } }"
       }
     ]
   },
@@ -53,28 +53,28 @@
     "evidence": [
       {
         "file": "lib/index.js",
-        "line": 12,
+        "line": 15,
         "text": "export const inject = ['tools']"
       },
       {
         "file": "lib/index.js",
-        "line": 50,
+        "line": 58,
         "text": "if (ctx.tools?.register) {"
       },
       {
         "file": "lib/index.js",
-        "line": 51,
-        "text": "ctx.tools.register({"
+        "line": 59,
+        "text": "const defineTool = ({ execute, ...spec }) => ctx.tools.register({"
       },
       {
-        "file": "lib/index.js",
-        "line": 65,
-        "text": "ctx.tools.register({"
+        "file": "scripts/lib/host-modules.mjs",
+        "line": 44,
+        "text": "e === 'string' && m.name.length > 0], ['声明 inject: tools', Array.isArray(m.inject) && m.inject.includes('tools')], ['apply 是函数', typeof m.apply === 'function']]"
       },
       {
-        "file": "lib/index.js",
-        "line": 80,
-        "text": "ctx.tools.register({"
+        "file": "scripts/scaffold.mjs",
+        "line": 77,
+        "text": "e = '${n.pluginNames[0]}'\\nexport const inject = ['tools']\\n\\nexport function apply(ctx) {\\n  ctx.tools.register({\\n    name: '${n.tools[0]}',\\n    description:"
       }
     ]
   },
@@ -92,6 +92,11 @@
         "text": "import { execFileSync } from 'node:child_process'"
       },
       {
+        "file": "scripts/lib/engine.mjs",
+        "line": 6,
+        "text": "import { execFileSync } from 'node:child_process'"
+      },
+      {
         "file": "scripts/lib/fixtures.mjs",
         "line": 2,
         "text": "import { execFileSync } from 'node:child_process'"
@@ -99,11 +104,6 @@
       {
         "file": "scripts/lib/host-discovery.mjs",
         "line": 5,
-        "text": "import { execFileSync } from 'node:child_process'"
-      },
-      {
-        "file": "scripts/lib/pr-gate.mjs",
-        "line": 2,
         "text": "import { execFileSync } from 'node:child_process'"
       }
     ]

@@ -1,14 +1,14 @@
 {
   "name": "dsh-agent-conductor",
-  "version": "0.4.1",
-  "scannedAt": "2026-11-17T09:25:39.037Z",
+  "version": "0.8.0",
+  "scannedAt": "2026-12-15T15:32:22.185Z",
   "icon": null,
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "client.js",
-        "line": 783,
+        "line": 1575,
         "text": "const response = await fetch(`/conductor${path}`, { cache: 'no-store', ...init })"
       },
       {
@@ -18,7 +18,7 @@
       },
       {
         "file": "index.js",
-        "line": 37,
+        "line": 43,
         "text": "{ id: 'grok', name: 'Grok CLI', argv: ['grok', '-p', '{task}'], install: 'npm i -g @xai-official/grok（或 curl -fsSL https://x.ai/cli/install.sh | bash）' },"
       }
     ]
@@ -27,29 +27,29 @@
     "hit": true,
     "evidence": [
       {
-        "file": "index.js",
-        "line": 17,
-        "text": "import { mkdirSync, readFileSync, renameSync, statSync, unlinkSync, writeFileSync } from 'node:fs'"
+        "file": "conductor-native.js",
+        "line": 2,
+        "text": "import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs'"
       },
       {
-        "file": "index.js",
-        "line": 18,
-        "text": "import { readFile } from 'node:fs/promises'"
+        "file": "conductor-native.js",
+        "line": 26,
+        "text": "const state = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : { bots: [], rooms: [], projects: {} }"
       },
       {
-        "file": "index.js",
-        "line": 63,
-        "text": "const parsed = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8'))"
-      },
-      {
-        "file": "index.js",
-        "line": 83,
-        "text": "const parsed = JSON.parse(readFileSync(file, 'utf8'))"
-      },
-      {
-        "file": "index.js",
-        "line": 98,
+        "file": "conductor-native.js",
+        "line": 28,
         "text": "mkdirSync(dirname(file), { recursive: true })"
+      },
+      {
+        "file": "conductor-native.js",
+        "line": 30,
+        "text": "writeFileSync(tmp, JSON.stringify(state), { flag: 'wx', mode: 0o600 })"
+      },
+      {
+        "file": "conductor-native.js",
+        "line": 244,
+        "text": "mkdirSync(folder, { recursive: true })"
       }
     ]
   },
@@ -63,13 +63,23 @@
       },
       {
         "file": "index.js",
-        "line": 24,
+        "line": 30,
         "text": "export const inject = ['tools', 'subprocess']"
       },
       {
         "file": "index.js",
-        "line": 566,
+        "line": 889,
         "text": "ctx.tools.register(tool)"
+      },
+      {
+        "file": "index.js",
+        "line": 894,
+        "text": "if (ctx.on && ctx.effect) ctx.tools.register({"
+      },
+      {
+        "file": "index.js",
+        "line": 902,
+        "text": "if (ctx.on && ctx.effect) ctx.tools.register({"
       }
     ]
   },
@@ -78,12 +88,12 @@
     "evidence": [
       {
         "file": "conductor-dynamic.js",
-        "line": 195,
+        "line": 203,
         "text": "child = subprocess.spawn({"
       },
       {
         "file": "index.js",
-        "line": 444,
+        "line": 760,
         "text": "child = subprocess.spawn({"
       }
     ]
@@ -93,38 +103,15 @@
     "evidence": []
   },
   "dependencies": 0,
-  "minifiedFiles": [],
+  "minifiedFiles": [
+    "vendor/ds-bot/agent-logos.js",
+    "vendor/ds-bot/provider-logo-data.js"
+  ],
   "binaryFiles": [],
   "requiredServices": [
     "subprocess",
     "tools"
   ],
-  "setupHints": [
-    {
-      "file": "README.md",
-      "line": 155,
-      "text": "npm i -g @openai/codex"
-    },
-    {
-      "file": "README.md",
-      "line": 156,
-      "text": "npm i -g @anthropic-ai/claude-code"
-    },
-    {
-      "file": "README.md",
-      "line": 157,
-      "text": "npm i -g opencode-ai"
-    },
-    {
-      "file": "README.md",
-      "line": 158,
-      "text": "npm i -g @google/gemini-cli"
-    },
-    {
-      "file": "README.md",
-      "line": 159,
-      "text": "npm i -g @qwen-code/qwen-code"
-    }
-  ],
+  "setupHints": [],
   "skippedEntries": []
 }

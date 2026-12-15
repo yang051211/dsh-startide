@@ -1,0 +1,125 @@
+{
+  "name": "@resido/dsh",
+  "version": "0.3.0",
+  "scannedAt": "2026-12-15T15:32:14.633Z",
+  "icon": "resido__dsh.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 2355,
+        "text": "const r = await fetch(url, fetchOpts);"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "core/tools.js",
+        "line": 5,
+        "text": "import fs from \"node:fs\";"
+      },
+      {
+        "file": "core/tools.js",
+        "line": 15,
+        "text": "return fs.readFileSync(path.join(resolveDataRoot(bridgeDir), \"plugin_gate\"), \"utf8\").trim();"
+      },
+      {
+        "file": "core/tools.js",
+        "line": 56,
+        "text": "const raw = JSON.parse(fs.readFileSync(path.join(resolveDataRoot(bridgeDir), \"observe.json\"), \"utf8\"));"
+      },
+      {
+        "file": "core/tools.js",
+        "line": 66,
+        "text": "raw = JSON.parse(fs.readFileSync(path.join(resolveDataRoot(bridgeDir), \"sessions.json\"), \"utf8\"));"
+      },
+      {
+        "file": "index.js",
+        "line": 11,
+        "text": "import fs from \"node:fs\";"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "core/index.js",
+        "line": 4,
+        "text": "export const inject = [\"tools\"];"
+      },
+      {
+        "file": "core/tools.js",
+        "line": 103,
+        "text": "if (!ctx || !ctx.tools || typeof ctx.tools.register !== \"function\") {"
+      },
+      {
+        "file": "core/tools.js",
+        "line": 106,
+        "text": "if (_registeredToolSvcs.has(ctx.tools)) {"
+      },
+      {
+        "file": "core/tools.js",
+        "line": 109,
+        "text": "_registeredToolSvcs.add(ctx.tools);"
+      },
+      {
+        "file": "core/tools.js",
+        "line": 405,
+        "text": "const disposers = Object.values(tools).map((t) => ctx.tools.register(t));"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/cold_sessions.js",
+        "line": 9,
+        "text": "import { spawn, spawnSync } from \"node:child_process\";"
+      },
+      {
+        "file": "lib/cold_sessions.js",
+        "line": 194,
+        "text": "const child = spawn(findZstdBin(), [\"-dc\", filePath], { stdio: [\"ignore\", \"pipe\", \"pipe\"] });"
+      },
+      {
+        "file": "lib/cold_sessions.js",
+        "line": 242,
+        "text": "const r = spawnSync(findZstdBin(), [\"-dc\", filePath], {"
+      },
+      {
+        "file": "lib/distill.js",
+        "line": 17,
+        "text": "import { execFile, execFileSync } from \"node:child_process\";"
+      },
+      {
+        "file": "lib/distill.js",
+        "line": 805,
+        "text": "execFile(\"/bin/cp\", [\"-c\", sessionPath, bak], { timeout: 120000 }, (err) => {"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 1,
+  "minifiedFiles": [
+    "client.js"
+  ],
+  "binaryFiles": [],
+  "requiredServices": [
+    "agents",
+    "connection",
+    "llm",
+    "sessionProjections",
+    "sessionQuery",
+    "sessions"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

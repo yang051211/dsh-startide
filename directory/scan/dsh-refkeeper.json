@@ -1,15 +1,25 @@
 {
   "name": "dsh-refkeeper",
-  "version": "0.1.8",
-  "scannedAt": "2026-12-04T09:21:12.891Z",
+  "version": "0.2.1",
+  "scannedAt": "2026-12-15T15:32:09.828Z",
   "icon": "dsh-refkeeper.png",
   "network": {
     "hit": true,
     "evidence": [
       {
-        "file": "lib/index.js",
-        "line": 4421,
+        "file": "lib/lookup-D7Q6Ww0z.js",
+        "line": 3053,
         "text": "const response = await fetch(url, init.signal === void 0 ? {} : { signal: init.signal });"
+      },
+      {
+        "file": "lib/mcp-http.js",
+        "line": 9,
+        "text": "import { createServer } from \"node:http\";"
+      },
+      {
+        "file": "lib/mcp-http.js",
+        "line": 272,
+        "text": "await sendWebResponse(await handler.fetch(request), outgoing);"
       }
     ]
   },
@@ -18,28 +28,28 @@
     "evidence": [
       {
         "file": "lib/index.js",
-        "line": 5,
-        "text": "import { mkdir, open, readFile, rename, rm, writeFile } from \"node:fs/promises\";"
+        "line": 6,
+        "text": "import { mkdir, writeFile } from \"node:fs/promises\";"
       },
       {
         "file": "lib/index.js",
-        "line": 9,
-        "text": "import { existsSync } from \"node:fs\";"
+        "line": 1250,
+        "text": "await mkdir(dir, { recursive: true });"
       },
       {
         "file": "lib/index.js",
-        "line": 303,
-        "text": "return parseJournal(await readFile(journalPath(file), \"utf8\"));"
+        "line": 1251,
+        "text": "await writeFile(path, `${JSON.stringify({ at: (/* @__PURE__ */ new Date()).toISOString() })}\\n`, \"utf8\");"
       },
       {
         "file": "lib/index.js",
-        "line": 340,
-        "text": "const data = await readFile(snapshotPath(file, record.version), \"utf8\");"
+        "line": 1523,
+        "text": "const fs = optionalService(\"fs\", hostFs, (value) => {"
       },
       {
         "file": "lib/index.js",
-        "line": 361,
-        "text": "return readFile(file, \"utf8\");"
+        "line": 2039,
+        "text": "hostFs = getOptionalService?.call(ctx, \"fs\");"
       }
     ]
   },
@@ -48,27 +58,27 @@
     "evidence": [
       {
         "file": "lib/index.js",
-        "line": 5703,
+        "line": 2044,
         "text": "ctx.effect(() => ctx.tools.register(refPingTool), \"dsh-refkeeper: ref_ping tool\");"
       },
       {
         "file": "lib/index.js",
-        "line": 5704,
+        "line": 2045,
         "text": "ctx.effect(() => ctx.tools.register(refCaptureTool), \"dsh-refkeeper: ref_capture tool\");"
       },
       {
         "file": "lib/index.js",
-        "line": 5705,
+        "line": 2046,
         "text": "ctx.effect(() => ctx.tools.register(refVerifyTool), \"dsh-refkeeper: ref_verify tool\");"
       },
       {
         "file": "lib/index.js",
-        "line": 5706,
+        "line": 2047,
         "text": "ctx.effect(() => ctx.tools.register(refSaveTool), \"dsh-refkeeper: ref_save tool\");"
       },
       {
         "file": "lib/index.js",
-        "line": 5707,
+        "line": 2048,
         "text": "ctx.effect(() => ctx.tools.register(refExportTool), \"dsh-refkeeper: ref_export tool\");"
       }
     ]
@@ -81,7 +91,7 @@
     "hit": false,
     "evidence": []
   },
-  "dependencies": 0,
+  "dependencies": 2,
   "minifiedFiles": [],
   "binaryFiles": [],
   "requiredServices": [],

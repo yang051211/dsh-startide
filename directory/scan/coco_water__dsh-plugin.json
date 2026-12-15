@@ -1,0 +1,97 @@
+{
+  "name": "@coco_water/dsh-plugin",
+  "version": "0.1.11",
+  "scannedAt": "2026-12-15T15:32:05.674Z",
+  "icon": null,
+  "network": {
+    "hit": false,
+    "evidence": []
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "scripts/selftest.mjs",
+        "line": 4,
+        "text": "import { readFileSync, existsSync } from 'node:fs'"
+      },
+      {
+        "file": "scripts/selftest.mjs",
+        "line": 18,
+        "text": "const pkg = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf-8'))"
+      },
+      {
+        "file": "scripts/selftest.mjs",
+        "line": 40,
+        "text": "const engineSrc = readFileSync(SCRIPT, 'utf-8')"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "src/index.js",
+        "line": 2,
+        "text": "// 职责：注入 tools 服务 → spawn bridge → 把 mcp_server.py 的工具注册进 ctx.tools。"
+      },
+      {
+        "file": "src/index.js",
+        "line": 15,
+        "text": "export const inject = ['tools'];"
+      },
+      {
+        "file": "src/index.js",
+        "line": 125,
+        "text": "disposers.push(ctx.tools?.register(def) ?? (() => { }));"
+      },
+      {
+        "file": "ts/index.ts",
+        "line": 2,
+        "text": "// 职责：注入 tools 服务 → spawn bridge → 把 mcp_server.py 的工具注册进 ctx.tools。"
+      },
+      {
+        "file": "ts/index.ts",
+        "line": 18,
+        "text": "export const inject = ['tools']"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "src/bridge.js",
+        "line": 7,
+        "text": "import { spawn } from 'node:child_process';"
+      },
+      {
+        "file": "src/bridge.js",
+        "line": 33,
+        "text": "this.proc = spawn(this.python, argv, {"
+      },
+      {
+        "file": "ts/bridge.ts",
+        "line": 8,
+        "text": "import { spawn, type ChildProcess } from 'node:child_process'"
+      },
+      {
+        "file": "ts/bridge.ts",
+        "line": 54,
+        "text": "this.proc = spawn(this.python, argv, {"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

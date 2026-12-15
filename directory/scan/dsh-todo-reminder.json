@@ -1,19 +1,19 @@
 {
   "name": "dsh-todo-reminder",
-  "version": "0.3.0",
-  "scannedAt": "2026-10-26T10:05:02.331Z",
+  "version": "0.5.3",
+  "scannedAt": "2026-12-15T15:32:15.607Z",
   "icon": null,
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "lib/client.js",
-        "line": 11,
+        "line": 273,
         "text": "const response = await fetch(path, body === void 0 ? {} : {"
       },
       {
         "file": "lib/client.js",
-        "line": 1116,
+        "line": 1465,
         "text": "const response = await fetch(SOUND_URL, { cache: \"no-store\" });"
       }
     ]
@@ -22,29 +22,29 @@
     "hit": true,
     "evidence": [
       {
-        "file": "lib/routes.js",
-        "line": 7,
-        "text": "import { existsSync, mkdirSync } from 'node:fs';"
+        "file": "lib/exec.js",
+        "line": 13,
+        "text": "import { appendFileSync, mkdirSync } from 'node:fs';"
       },
       {
-        "file": "lib/routes.js",
-        "line": 9,
-        "text": "import { readFile } from 'node:fs/promises';"
-      },
-      {
-        "file": "lib/routes.js",
-        "line": 158,
-        "text": "return readFile(file).then((body) => {"
-      },
-      {
-        "file": "lib/routes.js",
-        "line": 192,
+        "file": "lib/exec.js",
+        "line": 354,
         "text": "mkdirSync(dir, { recursive: true });"
       },
       {
-        "file": "lib/store.js",
-        "line": 6,
-        "text": "import { mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';"
+        "file": "lib/exec.js",
+        "line": 452,
+        "text": "mkdirSync(dir, { recursive: true });"
+      },
+      {
+        "file": "lib/exec.js",
+        "line": 454,
+        "text": "appendFileSync(join(dir, 'exec-trace.log'), `${new Date().toISOString()} ${runId}\\n${stack}\\n----\\n`, 'utf8');"
+      },
+      {
+        "file": "lib/routes.js",
+        "line": 7,
+        "text": "import { existsSync, mkdirSync } from 'node:fs';"
       }
     ]
   },
@@ -53,13 +53,13 @@
     "evidence": [
       {
         "file": "lib/index.js",
-        "line": 16,
+        "line": 18,
         "text": "export const inject = ['webServer', 'timer', 'tools', 'systemPrompt'];"
       },
       {
         "file": "lib/index.js",
-        "line": 39,
-        "text": "const disposers = makeTodoTools(service).map((tool) => ctx.tools.register(tool));"
+        "line": 54,
+        "text": "const disposers = makeTodoTools(service, runner).map((tool) => ctx.tools.register(tool));"
       },
       {
         "file": "lib/tools.js",
@@ -78,8 +78,8 @@
       },
       {
         "file": "lib/routes.js",
-        "line": 194,
-        "text": "spawn(opener, [dir], { detached: true, stdio: 'ignore' }).unref();"
+        "line": 199,
+        "text": "const child = spawn(opener, [dir], { detached: true, stdio: 'ignore' });"
       }
     ]
   },

@@ -1,11 +1,21 @@
 {
   "name": "dsh-cabinet-mode",
-  "version": "0.9.3",
-  "scannedAt": "2026-11-18T21:45:53.970Z",
+  "version": "0.10.0",
+  "scannedAt": "2026-12-15T15:32:11.806Z",
   "icon": "dsh-cabinet-mode.svg",
   "network": {
     "hit": true,
     "evidence": [
+      {
+        "file": "index.js",
+        "line": 5,
+        "text": "import http from 'node:http';"
+      },
+      {
+        "file": "index.js",
+        "line": 6,
+        "text": "import https from 'node:https';"
+      },
       {
         "file": "scripts/fixtures/protocol-session-browser.mjs",
         "line": 17,
@@ -20,16 +30,6 @@
         "file": "scripts/fixtures/protocol-team-browser.mjs",
         "line": 82,
         "text": "const response=await route.fetch({maxRetries:0,maxRedirects:0,timeout:30000});"
-      },
-      {
-        "file": "scripts/fixtures/protocol-team-browser.mjs",
-        "line": 118,
-        "text": "const response=await route.fetch({maxRetries:0,maxRedirects:0,timeout:30000});"
-      },
-      {
-        "file": "scripts/fixtures/protocol-team-browser.mjs",
-        "line": 165,
-        "text": "const response=await route.fetch({maxRetries:0,maxRedirects:0,timeout:30000});"
       }
     ]
   },
@@ -37,29 +37,29 @@
     "hit": true,
     "evidence": [
       {
-        "file": "scripts/fixtures/protocol-team-browser.mjs",
-        "line": 6,
-        "text": "import {readFile} from 'node:fs/promises';"
+        "file": "index.js",
+        "line": 4,
+        "text": "import fs from 'node:fs';"
       },
       {
-        "file": "scripts/fixtures/protocol-team-browser.mjs",
-        "line": 17,
-        "text": "const localClient=(await readFile(join(repo,'client.js'),'utf8')).trim();"
+        "file": "index.js",
+        "line": 238,
+        "text": "try { return fs.readFileSync(file, 'utf8'); } catch (error) {"
       },
       {
-        "file": "scripts/fixtures/protocol-team-driver.mjs",
-        "line": 3,
-        "text": "import {writeFile} from 'node:fs/promises';"
+        "file": "index.js",
+        "line": 652,
+        "text": "fs.mkdirSync(path.dirname(file), { recursive: true });"
       },
       {
-        "file": "scripts/fixtures/protocol-team-driver.mjs",
-        "line": 35,
-        "text": "await writeFile(process.env.CABINET_FIXTURE_RESULT,JSON.stringify({ok:true,members:summaries}));"
+        "file": "index.js",
+        "line": 653,
+        "text": "fs.writeFileSync(file, JSON.stringify(record));"
       },
       {
-        "file": "scripts/fixtures/protocol-team-driver.mjs",
-        "line": 39,
-        "text": "t(()=>{run().catch(async(error)=>{await writeFile(process.env.CABINET_FIXTURE_RESULT,JSON.stringify({ok:false,stage,errorCategory:error?.code==='ENOENT'?'ENOENT"
+        "file": "index.js",
+        "line": 662,
+        "text": "try { fs.rmSync(experiencePartialPath(sessionId), { force: true }); return { ok: true }; }"
       }
     ]
   },

@@ -1,7 +1,7 @@
 {
   "name": "dsh-bash-native",
-  "version": "0.4.0",
-  "scannedAt": "2026-12-12T11:07:42.235Z",
+  "version": "0.4.3",
+  "scannedAt": "2026-12-15T15:32:06.667Z",
   "icon": null,
   "network": {
     "hit": false,
@@ -45,24 +45,29 @@
     "hit": true,
     "evidence": [
       {
-        "file": "lib/verify.js",
-        "line": 13,
-        "text": "import { spawnSync } from 'node:child_process';"
+        "file": "cordis.patch.yml",
+        "line": 51,
+        "text": "# calls use `spawn()` with pipes and are never touched."
       },
       {
-        "file": "lib/verify.js",
-        "line": 199,
-        "text": "* (`spawnSync(..., { encoding: 'utf8' })`) fails with `EPERM` before the engine starts. That would refuse"
+        "file": "lib/desktop-pty-bridge.js",
+        "line": 14,
+        "text": "import { spawn } from 'node:child_process';"
       },
       {
-        "file": "lib/verify.js",
-        "line": 232,
-        "text": "result = spawnSync(path, [...args], { stdio: capture.stdio, timeout: 10_000, windowsHide: true });"
+        "file": "lib/desktop-pty-bridge.js",
+        "line": 26,
+        "text": "const child = spawn(electron, args, {"
       },
       {
-        "file": "lib/verify.js",
-        "line": 244,
-        "text": "// A synchronously throwing spawn (a NUL in the path, an aborted call, an unwritable temporary"
+        "file": "lib/desktop-pty.js",
+        "line": 15,
+        "text": "* starts the runner differs. `spawn()` — the path every one-shot `bash` call uses — is never wrapped."
+      },
+      {
+        "file": "lib/terminal.js",
+        "line": 23,
+        "text": "* that name the Windows ACL runner. One-shot `bash` calls go through `spawn()` and are never touched."
       }
     ]
   },

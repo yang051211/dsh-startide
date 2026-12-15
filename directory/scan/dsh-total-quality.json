@@ -1,7 +1,7 @@
 {
   "name": "dsh-total-quality",
-  "version": "2.0.60",
-  "scannedAt": "2026-12-10T04:43:08.108Z",
+  "version": "2.0.61",
+  "scannedAt": "2026-12-15T15:32:15.117Z",
   "icon": "dsh-total-quality.svg",
   "network": {
     "hit": true,
@@ -13,23 +13,23 @@
       },
       {
         "file": "client.js",
-        "line": 48,
+        "line": 44,
+        "text": "const staged = await fetch(BASE + '/api/plugin-update/staged', { signal })"
+      },
+      {
+        "file": "client.js",
+        "line": 58,
         "text": "const response = await fetch(BASE + '/api/plugin-update/release', { signal })"
       },
       {
-        "file": "host.cjs",
-        "line": 324,
-        "text": "const response = await fetch('https://api.github.com/repos/total-quality/dsh-total-quality/releases/latest', {"
+        "file": "client.js",
+        "line": 78,
+        "text": "const health = await fetch(BASE + '/api/health', { cache: 'no-store', signal: AbortSignal.timeout(5000) })"
       },
       {
-        "file": "public/js/api.js",
-        "line": 10,
-        "text": "const res = await fetch(path, opt);"
-      },
-      {
-        "file": "public/js/api.js",
-        "line": 40,
-        "text": "const res = await fetch(path, {"
+        "file": "client.js",
+        "line": 158,
+        "text": "const response = await fetch(BASE + '/api/plugin-update/install', {"
       }
     ]
   },
@@ -58,7 +58,7 @@
       },
       {
         "file": "host.cjs",
-        "line": 2303,
+        "line": 2320,
         "text": "const parts = require('./src/lib/office').zipRead(fs.readFileSync(filename),{"
       }
     ]
@@ -68,12 +68,12 @@
     "evidence": [
       {
         "file": "index.js",
-        "line": 20,
+        "line": 21,
         "text": "export const inject = ['webServer', 'tools']"
       },
       {
         "file": "index.js",
-        "line": 68,
+        "line": 71,
         "text": "ctx.tools.register(def)"
       }
     ]
@@ -112,7 +112,10 @@
     "public/vendor/markdown-it-15.0.3.umd.min.js"
   ],
   "binaryFiles": [],
-  "requiredServices": [],
+  "requiredServices": [
+    "tools",
+    "webServer"
+  ],
   "setupHints": [],
   "skippedEntries": []
 }

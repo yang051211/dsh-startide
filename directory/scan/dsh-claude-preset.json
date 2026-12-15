@@ -1,7 +1,7 @@
 {
   "name": "dsh-claude-preset",
-  "version": "1.0.3",
-  "scannedAt": "2026-12-08T03:37:08.686Z",
+  "version": "1.0.4",
+  "scannedAt": "2026-12-15T15:31:49.207Z",
   "icon": "dsh-claude-preset.svg",
   "network": {
     "hit": false,
@@ -17,8 +17,13 @@
       },
       {
         "file": "compaction.js",
-        "line": 251,
-        "text": "raw = readFileSync(join(homeDir, 'settings.yaml'), 'utf8');"
+        "line": 269,
+        "text": "const raw = readFileSync(join(homeDir, 'settings.yaml'), 'utf8');"
+      },
+      {
+        "file": "compaction.js",
+        "line": 307,
+        "text": "const rawJson = readFileSync(join(homeDir, 'claude-code-preset.json'), 'utf8');"
       },
       {
         "file": "cordis.patch.yml",
@@ -27,13 +32,8 @@
       },
       {
         "file": "cordis.patch.yml",
-        "line": 109,
-        "text": "try { raw = fs.readFileSync(path.join(home, 'settings.yaml'), 'utf8'); } catch { return false; }"
-      },
-      {
-        "file": "cordis.patch.yml",
-        "line": 158,
-        "text": "const fs = process.getBuiltinModule('node:fs');"
+        "line": 111,
+        "text": "const raw = fs.readFileSync(path.join(home, 'settings.yaml'), 'utf8');"
       }
     ]
   },
@@ -47,8 +47,13 @@
       },
       {
         "file": "index.js",
-        "line": 192,
-        "text": "const dispose = agent.ctx.tools.register(shadowedDef, getRegistrationOptions(toolName));"
+        "line": 179,
+        "text": "? agent.ctx.tools.register(shadowedDef)"
+      },
+      {
+        "file": "index.js",
+        "line": 180,
+        "text": ": agent.ctx.tools.register(shadowedDef, options);"
       }
     ]
   },

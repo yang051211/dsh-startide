@@ -1,20 +1,20 @@
 {
   "name": "dsh-penpot-plugin",
-  "version": "0.11.0",
-  "scannedAt": "2026-12-13T23:18:45.299Z",
+  "version": "0.11.1",
+  "scannedAt": "2026-12-15T15:32:13.760Z",
   "icon": null,
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "lib/browser-shot.js",
-        "line": 35,
-        "text": "const response = await fetch(`http://127.0.0.1:${String(port)}/json/list`);"
+        "line": 36,
+        "text": "const response = await fetch(`http://127.0.0.1:${String(port)}/json/list`, { signal });"
       },
       {
         "file": "lib/index.js",
-        "line": 1695,
-        "text": "const response = await fetch(url, { headers: { authorization: `Token ${token}` } });"
+        "line": 1713,
+        "text": "const response = await fetch(url, { headers: { authorization: `Token ${token}` }, signal: currentSignal() });"
       }
     ]
   },
@@ -28,12 +28,12 @@
       },
       {
         "file": "lib/api-backend.js",
-        "line": 271,
+        "line": 274,
         "text": "const bytes = await readFile(path);"
       },
       {
         "file": "lib/api-backend.js",
-        "line": 454,
+        "line": 458,
         "text": "const bytes = await readFile(path);"
       },
       {
@@ -43,7 +43,7 @@
       },
       {
         "file": "lib/browser-shot.js",
-        "line": 157,
+        "line": 162,
         "text": "await rm(directory, { recursive: true, force: true });"
       }
     ]
@@ -53,27 +53,27 @@
     "evidence": [
       {
         "file": "lib/index.js",
-        "line": 25,
+        "line": 26,
         "text": "// `ctx.tools` and `ctx.skills` are declared services: Cordis refuses the"
       },
       {
         "file": "lib/index.js",
-        "line": 29,
+        "line": 30,
         "text": "export const inject = ['tools', 'skills'];"
       },
       {
         "file": "lib/index.js",
-        "line": 139,
+        "line": 157,
         "text": "ctx.tools.register(defineTool({"
       },
       {
         "file": "lib/index.js",
-        "line": 161,
+        "line": 179,
         "text": "ctx.tools.register(defineTool({"
       },
       {
         "file": "lib/index.js",
-        "line": 193,
+        "line": 211,
         "text": "ctx.tools.register(defineTool({"
       }
     ]
@@ -88,7 +88,7 @@
       },
       {
         "file": "lib/browser-shot.js",
-        "line": 59,
+        "line": 64,
         "text": "const child = spawn(input.browserPath, ["
       },
       {
@@ -98,8 +98,8 @@
       },
       {
         "file": "lib/preview.js",
-        "line": 33,
-        "text": "execFile(input.browserPath, args, { timeout: 60_000 }, (error, _stdout, stderr) => {"
+        "line": 37,
+        "text": "child = execFile(input.browserPath, args, { timeout: 60_000 }, (error, _stdout, stderr) => {"
       }
     ]
   },

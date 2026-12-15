@@ -1,15 +1,30 @@
 {
   "name": "dsh-plugin-mobile-link",
-  "version": "0.8.2",
-  "scannedAt": "2026-11-17T22:16:55.920Z",
+  "version": "0.9.0",
+  "scannedAt": "2026-12-15T15:32:21.739Z",
   "icon": null,
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "lib/client.js",
-        "line": 1035,
+        "line": 1238,
         "text": "response = await fetch(path, init)"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 2587,
+        "text": "const response = await fetch(ROUTE, {"
+      },
+      {
+        "file": "lib/send-image/send-image.mjs",
+        "line": 159,
+        "text": "const response = await fetch(`${this.#base}/?token=${encodeURIComponent(token)}`, {"
+      },
+      {
+        "file": "lib/send-image/send-image.mjs",
+        "line": 168,
+        "text": "const response = await fetch(`${this.#base}/api/${method}`, {"
       }
     ]
   },
@@ -38,14 +53,20 @@
       },
       {
         "file": "lib/files.js",
-        "line": 73,
+        "line": 87,
         "text": "mkdirSync(this.directory, { recursive: true, mode: 0o700 })"
       }
     ]
   },
   "agentTools": {
-    "hit": false,
-    "evidence": []
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/send-image/index.js",
+        "line": 442,
+        "text": "ctx.tools.register({"
+      }
+    ]
   },
   "childProcess": {
     "hit": true,
@@ -64,6 +85,16 @@
         "file": "lib/git.js",
         "line": 96,
         "text": "execFile("
+      },
+      {
+        "file": "lib/send-image/capture.js",
+        "line": 18,
+        "text": "import { execFile } from 'node:child_process'"
+      },
+      {
+        "file": "lib/send-image/capture.js",
+        "line": 97,
+        "text": "execFile(SCREENCAPTURE, ['-i', '-x', '-t', 'png', path], { timeout: timeoutMs },"
       }
     ]
   },

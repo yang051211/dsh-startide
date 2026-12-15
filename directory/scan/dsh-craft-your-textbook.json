@@ -1,35 +1,35 @@
 {
   "name": "dsh-craft-your-textbook",
-  "version": "2.0.2",
-  "scannedAt": "2026-11-17T09:25:44.151Z",
+  "version": "3.0.0",
+  "scannedAt": "2026-12-15T15:32:10.089Z",
   "icon": "dsh-craft-your-textbook.svg",
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "lib/client.js",
-        "line": 17298,
+        "line": 19293,
         "text": "const res = await fetch("
       },
       {
         "file": "lib/client.js",
-        "line": 17639,
+        "line": 19650,
         "text": "const res = await fetch(url, { method: \"POST\", body: bytes });"
       },
       {
         "file": "lib/client.js",
-        "line": 18731,
+        "line": 20773,
         "text": "void fetch(`/textbook/projects?session=${encodeURIComponent(id)}`).then((res) => res.ok ? res.json() : null).then((json) => {"
       },
       {
         "file": "src/agent-tool.js",
-        "line": 854,
-        "text": "*   （`fetch(...)` 读的是**调用那一刻**的全局）。若在这里抓一次引用，`apply` 之后才替换"
+        "line": 302,
+        "text": "const fetchImpl = deps?.fetchImpl ?? ((url, options) => globalThis.fetch(url, options))"
       },
       {
-        "file": "src/client-entry.js",
-        "line": 1102,
-        "text": "const res = await fetch("
+        "file": "src/agent-tool.js",
+        "line": 1073,
+        "text": "*   比 preset 行晚就绪，而 `fetch(...)` 读的也是**调用那一刻**的全局。若在这里抓一次引用，"
       }
     ]
   },
@@ -68,28 +68,28 @@
     "evidence": [
       {
         "file": "src/agent-tool.js",
-        "line": 70,
+        "line": 101,
         "text": "export const inject = ['tools']"
       },
       {
         "file": "src/agent-tool.js",
-        "line": 831,
+        "line": 1050,
         "text": "* @param ctx 宿主 ctx（只读 `ctx.tools`；另读**可选**服务 `ctx.get('webApp')`，见 {@link advertisedBaseUrl}）。"
       },
       {
         "file": "src/agent-tool.js",
-        "line": 864,
+        "line": 1083,
         "text": "ctx.tools.register(defineToolLocal({"
       },
       {
         "file": "src/agent-tool.js",
-        "line": 993,
+        "line": 1237,
         "text": "ctx.tools.register(defineToolLocal({"
       },
       {
-        "file": "src/workflow/mechanism-facts.js",
-        "line": 211,
-        "text": "'只看得见声明面：没进这些常量的代码分支看不见；靠源码字面闭包交叉核对，而它只认 `case \\'…\\'` 与 `ctx.tools.register(...name: \\'…\\')` 两种形状。',"
+        "file": "src/agent-tool.js",
+        "line": 1822,
+        "text": "ctx.tools.register(defineToolLocal({"
       }
     ]
   },
