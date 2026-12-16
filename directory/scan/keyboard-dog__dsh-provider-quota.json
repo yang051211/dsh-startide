@@ -1,0 +1,94 @@
+{
+  "name": "@keyboard-dog/dsh-provider-quota",
+  "version": "1.1.0",
+  "scannedAt": "2026-12-16T10:02:22.164Z",
+  "icon": "keyboard-dog__dsh-provider-quota.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 515,
+        "text": "const value = await readSourceList(await fetch(\"/api/provider-quota/list\", { cache: \"no-store\", signal: AbortSignal.timeout(15000) }));"
+      },
+      {
+        "file": "client.js",
+        "line": 561,
+        "text": "onst value = await readSourceList(await fetch(\"/api/provider-quota/refresh\", { method: \"POST\", headers: { \"content-type\": \"application/json\" }, body: \"{}\", sign"
+      },
+      {
+        "file": "client.js",
+        "line": 646,
+        "text": "const data = await readSourceList(await fetch(\"/api/provider-quota/list\", { cache: \"no-store\", signal: AbortSignal.timeout(15000) }));"
+      },
+      {
+        "file": "client.js",
+        "line": 664,
+        "text": "const res = await fetch(\"/api/provider-quota/prefs\", {"
+      },
+      {
+        "file": "client.js",
+        "line": 704,
+        "text": "const res = await fetch(\"/api/provider-quota/usage/reset\", { method: \"POST\", headers: { \"content-type\": \"application/json\" }, body: \"{}\" });"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 22,
+        "text": "import { existsSync, mkdirSync, readFileSync, writeFileSync, renameSync } from \"node:fs\";"
+      },
+      {
+        "file": "index.js",
+        "line": 363,
+        "text": "const stored = JSON.parse(readFileSync(prefsPath, \"utf8\"));"
+      },
+      {
+        "file": "index.js",
+        "line": 370,
+        "text": "mkdirSync(prefsDir, { recursive: true });"
+      },
+      {
+        "file": "index.js",
+        "line": 372,
+        "text": "writeFileSync(temporaryPath, JSON.stringify(next, null, 2), { encoding: \"utf8\", mode: 0o600 });"
+      },
+      {
+        "file": "index.js",
+        "line": 392,
+        "text": "const stored = existsSync(usagePath) ? JSON.parse(readFileSync(usagePath, \"utf8\")) : null;"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": false,
+    "evidence": []
+  },
+  "childProcess": {
+    "hit": false,
+    "evidence": []
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "connection",
+    "llm",
+    "webServer"
+  ],
+  "setupHints": [
+    {
+      "file": "README.md",
+      "line": 59,
+      "text": "偏好及统计保存在 `$DSH_HOME/plugins/provider-quota/`（未设置 DSH_HOME 时为 `~/.dsh/plugins/provider-quota/`）的 `prefs.json` 与 `usage.json`，不随 npm 包发布。使用相同 DSH_HOME 的 profiles "
+    }
+  ],
+  "skippedEntries": []
+}

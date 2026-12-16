@@ -1,0 +1,82 @@
+{
+  "name": "dsh-restart-continue",
+  "version": "0.1.2",
+  "scannedAt": "2026-12-16T10:02:17.468Z",
+  "icon": "dsh-restart-continue.svg",
+  "network": {
+    "hit": false,
+    "evidence": []
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/relaunch.js",
+        "line": 18,
+        "text": "import fs from 'node:fs'"
+      },
+      {
+        "file": "lib/relaunch.js",
+        "line": 162,
+        "text": "fs.mkdirSync(path.dirname(script), { recursive: true })"
+      },
+      {
+        "file": "lib/relaunch.js",
+        "line": 163,
+        "text": "fs.writeFileSync(script, helperSource(), 'utf8')"
+      },
+      {
+        "file": "lib/relaunch.js",
+        "line": 211,
+        "text": "fs.mkdirSync(path.dirname(launcher), { recursive: true })"
+      },
+      {
+        "file": "lib/relaunch.js",
+        "line": 215,
+        "text": "fs.writeFileSync(launcher, Buffer.concat([Buffer.from([0xff, 0xfe]), body]))"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 27,
+        "text": "export const inject = ['tools']"
+      },
+      {
+        "file": "index.js",
+        "line": 288,
+        "text": "ctx.tools.register({"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/relaunch.js",
+        "line": 17,
+        "text": "import { spawn } from 'node:child_process'"
+      },
+      {
+        "file": "lib/relaunch.js",
+        "line": 228,
+        "text": "const child = spawn(wscriptPath(), [launcher], { stdio: 'ignore', windowsHide: true })"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

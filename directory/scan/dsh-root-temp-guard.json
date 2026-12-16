@@ -1,0 +1,81 @@
+{
+  "name": "dsh-root-temp-guard",
+  "version": "0.9.2",
+  "scannedAt": "2026-12-16T10:02:19.557Z",
+  "icon": "dsh-root-temp-guard.png",
+  "network": {
+    "hit": false,
+    "evidence": []
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.mjs",
+        "line": 32,
+        "text": "import { appendFileSync, mkdirSync, realpathSync, renameSync, statSync } from 'node:fs'"
+      },
+      {
+        "file": "index.mjs",
+        "line": 287,
+        "text": "mkdirSync(dirname(target), { recursive: true })"
+      },
+      {
+        "file": "index.mjs",
+        "line": 288,
+        "text": "appendFileSync(target, `${new Date().toISOString()} ${line}\\n`, 'utf8')"
+      },
+      {
+        "file": "lib/quarantine.mjs",
+        "line": 27,
+        "text": "import { mkdir, readdir, rename } from 'node:fs/promises'"
+      },
+      {
+        "file": "lib/quarantine.mjs",
+        "line": 166,
+        "text": "await mkdir(targetDir, { recursive: true })"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.mjs",
+        "line": 8,
+        "text": "*   1. `ctx.tools.guard()` — monotonic owner policy after approval, from the"
+      },
+      {
+        "file": "index.mjs",
+        "line": 46,
+        "text": "export const inject = ['tools']"
+      },
+      {
+        "file": "index.mjs",
+        "line": 170,
+        "text": "const offGuard = ctx.tools.guard(guard)"
+      },
+      {
+        "file": "lib/guard.mjs",
+        "line": 8,
+        "text": "* `ctx.tools.guard()` (monotonic owner policy after approval), and the"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": false,
+    "evidence": []
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

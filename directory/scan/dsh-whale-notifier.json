@@ -1,0 +1,78 @@
+{
+  "name": "dsh-whale-notifier",
+  "version": "1.0.3",
+  "scannedAt": "2026-12-16T10:02:20.184Z",
+  "icon": "dsh-whale-notifier.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 12,
+        "text": "fetch('/dsh-task-notifier/jtrace', {"
+      },
+      {
+        "file": "client.js",
+        "line": 60,
+        "text": "await fetch('/dsh-task-notifier/heartbeat', { cache: 'no-store', method: 'POST', signal: AbortSignal.timeout(2000) }).catch(() => {})"
+      },
+      {
+        "file": "client.js",
+        "line": 72,
+        "text": "const response = await fetch(route, { cache: 'no-store', signal: AbortSignal.timeout(pollMs - 100) })"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 2,
+        "text": "import { existsSync, readFileSync, rmSync } from 'node:fs'"
+      },
+      {
+        "file": "index.js",
+        "line": 358,
+        "text": "const parsed = JSON.parse(readFileSync(file, 'utf8'))"
+      },
+      {
+        "file": "index.js",
+        "line": 369,
+        "text": "rmSync(file, { force: true })"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": false,
+    "evidence": []
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 1,
+        "text": "import { spawn } from 'node:child_process'"
+      },
+      {
+        "file": "index.js",
+        "line": 936,
+        "text": "child = options.spawn("
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "agents",
+    "webServer"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

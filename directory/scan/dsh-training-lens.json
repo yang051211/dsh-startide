@@ -1,19 +1,29 @@
 {
   "name": "dsh-training-lens",
-  "version": "0.1.0",
-  "scannedAt": "2026-10-28T14:05:44.840Z",
-  "icon": null,
+  "version": "0.3.0",
+  "scannedAt": "2026-12-16T10:02:17.246Z",
+  "icon": "dsh-training-lens.svg",
   "network": {
     "hit": true,
     "evidence": [
       {
+        "file": "dist/client.js",
+        "line": 84,
+        "text": "\"0\")}async function $e(e,t){let n=await fetch(e,{signal:t,cache:\"no-store\",redirect:\"error\"});if(!n.ok)throw Object.assign(new Error(\"Unavailable\"),{status:n.st"
+      },
+      {
         "file": "python/web/app.js",
-        "line": 473,
-        "text": "const response = await fetch("
+        "line": 181,
+        "text": "const response = await fetch(route, {"
       },
       {
         "file": "src/manager.js",
-        "line": 179,
+        "line": 112,
+        "text": "const response = await fetch(record.url + route, {"
+      },
+      {
+        "file": "src/manager.js",
+        "line": 269,
         "text": "const response = await fetch(`${record.url}/api/health`, {"
       }
     ]
@@ -22,9 +32,29 @@
     "hit": true,
     "evidence": [
       {
-        "file": "src/manager.js",
-        "line": 2,
-        "text": "import { realpath, stat } from \"node:fs/promises\";"
+        "file": "src/activity.js",
+        "line": 1,
+        "text": "import { readdir, lstat } from \"node:fs/promises\";"
+      },
+      {
+        "file": "src/controller.js",
+        "line": 1,
+        "text": "import { readFile, writeFile, rename, mkdir, rm } from \"node:fs/promises\";"
+      },
+      {
+        "file": "src/controller.js",
+        "line": 77,
+        "text": "JSON.parse(await readFile(this.stateFile, \"utf8\")),"
+      },
+      {
+        "file": "src/controller.js",
+        "line": 149,
+        "text": "await mkdir(dirname(this.stateFile), { recursive: true });"
+      },
+      {
+        "file": "src/controller.js",
+        "line": 152,
+        "text": "await writeFile("
       }
     ]
   },
@@ -33,12 +63,12 @@
     "evidence": [
       {
         "file": "src/index.js",
-        "line": 6,
+        "line": 18,
         "text": "export const inject = [\"tools\"];"
       },
       {
         "file": "src/index.js",
-        "line": 37,
+        "line": 61,
         "text": "ctx.tools.register("
       }
     ]
@@ -49,11 +79,11 @@
       {
         "file": "src/manager.js",
         "line": 1,
-        "text": "import { spawn } from \"node:child_process\";"
+        "text": "import { spawn, execFile } from \"node:child_process\";"
       },
       {
         "file": "src/manager.js",
-        "line": 64,
+        "line": 154,
         "text": "const child = spawn("
       }
     ]
@@ -63,7 +93,9 @@
     "evidence": []
   },
   "dependencies": 1,
-  "minifiedFiles": [],
+  "minifiedFiles": [
+    "dist/client.js"
+  ],
   "binaryFiles": [],
   "requiredServices": [
     "tools"
@@ -71,13 +103,13 @@
   "setupHints": [
     {
       "file": "README.md",
-      "line": 41,
-      "text": "python -m pip install -r requirements.txt"
+      "line": 52,
+      "text": "4. If needed, use `python -m pip install -r requirements.txt` with the chosen interpreter. The plugin never installs Python dependencies."
     },
     {
       "file": "README.zh-CN.md",
-      "line": 44,
-      "text": "优先复用已有训练 Python。缺少 TensorBoard 时，在源码目录用该解释器执行 `python -m pip install -r requirements.txt`。插件不会自动安装或修改依赖，也不读取账号、凭证或训练模型。"
+      "line": 52,
+      "text": "4. 需要补依赖时，在选定的环境中自行运行 `python -m pip install -r requirements.txt`。插件不会安装依赖，也不要求先运行 TensorBoard 网页服务。"
     }
   ],
   "skippedEntries": []

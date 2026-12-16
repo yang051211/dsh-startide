@@ -1,0 +1,83 @@
+{
+  "name": "dsh-synology-nas",
+  "version": "0.5.1",
+  "scannedAt": "2026-12-16T10:02:21.397Z",
+  "icon": "dsh-synology-nas.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/synology.js",
+        "line": 9,
+        "text": "import http from 'node:http'"
+      },
+      {
+        "file": "lib/synology.js",
+        "line": 10,
+        "text": "import https from 'node:https'"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/docker.js",
+        "line": 15,
+        "text": "import fs from 'node:fs'"
+      },
+      {
+        "file": "lib/docker.js",
+        "line": 66,
+        "text": "fs.writeFileSync(askpass, script, { mode: 0o700 })"
+      },
+      {
+        "file": "lib/docker.js",
+        "line": 116,
+        "text": "fs.unlinkSync(askpass)"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 24,
+        "text": "export const inject = ['tools']"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 163,
+        "text": "ctx.tools.register("
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/docker.js",
+        "line": 14,
+        "text": "import { spawn } from 'node:child_process'"
+      },
+      {
+        "file": "lib/docker.js",
+        "line": 69,
+        "text": "const child = spawn('ssh', ["
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

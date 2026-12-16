@@ -1,0 +1,82 @@
+{
+  "name": "dsh-audio-transcribe",
+  "version": "0.1.0",
+  "scannedAt": "2026-12-16T10:02:18.694Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "dist/errors.js",
+        "line": 92,
+        "text": "'curl -L -o ggml-base.bin https://huggingface.co/ggml-org/whisper.cpp/resolve/main/ggml-base.bin',"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "dist/engineProbe.js",
+        "line": 1,
+        "text": "import { access, stat } from 'node:fs/promises';"
+      },
+      {
+        "file": "dist/safePathStrategy.js",
+        "line": 1,
+        "text": "import { copyFile } from 'node:fs/promises';"
+      },
+      {
+        "file": "dist/tempWorkspace.js",
+        "line": 1,
+        "text": "import { mkdtemp, rm } from 'node:fs/promises';"
+      },
+      {
+        "file": "dist/tempWorkspace.js",
+        "line": 11,
+        "text": "await rm(dir, { recursive: true, force: true });"
+      },
+      {
+        "file": "dist/transcribeCommand.js",
+        "line": 1,
+        "text": "import { stat } from 'node:fs/promises';"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": false,
+    "evidence": []
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "dist/whisperEngine.js",
+        "line": 1,
+        "text": "import { spawn } from 'node:child_process';"
+      },
+      {
+        "file": "dist/whisperEngine.js",
+        "line": 9,
+        "text": "spawn('taskkill', ['/pid', String(child.pid), '/T', '/F'], { windowsHide: true, stdio: 'ignore' });"
+      },
+      {
+        "file": "dist/whisperEngine.js",
+        "line": 37,
+        "text": "child = spawn(enginePath, [...argPrefix, '-m', modelPath, '-f', audioPath, '-otxt', '-of', outputPrefix], {"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "logger"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

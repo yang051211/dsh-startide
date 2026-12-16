@@ -1,0 +1,112 @@
+{
+  "name": "dsh-math-research-ledger-host",
+  "version": "1.5.4",
+  "scannedAt": "2026-12-16T10:02:22.328Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "managed-runtime.cjs",
+        "line": 39,
+        "text": "const response = await fetch(`https://files.pythonhosted.org/packages/${location}/uv-${uvVersion}-py3-none-${tag}.whl`, {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "activation.cjs",
+        "line": 7,
+        "text": "const fs = require('node:fs');"
+      },
+      {
+        "file": "activation.cjs",
+        "line": 204,
+        "text": "fs.mkdirSync(current);"
+      },
+      {
+        "file": "activation.cjs",
+        "line": 240,
+        "text": "fs.writeFileSync(fd, `${wanted.relative}\\n`, { encoding: 'utf8' });"
+      },
+      {
+        "file": "managed-runtime.cjs",
+        "line": 5,
+        "text": "const fs = require('node:fs/promises');"
+      },
+      {
+        "file": "managed-runtime.cjs",
+        "line": 59,
+        "text": "await fs.mkdir(directory, { recursive: true });"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.cjs",
+        "line": 8,
+        "text": "exports.inject = ['agents', 'tools', 'commands'];"
+      },
+      {
+        "file": "index.cjs",
+        "line": 35,
+        "text": "const mcp = require('@deepseek-ai/dsh-mcp-client');"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "activation.cjs",
+        "line": 9,
+        "text": "const childProcess = require('node:child_process');"
+      },
+      {
+        "file": "activation.cjs",
+        "line": 218,
+        "text": "childProcess.execFile(python, [...PYTHON_FLAGS, '-m', 'math_research.cli', '--workspace', wanted.ledgerRoot, 'init'], {"
+      },
+      {
+        "file": "managed-runtime.cjs",
+        "line": 3,
+        "text": "const { execFile } = require('node:child_process');"
+      },
+      {
+        "file": "managed-runtime.cjs",
+        "line": 92,
+        "text": "execFile(uv, ['--no-config', 'tool', 'run', '--isolated', '--managed-python', '--python', '3.12',"
+      },
+      {
+        "file": "runtime.cjs",
+        "line": 4,
+        "text": "const childProcess = require('node:child_process');"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 1,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [],
+  "setupHints": [
+    {
+      "file": "README.md",
+      "line": 46,
+      "text": "(or use its `-m pip install --upgrade 'math-research-ledger[mcp]>=1.5.0,<1.6'`"
+    },
+    {
+      "file": "README.md",
+      "line": 48,
+      "text": "`PYTHONPATH` or `pip install --user`."
+    }
+  ],
+  "skippedEntries": []
+}

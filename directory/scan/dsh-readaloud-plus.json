@@ -1,0 +1,118 @@
+{
+  "name": "dsh-readaloud-plus",
+  "version": "1.6.0",
+  "scannedAt": "2026-12-16T10:02:14.396Z",
+  "icon": "dsh-readaloud-plus.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 190,
+        "text": "const response = await fetch(`${BASE}/providers`, { credentials: 'same-origin' })"
+      },
+      {
+        "file": "client.js",
+        "line": 1219,
+        "text": "fetch(`${BASE}/report?data=${query}`, { credentials: 'same-origin' }).catch(() => {})"
+      },
+      {
+        "file": "client.js",
+        "line": 1254,
+        "text": "fetch(`${BASE}/warm?provider=${encodeURIComponent(provider)}`, { credentials: 'same-origin' }).catch(() => {})"
+      },
+      {
+        "file": "client.js",
+        "line": 1292,
+        "text": "const response = await fetch(`${BASE}/speak?${params.toString()}`, {"
+      },
+      {
+        "file": "providers/deepseek.js",
+        "line": 111,
+        "text": "const response = await fetch(`${BASE_URL}/v1/tools/tts`, {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 18,
+        "text": "import fs from 'node:fs'"
+      },
+      {
+        "file": "index.js",
+        "line": 45,
+        "text": "fs.mkdirSync(dir, { recursive: true })"
+      },
+      {
+        "file": "index.js",
+        "line": 67,
+        "text": "if (Date.now() - stat.mtimeMs > 60_000) fs.unlinkSync(path.join(dir, name))"
+      },
+      {
+        "file": "index.js",
+        "line": 104,
+        "text": "fs.unlinkSync(path.join(dir, entry.name))"
+      },
+      {
+        "file": "index.js",
+        "line": 164,
+        "text": "fs.rmSync(partial, { force: true })"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": false,
+    "evidence": []
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "providers/macos-say.js",
+        "line": 9,
+        "text": "import { spawn } from 'node:child_process'"
+      },
+      {
+        "file": "providers/macos-say.js",
+        "line": 37,
+        "text": "const child = spawn('say', args, { stdio: [input === undefined ? 'ignore' : 'pipe', 'pipe', 'pipe'] })"
+      },
+      {
+        "file": "providers/sherpa.js",
+        "line": 9,
+        "text": "import { spawn } from 'node:child_process'"
+      },
+      {
+        "file": "providers/sherpa.js",
+        "line": 46,
+        "text": "spawn(modelDir) {"
+      },
+      {
+        "file": "providers/sherpa.js",
+        "line": 49,
+        "text": "const child = spawn(pythonCommand, [WORKER_PATH], {"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "webServer"
+  ],
+  "setupHints": [
+    {
+      "file": "README.md",
+      "line": 41,
+      "text": "默认的微软在线音色是**纯 Node 实现**：不需要 Python，不需要 `pip install`，也不需要任何 key。只要有网。"
+    }
+  ],
+  "skippedEntries": []
+}

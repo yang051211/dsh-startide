@@ -1,7 +1,7 @@
 {
   "name": "@nbzr66/dsh-mood-tracker",
-  "version": "0.2.7",
-  "scannedAt": "2026-12-14T15:53:35.443Z",
+  "version": "0.2.8",
+  "scannedAt": "2026-12-16T10:01:57.596Z",
   "icon": "nbzr66__dsh-mood-tracker.svg",
   "network": {
     "hit": true,
@@ -33,29 +33,55 @@
       },
       {
         "file": "index.js",
-        "line": 45,
+        "line": 46,
         "text": "fs.mkdirSync(sibling, { recursive: true })"
       },
       {
         "file": "index.js",
-        "line": 59,
+        "line": 60,
         "text": "fs.mkdirSync(moodDir(), { recursive: true })"
       },
       {
         "file": "index.js",
-        "line": 60,
+        "line": 61,
         "text": "fs.appendFileSync(LOG_FILE(), `[${new Date().toISOString()}] ${text}\\n`, 'utf8')"
       },
       {
         "file": "index.js",
-        "line": 102,
+        "line": 103,
         "text": "fs.mkdirSync(dir, { recursive: true })"
       }
     ]
   },
   "agentTools": {
-    "hit": false,
-    "evidence": []
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 21,
+        "text": "export const inject = ['connection', 'tools']"
+      },
+      {
+        "file": "index.js",
+        "line": 646,
+        "text": "*      ctx.tools.register 不编译，原样转发给上游；写成属性表的话发出去是"
+      },
+      {
+        "file": "index.js",
+        "line": 653,
+        "text": "if (!ctx || !ctx.tools || typeof ctx.tools.register !== 'function') {"
+      },
+      {
+        "file": "index.js",
+        "line": 654,
+        "text": "note('ctx.tools 不可用，mood_event 工具没装上（投递箱照旧能用）')"
+      },
+      {
+        "file": "index.js",
+        "line": 658,
+        "text": "const dispose = ctx.tools.register({"
+      }
+    ]
   },
   "childProcess": {
     "hit": false,
@@ -69,7 +95,8 @@
   "minifiedFiles": [],
   "binaryFiles": [],
   "requiredServices": [
-    "connection"
+    "connection",
+    "tools"
   ],
   "setupHints": [],
   "skippedEntries": []

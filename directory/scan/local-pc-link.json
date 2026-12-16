@@ -1,0 +1,128 @@
+{
+  "name": "local-pc-link",
+  "version": "1.0.0",
+  "scannedAt": "2026-12-16T10:02:09.066Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "assets/app-ui.ps1",
+        "line": 338,
+        "text": "# 为什么不用 Get-Status（同步 Invoke-RestMethod）：它会把 UI 线程堵住。"
+      },
+      {
+        "file": "assets/app.ps1",
+        "line": 153,
+        "text": "return Invoke-RestMethod -Uri ($cfg.Base + '/d/' + $cfg.Token + '/status') -TimeoutSec 2"
+      },
+      {
+        "file": "assets/install.ps1",
+        "line": 66,
+        "text": "$wc.DownloadFile($Url, $Agent)"
+      },
+      {
+        "file": "assets/install.ps1",
+        "line": 81,
+        "text": "$wc2.DownloadFile(\"$Base/d/$Token/app.ps1\", $App)"
+      },
+      {
+        "file": "assets/install.ps1",
+        "line": 82,
+        "text": "$wc2.DownloadFile(\"$Base/d/$Token/app-ui.ps1\", $AppUi)"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/config.js",
+        "line": 4,
+        "text": "import fs from 'node:fs'"
+      },
+      {
+        "file": "lib/config.js",
+        "line": 34,
+        "text": "fs.mkdirSync(path.join(dir, 'inbox'), { recursive: true })"
+      },
+      {
+        "file": "lib/dsh-resolve.js",
+        "line": 7,
+        "text": "import fs from 'node:fs'"
+      },
+      {
+        "file": "lib/dsh-resolve.js",
+        "line": 26,
+        "text": "const pj = JSON.parse(fs.readFileSync(path.join(pkgDir, 'package.json'), 'utf8'))"
+      },
+      {
+        "file": "lib/features.js",
+        "line": 4,
+        "text": "import fs from 'node:fs'"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 10,
+        "text": "export const inject = ['tools']"
+      },
+      {
+        "file": "lib/tools.js",
+        "line": 473,
+        "text": "ctx.tools.register(defineTool({"
+      },
+      {
+        "file": "lib/tools.js",
+        "line": 492,
+        "text": "ctx.tools.register(defineTool({"
+      },
+      {
+        "file": "lib/tools.js",
+        "line": 548,
+        "text": "ctx.tools.register(defineTool({"
+      },
+      {
+        "file": "lib/tools.js",
+        "line": 570,
+        "text": "ctx.tools.register(defineTool({"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/dsh-resolve.js",
+        "line": 10,
+        "text": "import { execFileSync } from 'node:child_process'"
+      },
+      {
+        "file": "lib/node-agent.js",
+        "line": 15,
+        "text": "import { exec } from 'node:child_process'"
+      },
+      {
+        "file": "lib/zip.js",
+        "line": 180,
+        "text": "const { execFile } = await import('node:child_process')"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

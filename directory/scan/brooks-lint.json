@@ -1,7 +1,7 @@
 {
   "name": "brooks-lint",
-  "version": "2.1.1",
-  "scannedAt": "2026-12-12T11:07:40.118Z",
+  "version": "2.2.0",
+  "scannedAt": "2026-12-16T10:01:58.240Z",
   "icon": null,
   "network": {
     "hit": true,
@@ -19,27 +19,27 @@
       {
         "file": "bin/brooks-lint.mjs",
         "line": 2,
-        "text": "import { cp, mkdir, readFile, readdir, realpath } from 'node:fs/promises';"
+        "text": "import { copyFile, cp, lstat, mkdir, readFile, readdir, realpath, writeFile } from 'node:fs/promises';"
       },
       {
         "file": "bin/brooks-lint.mjs",
-        "line": 41,
+        "line": 3,
+        "text": "import { constants } from 'node:fs';"
+      },
+      {
+        "file": "bin/brooks-lint.mjs",
+        "line": 63,
         "text": "console.log(JSON.parse(await readFile(path.join(root, 'package.json'), 'utf8')).version); return;"
       },
       {
         "file": "bin/brooks-lint.mjs",
-        "line": 77,
-        "text": "await mkdir(target, { recursive: true });"
+        "line": 70,
+        "text": "const template = await readFile(path.join(root, '.brooks-lint.example.yaml'), 'utf8');"
       },
       {
-        "file": "lib/index.js",
-        "line": 10,
-        "text": "import { readFile, readdir } from \"node:fs/promises\";"
-      },
-      {
-        "file": "lib/index.js",
-        "line": 86,
-        "text": "raw = await readFile(locator, \"utf8\");"
+        "file": "bin/brooks-lint.mjs",
+        "line": 73,
+        "text": "await writeFile('.brooks-lint.yaml', config, { flag: 'wx' });"
       }
     ]
   },
@@ -48,8 +48,14 @@
     "evidence": []
   },
   "childProcess": {
-    "hit": false,
-    "evidence": []
+    "hit": true,
+    "evidence": [
+      {
+        "file": "skills/brooks-test/scripts/portable-probes.mjs",
+        "line": 3,
+        "text": "import { execFileSync } from 'node:child_process';"
+      }
+    ]
   },
   "installScripts": {
     "hit": false,

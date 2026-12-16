@@ -1,0 +1,128 @@
+{
+  "name": "@xinhailaopo/dsh-dl-router-go",
+  "version": "0.2.3",
+  "scannedAt": "2026-12-16T10:02:20.687Z",
+  "icon": "xinhailaopo__dsh-dl-router-go.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client/client.js",
+        "line": 304,
+        "text": "const response = await fetch(`${API}${path}`, {"
+      },
+      {
+        "file": "src/downloader.js",
+        "line": 30,
+        "text": "import http from 'node:http';"
+      },
+      {
+        "file": "src/downloader.js",
+        "line": 31,
+        "text": "import https from 'node:https';"
+      },
+      {
+        "file": "src/guard.js",
+        "line": 16,
+        "text": "* 为什么不默认 strict：`curl -O`、`git clone`、`pip install` 这些日常命令都符合模式，"
+      },
+      {
+        "file": "src/guard.js",
+        "line": 30,
+        "text": "{ re: /\\bwget\\b/, label: 'wget 下载' },"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "src/config.js",
+        "line": 25,
+        "text": "import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';"
+      },
+      {
+        "file": "src/config.js",
+        "line": 232,
+        "text": "readFileSync(target, 'utf8');"
+      },
+      {
+        "file": "src/config.js",
+        "line": 238,
+        "text": "const legacy = readFileSync(join(legacyStateDir(), 'settings.json'), 'utf8');"
+      },
+      {
+        "file": "src/config.js",
+        "line": 239,
+        "text": "mkdirSync(stateDir(), { recursive: true });"
+      },
+      {
+        "file": "src/config.js",
+        "line": 240,
+        "text": "writeFileSync(settingsFile(), legacy, 'utf8');"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "src/index.js",
+        "line": 29,
+        "text": "export const inject = ['tools'];"
+      },
+      {
+        "file": "src/index.js",
+        "line": 65,
+        "text": "const tools = typeof ctx.get === 'function' ? ctx.get('tools') : ctx.tools;"
+      },
+      {
+        "file": "src/index.js",
+        "line": 74,
+        "text": "disposers.push(tools.register(definition));"
+      },
+      {
+        "file": "src/shared.js",
+        "line": 6,
+        "text": "* 1. **cordis 的 ctx 是 Proxy**。服务没写进 `inject` 时，访问 `ctx.tools`"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "src/channels.js",
+        "line": 258,
+        "text": "const handle = await sub.spawn({"
+      },
+      {
+        "file": "src/routes.js",
+        "line": 599,
+        "text": "const handle = await sub.spawn({ argv, stdio: { stdin: 'ignore', stdout: { maxBytes: 1024 }, stderr: { maxBytes: 1024 } }, graceMs: 1000 });"
+      },
+      {
+        "file": "src/transport.js",
+        "line": 394,
+        "text": "const handle = subprocess.spawn({"
+      },
+      {
+        "file": "src/transport.js",
+        "line": 404,
+        "text": "const handle2 = subprocess.spawn({"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

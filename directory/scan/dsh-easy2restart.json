@@ -1,7 +1,7 @@
 {
   "name": "dsh-easy2restart",
-  "version": "0.2.3",
-  "scannedAt": "2026-11-07T07:29:30.153Z",
+  "version": "0.4.2",
+  "scannedAt": "2026-12-16T10:02:19.688Z",
   "icon": "dsh-easy2restart.png",
   "network": {
     "hit": true,
@@ -13,23 +13,23 @@
       },
       {
         "file": "lib/client.js",
-        "line": 468,
-        "text": "const r = await fetch(`${API}/health`);"
+        "line": 650,
+        "text": "const r = await fetch(`${API}/active`, { headers: { accept: \"application/json\" } });"
       },
       {
         "file": "lib/client.js",
-        "line": 486,
+        "line": 697,
+        "text": "const res = await fetch(`${API}/restart-status`, { headers: { accept: \"application/json\" } });"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 728,
         "text": "const res = await fetch(`${API}/restart`, {"
       },
       {
         "file": "lib/client.js",
-        "line": 862,
-        "text": "const res = await fetch(url, { headers: { accept: \"application/json\" } });"
-      },
-      {
-        "file": "lib/client.js",
-        "line": 925,
-        "text": "const res = await fetch(API + path, {"
+        "line": 870,
+        "text": "const res = await fetch("
       }
     ]
   },
@@ -38,27 +38,27 @@
     "evidence": [
       {
         "file": "lib/index.js",
-        "line": 40,
+        "line": 42,
         "text": "import fs from \"node:fs\";"
       },
       {
         "file": "lib/index.js",
-        "line": 80,
+        "line": 109,
         "text": "fs.mkdirSync(path.dirname(BOOT_FILE), { recursive: true });"
       },
       {
         "file": "lib/index.js",
-        "line": 81,
+        "line": 110,
         "text": "fs.appendFileSync(BOOT_FILE, `${new Date().toISOString()} pid=${process.pid} ${stage}\\n`, \"utf8\");"
       },
       {
         "file": "lib/index.js",
-        "line": 91,
+        "line": 120,
         "text": "fs.mkdirSync(path.dirname(DIAG_FILE), { recursive: true });"
       },
       {
         "file": "lib/index.js",
-        "line": 92,
+        "line": 121,
         "text": "fs.appendFileSync(DIAG_FILE, `${new Date().toISOString()} ${msg}\\n`, \"utf8\");"
       }
     ]
@@ -72,28 +72,28 @@
     "evidence": [
       {
         "file": "lib/index.js",
-        "line": 46,
+        "line": 48,
         "text": "import { execFile, spawn } from \"node:child_process\";"
       },
       {
         "file": "lib/index.js",
-        "line": 310,
+        "line": 467,
+        "text": "execFile(\"osascript\", args, { timeout: 5 * 60 * 1000, encoding: \"utf8\" }, (err, stdout, stderr) => {"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 513,
         "text": "execFile("
       },
       {
         "file": "lib/index.js",
-        "line": 433,
-        "text": "execFile(\"schtasks\", [\"/Create\", \"/TN\", taskName, \"/TR\", action, \"/SC\", \"ONCE\", \"/ST\", \"00:00\", \"/F\"], (err, stdout, stderr) => {"
+        "line": 740,
+        "text": "execFile("
       },
       {
         "file": "lib/index.js",
-        "line": 443,
-        "text": "execFile(\"schtasks\", [\"/Run\", \"/TN\", taskName], (err2, out2, errOut2) => {"
-      },
-      {
-        "file": "lib/index.js",
-        "line": 453,
-        "text": "execFile(\"schtasks\", [\"/Delete\", \"/TN\", taskName, \"/F\"], (e3) => {"
+        "line": 812,
+        "text": "const child = spawn("
       }
     ]
   },

@@ -1,23 +1,34 @@
 {
   "name": "cvc-catalog-sync-plugin",
-  "version": "2.0.7",
-  "scannedAt": "2026-12-13T23:18:43.241Z",
+  "version": "2.1.0",
+  "scannedAt": "2026-12-16T10:02:07.932Z",
   "icon": "cvc-catalog-sync-plugin.svg",
   "network": {
-    "hit": false,
-    "evidence": []
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/model-fallback.js",
+        "line": 12,
+        "text": "* его как `fetch(url, init)` со строкой-адресом и JSON-строкой в `init.body`."
+      },
+      {
+        "file": "lib/model-fallback.js",
+        "line": 424,
+        "text": "state.fn = function fetch(input, init) {"
+      }
+    ]
   },
   "fileSystem": {
     "hit": true,
     "evidence": [
       {
         "file": "index.js",
-        "line": 19,
+        "line": 21,
         "text": "import { readFileSync } from 'node:fs'"
       },
       {
         "file": "index.js",
-        "line": 61,
+        "line": 64,
         "text": "const manifest = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8'))"
       }
     ]
@@ -27,17 +38,17 @@
     "evidence": [
       {
         "file": "index.js",
-        "line": 54,
+        "line": 57,
         "text": "export const inject = ['configEditor', 'tools', 'credentials']"
       },
       {
         "file": "index.js",
-        "line": 209,
+        "line": 266,
         "text": "const tools = ctx.get?.('tools') ?? ctx.tools"
       },
       {
         "file": "index.js",
-        "line": 211,
+        "line": 268,
         "text": "disposers.push(tools.register(spec))"
       }
     ]

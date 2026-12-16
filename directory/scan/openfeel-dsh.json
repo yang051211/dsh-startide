@@ -1,29 +1,29 @@
 {
   "name": "openfeel-dsh",
-  "version": "1.6.5",
-  "scannedAt": "2026-11-27T10:06:15.728Z",
+  "version": "1.6.6",
+  "scannedAt": "2026-12-16T10:02:20.341Z",
   "icon": null,
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "lib/guard.js",
-        "line": 2498,
+        "line": 3392,
         "text": "* 下载器的落盘目标（`curl -o x` / `iwr -OutFile x` / `wget -O x`）。"
       },
       {
         "file": "lib/guard.js",
-        "line": 2501,
+        "line": 3395,
         "text": "* curl 的 `-O` 是「文件名来自 URL」（目标不可判定），wget 的 `-O` 是「输出到文件」"
       },
       {
         "file": "lib/guard.js",
-        "line": 2515,
+        "line": 3409,
         "text": "// wget 的 -O <file>：输出到文件"
       },
       {
         "file": "lib/guard.js",
-        "line": 2518,
+        "line": 3412,
         "text": "if (typeof value !== 'string' || value === '') return { targets: [], undecidable: true, detail: 'wget -O 缺少输出路径' };"
       }
     ]
@@ -34,7 +34,17 @@
       {
         "file": "lib/adapters/cli.js",
         "line": 19,
-        "text": "import { existsSync, statSync } from 'node:fs';"
+        "text": "import { appendFileSync, existsSync, mkdirSync, statSync } from 'node:fs';"
+      },
+      {
+        "file": "lib/adapters/cli.js",
+        "line": 609,
+        "text": "mkdirSync(dir, { recursive: true });"
+      },
+      {
+        "file": "lib/adapters/cli.js",
+        "line": 616,
+        "text": "appendFileSync(join(dir, 'tool-calls.jsonl'), `${JSON.stringify(entry)}\\n`, 'utf-8');"
       },
       {
         "file": "lib/adapters/dashboard.js",
@@ -44,16 +54,6 @@
       {
         "file": "lib/adapters/dashboard.js",
         "line": 22,
-        "text": "const raw = JSON.parse(readFileSync(file, 'utf-8'));"
-      },
-      {
-        "file": "lib/adapters/dev-status.js",
-        "line": 7,
-        "text": "import { existsSync, readFileSync } from 'node:fs';"
-      },
-      {
-        "file": "lib/adapters/dev-status.js",
-        "line": 25,
         "text": "const raw = JSON.parse(readFileSync(file, 'utf-8'));"
       }
     ]

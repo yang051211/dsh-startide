@@ -1,50 +1,82 @@
 {
   "name": "@sinogate/dsh-plugin",
-  "version": "0.1.4",
-  "scannedAt": "2026-12-13T23:18:50.545Z",
+  "version": "0.2.3",
+  "scannedAt": "2026-12-16T10:02:04.764Z",
   "icon": null,
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "index.js",
-        "line": 21,
+        "line": 37,
         "text": "const res = await fetch(url, options)"
+      },
+      {
+        "file": "index.js",
+        "line": 93,
+        "text": "const res = await fetch(url, { signal })"
       }
     ]
   },
   "fileSystem": {
-    "hit": false,
-    "evidence": []
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 2,
+        "text": "import { mkdir, writeFile } from 'node:fs/promises'"
+      },
+      {
+        "file": "index.js",
+        "line": 98,
+        "text": "await mkdir(dirname(target), { recursive: true })"
+      },
+      {
+        "file": "index.js",
+        "line": 99,
+        "text": "await writeFile(target, buf)"
+      }
+    ]
   },
   "agentTools": {
     "hit": true,
     "evidence": [
       {
         "file": "index.js",
-        "line": 37,
+        "line": 164,
         "text": "export const inject = ['tools']"
       },
       {
         "file": "index.js",
-        "line": 40,
+        "line": 167,
         "text": "ctx.tools.register("
       },
       {
         "file": "index.js",
-        "line": 76,
+        "line": 205,
         "text": "ctx.tools.register("
       },
       {
         "file": "index.js",
-        "line": 127,
+        "line": 287,
+        "text": "ctx.tools.register("
+      },
+      {
+        "file": "index.js",
+        "line": 388,
         "text": "ctx.tools.register("
       }
     ]
   },
   "childProcess": {
-    "hit": false,
-    "evidence": []
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 1,
+        "text": "import { execFile } from 'node:child_process'"
+      }
+    ]
   },
   "installScripts": {
     "hit": false,

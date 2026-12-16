@@ -1,0 +1,90 @@
+{
+  "name": "upsello-bot-plugin",
+  "version": "0.1.0",
+  "scannedAt": "2026-12-16T10:02:21.251Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "src/shopify-auth.js",
+        "line": 12,
+        "text": "import { createServer } from 'node:http'"
+      },
+      {
+        "file": "src/shopify-auth.js",
+        "line": 98,
+        "text": "const response = await fetch(`https://${shop}/admin/oauth/access_token`, {"
+      },
+      {
+        "file": "src/shopify-cli.js",
+        "line": 122,
+        "text": "const response = await fetch(`https://${current}/`, { method: 'HEAD', redirect: 'manual' })"
+      },
+      {
+        "file": "src/shopify-client.js",
+        "line": 31,
+        "text": "const response = await fetch(`https://${shop}/admin/api/${API_VERSION}/graphql.json`, {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "src/agenda.js",
+        "line": 7,
+        "text": "import { readFileSync, readdirSync } from 'node:fs'"
+      },
+      {
+        "file": "src/agenda.js",
+        "line": 8,
+        "text": "import { appendFile, mkdir, writeFile } from 'node:fs/promises'"
+      },
+      {
+        "file": "src/agenda.js",
+        "line": 43,
+        "text": "const parsed = JSON.parse(readFileSync(agendaPath(week), 'utf8'))"
+      },
+      {
+        "file": "src/agenda.js",
+        "line": 51,
+        "text": "await mkdir(agendaDir(), { recursive: true })"
+      },
+      {
+        "file": "src/agenda.js",
+        "line": 52,
+        "text": "await writeFile(agendaPath(week), JSON.stringify(value, null, 2))"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": false,
+    "evidence": []
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "src/shopify-cli.js",
+        "line": 5,
+        "text": "import { execFile } from 'node:child_process'"
+      },
+      {
+        "file": "src/shopify-cli.js",
+        "line": 77,
+        "text": "execFile(cli, args, {"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 1,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [],
+  "setupHints": [],
+  "skippedEntries": []
+}

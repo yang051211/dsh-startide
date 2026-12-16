@@ -1,0 +1,122 @@
+{
+  "name": "@raminga/dsh",
+  "version": "0.1.0-rc.4",
+  "scannedAt": "2026-12-16T10:02:23.097Z",
+  "icon": "raminga__dsh.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/ui-bridge.js",
+        "line": 5061,
+        "text": "frames = await fetch();"
+      },
+      {
+        "file": "lib/ui-bridge.js",
+        "line": 5069,
+        "text": "frames = await fetch();"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/activity.js",
+        "line": 1,
+        "text": "import fsp from 'node:fs/promises';"
+      },
+      {
+        "file": "lib/activity.js",
+        "line": 553,
+        "text": "const raw = JSON.parse(await fsp.readFile(path.join(directory, 'state.json'), 'utf8'));"
+      },
+      {
+        "file": "lib/activity.js",
+        "line": 586,
+        "text": "const raw = JSON.parse(await fsp.readFile(statePath, 'utf8'));"
+      },
+      {
+        "file": "lib/activity.js",
+        "line": 875,
+        "text": "await fsp.mkdir(root, { recursive: true, mode: 0o700 });"
+      },
+      {
+        "file": "lib/activity.js",
+        "line": 902,
+        "text": "await fsp.rm(previous, { force: true }).catch(() => { });"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "cordis.patch.yml",
+        "line": 8,
+        "text": "# activation until the tools service is ready. Reading `ctx.tools` without a"
+      },
+      {
+        "file": "cordis.patch.yml",
+        "line": 13,
+        "text": "inject: ['tools', 'systemPrompt']"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 18,
+        "text": "export const inject = ['tools', 'systemPrompt'];"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 55,
+        "text": "disposers.push(ctx.tools.register(tool));"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/daemon.js",
+        "line": 4,
+        "text": "import { spawn, spawnSync } from 'node:child_process';"
+      },
+      {
+        "file": "lib/daemon.js",
+        "line": 77,
+        "text": "const result = spawnSync(config.ramingaBin, ['status', '--data-dir', config.dataDir], {"
+      },
+      {
+        "file": "lib/daemon.js",
+        "line": 139,
+        "text": "const check = spawnSync(config.ramingaBin, ['version'], { stdio: 'ignore', timeout: 3000 });"
+      },
+      {
+        "file": "lib/daemon.js",
+        "line": 162,
+        "text": "child = spawn(config.ramingaBin, args, {"
+      },
+      {
+        "file": "lib/endpoint.js",
+        "line": 9,
+        "text": "import { spawnSync } from 'node:child_process';"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 8,
+  "minifiedFiles": [
+    "lib/tools.generated.js",
+    "lib/ui-client.js"
+  ],
+  "binaryFiles": [],
+  "requiredServices": [
+    "systemPrompt",
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

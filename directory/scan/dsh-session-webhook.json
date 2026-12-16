@@ -1,0 +1,121 @@
+{
+  "name": "dsh-session-webhook",
+  "version": "0.3.11",
+  "scannedAt": "2026-12-16T10:02:17.521Z",
+  "icon": "dsh-session-webhook.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/client.js",
+        "line": 530,
+        "text": "/* @__PURE__ */ (0, import_jsx_runtime.jsx)(\"pre\", { className: \"si-code\", children: `curl -s -X POST '${created.url}' \\\\"
+      },
+      {
+        "file": "scripts/publish-candidate.mjs",
+        "line": 12,
+        "text": "const response = await fetch(`https://registry.npmjs.org/${name}/${version}`, {"
+      },
+      {
+        "file": "scripts/verify-client.mjs",
+        "line": 693,
+        "text": "assert.match(textOf(single), /curl -s -X POST/);"
+      },
+      {
+        "file": "scripts/verify-host.mjs",
+        "line": 242,
+        "text": "const response = await route.fetch(new Request('http://localhost/api/session-webhook-rpc', {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/bases.js",
+        "line": 18,
+        "text": "import { chmod, mkdir, readFile, rename, unlink, writeFile } from 'node:fs/promises';"
+      },
+      {
+        "file": "lib/bases.js",
+        "line": 451,
+        "text": "text = await readFile(this.#file, 'utf8');"
+      },
+      {
+        "file": "lib/bases.js",
+        "line": 495,
+        "text": "await mkdir(directory, { recursive: true, mode: 0o700 });"
+      },
+      {
+        "file": "lib/bases.js",
+        "line": 497,
+        "text": "await writeFile(temporary, `${snapshot}\\n`, { mode: 0o600 });"
+      },
+      {
+        "file": "lib/bases.js",
+        "line": 510,
+        "text": "await unlink(this.#file);"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/tools.js",
+        "line": 433,
+        "text": "const disposers = [tools.register(create), tools.register(list), tools.register(revoke)];"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "scripts/prepare-release.mjs",
+        "line": 1,
+        "text": "import { execFileSync } from 'node:child_process';"
+      },
+      {
+        "file": "scripts/publish-candidate.mjs",
+        "line": 1,
+        "text": "import { execFileSync } from 'node:child_process';"
+      },
+      {
+        "file": "scripts/verify-health-contract.mjs",
+        "line": 17,
+        "text": "import { spawnSync } from 'node:child_process';"
+      },
+      {
+        "file": "scripts/verify-health-contract.mjs",
+        "line": 41,
+        "text": "const result = spawnSync(process.execPath, [SCRIPT, ...args], {"
+      },
+      {
+        "file": "scripts/verify-release.mjs",
+        "line": 1,
+        "text": "import { execFileSync } from 'node:child_process';"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "package.json",
+        "line": 0,
+        "text": "scripts.prepare: node build.mjs"
+      }
+    ]
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "agents",
+    "connection",
+    "webServer"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

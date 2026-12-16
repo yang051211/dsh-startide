@@ -1,0 +1,87 @@
+{
+  "name": "@liuhange/dsh-dream-reflect-lite",
+  "version": "0.1.0",
+  "scannedAt": "2026-12-16T10:02:19.042Z",
+  "icon": null,
+  "network": {
+    "hit": false,
+    "evidence": []
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/store.js",
+        "line": 12,
+        "text": "import { appendFile, mkdir } from 'node:fs/promises';"
+      },
+      {
+        "file": "lib/store.js",
+        "line": 13,
+        "text": "import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';"
+      },
+      {
+        "file": "lib/store.js",
+        "line": 46,
+        "text": "await mkdir(dir, { recursive: true });"
+      },
+      {
+        "file": "lib/store.js",
+        "line": 47,
+        "text": "const existing = existsSync(file) ? readFileSync(file, 'utf8') : '';"
+      },
+      {
+        "file": "lib/store.js",
+        "line": 49,
+        "text": "await appendFile(file, `${separator}${card}`, 'utf8');"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 28,
+        "text": "export const inject = ['tools', 'systemPrompt'];"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 218,
+        "text": "disposers.push(ctx.tools.register(createRecallTool(toolDeps)));"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 219,
+        "text": "disposers.push(ctx.tools.register(createReflectNowTool(toolDeps)));"
+      },
+      {
+        "file": "lib/tools.js",
+        "line": 5,
+        "text": "* `execute` 必须返回与 schema 一致的对象。少任何一项，`ctx.tools.register()` 会当场抛"
+      },
+      {
+        "file": "lib/types.js",
+        "line": 6,
+        "text": "*    这样 `ctx.tools` / `ctx.systemPrompt` / `ctx.llm` 与"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": false,
+    "evidence": []
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "systemPrompt",
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

@@ -1,0 +1,72 @@
+{
+  "name": "dsh-aws-codecommit",
+  "version": "1.1.1",
+  "scannedAt": "2026-12-16T10:02:22.962Z",
+  "icon": "dsh-aws-codecommit.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 411,
+        "text": "const res = await fetch(`${API}${path}`, {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 4,
+        "text": "import { existsSync, readFileSync } from 'node:fs';"
+      },
+      {
+        "file": "index.js",
+        "line": 153,
+        "text": "const config = existsSync(configPath) ? parseIni(readFileSync(configPath, 'utf8')) : {};"
+      },
+      {
+        "file": "index.js",
+        "line": 154,
+        "text": "const creds = existsSync(credPath) ? parseIni(readFileSync(credPath, 'utf8')) : {};"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": false,
+    "evidence": []
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 3,
+        "text": "import { spawn } from 'node:child_process';"
+      },
+      {
+        "file": "index.js",
+        "line": 58,
+        "text": "const child = spawn('aws', [...args, '--output', 'json', '--no-cli-pager'], { env: process.env });"
+      },
+      {
+        "file": "index.js",
+        "line": 199,
+        "text": "child = spawn('aws', ['--version'], { env: process.env });"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "webServer"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

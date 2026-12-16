@@ -1,0 +1,119 @@
+{
+  "name": "dsh-zentao-buglens",
+  "version": "0.1.0",
+  "scannedAt": "2026-12-16T10:02:20.084Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "dist/ai.js",
+        "line": 31,
+        "text": "    const response = await fetch(endpoint, { method: 'POST', redirect: 'error', signal: AbortSignal.timeout(90000), headers: { Authorization: `Bearer ${key}`, '"
+      },
+      {
+        "file": "dist/cli.js",
+        "line": 59,
+        "text": "const ping = await fetch(r.origin + '/api/drafts', { headers: { Authorization: `Bearer ${r.token}` }, signal: AbortSignal.timeout(1000) });"
+      },
+      {
+        "file": "dist/server.js",
+        "line": 1,
+        "text": "import { createServer } from 'node:http';"
+      },
+      {
+        "file": "extension/background.js",
+        "line": 10,
+        "text": "ation();let response;try{response=await fetch(url.origin+'/api/'+path,{method,headers:{Authorization:'Bearer '+token,...(body?{'Content-Type':'application/json'"
+      },
+      {
+        "file": "ui/app.js",
+        "line": 8,
+        "text": "i(path,method='GET',data){const r=await fetch('/api/'+path,{method,headers:{Authorization:'Bearer '+token,...(data?{'Content-Type':'application/json'}:{})},body"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "dist/ai.js",
+        "line": 1,
+        "text": "import { readFile } from 'node:fs/promises';"
+      },
+      {
+        "file": "dist/ai.js",
+        "line": 22,
+        "text": "const buf = await readFile(store.image(img.id));"
+      },
+      {
+        "file": "dist/cli.js",
+        "line": 3,
+        "text": "import { readFile, readdir, cp, mkdir, unlink, open as openFile } from 'node:fs/promises';"
+      },
+      {
+        "file": "dist/cli.js",
+        "line": 32,
+        "text": "await mkdir(parent, { recursive: true });"
+      },
+      {
+        "file": "dist/cli.js",
+        "line": 34,
+        "text": "await mkdir(target);"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "dist/index.js",
+        "line": 7,
+        "text": "export const inject = ['tools'];"
+      },
+      {
+        "file": "dist/index.js",
+        "line": 36,
+        "text": "ctx.tools.register(tool);"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "dist/cli.js",
+        "line": 2,
+        "text": "import { spawn } from 'node:child_process';"
+      },
+      {
+        "file": "dist/cli.js",
+        "line": 15,
+        "text": "const child = spawn(cmd, process.platform === 'win32' ? ['/c', 'start', '', url] : [url], { stdio: 'ignore', detached: true });"
+      },
+      {
+        "file": "dist/cli.js",
+        "line": 68,
+        "text": "const child = spawn(process.execPath, [fileURLToPath(import.meta.url), 'serve'], { env: process.env, stdio: ['ignore', log.fd, log.fd], detached: true });"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 2,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "tools"
+  ],
+  "setupHints": [
+    {
+      "file": "README.zh-CN.md",
+      "line": 49,
+      "text": "1. 全局安装核心服务，保证扩展目录稳定：`npm install -g dsh-zentao-buglens@0.1.0`。"
+    }
+  ],
+  "skippedEntries": []
+}

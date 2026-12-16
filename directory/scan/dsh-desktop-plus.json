@@ -1,24 +1,24 @@
 {
   "name": "dsh-desktop-plus",
-  "version": "0.2.0",
-  "scannedAt": "2026-12-06T22:01:39.905Z",
+  "version": "0.4.2",
+  "scannedAt": "2026-12-16T10:02:21.128Z",
   "icon": "dsh-desktop-plus.svg",
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "lib/client.js",
-        "line": 313,
+        "line": 403,
         "text": "fetch(CLIENT_REPORT_ROUTE, {"
       },
       {
         "file": "lib/client.js",
-        "line": 409,
+        "line": 561,
         "text": "const response = await fetch(url, init)"
       },
       {
         "file": "lib/client.sessions.js",
-        "line": 348,
+        "line": 329,
         "text": "const response = await fetch(DELETE_ROUTE, {"
       }
     ]
@@ -27,19 +27,29 @@
     "hit": true,
     "evidence": [
       {
-        "file": "lib/session-admin.js",
+        "file": "lib/host/session-admin.js",
         "line": 33,
         "text": "import { readdir, rm, stat } from 'node:fs/promises'"
       },
       {
-        "file": "lib/session-admin.js",
-        "line": 276,
+        "file": "lib/host/session-admin.js",
+        "line": 275,
         "text": "await rm(plan.logDirectory, { recursive: true, force: true })"
       },
       {
-        "file": "lib/session-admin.js",
-        "line": 322,
+        "file": "lib/host/session-admin.js",
+        "line": 321,
         "text": "await rm(projectionCachePathFor(sessionId, dshHomeFromLogDirectory(plan.logDirectory)), { force: true })"
+      },
+      {
+        "file": "lib/host/set-auto-approval.js",
+        "line": 88,
+        "text": "const fs = process.getBuiltinModule?.('node:fs')"
+      },
+      {
+        "file": "lib/host/set-auto-approval.js",
+        "line": 90,
+        "text": "fs.appendFileSync(options.traceFile, JSON.stringify({ at: new Date().toISOString(), ...record }) + '\\n')"
       }
     ]
   },
@@ -47,8 +57,8 @@
     "hit": true,
     "evidence": [
       {
-        "file": "lib/suggest-replies.js",
-        "line": 568,
+        "file": "lib/host/suggest-replies.js",
+        "line": 838,
         "text": "const dispose = scope.effect(() => scope.tools.register(defineTool({"
       }
     ]

@@ -1,0 +1,92 @@
+{
+  "name": "agentarts-instrumentation-dsh",
+  "version": "1.0.2",
+  "scannedAt": "2026-12-16T10:02:16.633Z",
+  "icon": "agentarts-instrumentation-dsh.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "dist/plugin.mjs",
+        "line": 20164,
+        "text": "function fetch(filename, options, callback) {"
+      },
+      {
+        "file": "dist/plugin.mjs",
+        "line": 20174,
+        "text": "          return err && typeof XMLHttpRequest !== \"undefined\" ? fetch.xhr(filename, options, callback) : err ? callback(err) : callback(null, options.binary ? c"
+      },
+      {
+        "file": "dist/plugin.mjs",
+        "line": 20179,
+        "text": "var xhr = new XMLHttpRequest();"
+      },
+      {
+        "file": "dist/plugin.mjs",
+        "line": 21712,
+        "text": "fetch(resolved2, false, depth + 1);"
+      },
+      {
+        "file": "dist/plugin.mjs",
+        "line": 21717,
+        "text": "fetch(resolved2, true, depth + 1);"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "configure/dsh-agentarts-plugin.ps1",
+        "line": 78,
+        "text": "const fs = require('fs')"
+      },
+      {
+        "file": "configure/dsh-agentarts-plugin.ps1",
+        "line": 82,
+        "text": "function readNoBom(f) { let t = fs.readFileSync(f, 'utf8'); if (t.charCodeAt(0) === 0xfeff) t = t.slice(1); return t }"
+      },
+      {
+        "file": "configure/dsh-agentarts-plugin.ps1",
+        "line": 96,
+        "text": "function readExisting(f) { const raw = fs.readFileSync(f, 'utf8'); try { return JSON.parse(raw) } catch { return JSON.parse(stripComments(raw)) } }"
+      },
+      {
+        "file": "configure/dsh-agentarts-plugin.ps1",
+        "line": 97,
+        "text": "fs.mkdirSync(path.dirname(configPath), { recursive: true })"
+      },
+      {
+        "file": "configure/dsh-agentarts-plugin.ps1",
+        "line": 118,
+        "text": "fs.writeFileSync(configPath, JSON.stringify(config, null, 2) + '\\n')"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": false,
+    "evidence": []
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "dist/plugin.mjs",
+        "line": 6722,
+        "text": "var child_process = __require(\"child_process\");"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "sessions"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

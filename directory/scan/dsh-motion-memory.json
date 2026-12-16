@@ -1,0 +1,116 @@
+{
+  "name": "dsh-motion-memory",
+  "version": "0.6.6",
+  "scannedAt": "2026-12-16T10:02:14.865Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "mm-compress/client.js",
+        "line": 57,
+        "text": "return fetch(channel + '/' + endpoint, {"
+      },
+      {
+        "file": "mm-profile/client.js",
+        "line": 32,
+        "text": "return fetch(channel + '/' + endpoint, {"
+      },
+      {
+        "file": "mm-settings/client.js",
+        "line": 987,
+        "text": "return fetch('/mmsettings/' + endpoint, {"
+      },
+      {
+        "file": "motion-memory-modules/admin.mjs",
+        "line": 312,
+        "text": "const res = await fetch(base.replace(/\\/+$/, '') + '/chat/completions', {"
+      },
+      {
+        "file": "motion-memory-modules/semantic.mjs",
+        "line": 307,
+        "text": "const res = await fetch('http://127.0.0.1:11434/api/embed', {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "mm-compress/index.js",
+        "line": 9,
+        "text": "import { readFileSync, writeFileSync, renameSync, mkdirSync, existsSync } from 'node:fs'"
+      },
+      {
+        "file": "mm-compress/index.js",
+        "line": 14,
+        "text": "export const inject = ['fs', 'connection', 'webServer']"
+      },
+      {
+        "file": "mm-compress/index.js",
+        "line": 267,
+        "text": "let text = readFileSync(cp, 'utf8')"
+      },
+      {
+        "file": "mm-compress/index.js",
+        "line": 279,
+        "text": "if (idx > 0) mkdirSync(cp.slice(0, idx), { recursive: true })"
+      },
+      {
+        "file": "mm-compress/index.js",
+        "line": 281,
+        "text": "writeFileSync(tmp, JSON.stringify(cfg, null, 1), 'utf8')"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "motion-memory-modules/core.mjs",
+        "line": 72,
+        "text": "const tools = ctx.tools"
+      },
+      {
+        "file": "motion-memory.js",
+        "line": 20,
+        "text": "// defineTool 把作者态参数规格编译成 ctx.tools.register() 要求的原始 JSON"
+      },
+      {
+        "file": "motion-memory.js",
+        "line": 170,
+        "text": "export const inject = ['fs', 'tools', 'sandboxPolicy']"
+      },
+      {
+        "file": "motion-memory.js",
+        "line": 240,
+        "text": "add('tools.register', () => typeof ctx.tools?.register === 'function')"
+      },
+      {
+        "file": "motion-memory.js",
+        "line": 243,
+        "text": "add('tools.schemas/getAll', () => typeof ctx.tools?.schemas === 'function' || typeof ctx.tools?.getAll === 'function')"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "motion-memory.js",
+        "line": 93,
+        "text": "import { execFile as execFileCb } from 'node:child_process'"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [],
+  "setupHints": [],
+  "skippedEntries": []
+}

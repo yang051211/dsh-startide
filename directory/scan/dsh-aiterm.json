@@ -1,7 +1,7 @@
 {
   "name": "dsh-aiterm",
-  "version": "0.5.14",
-  "scannedAt": "2026-11-21T08:41:48.955Z",
+  "version": "0.5.16",
+  "scannedAt": "2026-12-16T10:02:18.381Z",
   "icon": "dsh-aiterm.svg",
   "network": {
     "hit": true,
@@ -67,29 +67,29 @@
     "hit": true,
     "evidence": [
       {
+        "file": "lib/host/disclosure.js",
+        "line": 179,
+        "text": "* DSH registers a tool for a scope, not for a step: `ctx.tools.register()`"
+      },
+      {
+        "file": "lib/host/disclosure.js",
+        "line": 185,
+        "text": "* plugin keeps working against any host that ships `ctx.tools.include()`."
+      },
+      {
+        "file": "lib/host/disclosure.js",
+        "line": 273,
+        "text": "*   `tools` is `ctx.tools`, read through for permission verification;"
+      },
+      {
+        "file": "lib/host/disclosure.js",
+        "line": 365,
+        "text": "// The effective view is `ctx.tools.get(name, agent)` in the running host;"
+      },
+      {
         "file": "lib/host/tools.js",
         "line": 5,
         "text": "* `ctx.tools.register`; this half imports no `@deepseek-ai/*` module. Every tool"
-      },
-      {
-        "file": "lib/host/tools.js",
-        "line": 346,
-        "text": "const disclosure = progressive ? createDisclosure({ mode: 'progressive', tools: ctx.tools }) : undefined"
-      },
-      {
-        "file": "lib/host/tools.js",
-        "line": 396,
-        "text": "ctx.effect(() => ctx.tools.register(guarded, { when }), `aiterm: tool ${definition.name}`)"
-      },
-      {
-        "file": "lib/host/tools.js",
-        "line": 399,
-        "text": "ctx.effect(() => ctx.tools.register(guarded), `aiterm: tool ${definition.name}`)"
-      },
-      {
-        "file": "lib/host/tools.js",
-        "line": 1528,
-        "text": "ctx.effect(() => ctx.tools.register(guardedDiscovery), `aiterm: tool ${DISCOVER_TOOL_NAME}`)"
       }
     ]
   },

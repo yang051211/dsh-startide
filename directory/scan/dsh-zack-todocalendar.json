@@ -1,0 +1,78 @@
+{
+  "name": "dsh-zack-todocalendar",
+  "version": "0.5.2",
+  "scannedAt": "2026-12-16T10:02:15.803Z",
+  "icon": "dsh-zack-todocalendar.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 923,
+        "text": "const response = await fetch(url, { credentials: 'same-origin', ...init })"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 14,
+        "text": "import { mkdir, readFile, rename, writeFile } from 'node:fs/promises'"
+      },
+      {
+        "file": "index.js",
+        "line": 494,
+        "text": "raw = await readFile(path, 'utf8')"
+      },
+      {
+        "file": "index.js",
+        "line": 509,
+        "text": "await mkdir(dirname(path), { recursive: true })"
+      },
+      {
+        "file": "index.js",
+        "line": 511,
+        "text": "await writeFile(temporary, `${JSON.stringify(document, null, 2)}\\n`, 'utf8')"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 22,
+        "text": "export const inject = ['tools', 'webServer']"
+      },
+      {
+        "file": "index.js",
+        "line": 2426,
+        "text": "ctx.effect(() => ctx.tools.register({"
+      },
+      {
+        "file": "index.js",
+        "line": 2466,
+        "text": "ctx.effect(() => ctx.tools.register({"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": false,
+    "evidence": []
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "tools",
+    "webServer"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

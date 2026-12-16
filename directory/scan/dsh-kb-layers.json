@@ -1,0 +1,135 @@
+{
+  "name": "dsh-kb-layers",
+  "version": "0.2.1",
+  "scannedAt": "2026-12-16T10:02:08.474Z",
+  "icon": "dsh-kb-layers.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 379,
+        "text": "const response = await fetch(API + path, { cache: 'no-store', ...options })"
+      },
+      {
+        "file": "client.js",
+        "line": 454,
+        "text": "void fetch(`${API}/client-report`, {"
+      },
+      {
+        "file": "client.js",
+        "line": 1257,
+        "text": "const response = await fetch("
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/extract.js",
+        "line": 6,
+        "text": "import { constants } from 'node:fs'"
+      },
+      {
+        "file": "lib/extract.js",
+        "line": 7,
+        "text": "import { access, mkdir, open, readFile, rename, rm } from 'node:fs/promises'"
+      },
+      {
+        "file": "lib/extract.js",
+        "line": 248,
+        "text": "script = await readFile(new URL('./word-convert.ps1', import.meta.url), 'utf8')"
+      },
+      {
+        "file": "lib/extract.js",
+        "line": 302,
+        "text": "await mkdir(workDir, { recursive: true })"
+      },
+      {
+        "file": "lib/extract.js",
+        "line": 320,
+        "text": "await rm(workDir, { recursive: true, force: true }).catch(() => {})"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 78,
+        "text": "export const inject = ['tools', 'systemPrompt']"
+      },
+      {
+        "file": "lib/tools.js",
+        "line": 130,
+        "text": "ctx.tools.register("
+      },
+      {
+        "file": "lib/tools.js",
+        "line": 379,
+        "text": "ctx.tools.register("
+      },
+      {
+        "file": "lib/tools.js",
+        "line": 522,
+        "text": "ctx.tools.register("
+      },
+      {
+        "file": "lib/tools.js",
+        "line": 672,
+        "text": "ctx.tools.register("
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/extract.js",
+        "line": 5,
+        "text": "import { spawn } from 'node:child_process'"
+      },
+      {
+        "file": "lib/extract.js",
+        "line": 79,
+        "text": "child = spawn(command, args, {"
+      },
+      {
+        "file": "lib/python.js",
+        "line": 9,
+        "text": "import { spawn } from 'node:child_process'"
+      },
+      {
+        "file": "lib/python.js",
+        "line": 21,
+        "text": "child = spawn(command, args, { windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'] })"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 1,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "systemPrompt",
+    "tools"
+  ],
+  "setupHints": [
+    {
+      "file": "README.md",
+      "line": 24,
+      "text": "pip install pymupdf python-docx python-pptx openpyxl"
+    },
+    {
+      "file": "README.md",
+      "line": 25,
+      "text": "pip install pillow   # 可选：过滤母版小图标、把 .emf/.wmf 转 PNG；缺了只降级不报错"
+    }
+  ],
+  "skippedEntries": []
+}

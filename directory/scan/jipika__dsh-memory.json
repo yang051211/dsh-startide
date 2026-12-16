@@ -1,35 +1,35 @@
 {
   "name": "@jipika/dsh-memory",
-  "version": "0.9.4",
-  "scannedAt": "2026-11-02T23:01:11.082Z",
+  "version": "0.9.6",
+  "scannedAt": "2026-12-16T10:02:14.724Z",
   "icon": "jipika__dsh-memory.svg",
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "client.js",
-        "line": 161,
-        "text": "return fetch(\"/dsh-memory/settings\", { headers: { accept: \"application/json\" } })"
+        "line": 488,
+        "text": "return fetch(memoryApi(\"/settings\"), { headers: { accept: \"application/json\" } })"
       },
       {
         "file": "client.js",
-        "line": 177,
-        "text": "return fetch(\"/dsh-memory/settings\", {"
+        "line": 504,
+        "text": "return fetch(memoryApi(\"/settings\"), {"
       },
       {
         "file": "client.js",
-        "line": 310,
-        "text": "fetch(\"/dsh-memory/content?target=\" + encodeURIComponent(target))"
+        "line": 642,
+        "text": "fetch(memoryApi(\"/content?target=\" + encodeURIComponent(target)))"
       },
       {
         "file": "client.js",
-        "line": 340,
-        "text": "fetch(\"/dsh-memory/write\", {"
+        "line": 672,
+        "text": "fetch(memoryApi(\"/write\"), {"
       },
       {
         "file": "client.js",
-        "line": 897,
-        "text": "fetch(\"/dsh-memory/activity?turn=\" + number + sid, { headers: { accept: \"application/json\" } })"
+        "line": 1250,
+        "text": "fetch(memoryApi(\"/activity?turn=\" + number + sid), { headers: { accept: \"application/json\" } })"
       }
     ]
   },
@@ -43,23 +43,23 @@
       },
       {
         "file": "index.js",
-        "line": 544,
+        "line": 632,
+        "text": "const text = readFileSync(filePath, \"utf8\");"
+      },
+      {
+        "file": "index.js",
+        "line": 743,
         "text": "return normalizeSettings(JSON.parse(readFileSync(SETTINGS_PATH, \"utf8\")));"
       },
       {
         "file": "index.js",
-        "line": 558,
-        "text": "mkdirSync(`${HOME}/.dsh/memory`, { recursive: true });"
+        "line": 757,
+        "text": "mkdirSync(MEMORY_ROOT, { recursive: true });"
       },
       {
         "file": "index.js",
-        "line": 559,
+        "line": 758,
         "text": "writeFileSync(SETTINGS_PATH, `${JSON.stringify(next, null, 2)}\\n`);"
-      },
-      {
-        "file": "index.js",
-        "line": 606,
-        "text": "return existsSync(path) ? readFileSync(path, \"utf8\") : \"\";"
       }
     ]
   },
@@ -68,13 +68,13 @@
     "evidence": [
       {
         "file": "index.js",
-        "line": 3252,
-        "text": "// 用外层 ctx.tools 在真实宿主是 undefined，注册静默失败（v0.8 首发实测踩的坑）。"
+        "line": 4557,
+        "text": "disposeSearch = toolCtx.tools.register({"
       },
       {
         "file": "index.js",
-        "line": 3257,
-        "text": "toolCtx.tools.register({"
+        "line": 4582,
+        "text": "disposeWrite = toolCtx.tools.register({"
       }
     ]
   },
@@ -88,12 +88,12 @@
       },
       {
         "file": "index.js",
-        "line": 2398,
+        "line": 3111,
         "text": "const child = execFile(shell.file, shell.args, { timeout: timeoutMs, maxBuffer: 1024 * 1024 }, (error, stdout, stderr) => {"
       },
       {
         "file": "index.js",
-        "line": 2794,
+        "line": 3552,
         "text": "const r = spawnSync(shell.file, shell.args, {"
       }
     ]

@@ -1,15 +1,35 @@
 {
   "name": "dsh-subagent-bridge",
-  "version": "0.24.0",
-  "scannedAt": "2026-11-25T23:07:31.413Z",
+  "version": "1.0.0",
+  "scannedAt": "2026-12-16T10:02:17.044Z",
   "icon": "dsh-subagent-bridge.svg",
   "network": {
     "hit": true,
     "evidence": [
       {
-        "file": "src/http.js",
-        "line": 2,
-        "text": "import { createServer } from 'node:http'"
+        "file": "client.js",
+        "line": 13,
+        "text": "const response = await fetch('api/subagent-bridge?asset=probe', { signal: controller.signal })"
+      },
+      {
+        "file": "panel/app.js",
+        "line": 53,
+        "text": "const res = await fetch(location.pathname, {"
+      },
+      {
+        "file": "panel/app.js",
+        "line": 223,
+        "text": "const result = await fetch(url)"
+      },
+      {
+        "file": "src-1.0.0/codex-hook.js",
+        "line": 5,
+        "text": "import { request } from 'node:http'"
+      },
+      {
+        "file": "src-1.0.0/dashboard.js",
+        "line": 18,
+        "text": "async fetch(request) {"
       }
     ]
   },
@@ -17,29 +37,29 @@
     "hit": true,
     "evidence": [
       {
-        "file": "src/constants.js",
-        "line": 1,
-        "text": "import { readFileSync } from 'node:fs'"
+        "file": "src-1.0.0/codex-hook.js",
+        "line": 3,
+        "text": "import { readFile } from 'node:fs/promises'"
       },
       {
-        "file": "src/constants.js",
-        "line": 5,
-        "text": "return JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')).version ?? '0.0.0'"
+        "file": "src-1.0.0/codex-hook.js",
+        "line": 10,
+        "text": "const { port, token } = JSON.parse(await readFile(config.endpointFile, 'utf8'))"
       },
       {
-        "file": "src/http.js",
-        "line": 1,
-        "text": "import { mkdir, readFile, writeFile } from 'node:fs/promises'"
+        "file": "src-1.0.0/codex-hook.js",
+        "line": 54,
+        "text": "prefs = JSON.parse(await readFile(config.workersFile, 'utf8')).preferences"
       },
       {
-        "file": "src/http.js",
-        "line": 374,
-        "text": "const parsed = JSON.parse(await readFile(endpointFile, 'utf8'))"
+        "file": "src-1.0.0/codex-hooks.js",
+        "line": 2,
+        "text": "import { access, constants, lstat, mkdir, readFile, readdir, rename, unlink, writeFile } from 'node:fs/promises'"
       },
       {
-        "file": "src/http.js",
-        "line": 389,
-        "text": "await mkdir(dirname(endpointFile), { recursive: true, mode: 0o700 })"
+        "file": "src-1.0.0/codex-hooks.js",
+        "line": 54,
+        "text": "return await readFile(path, 'utf8')"
       }
     ]
   },
@@ -47,14 +67,9 @@
     "hit": true,
     "evidence": [
       {
-        "file": "index.js",
-        "line": 74,
-        "text": "toolCtx.tools.register({"
-      },
-      {
-        "file": "index.js",
-        "line": 134,
-        "text": "toolCtx.tools.register({"
+        "file": "src-1.0.0/context.js",
+        "line": 15,
+        "text": "const tools = agent.ctx.get?.('tools') ?? agent.ctx.tools"
       }
     ]
   },
@@ -62,29 +77,24 @@
     "hit": true,
     "evidence": [
       {
-        "file": "src/api.js",
-        "line": 1,
-        "text": "import { spawn } from 'node:child_process'"
+        "file": "src-1.0.0/api.js",
+        "line": 255,
+        "text": "async spawn({ taskName, message, forkTurns, from, cwd, agentPreset, model, reasoningEffort, workspace, mode, team, type, budget, isolation, workflowId }) {"
       },
       {
-        "file": "src/api.js",
-        "line": 132,
-        "text": "async spawn({ taskName, message, forkTurns, from, cwd, agentPreset, model, reasoningEffort, workspace, mode, team }) {"
-      },
-      {
-        "file": "src/http.js",
-        "line": 202,
+        "file": "src-1.0.0/http.js",
+        "line": 225,
         "text": "await api.spawn({"
       },
       {
-        "file": "src/runners/claude.js",
-        "line": 1,
-        "text": "import { spawn } from 'node:child_process'"
+        "file": "src-1.0.0/workflows.js",
+        "line": 274,
+        "text": ": await api.spawn({"
       },
       {
-        "file": "src/runners/codex.js",
+        "file": "src-1.0.0/worktrees.js",
         "line": 1,
-        "text": "import { spawn } from 'node:child_process'"
+        "text": "import { execFile } from 'node:child_process'"
       }
     ]
   },
