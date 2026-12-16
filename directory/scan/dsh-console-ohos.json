@@ -1,7 +1,7 @@
 {
   "name": "dsh-console-ohos",
-  "version": "0.6.0",
-  "scannedAt": "2026-12-15T15:32:34.238Z",
+  "version": "0.8.0",
+  "scannedAt": "2026-12-16T22:34:58.018Z",
   "icon": null,
   "network": {
     "hit": true,
@@ -19,12 +19,17 @@
       {
         "file": "lib/client.js",
         "line": 54,
-        "text": "const response = await fetch(`${API}/devices/${encodeURIComponent(id)}`, {"
+        "text": "const response = await fetch(`${API}/${path}`, {"
       },
       {
-        "file": "lib/index.js",
-        "line": 526,
-        "text": "import { createServer } from \"node:http\";"
+        "file": "lib/client.js",
+        "line": 75,
+        "text": "const response = await fetch(`${API}/update-check`, {"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 87,
+        "text": "const response = await fetch(`${API}/devices/${encodeURIComponent(id)}`, {"
       }
     ]
   },
@@ -33,22 +38,27 @@
     "evidence": [
       {
         "file": "lib/index.js",
-        "line": 474,
+        "line": 5,
+        "text": "import { readFileSync as readFileSync3 } from \"node:fs\";"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 593,
         "text": "import { chmodSync, existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from \"node:fs\";"
       },
       {
         "file": "lib/index.js",
-        "line": 494,
+        "line": 625,
         "text": "const parsed = JSON.parse(readFileSync(this.file, \"utf8\"));"
       },
       {
         "file": "lib/index.js",
-        "line": 505,
+        "line": 636,
         "text": "mkdirSync(dirname(this.file), { recursive: true });"
       },
       {
         "file": "lib/index.js",
-        "line": 508,
+        "line": 638,
         "text": "writeFileSync(temporary, `${JSON.stringify(document, null, 2)}"
       }
     ]
@@ -58,8 +68,19 @@
     "evidence": []
   },
   "childProcess": {
-    "hit": false,
-    "evidence": []
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 118,
+        "text": "import { spawn } from \"node:child_process\";"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 251,
+        "text": "child = spawn(\"powershell.exe\", [\"-NoProfile\", \"-NonInteractive\", \"-EncodedCommand\", b64], {"
+      }
+    ]
   },
   "installScripts": {
     "hit": false,

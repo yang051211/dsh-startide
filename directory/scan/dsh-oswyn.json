@@ -1,19 +1,19 @@
 {
   "name": "dsh-oswyn",
-  "version": "2.4.5",
-  "scannedAt": "2026-12-08T20:04:51.821Z",
+  "version": "2.5.1",
+  "scannedAt": "2026-12-16T22:34:58.357Z",
   "icon": "dsh-oswyn.svg",
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "lib/client.js",
-        "line": 213,
+        "line": 258,
         "text": "fetch('/api/oswyn/status', { method: 'GET', credentials: 'same-origin', headers: { accept: 'application/json' } })"
       },
       {
         "file": "lib/client.js",
-        "line": 4190,
+        "line": 4516,
         "text": "fetch('/api/oswyn/status', { credentials: 'same-origin' })"
       },
       {
@@ -23,7 +23,7 @@
       },
       {
         "file": "lib/client/state.js",
-        "line": 1687,
+        "line": 1890,
         "text": "fetch('/api/oswyn/status', { credentials: 'same-origin' })"
       }
     ]
@@ -53,7 +53,7 @@
       },
       {
         "file": "lib/index.js",
-        "line": 156,
+        "line": 183,
         "text": "? globalThis.process.getBuiltinModule('node:fs') : null;"
       }
     ]
@@ -63,28 +63,28 @@
     "evidence": [
       {
         "file": "lib/index.js",
-        "line": 53,
+        "line": 60,
         "text": "export const inject = ['tools', 'commands', 'systemPrompt', 'sessions'];"
       },
       {
-        "file": "lib/tools/history-recall.js",
-        "line": 183,
-        "text": "ctx.tools.register({"
+        "file": "lib/index.js",
+        "line": 1251,
+        "text": "if (typeof ctx.tools?.executionMode !== 'function' || typeof ctx.tools?.resolveExecution !== 'function') return false;"
       },
       {
-        "file": "lib/tools/protect.js",
-        "line": 14,
-        "text": "if (!ctx?.tools || typeof ctx.tools.register !== 'function') return;"
+        "file": "lib/index.js",
+        "line": 1274,
+        "text": "const mode = ctx.tools.executionMode(specExec);"
       },
       {
-        "file": "lib/tools/protect.js",
-        "line": 15,
-        "text": "ctx.tools.register({"
+        "file": "lib/index.js",
+        "line": 1276,
+        "text": "if (typeof ctx.tools.guardReason === 'function' && ctx.tools.guardReason(specExec) !== undefined) return false;"
       },
       {
-        "file": "lib/tools/recall.js",
-        "line": 106,
-        "text": "ctx.tools.register({"
+        "file": "lib/index.js",
+        "line": 1277,
+        "text": "const tool = ctx.tools.resolveExecution(name, agent, false);"
       }
     ]
   },

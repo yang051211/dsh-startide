@@ -1,0 +1,82 @@
+{
+  "name": "dsh-weekly-log",
+  "version": "0.1.3",
+  "scannedAt": "2026-12-16T22:34:58.208Z",
+  "icon": "dsh-weekly-log.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 97,
+        "text": "const response = await fetch('/weekly/api', {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/impl.js",
+        "line": 8,
+        "text": "import { promises as fsp, readFileSync } from 'node:fs'"
+      },
+      {
+        "file": "lib/impl.js",
+        "line": 16,
+        "text": "try { return JSON.parse(readFileSync(PACKAGE_PATH, 'utf8')).version ?? '0.0.0' } catch { return '0.0.0' }"
+      },
+      {
+        "file": "lib/impl.js",
+        "line": 134,
+        "text": "const raw = JSON.parse(await fsp.readFile(storePath(), 'utf8'))"
+      },
+      {
+        "file": "lib/impl.js",
+        "line": 148,
+        "text": "await fsp.mkdir(dirname(file), { recursive: true })"
+      },
+      {
+        "file": "lib/impl.js",
+        "line": 150,
+        "text": "await fsp.writeFile(tmp, JSON.stringify(state, null, 2), 'utf8')"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 8,
+        "text": "export const inject = ['tools']"
+      },
+      {
+        "file": "lib/impl.js",
+        "line": 770,
+        "text": "register(ctx.tools.register(weeklyLogTool(ctx, store, ops)))"
+      },
+      {
+        "file": "lib/impl.js",
+        "line": 771,
+        "text": "register(ctx.tools.register(weeklyReportTool(ctx, store, ops)))"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": false,
+    "evidence": []
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

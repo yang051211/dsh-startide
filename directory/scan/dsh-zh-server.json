@@ -1,0 +1,114 @@
+{
+  "name": "dsh-zh-server",
+  "version": "1.0.4",
+  "scannedAt": "2026-12-16T22:34:57.380Z",
+  "icon": "dsh-zh-server.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/client.js",
+        "line": 537,
+        "text": "response = await fetch(`${API}${path}`, options)"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 1721,
+        "text": "const response = await fetch(`${API}/upload?name=${encodeURIComponent(file.name || 'pack.zip')}`, {"
+      },
+      {
+        "file": "lib/core/download.mjs",
+        "line": 78,
+        "text": "return fetch(url, {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/core/convert.mjs",
+        "line": 6,
+        "text": "import fsp from 'node:fs/promises'"
+      },
+      {
+        "file": "lib/core/convert.mjs",
+        "line": 136,
+        "text": "await fsp.rm(from, { force: true })"
+      },
+      {
+        "file": "lib/core/convert.mjs",
+        "line": 582,
+        "text": "if (tempRoot) fsp.rm(tempRoot, { recursive: true, force: true }).catch(() => {})"
+      },
+      {
+        "file": "lib/core/detect.mjs",
+        "line": 8,
+        "text": "import fsp from 'node:fs/promises'"
+      },
+      {
+        "file": "lib/core/detect.mjs",
+        "line": 445,
+        "text": "if (tempModsDir) fsp.rm(tempModsDir, { recursive: true, force: true }).catch(() => {})"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.mjs",
+        "line": 11,
+        "text": "export const inject = ['tools', 'webServer']"
+      },
+      {
+        "file": "lib/index.mjs",
+        "line": 19,
+        "text": "ctx.effect(() => ctx.tools.register(tool), `dsh-zh-server: tool ${tool.name}`)"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/core/installer.mjs",
+        "line": 9,
+        "text": "import { spawn } from 'node:child_process'"
+      },
+      {
+        "file": "lib/core/installer.mjs",
+        "line": 77,
+        "text": "child = spawn("
+      },
+      {
+        "file": "lib/core/java.mjs",
+        "line": 8,
+        "text": "import { spawn } from 'node:child_process'"
+      },
+      {
+        "file": "lib/core/java.mjs",
+        "line": 121,
+        "text": "child = spawn(javaExe, ['-version'], { windowsHide: true })"
+      },
+      {
+        "file": "lib/service.mjs",
+        "line": 11,
+        "text": "import { spawn } from 'node:child_process'"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "tools",
+    "webServer"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

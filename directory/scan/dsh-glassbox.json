@@ -1,23 +1,86 @@
 {
   "name": "dsh-glassbox",
-  "version": "0.2.6",
-  "scannedAt": "2026-12-16T10:01:56.034Z",
+  "version": "0.3.3",
+  "scannedAt": "2026-12-16T22:34:40.845Z",
   "icon": "dsh-glassbox.png",
   "network": {
-    "hit": false,
-    "evidence": []
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/client.js",
+        "line": 2007,
+        "text": "response = await fetch(`${BASE}${force ? \"?force=1\" : \"\"}`, { cache: \"no-store\" });"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 2045,
+        "text": "const response = await fetch(`${BASE}/progress`, { cache: \"no-store\" });"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 2055,
+        "text": "const response = await fetch(`${BASE}/apply`, { method: \"POST\" });"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 3927,
+        "text": "const response = await fetch(`${REGISTRY}/${PACKAGE}/latest`, {"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 3937,
+        "text": "const full = await fetch(`${REGISTRY}/${PACKAGE}`, { headers: { accept: \"application/json\" } });"
+      }
+    ]
   },
   "fileSystem": {
-    "hit": false,
-    "evidence": []
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 1,
+        "text": "import { existsSync, readFileSync } from \"node:fs\";"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 2,
+        "text": "import { mkdir, rm, writeFile } from \"node:fs/promises\";"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 3873,
+        "text": "const read = JSON.parse(readFileSync(manifest, \"utf8\"));"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 4048,
+        "text": "await mkdir(dir, { recursive: true });"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 4062,
+        "text": "await writeFile(file, Buffer.concat(chunks.map((chunk) => Buffer.from(chunk))));"
+      }
+    ]
   },
   "agentTools": {
     "hit": false,
     "evidence": []
   },
   "childProcess": {
-    "hit": false,
-    "evidence": []
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 6,
+        "text": "import { spawn } from \"node:child_process\";"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 4068,
+        "text": "const child = spawn(cli, ["
+      }
+    ]
   },
   "installScripts": {
     "hit": false,

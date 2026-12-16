@@ -1,14 +1,14 @@
 {
   "name": "dsh-sub2api",
-  "version": "0.16.92",
-  "scannedAt": "2026-12-15T15:31:51.732Z",
+  "version": "0.16.94",
+  "scannedAt": "2026-12-16T22:34:36.496Z",
   "icon": null,
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "lib/client.js",
-        "line": 68,
+        "line": 58,
         "text": "response = await fetch(PREFIX + path, init);"
       }
     ]
@@ -17,29 +17,29 @@
     "hit": true,
     "evidence": [
       {
+        "file": "lib/config.js",
+        "line": 12,
+        "text": "import { readFile, readdir } from \"node:fs/promises\";"
+      },
+      {
+        "file": "lib/config.js",
+        "line": 318,
+        "text": "const previous = JSON.parse(await readFile(path, \"utf8\"))?.base;"
+      },
+      {
         "file": "lib/index.js",
-        "line": 13,
+        "line": 15,
         "text": "import { readFileSync } from \"node:fs\";"
       },
       {
         "file": "lib/index.js",
-        "line": 46,
+        "line": 48,
         "text": "return JSON.parse(readFileSync(new URL(\"../package.json\", import.meta.url), \"utf8\")).version;"
       },
       {
         "file": "lib/panel-store.js",
         "line": 10,
         "text": "import { mkdir, readFile } from \"node:fs/promises\";"
-      },
-      {
-        "file": "lib/panel-store.js",
-        "line": 58,
-        "text": "return JSON.parse(await readFile(path, \"utf8\"));"
-      },
-      {
-        "file": "lib/panel-store.js",
-        "line": 208,
-        "text": "await mkdir(dirname(this.deps.path()), { recursive: true });"
       }
     ]
   },
@@ -48,7 +48,7 @@
     "evidence": [
       {
         "file": "lib/index.js",
-        "line": 442,
+        "line": 395,
         "text": ".map((tool) => tools.register(tool));"
       }
     ]

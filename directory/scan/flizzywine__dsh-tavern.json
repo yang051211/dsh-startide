@@ -1,14 +1,14 @@
 {
   "name": "@flizzywine/dsh-tavern",
-  "version": "1.5.5",
-  "scannedAt": "2026-12-16T10:02:08.973Z",
+  "version": "1.5.6",
+  "scannedAt": "2026-12-16T22:34:50.009Z",
   "icon": "flizzywine__dsh-tavern.svg",
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "client.js",
-        "line": 695,
+        "line": 719,
         "text": "const response = await fetch(`${CHANNEL}/offline-update-upload`, {"
       },
       {
@@ -18,7 +18,12 @@
       },
       {
         "file": "lib/installer-download.mjs",
-        "line": 31,
+        "line": 34,
+        "text": "const response = await fetch(pointerUrl, { cache: 'no-store', signal: AbortSignal.timeout(POINTER_TIMEOUT_MS) })"
+      },
+      {
+        "file": "lib/installer-download.mjs",
+        "line": 68,
         "text": "const response = await fetch(source, { signal: AbortSignal.timeout(TIMEOUT_MS) })"
       }
     ]
@@ -94,7 +99,11 @@
   "dependencies": 0,
   "minifiedFiles": [],
   "binaryFiles": [],
-  "requiredServices": [],
+  "requiredServices": [
+    "connection",
+    "profileContext",
+    "webServer"
+  ],
   "setupHints": [],
   "skippedEntries": []
 }

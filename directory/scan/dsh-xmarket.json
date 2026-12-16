@@ -1,14 +1,14 @@
 {
   "name": "dsh-xmarket",
-  "version": "0.5.0",
-  "scannedAt": "2026-12-14T15:53:38.046Z",
+  "version": "0.6.0",
+  "scannedAt": "2026-12-16T22:34:45.920Z",
   "icon": null,
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "lib/client.js",
-        "line": 177,
+        "line": 158,
         "text": "var response = await fetch(API + path, Object.assign({"
       },
       {
@@ -59,8 +59,24 @@
     ]
   },
   "agentTools": {
-    "hit": false,
-    "evidence": []
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 445,
+        "text": "export const inject = ['webServer', 'pluginManager', 'tools']"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 800,
+        "text": "if (ctx.tools !== undefined && ctx.tools !== null && typeof ctx.tools.register === 'function') {"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 806,
+        "text": "ctx.effect(() => ctx.tools.register(definition), `dsh-xmarket tool ${definition.name}`)"
+      }
+    ]
   },
   "childProcess": {
     "hit": true,
@@ -81,6 +97,7 @@
   "binaryFiles": [],
   "requiredServices": [
     "pluginManager",
+    "tools",
     "webServer"
   ],
   "setupHints": [],

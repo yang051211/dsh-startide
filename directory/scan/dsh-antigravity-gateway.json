@@ -1,0 +1,108 @@
+{
+  "name": "dsh-antigravity-gateway",
+  "version": "0.3.0",
+  "scannedAt": "2026-12-16T22:34:55.665Z",
+  "icon": "dsh-antigravity-gateway.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/core/auth.js",
+        "line": 56,
+        "text": "? (url, init) => options.transport.fetch(url, init)"
+      },
+      {
+        "file": "lib/core/auth.js",
+        "line": 57,
+        "text": ": (url, init) => fetch(url, init));"
+      },
+      {
+        "file": "lib/core/oauth.js",
+        "line": 8,
+        "text": "import http from 'node:http';"
+      },
+      {
+        "file": "lib/core/transport/http-client.js",
+        "line": 12,
+        "text": "import { Agent, ProxyAgent, fetch as undiciFetch, request as undiciRequest } from 'undici';"
+      },
+      {
+        "file": "lib/core/transport/http-client.js",
+        "line": 153,
+        "text": "async fetch(inputUrl, init = {}) {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/core/auth.js",
+        "line": 6,
+        "text": "import fs from 'node:fs';"
+      },
+      {
+        "file": "lib/core/auth.js",
+        "line": 360,
+        "text": "record = JSON.parse(fs.readFileSync(file, 'utf8'));"
+      },
+      {
+        "file": "lib/core/catalog.js",
+        "line": 5,
+        "text": "import fs from 'node:fs';"
+      },
+      {
+        "file": "lib/core/catalog.js",
+        "line": 79,
+        "text": "fs.unlinkSync(this.cacheFile);"
+      },
+      {
+        "file": "lib/core/catalog.js",
+        "line": 99,
+        "text": "fs.unlinkSync(this.cacheFile);"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/dsh/log-service.js",
+        "line": 74,
+        "text": "disposers.push(tools.register({"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/core/auth.js",
+        "line": 9,
+        "text": "import { spawn } from 'node:child_process';"
+      },
+      {
+        "file": "lib/core/auth.js",
+        "line": 482,
+        "text": "const child = spawn(command.cmd, command.args, { detached: true, stdio: 'ignore' });"
+      },
+      {
+        "file": "lib/core/transport/proxy.js",
+        "line": 5,
+        "text": "import { execFileSync } from 'node:child_process';"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 1,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "llm"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

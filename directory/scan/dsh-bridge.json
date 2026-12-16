@@ -1,37 +1,63 @@
 {
   "name": "dsh-bridge",
-  "version": "0.1.0-rc.17",
-  "scannedAt": "2026-10-26T10:07:30.374Z",
+  "version": "0.1.0-rc.19",
+  "scannedAt": "2026-12-16T22:34:50.044Z",
   "icon": null,
   "network": {
     "hit": false,
     "evidence": []
   },
   "fileSystem": {
-    "hit": false,
-    "evidence": []
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/ipc.js",
+        "line": 1,
+        "text": "import { chmod, mkdir, rm } from \"node:fs/promises\";"
+      },
+      {
+        "file": "lib/ipc.js",
+        "line": 47,
+        "text": "await mkdir(dirname(path), { recursive: true, mode: 0o700 });"
+      },
+      {
+        "file": "lib/ipc.js",
+        "line": 48,
+        "text": "await rm(path, { force: true });"
+      },
+      {
+        "file": "lib/ipc.js",
+        "line": 77,
+        "text": "await rm(path, { force: true });"
+      }
+    ]
   },
   "agentTools": {
     "hit": true,
     "evidence": [
       {
         "file": "lib/index.js",
-        "line": 18,
+        "line": 22,
         "text": "const inject = [\"agents\", \"tools\", \"sessionPersistence\", \"workspaceRegistry\", \"typert\"];"
       },
       {
         "file": "lib/index.js",
-        "line": 229,
+        "line": 374,
         "text": "ctx.tools.register(defineTool({"
       },
       {
         "file": "lib/index.js",
-        "line": 247,
+        "line": 392,
         "text": "ctx.tools.register(defineTool({"
       },
       {
         "file": "lib/index.js",
-        "line": 302,
+        "line": 448,
+        "text": "ctx.tools.register(defineTool({"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 512,
         "text": "ctx.tools.register(defineTool({"
       }
     ]

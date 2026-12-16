@@ -1,0 +1,87 @@
+{
+  "name": "@hao0311/dsh-toolbox",
+  "version": "0.5.13",
+  "scannedAt": "2026-12-16T22:34:57.861Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 149,
+        "text": "return fetch(`${API}${path}`, {"
+      },
+      {
+        "file": "client.js",
+        "line": 304,
+        "text": "await fetch(`${API}/net/info?t=${Date.now()}-${Math.random().toString(36).slice(2, 6)}`, {"
+      },
+      {
+        "file": "client.js",
+        "line": 356,
+        "text": "const res = await fetch(`${API}/net/download?${query}&sid=${sid}&s=${idx}&t=${Date.now()}`, {"
+      },
+      {
+        "file": "client.js",
+        "line": 473,
+        "text": "const xhr = new XMLHttpRequest();"
+      },
+      {
+        "file": "client.js",
+        "line": 847,
+        "text": "fetch('/api/toolbox/net/freeze', {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 12,
+        "text": "import { appendFileSync, readFileSync, statSync } from 'node:fs';"
+      },
+      {
+        "file": "index.js",
+        "line": 55,
+        "text": "const text = readFileSync(path, 'utf8');"
+      },
+      {
+        "file": "index.js",
+        "line": 414,
+        "text": "appendFileSync(FREEZE_FILE, JSON.stringify({ at: Date.now(), ...body }) + '\\n', 'utf8');"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": false,
+    "evidence": []
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 16,
+        "text": "import { execFile } from 'node:child_process';"
+      },
+      {
+        "file": "index.js",
+        "line": 92,
+        "text": "execFile(cmd, args, { timeout, windowsHide: true, maxBuffer: 1 << 20, encoding: 'buffer' }, (error, stdout) => {"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "connection"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

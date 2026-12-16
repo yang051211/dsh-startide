@@ -1,27 +1,39 @@
 {
   "name": "dsh-local-kb-host",
-  "version": "0.2.7",
-  "scannedAt": "2026-12-13T06:04:33.445Z",
+  "version": "0.3.0",
+  "scannedAt": "2026-12-16T22:34:56.881Z",
   "icon": "dsh-local-kb-host.svg",
   "network": {
-    "hit": false,
-    "evidence": []
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 130,
+        "text": "return fetch(API_BASE + '/' + action, {"
+      }
+    ]
   },
   "fileSystem": {
-    "hit": false,
-    "evidence": []
+    "hit": true,
+    "evidence": [
+      {
+        "file": "view-server.js",
+        "line": 5,
+        "text": "import fs from 'node:fs';"
+      }
+    ]
   },
   "agentTools": {
     "hit": true,
     "evidence": [
       {
         "file": "index.js",
-        "line": 6,
-        "text": "export const inject = ['tools', 'systemPrompt'];"
+        "line": 7,
+        "text": "export const inject = ['tools', 'systemPrompt', 'webServer'];"
       },
       {
         "file": "index.js",
-        "line": 358,
+        "line": 365,
         "text": "const dispose = ctx.tools.register(tool);"
       }
     ]
@@ -36,8 +48,18 @@
       },
       {
         "file": "index.js",
-        "line": 39,
+        "line": 40,
         "text": "const child = spawn(exe, [...prefix, CLI, command, '--json-args', '-'], {"
+      },
+      {
+        "file": "view-server.js",
+        "line": 7,
+        "text": "import { spawn } from 'node:child_process';"
+      },
+      {
+        "file": "view-server.js",
+        "line": 314,
+        "text": "child = spawn(exe, [...prefix, '-I', '-B', '-u', SEARCH_SCRIPT], {"
       }
     ]
   },
@@ -50,7 +72,8 @@
   "binaryFiles": [],
   "requiredServices": [
     "systemPrompt",
-    "tools"
+    "tools",
+    "webServer"
   ],
   "setupHints": [],
   "skippedEntries": []

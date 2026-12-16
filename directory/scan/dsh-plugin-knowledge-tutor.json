@@ -1,0 +1,113 @@
+{
+  "name": "dsh-plugin-knowledge-tutor",
+  "version": "0.5.9",
+  "scannedAt": "2026-12-16T22:34:42.323Z",
+  "icon": "dsh-plugin-knowledge-tutor.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/client.js",
+        "line": 305,
+        "text": "const response = await fetch(url, options)"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 1801,
+        "text": "fetch('https://registry.npmjs.org/dsh-plugin-knowledge-tutor/latest')"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 32,
+        "text": "import { readFileSync } from 'node:fs'"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 41,
+        "text": "return JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')).version ?? 'unknown'"
+      },
+      {
+        "file": "lib/prompt.js",
+        "line": 28,
+        "text": "import { readFileSync, statSync } from 'node:fs'"
+      },
+      {
+        "file": "lib/prompt.js",
+        "line": 96,
+        "text": "const text = readFileSync(PERSONA_FILE, 'utf8').trim()"
+      },
+      {
+        "file": "lib/store.js",
+        "line": 26,
+        "text": "import { copyFileSync, existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs'"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/tools.js",
+        "line": 49,
+        "text": "* apply 里访问 ctx.tools 会直接抛 \"cannot get property tools without inject\"。"
+      },
+      {
+        "file": "lib/tools.js",
+        "line": 51,
+        "text": "export const inject = ['tools']"
+      },
+      {
+        "file": "lib/tools.js",
+        "line": 89,
+        "text": "* ctx 是\"我能用的东西\"清单，比如 ctx.tools 就是工具注册表。"
+      },
+      {
+        "file": "lib/tools.js",
+        "line": 97,
+        "text": "ctx.tools.register({"
+      },
+      {
+        "file": "lib/tools.js",
+        "line": 187,
+        "text": "ctx.tools.register({"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 31,
+        "text": "import { spawn } from 'node:child_process'"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 371,
+        "text": "const child = spawn('powershell', ['-NoProfile', '-STA', '-Command', script], {"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 418,
+        "text": "const child = spawn(command, [dir], { detached: true, stdio: 'ignore' })"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "webServer"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

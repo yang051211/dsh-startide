@@ -1,7 +1,7 @@
 {
   "name": "dsh-github-desk",
-  "version": "0.1.15",
-  "scannedAt": "2026-12-15T15:31:59.567Z",
+  "version": "0.2.1",
+  "scannedAt": "2026-12-16T22:34:40.048Z",
   "icon": "dsh-github-desk.webp",
   "network": {
     "hit": true,
@@ -23,28 +23,28 @@
     "evidence": [
       {
         "file": "index.js",
-        "line": 13,
-        "text": "import { readFile, writeFile } from 'node:fs/promises'"
-      },
-      {
-        "file": "index.js",
-        "line": 14,
-        "text": "import { existsSync } from 'node:fs'"
-      },
-      {
-        "file": "index.js",
         "line": 15,
-        "text": "import { readdir, stat } from 'node:fs/promises'"
+        "text": "import { readFile, writeFile, readdir, stat, rename, unlink } from 'node:fs/promises'"
       },
       {
         "file": "index.js",
-        "line": 141,
+        "line": 164,
         "text": "const text = await readFile(CONFIG_PATH, 'utf8')"
       },
       {
         "file": "index.js",
-        "line": 161,
-        "text": "await writeFile(CONFIG_PATH, JSON.stringify(normalized, null, 2), { encoding: 'utf8', mode: 0o600 })"
+        "line": 192,
+        "text": "await writeFile(tmp, JSON.stringify(normalized, null, 2), { encoding: 'utf8', mode: 0o600 })"
+      },
+      {
+        "file": "index.js",
+        "line": 195,
+        "text": "await unlink(tmp).catch(() => {})"
+      },
+      {
+        "file": "index.js",
+        "line": 562,
+        "text": "try { bytes = await readFile(first.abs) } catch (error) { bytes = null }"
       }
     ]
   },
@@ -61,7 +61,9 @@
     "evidence": []
   },
   "dependencies": 0,
-  "minifiedFiles": [],
+  "minifiedFiles": [
+    "client.js"
+  ],
   "binaryFiles": [],
   "requiredServices": [
     "webServer"

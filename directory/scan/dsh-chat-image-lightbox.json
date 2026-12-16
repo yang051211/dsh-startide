@@ -1,7 +1,7 @@
 {
   "name": "dsh-chat-image-lightbox",
-  "version": "1.9.6",
-  "scannedAt": "2026-11-25T23:07:30.353Z",
+  "version": "1.11.42",
+  "scannedAt": "2026-12-16T22:34:53.358Z",
   "icon": "dsh-chat-image-lightbox.svg",
   "network": {
     "hit": true,
@@ -13,23 +13,23 @@
       },
       {
         "file": "lib/client.js",
-        "line": 1003,
+        "line": 1142,
+        "text": "fetch(\"/api/image-gallery/session-images?t=\" + Date.now() + \"&sessionId=\" + encodeURIComponent(igCurrentSessionId()), { cache: \"no-store\" })"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 1237,
+        "text": "fetch(\"/api/image-gallery/session-images?t=\" + Date.now() + \"&sessionId=\" + encodeURIComponent(igCurrentSessionId()), { cache: \"no-store\" })"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 1351,
+        "text": "      try { fetch(\"/api/image-gallery/diag\", { method: \"POST\", body: \"LOCATE \" + tag + \" \" + JSON.stringify(data || {}), keepalive: true }).catch(function () {}"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 1954,
         "text": "fetch(\"https://registry.npmjs.org/\" + IG_PKG + \"/latest\", { cache: \"no-store\" })"
-      },
-      {
-        "file": "lib/client.js",
-        "line": 1094,
-        "text": "fetch(GALLERY_REVEAL_URL + \"?abs=\" + encodeURIComponent(abs))"
-      },
-      {
-        "file": "lib/client.js",
-        "line": 1204,
-        "text": "fetch(originalUrl).then(function (r) {"
-      },
-      {
-        "file": "lib/client.js",
-        "line": 3591,
-        "text": "fetch(\"/api/image-gallery/diag\", {"
       }
     ]
   },
@@ -39,27 +39,27 @@
       {
         "file": "lib/index.js",
         "line": 1,
-        "text": "import { existsSync, statSync, readdirSync, mkdirSync, writeFileSync, appendFileSync, unlinkSync, openSync, readSync, closeSync } from \"node:fs\";"
+        "text": "import { existsSync, statSync, readdirSync, mkdirSync, writeFileSync, appendFileSync, unlinkSync, openSync, readSync, closeSync, readFileSync } from \"node:fs\";"
       },
       {
         "file": "lib/index.js",
-        "line": 2,
+        "line": 3,
         "text": "import { readFile } from \"node:fs/promises\";"
       },
       {
         "file": "lib/index.js",
-        "line": 16,
+        "line": 17,
         "text": "try { appendFileSync(IG_DIAG_PATH, new Date().toISOString() + \"  \" + line + \"\\n\"); } catch (e) {}"
       },
       {
         "file": "lib/index.js",
-        "line": 444,
+        "line": 448,
         "text": "try { mkdirSync(dir, { recursive: true }); } catch (e) {}"
       },
       {
         "file": "lib/index.js",
-        "line": 576,
-        "text": "try { unlinkSync(rows[idx].path); total -= rows[idx].size; removed++; } catch (e) {}"
+        "line": 507,
+        "text": "var buf = await readFile(dst);"
       }
     ]
   },
@@ -68,17 +68,17 @@
     "evidence": [
       {
         "file": "lib/index.js",
-        "line": 1977,
+        "line": 2417,
         "text": "export var inject = [\"webServer\", \"tools\", \"systemPrompt\"];"
       },
       {
         "file": "lib/index.js",
-        "line": 2010,
+        "line": 2492,
         "text": "if (tool && ctx.tools && typeof ctx.tools.register === \"function\") {"
       },
       {
         "file": "lib/index.js",
-        "line": 2012,
+        "line": 2494,
         "text": "return ctx.tools.register(tool);"
       }
     ]
@@ -88,28 +88,28 @@
     "evidence": [
       {
         "file": "lib/index.js",
-        "line": 7,
+        "line": 8,
         "text": "import { spawn } from \"node:child_process\";"
       },
       {
         "file": "lib/index.js",
-        "line": 415,
+        "line": 416,
         "text": "cp = spawn(\"powershell.exe\", [\"-NoProfile\", \"-NonInteractive\", \"-EncodedCommand\", b64], { windowsHide: true });"
       },
       {
         "file": "lib/index.js",
-        "line": 930,
+        "line": 483,
+        "text": "try { cp = spawn(\"powershell.exe\", [\"-NoProfile\", \"-NonInteractive\", \"-EncodedCommand\", b64], { windowsHide: true }); }"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 547,
+        "text": "try { cp = spawn(\"powershell.exe\", [\"-STA\", \"-NoProfile\", \"-NonInteractive\", \"-EncodedCommand\", b64], { windowsHide: true }); }"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 1370,
         "text": "spawn(\"explorer.exe\", [\"/select,\" + filePath], { detached: true, stdio: \"ignore\" }).unref();"
-      },
-      {
-        "file": "lib/index.js",
-        "line": 932,
-        "text": "spawn(\"open\", [\"-R\", filePath], { detached: true, stdio: \"ignore\" }).unref();"
-      },
-      {
-        "file": "lib/index.js",
-        "line": 935,
-        "text": "spawn(\"xdg-open\", [dirname(filePath)], { detached: true, stdio: \"ignore\" }).unref();"
       }
     ]
   },

@@ -1,0 +1,133 @@
+{
+  "name": "dsh-videocall",
+  "version": "0.2.3",
+  "scannedAt": "2026-12-16T22:34:56.453Z",
+  "icon": "dsh-videocall.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 21,
+        "text": "const res = await fetch(API, { cache: 'no-store' })"
+      },
+      {
+        "file": "client.js",
+        "line": 27,
+        "text": "const res = await fetch(API, {"
+      },
+      {
+        "file": "server/index.js",
+        "line": 15,
+        "text": "import { createServer } from 'node:http'"
+      },
+      {
+        "file": "server/index.js",
+        "line": 16,
+        "text": "import { createServer as createHttpsServer } from 'node:https'"
+      },
+      {
+        "file": "static/call.js",
+        "line": 84,
+        "text": "const res = await fetch(path, {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 14,
+        "text": "import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'"
+      },
+      {
+        "file": "index.js",
+        "line": 25,
+        "text": "try { return JSON.parse(readFileSync(join(pluginDir, 'package.json'), 'utf8')) } catch { return { version: '0.0.0' } }"
+      },
+      {
+        "file": "index.js",
+        "line": 244,
+        "text": "try { mkdirSync(join(dataDir, 'frames'), { recursive: true }) } catch (e) { log(`数据目录建不了：${e?.message ?? e}`) }"
+      },
+      {
+        "file": "index.js",
+        "line": 249,
+        "text": "try { return JSON.parse(readFileSync(PANEL_FILE, 'utf8')) } catch { return {} }"
+      },
+      {
+        "file": "index.js",
+        "line": 256,
+        "text": "const j = JSON.parse(readFileSync(NETWORKS_FILE, 'utf8'))"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 29,
+        "text": "export const inject = ['tools']"
+      },
+      {
+        "file": "index.js",
+        "line": 208,
+        "text": "* 宿主树里的 `defineTool`（拿不到就把原始 spec 直接交给 ctx.tools）。"
+      },
+      {
+        "file": "index.js",
+        "line": 224,
+        "text": "ctx.tools.register(defineTool(spec))"
+      },
+      {
+        "file": "index.js",
+        "line": 231,
+        "text": "ctx.tools.register(spec)"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 16,
+        "text": "import { spawn } from 'node:child_process'"
+      },
+      {
+        "file": "index.js",
+        "line": 313,
+        "text": "const ps = spawn(POWERSHELL, ["
+      },
+      {
+        "file": "server/tunnel.js",
+        "line": 12,
+        "text": "import { spawn } from 'node:child_process'"
+      },
+      {
+        "file": "server/tunnel.js",
+        "line": 32,
+        "text": "spawn('taskkill', ['/PID', String(child.pid), '/T', '/F'], { windowsHide: true })"
+      },
+      {
+        "file": "server/tunnel.js",
+        "line": 56,
+        "text": "child = spawn(binPath, ["
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

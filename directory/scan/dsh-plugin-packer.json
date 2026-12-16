@@ -1,0 +1,97 @@
+{
+  "name": "dsh-plugin-packer",
+  "version": "2.1.2",
+  "scannedAt": "2026-12-16T22:34:57.596Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/client.js",
+        "line": 271,
+        "text": "const response = await fetch(API + '/list?sort=' + encodeURIComponent(key) + '&order=' + encodeURIComponent(order), {"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 293,
+        "text": "const response = await fetch(API + '/export?name=' + encodeURIComponent(name));"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 362,
+        "text": "const response = await fetch(API + '/import', {"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 391,
+        "text": "const response = await fetch(API + '/latest?names=' + encodeURIComponent(names.join(',')), { headers: { accept: 'application/json' } });"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 292,
+        "text": "const response = await fetch('https://registry.npmjs.org/' + encodeURIComponent(name).replace(/^%40/, '@') + '/latest', {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/assets.js",
+        "line": 23,
+        "text": "import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, statSync } from 'node:fs';"
+      },
+      {
+        "file": "lib/assets.js",
+        "line": 24,
+        "text": "import { cp, mkdir, readdir, stat, writeFile } from 'node:fs/promises';"
+      },
+      {
+        "file": "lib/assets.js",
+        "line": 40,
+        "text": "return JSON.parse(readFileSync(file, 'utf8'));"
+      },
+      {
+        "file": "lib/assets.js",
+        "line": 348,
+        "text": "await mkdir(join(backup, '..'), { recursive: true });"
+      },
+      {
+        "file": "lib/assets.js",
+        "line": 353,
+        "text": "rmSync(installDir, { recursive: true, force: true });"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": false,
+    "evidence": []
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/assets.js",
+        "line": 26,
+        "text": "import { spawn } from 'node:child_process';"
+      },
+      {
+        "file": "lib/assets.js",
+        "line": 434,
+        "text": "const child = spawn(options.exe, options.args, {"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "webServer"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

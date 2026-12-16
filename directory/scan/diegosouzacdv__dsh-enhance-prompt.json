@@ -1,7 +1,7 @@
 {
   "name": "@diegosouzacdv/dsh-enhance-prompt",
-  "version": "1.6.4",
-  "scannedAt": "2026-12-16T10:02:02.017Z",
+  "version": "1.8.0",
+  "scannedAt": "2026-12-16T22:34:44.998Z",
   "icon": "diegosouzacdv__dsh-enhance-prompt.svg",
   "network": {
     "hit": true,
@@ -13,22 +13,22 @@
       },
       {
         "file": "client.js",
-        "line": 191,
+        "line": 270,
         "text": "fetch('/plugin/enhance-prompt?session=' + encodeURIComponent(sessionId || '') + since, {"
       },
       {
         "file": "client.js",
-        "line": 333,
+        "line": 427,
         "text": "fetch('/plugin/enhance-prompt?session=' + encodeURIComponent(sessionId || ''), { method: 'DELETE' })"
       },
       {
         "file": "client.js",
-        "line": 673,
+        "line": 820,
         "text": "fetch('/plugin/enhance-prompt?session=' + encodeURIComponent(sessionId || '') + '&ui=1', { headers: { 'Accept': 'application/json' } })"
       },
       {
         "file": "client.js",
-        "line": 736,
+        "line": 883,
         "text": "var response = await fetch('/plugin/enhance-prompt', {"
       }
     ]
@@ -38,34 +38,55 @@
     "evidence": [
       {
         "file": "index.js",
-        "line": 21,
+        "line": 24,
         "text": "import fs from 'node:fs'"
       },
       {
         "file": "index.js",
-        "line": 193,
+        "line": 336,
         "text": "const data = JSON.parse(fs.readFileSync(stateFile, 'utf8'))"
       },
       {
         "file": "index.js",
-        "line": 229,
+        "line": 372,
         "text": "if (Date.now() - fs.statSync(lock).mtimeMs > LOCK_STALE_MS) { fs.unlinkSync(lock); continue }"
       },
       {
         "file": "index.js",
-        "line": 238,
+        "line": 381,
         "text": "try { fs.unlinkSync(lock) } catch { /* already gone */ }"
       },
       {
         "file": "index.js",
-        "line": 244,
+        "line": 387,
         "text": "fs.mkdirSync(path.dirname(stateFile), { recursive: true }) // a fresh profile has no directory yet"
       }
     ]
   },
   "agentTools": {
-    "hit": false,
-    "evidence": []
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 588,
+        "text": "let disposeTodoShim = () => {} // v1.8.0: the todo_write registry included in ctx.tools"
+      },
+      {
+        "file": "index.js",
+        "line": 592,
+        "text": "// The shim lives in an `AgentToolRegistry` included once in `ctx.tools`: agents"
+      },
+      {
+        "file": "index.js",
+        "line": 596,
+        "text": "// it is shown only where `ctx.tools.get('todo_write', agent)` answers nothing."
+      },
+      {
+        "file": "index.js",
+        "line": 598,
+        "text": "try { toolsSvc = ctx.tools || null } catch { toolsSvc = null }"
+      }
+    ]
   },
   "childProcess": {
     "hit": false,

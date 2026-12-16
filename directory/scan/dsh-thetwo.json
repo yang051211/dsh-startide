@@ -1,0 +1,90 @@
+{
+  "name": "dsh-thetwo",
+  "version": "0.1.2",
+  "scannedAt": "2026-12-16T22:34:57.252Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/client.js",
+        "line": 272,
+        "text": "const response = await fetch(`/api/thetwo/${path}`, {"
+      },
+      {
+        "file": "lib/node.js",
+        "line": 1,
+        "text": "import http from 'node:http'"
+      },
+      {
+        "file": "lib/node.js",
+        "line": 54,
+        "text": "    const req = http.request(url, { method: bytes ? 'POST' : 'GET', signal, timeout: IDLE_TIMEOUT, headers: bytes ? { 'content-type': 'application/json', 'conte"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/files.js",
+        "line": 1,
+        "text": "import { mkdir, readFile, open, rename, unlink } from 'node:fs/promises'"
+      },
+      {
+        "file": "lib/files.js",
+        "line": 6,
+        "text": "try { return JSON.parse(await readFile(file, 'utf8')) }"
+      },
+      {
+        "file": "lib/files.js",
+        "line": 10,
+        "text": "await mkdir(dirname(file), { recursive: true })"
+      },
+      {
+        "file": "lib/files.js",
+        "line": 13,
+        "text": "try { await handle.writeFile(JSON.stringify(data)); await handle.sync() }"
+      },
+      {
+        "file": "lib/files.js",
+        "line": 16,
+        "text": "catch (e) { await unlink(temporary).catch(() => {}); throw e }"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/device-context.js",
+        "line": 57,
+        "text": "ctx.inject(['tools'], scoped => scoped.tools.register({"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/device-context.js",
+        "line": 1,
+        "text": "import { execFile } from 'node:child_process'"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "sessionPersistence",
+    "sessions",
+    "webServer"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

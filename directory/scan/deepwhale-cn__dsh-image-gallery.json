@@ -1,0 +1,82 @@
+{
+  "name": "@deepwhale-cn/dsh-image-gallery",
+  "version": "1.0.5",
+  "scannedAt": "2026-12-16T22:34:58.309Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/client.js",
+        "line": 12,
+        "text": "const report = (stage) => { try { fetch(API + '/report', { method: 'POST', body: String(stage) }); } catch { /* ignore */ } };"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 55,
+        "text": "const r = await fetch(API + path, opts);"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 294,
+        "text": "try { fetch('/dsh-image-gallery/api/report', { method: 'POST', body: 'factory-error:' + (e && e.message || e) }); } catch { /* ignore */ }"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/core.js",
+        "line": 2,
+        "text": "import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';"
+      },
+      {
+        "file": "lib/core.js",
+        "line": 44,
+        "text": "else if (typeof zlib.zstdDecompressSync === 'function') buf = zlib.zstdDecompressSync(readFileSync(file));"
+      },
+      {
+        "file": "lib/core.js",
+        "line": 46,
+        "text": "} else buf = readFileSync(file);"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 2,
+        "text": "import { createReadStream, existsSync } from 'node:fs';"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": false,
+    "evidence": []
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/core.js",
+        "line": 4,
+        "text": "import { spawnSync } from 'node:child_process';"
+      },
+      {
+        "file": "lib/core.js",
+        "line": 42,
+        "text": "const r = spawnSync('zstd', ['-dc', file], { maxBuffer: 256 * 1024 * 1024 });"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "webServer"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

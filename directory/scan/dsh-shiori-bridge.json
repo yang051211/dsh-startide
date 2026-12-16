@@ -1,0 +1,101 @@
+{
+  "name": "dsh-shiori-bridge",
+  "version": "1.0.2",
+  "scannedAt": "2026-12-16T22:34:49.924Z",
+  "icon": "dsh-shiori-bridge.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 21,
+        "text": "const res = await fetch(API + (fresh ? '?fresh=1' : ''), { cache: 'no-store' });"
+      },
+      {
+        "file": "client.js",
+        "line": 27,
+        "text": "const res = await fetch(API, {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 50,
+        "text": "import { readFileSync, writeFileSync, mkdirSync, existsSync, appendFileSync, renameSync, unlinkSync } from 'node:fs';"
+      },
+      {
+        "file": "index.js",
+        "line": 121,
+        "text": "const obj = JSON.parse(readFileSync(ROSTER_FILE, 'utf8'));"
+      },
+      {
+        "file": "index.js",
+        "line": 137,
+        "text": "mkdirSync(ROSTER_DIR, { recursive: true });"
+      },
+      {
+        "file": "index.js",
+        "line": 151,
+        "text": "writeFileSync(tmp, body, 'utf8');"
+      },
+      {
+        "file": "index.js",
+        "line": 157,
+        "text": "unlinkSync(tmp);"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 65,
+        "text": "export const inject = ['tools', 'sessionQuery', 'sessions', 'sessionTitle', 'subagents'];"
+      },
+      {
+        "file": "index.js",
+        "line": 970,
+        "text": "disposers.push(ctx.tools.register({"
+      },
+      {
+        "file": "index.js",
+        "line": 1182,
+        "text": "disposers.push(ctx.tools.register({"
+      },
+      {
+        "file": "index.js",
+        "line": 1262,
+        "text": "disposers.push(ctx.tools.register({"
+      },
+      {
+        "file": "index.js",
+        "line": 1403,
+        "text": "disposers.push(ctx.tools.register({"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": false,
+    "evidence": []
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "sessionQuery",
+    "sessionTitle",
+    "sessions",
+    "subagents",
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

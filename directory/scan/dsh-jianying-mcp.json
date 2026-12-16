@@ -1,7 +1,7 @@
 {
   "name": "dsh-jianying-mcp",
-  "version": "0.1.4",
-  "scannedAt": "2026-12-10T04:43:13.927Z",
+  "version": "0.1.5",
+  "scannedAt": "2026-12-16T22:34:45.570Z",
   "icon": "dsh-jianying-mcp.svg",
   "network": {
     "hit": false,
@@ -11,29 +11,29 @@
     "hit": true,
     "evidence": [
       {
+        "file": "scripts/check-upstream.mjs",
+        "line": 15,
+        "text": "import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';"
+      },
+      {
+        "file": "scripts/check-upstream.mjs",
+        "line": 21,
+        "text": "const own = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));"
+      },
+      {
+        "file": "scripts/check-upstream.mjs",
+        "line": 94,
+        "text": "const result = inspect(readFileSync(abs, 'utf8'));"
+      },
+      {
+        "file": "scripts/check-upstream.mjs",
+        "line": 105,
+        "text": "try { rmSync(dir, { recursive: true, force: true }); } catch { /* ignore */ }"
+      },
+      {
         "file": "scripts/patch-connector.mjs",
         "line": 39,
         "text": "import { copyFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs';"
-      },
-      {
-        "file": "scripts/patch-connector.mjs",
-        "line": 144,
-        "text": "let text = readFileSync(file, 'utf8');"
-      },
-      {
-        "file": "scripts/patch-connector.mjs",
-        "line": 164,
-        "text": "writeFileSync(file, text, 'utf8');"
-      },
-      {
-        "file": "scripts/patch-connector.mjs",
-        "line": 178,
-        "text": "const state = classify(readFileSync(file, 'utf8'));"
-      },
-      {
-        "file": "scripts/smoke.mjs",
-        "line": 19,
-        "text": "import { readFileSync } from 'node:fs';"
       }
     ]
   },
@@ -51,24 +51,29 @@
     "hit": true,
     "evidence": [
       {
-        "file": "scripts/launch.mjs",
-        "line": 10,
-        "text": "import { spawn } from 'node:child_process';"
+        "file": "scripts/check-upstream.mjs",
+        "line": 14,
+        "text": "import { spawnSync } from 'node:child_process';"
+      },
+      {
+        "file": "scripts/check-upstream.mjs",
+        "line": 32,
+        "text": "return spawnSync(process.env.ComSpec || 'cmd.exe', ['/d', '/s', '/c', line], { encoding: 'utf8', timeout: 60000, ...options });"
+      },
+      {
+        "file": "scripts/check-upstream.mjs",
+        "line": 34,
+        "text": "return spawnSync(cmd, args, { encoding: 'utf8', timeout: 60000, ...options });"
+      },
+      {
+        "file": "scripts/check-upstream.mjs",
+        "line": 86,
+        "text": "const untar = spawnSync('tar', ['-xzf', tgz], { cwd: dir, encoding: 'utf8', timeout: 60000 });"
       },
       {
         "file": "scripts/launch.mjs",
-        "line": 25,
-        "text": "const child = spawn(process.execPath, [server, '--standalone'], { stdio: 'inherit', windowsHide: true });"
-      },
-      {
-        "file": "scripts/smoke.mjs",
-        "line": 17,
+        "line": 13,
         "text": "import { spawn } from 'node:child_process';"
-      },
-      {
-        "file": "scripts/smoke.mjs",
-        "line": 74,
-        "text": "const child = spawn(process.execPath, [serverEntry, '--standalone'], {"
       }
     ]
   },

@@ -1,0 +1,124 @@
+{
+  "name": "dsh-google-workspace",
+  "version": "0.10.1",
+  "scannedAt": "2026-12-16T22:34:55.141Z",
+  "icon": "dsh-google-workspace.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/google.js",
+        "line": 155,
+        "text": "const response = await fetch(url, init);"
+      },
+      {
+        "file": "lib/google.js",
+        "line": 424,
+        "text": "const response = await fetch(url, {"
+      },
+      {
+        "file": "lib/google.js",
+        "line": 467,
+        "text": "const response = await fetch(UPLOAD_BASE + '?uploadType=multipart&fields=id,name,mimeType,webViewLink', {"
+      },
+      {
+        "file": "lib/oauth.js",
+        "line": 7,
+        "text": "import { createServer } from 'node:http';"
+      },
+      {
+        "file": "lib/oauth.js",
+        "line": 129,
+        "text": "const response = await fetch(TOKEN_ENDPOINT, {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 19,
+        "text": "import { appendFileSync, mkdirSync } from 'node:fs';"
+      },
+      {
+        "file": "index.js",
+        "line": 128,
+        "text": "    try { mkdirSync(dirname(cfg.auditLog), { recursive: true }); appendFileSync(cfg.auditLog, JSON.stringify(entry) + '\\n'); } catch { /* журнал не должен ломат"
+      },
+      {
+        "file": "lib/config.js",
+        "line": 6,
+        "text": "import { existsSync } from 'node:fs';"
+      },
+      {
+        "file": "lib/integrations.js",
+        "line": 7,
+        "text": "import { existsSync, readFileSync, readdirSync } from 'node:fs';"
+      },
+      {
+        "file": "lib/integrations.js",
+        "line": 8,
+        "text": "import { readFile, stat } from 'node:fs/promises';"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "cordis.patch.yml",
+        "line": 35,
+        "text": "name: '@deepseek-ai/dsh-mcp-client'"
+      },
+      {
+        "file": "cordis.patch.yml",
+        "line": 44,
+        "text": "name: '@deepseek-ai/dsh-mcp-client'"
+      },
+      {
+        "file": "index.js",
+        "line": 26,
+        "text": "export const inject = ['tools', 'skills'];"
+      },
+      {
+        "file": "index.js",
+        "line": 112,
+        "text": "* @param ctx контекст хоста (нужен ctx.tools.register)."
+      },
+      {
+        "file": "index.js",
+        "line": 121,
+        "text": "ctx.tools.register(definition),"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/integrations.js",
+        "line": 9,
+        "text": "import { spawnSync } from 'node:child_process';"
+      },
+      {
+        "file": "lib/integrations.js",
+        "line": 20,
+        "text": "const result = spawnSync(command, args, { encoding: 'utf8', timeout: 5000 });"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "skills",
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

@@ -1,34 +1,34 @@
 {
   "name": "@yunmiao/studymate",
-  "version": "2.1.0",
-  "scannedAt": "2026-11-25T23:07:20.271Z",
+  "version": "2.2.0",
+  "scannedAt": "2026-12-16T22:34:44.167Z",
   "icon": "yunmiao__studymate.png",
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "dist/client.js",
-        "line": 3106,
+        "line": 3404,
         "text": "fetch(LIBRARY_ENDPOINT, { headers: { accept: 'application/json' } })"
       },
       {
         "file": "dist/client.js",
-        "line": 3343,
+        "line": 3641,
         "text": "const response = await fetch(REFERENCE_ENDPOINT + '?subject=' + encodeURIComponent(subject.slug) + '&path=' + encodeURIComponent(entry.path));"
       },
       {
         "file": "dist/client.js",
-        "line": 3386,
+        "line": 3684,
         "text": "const response = await fetch(REFERENCE_ENDPOINT, {"
       },
       {
         "file": "dist/client.js",
-        "line": 4945,
+        "line": 5302,
         "text": "return fetch(ANNOTATION_ENDPOINT, {"
       },
       {
         "file": "dist/client.js",
-        "line": 6001,
+        "line": 6332,
         "text": "const response = await fetch(QA_SESSION_ENDPOINT, {"
       }
     ]
@@ -37,29 +37,29 @@
     "hit": true,
     "evidence": [
       {
-        "file": "bin/antigravity-interaction.mjs",
-        "line": 2,
+        "file": "antigravity/studymate/sidecars/reader/main.mjs",
+        "line": 16,
         "text": "import fs from 'node:fs';"
       },
       {
-        "file": "bin/antigravity-interaction.mjs",
-        "line": 12,
-        "text": "let node = JSON.parse(fs.readFileSync(path.join(ROOT, 'schemas', schemaName), 'utf8'));"
+        "file": "antigravity/studymate/sidecars/reader/main.mjs",
+        "line": 203,
+        "text": "const buf = fs.readFileSync(file);"
       },
       {
-        "file": "bin/antigravity-plugin.mjs",
-        "line": 1,
-        "text": "import fs from 'node:fs';"
+        "file": "antigravity/studymate/sidecars/reader/main.mjs",
+        "line": 255,
+        "text": "return Buffer.from(pageModule.vendorFile(moduleName, fs.readFileSync(source, 'utf8')), 'utf8');"
       },
       {
-        "file": "bin/antigravity-plugin.mjs",
-        "line": 22,
-        "text": "fs.mkdirSync(to, { recursive: true });"
+        "file": "antigravity/studymate/sidecars/reader/main.mjs",
+        "line": 431,
+        "text": "buf = fs.readFileSync(file);"
       },
       {
-        "file": "bin/antigravity-plugin.mjs",
-        "line": 28,
-        "text": "fs.mkdirSync(path.dirname(to), { recursive: true });"
+        "file": "antigravity/studymate/sidecars/reader/main.mjs",
+        "line": 591,
+        "text": "buf = fs.readFileSync(file);"
       }
     ]
   },
@@ -108,18 +108,18 @@
       },
       {
         "file": "lib/export/react.ts",
-        "line": 24,
+        "line": 23,
+        "text": "裸调 `spawnSync('npm', …)` 必然 ENOENT 并被吞成「没装」——#350 报的就是这条。排在后面的"
+      },
+      {
+        "file": "lib/export/react.ts",
+        "line": 34,
         "text": "import { spawnSync } from 'node:child_process';"
       },
       {
         "file": "lib/export/react.ts",
-        "line": 120,
-        "text": "const probe = spawnSync('npm', ['root', '-g'], { encoding: 'utf8', windowsHide: true, env, timeout: 15_000 });"
-      },
-      {
-        "file": "lib/lab/runner.ts",
-        "line": 6,
-        "text": "1. **不开 shell**：`spawn(argv[0], argv.slice(1), { shell: false })`。命令的文法在"
+        "line": 224,
+        "text": "* Windows 上 npm 的真身是 `npm.cmd`：裸 `spawnSync('npm', …)` 会 ENOENT（不是装没装 React 的"
       }
     ]
   },
@@ -135,17 +135,6 @@
   ],
   "binaryFiles": [],
   "requiredServices": [],
-  "setupHints": [
-    {
-      "file": "README.en.md",
-      "line": 145,
-      "text": "hon. Only one thing needs extra Node setup: exporting static pages requires a copy of React (`npm i -g react react-dom`, or point `STUDYMATE_REACT_DIR` at one)."
-    },
-    {
-      "file": "README.md",
-      "line": 160,
-      "text": "eScript 插件（[ADR-0002](docs/adr/0002-引擎改用TypeScript.md)），安装器也不再探测 Python。只有一件事另外要 Node：导出静态页面时要一份 React（`npm i -g react react-dom`，或用 `STUDYMATE_REACT_DIR` 指过去）。"
-    }
-  ],
+  "setupHints": [],
   "skippedEntries": []
 }

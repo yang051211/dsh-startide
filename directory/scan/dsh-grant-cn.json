@@ -1,7 +1,7 @@
 {
   "name": "dsh-grant-cn",
-  "version": "0.1.14",
-  "scannedAt": "2026-12-15T15:32:20.161Z",
+  "version": "0.2.1",
+  "scannedAt": "2026-12-16T22:34:54.882Z",
   "icon": "dsh-grant-cn.png",
   "network": {
     "hit": false,
@@ -12,28 +12,28 @@
     "evidence": [
       {
         "file": "lib/pack.js",
-        "line": 8,
-        "text": "import { readdir, stat } from 'node:fs/promises';"
+        "line": 12,
+        "text": "import { createReadStream } from 'node:fs';"
+      },
+      {
+        "file": "lib/pack.js",
+        "line": 13,
+        "text": "import { lstat, readdir } from 'node:fs/promises';"
       },
       {
         "file": "lib/runtime.js",
-        "line": 5,
+        "line": 6,
         "text": "import { mkdir, readFile, realpath, stat, writeFile } from 'node:fs/promises';"
       },
       {
         "file": "lib/runtime.js",
-        "line": 129,
-        "text": "text = await readFile(file.absolute, 'utf8');"
+        "line": 237,
+        "text": "bytes = await readFile(file.absolute, { signal });"
       },
       {
         "file": "lib/runtime.js",
-        "line": 165,
-        "text": "await mkdir(directory, { recursive: true });"
-      },
-      {
-        "file": "lib/runtime.js",
-        "line": 167,
-        "text": "await writeFile(file, `${JSON.stringify(record, null, 2)}\\n`, 'utf8');"
+        "line": 275,
+        "text": "const bytes = await readFile(file.absolute, { signal: readSignal });"
       }
     ]
   },
@@ -42,28 +42,28 @@
     "evidence": [
       {
         "file": "lib/index.js",
-        "line": 17,
+        "line": 25,
         "text": "export const inject = ['tools'];"
       },
       {
         "file": "lib/index.js",
-        "line": 46,
-        "text": "ctx.effect(() => ctx.tools.register(makeGrantCheckTool(runtime)), 'grant-cn: grant_check tool');"
+        "line": 69,
+        "text": "ctx.effect(() => ctx.tools.register(makeGrantCheckTool(resolve)), 'grant-cn: grant_check tool');"
       },
       {
         "file": "lib/index.js",
-        "line": 47,
-        "text": "ctx.effect(() => ctx.tools.register(makeGrantBudgetTool(runtime)), 'grant-cn: grant_budget tool');"
+        "line": 70,
+        "text": "ctx.effect(() => ctx.tools.register(makeGrantBudgetTool(resolve)), 'grant-cn: grant_budget tool');"
       },
       {
         "file": "lib/index.js",
-        "line": 48,
-        "text": "ctx.effect(() => ctx.tools.register(makeGrantPackTool(runtime)), 'grant-cn: grant_pack tool');"
+        "line": 71,
+        "text": "ctx.effect(() => ctx.tools.register(makeGrantPackTool(resolve)), 'grant-cn: grant_pack tool');"
       },
       {
-        "file": "src/index.ts",
-        "line": 21,
-        "text": "export const inject = ['tools']"
+        "file": "lib/index.js",
+        "line": 72,
+        "text": "ctx.effect(() => ctx.tools.register(makeGrantReportTool(resolve)), 'grant-cn: grant_report tool');"
       }
     ]
   },

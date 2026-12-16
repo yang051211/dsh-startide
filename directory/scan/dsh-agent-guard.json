@@ -1,0 +1,141 @@
+{
+  "name": "dsh-agent-guard",
+  "version": "0.7.1",
+  "scannedAt": "2026-12-16T22:34:49.615Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/client.js",
+        "line": 25,
+        "text": "const res = await fetch(API + path, { headers: { accept: \"application/json\" }, cache: \"no-store\" });"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 32,
+        "text": "const res = await fetch(API + path, {"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 109,
+        "text": "const res = await fetch(API + \"/guard\", {"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 128,
+        "text": "const res = await fetch(API + \"/config\", {"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 148,
+        "text": "const res = await fetch(API + \"/config/candidates\", { method: \"POST\" });"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/aggregate.js",
+        "line": 3,
+        "text": "import fs from 'node:fs/promises'"
+      },
+      {
+        "file": "lib/aggregate.js",
+        "line": 4,
+        "text": "import fsSync from 'node:fs'"
+      },
+      {
+        "file": "lib/aggregate.js",
+        "line": 23,
+        "text": "const raw = fsSync.readFileSync(file, 'utf8').replace(/^\\uFEFF/, '')"
+      },
+      {
+        "file": "lib/aggregate.js",
+        "line": 32,
+        "text": "await fs.mkdir(path.dirname(file), { recursive: true })"
+      },
+      {
+        "file": "lib/aggregate.js",
+        "line": 35,
+        "text": "JSON.parse(await fs.readFile(tmp, 'utf8'))"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 35,
+        "text": "export const inject = ['tools', 'systemPrompt', 'webServer']"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 133,
+        "text": "ctx.effect(() => ctx.tools.guard((exec) => {"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 601,
+        "text": "tools: ctx.tools,"
+      },
+      {
+        "file": "lib/pending.js",
+        "line": 183,
+        "text": "const tools = ctx.tools || (typeof ctx.get === 'function' ? ctx.get('tools') : undefined)"
+      },
+      {
+        "file": "lib/pending.js",
+        "line": 204,
+        "text": "const tools = ctx.tools || (typeof ctx.get === 'function' ? ctx.get('tools') : undefined)"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/autonomy.js",
+        "line": 7,
+        "text": "import { execFile } from 'node:child_process'"
+      },
+      {
+        "file": "lib/autonomy.js",
+        "line": 726,
+        "text": "execFile(process.execPath, [runner], { env, timeout: timeoutMs, cwd: tmp, maxBuffer: 20 * 1024 * 1024, windowsHide: true }, (err, stdout, stderr) => {"
+      },
+      {
+        "file": "lib/taskguard.js",
+        "line": 7,
+        "text": "import { spawn } from 'node:child_process'"
+      },
+      {
+        "file": "lib/taskguard.js",
+        "line": 698,
+        "text": "const p = spawn(process.execPath, [SNAPSHOT_SCRIPT, '--label', '任务开工：' + label], { stdio: 'ignore', windowsHide: true })"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "systemPrompt",
+    "tools",
+    "webServer"
+  ],
+  "setupHints": [
+    {
+      "file": "README.md",
+      "line": 78,
+      "text": "的清理逻辑，也不会删除 profile 之外的数据目录**。本插件的数据在 `~/.dsh-agent-guard/`，本地 `link:` 安装时源码目录还在 `$DSH_HOME/plugins/dsh-agent-guard`（或安装位置）；这些都必须另行清理，所以现在做不到「在 DSH 里点卸载就自动清干净」。"
+    }
+  ],
+  "skippedEntries": []
+}
