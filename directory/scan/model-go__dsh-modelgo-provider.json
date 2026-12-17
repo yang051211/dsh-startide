@@ -1,18 +1,44 @@
 {
   "name": "@model-go/dsh-modelgo-provider",
-  "version": "0.3.3",
-  "scannedAt": "2026-12-15T15:32:01.464Z",
+  "version": "0.4.0",
+  "scannedAt": "2026-12-17T23:36:12.254Z",
   "icon": "model-go__dsh-modelgo-provider.png",
   "network": {
-    "hit": false,
-    "evidence": []
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/images.js",
+        "line": 59,
+        "text": "return (url, init) => fetch(url, { ...init, dispatcher });"
+      },
+      {
+        "file": "lib/panel.js",
+        "line": 109,
+        "text": "async fetch(request) {"
+      },
+      {
+        "file": "lib/panel.js",
+        "line": 132,
+        "text": "async fetch(request) {"
+      }
+    ]
   },
   "fileSystem": {
     "hit": true,
     "evidence": [
       {
         "file": "index.js",
-        "line": 152,
+        "line": 16,
+        "text": "import { readFileSync } from 'node:fs';"
+      },
+      {
+        "file": "index.js",
+        "line": 35,
+        "text": "const manifest = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8'));"
+      },
+      {
+        "file": "index.js",
+        "line": 185,
         "text": "resolveImageAccess: (attachments, ref) => resolveImageAttachmentAccess(attachments, (hostPath) => ctx.get('fs')?.processPathFromHostPath(hostPath), ref),"
       },
       {
@@ -22,24 +48,20 @@
       },
       {
         "file": "lib/catalog.js",
-        "line": 143,
+        "line": 144,
         "text": "const saved = JSON.parse(fs.readFileSync(file, 'utf8'));"
-      },
-      {
-        "file": "lib/catalog.js",
-        "line": 155,
-        "text": "fs.mkdirSync(this.cacheDir, { recursive: true });"
-      },
-      {
-        "file": "lib/catalog.js",
-        "line": 157,
-        "text": "      fs.writeFileSync(tmp, JSON.stringify({ baseURL: site.baseURL, key: this.keyDigest(apiKey), fetchedAt: value.fetchedAt, entries: value.entries }), { mode: "
       }
     ]
   },
   "agentTools": {
-    "hit": false,
-    "evidence": []
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 298,
+        "text": "offered = { model: wanted, dispose: tools.register(imageTool({ model: wanted, run: (args, signal) => runImage(wanted, args, signal) })) };"
+      }
+    ]
   },
   "childProcess": {
     "hit": false,

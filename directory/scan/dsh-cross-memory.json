@@ -1,35 +1,25 @@
 {
   "name": "dsh-cross-memory",
-  "version": "0.2.21",
-  "scannedAt": "2026-12-16T10:02:04.118Z",
+  "version": "1.0.2",
+  "scannedAt": "2026-12-17T23:36:14.493Z",
   "icon": "dsh-cross-memory.svg",
   "network": {
     "hit": true,
     "evidence": [
       {
-        "file": "lib/dense.js",
-        "line": 89,
+        "file": "lib/core/embeddings.js",
+        "line": 71,
         "text": "const response = await fetch(endpoint, {"
       },
       {
-        "file": "lib/dense.js",
-        "line": 201,
-        "text": "const response = await fetch(versionUrl, { signal: combineSignal(1_000, signal) });"
+        "file": "lib/core/embeddings.js",
+        "line": 135,
+        "text": "const res = await fetch(versionUrl, { signal: combineSignal(1_000, signal) });"
       },
       {
-        "file": "lib/dense.js",
-        "line": 225,
+        "file": "lib/core/embeddings.js",
+        "line": 160,
         "text": "const response = await fetch(endpoint, {"
-      },
-      {
-        "file": "lib/test/dense.test.js",
-        "line": 13,
-        "text": "import { createServer } from 'node:http';"
-      },
-      {
-        "file": "lib/test/mcp.test.js",
-        "line": 8,
-        "text": "import { createServer } from 'node:http';"
       }
     ]
   },
@@ -47,19 +37,19 @@
         "text": "const buffer = await readFile(file);"
       },
       {
-        "file": "lib/citations.js",
-        "line": 19,
-        "text": "import { existsSync, readFileSync, statSync } from 'node:fs';"
+        "file": "lib/core/bark.js",
+        "line": 13,
+        "text": "import { readFile } from 'node:fs/promises';"
       },
       {
-        "file": "lib/citations.js",
-        "line": 162,
-        "text": "return parseGitignore(readFileSync(join(root, '.gitignore'), 'utf8'));"
+        "file": "lib/core/bark.js",
+        "line": 25,
+        "text": "const raw = await readFile(path, 'utf8');"
       },
       {
-        "file": "lib/consolidate.js",
-        "line": 2,
-        "text": "import { stat, unlink } from 'node:fs/promises';"
+        "file": "lib/core/db.js",
+        "line": 12,
+        "text": "import { mkdirSync } from 'node:fs';"
       }
     ]
   },
@@ -68,12 +58,12 @@
     "evidence": [
       {
         "file": "lib/index.js",
-        "line": 187,
+        "line": 30,
         "text": "export const inject = ['tools', 'commands'];"
       },
       {
         "file": "lib/tool.js",
-        "line": 66,
+        "line": 73,
         "text": "return ctx.tools.register(defineTool({"
       }
     ]
@@ -82,24 +72,29 @@
     "hit": true,
     "evidence": [
       {
-        "file": "lib/dense.js",
-        "line": 18,
+        "file": "lib/core/embeddings.js",
+        "line": 10,
         "text": "import { spawn } from 'node:child_process';"
       },
       {
-        "file": "lib/notify.js",
-        "line": 12,
-        "text": "import { execFile } from 'node:child_process';"
+        "file": "lib/core/embeddings.js",
+        "line": 116,
+        "text": "const child = spawn(bin, ['serve'], { detached: true, stdio: 'ignore', windowsHide: true });"
       },
       {
         "file": "lib/sync.js",
-        "line": 32,
+        "line": 15,
         "text": "import { execFile } from 'node:child_process';"
       },
       {
-        "file": "lib/test/sync.test.js",
-        "line": 11,
-        "text": "import { execFileSync } from 'node:child_process';"
+        "file": "lib/test/engine-adapters.test.js",
+        "line": 59,
+        "text": "const { spawnSync } = await import('node:child_process');"
+      },
+      {
+        "file": "lib/test/engine-adapters.test.js",
+        "line": 65,
+        "text": "const out = spawnSync(process.execPath, [join(process.cwd(), 'lib', 'mcp.js')], {"
       }
     ]
   },

@@ -1,0 +1,82 @@
+{
+  "name": "dsh-prospector",
+  "version": "1.0.1",
+  "scannedAt": "2026-12-17T23:36:17.493Z",
+  "icon": "dsh-prospector.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/github.js",
+        "line": 53,
+        "text": "return await fetch(url, init);"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 12,
+        "text": "import { readFileSync } from 'node:fs';"
+      },
+      {
+        "file": "index.js",
+        "line": 132,
+        "text": "const manifest = JSON.parse(readFileSync(join(installDir, 'package.json'), 'utf8'));"
+      },
+      {
+        "file": "index.js",
+        "line": 144,
+        "text": "readFileSync(join(resourcesPath, 'app.asar', 'dsh', 'node_modules', '@deepseek-ai', 'dsh', 'package.json'), 'utf8'),"
+      },
+      {
+        "file": "lib/ledger.js",
+        "line": 6,
+        "text": "import { mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';"
+      },
+      {
+        "file": "lib/ledger.js",
+        "line": 16,
+        "text": "const parsed = JSON.parse(readFileSync(path, 'utf8'));"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 28,
+        "text": "export const inject = ['tools'];"
+      },
+      {
+        "file": "index.js",
+        "line": 237,
+        "text": "if (typeof ctx.effect === 'function') ctx.effect(() => ctx.tools.register(definition));"
+      },
+      {
+        "file": "index.js",
+        "line": 238,
+        "text": "else ctx.tools.register(definition);"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": false,
+    "evidence": []
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

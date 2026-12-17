@@ -1,7 +1,7 @@
 {
   "name": "@coco_water/dsh-plugin",
-  "version": "0.1.11",
-  "scannedAt": "2026-12-15T15:32:05.674Z",
+  "version": "0.1.12",
+  "scannedAt": "2026-12-17T23:36:14.362Z",
   "icon": null,
   "network": {
     "hit": false,
@@ -17,13 +17,23 @@
       },
       {
         "file": "scripts/selftest.mjs",
-        "line": 18,
+        "line": 21,
         "text": "const pkg = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf-8'))"
       },
       {
         "file": "scripts/selftest.mjs",
-        "line": 40,
+        "line": 43,
         "text": "const engineSrc = readFileSync(SCRIPT, 'utf-8')"
+      },
+      {
+        "file": "scripts/selftest.mjs",
+        "line": 96,
+        "text": "const fs2 = await import('node:fs')"
+      },
+      {
+        "file": "scripts/selftest.mjs",
+        "line": 101,
+        "text": "fs2.writeFileSync(stub, ["
       }
     ]
   },
@@ -37,12 +47,12 @@
       },
       {
         "file": "src/index.js",
-        "line": 15,
+        "line": 18,
         "text": "export const inject = ['tools'];"
       },
       {
         "file": "src/index.js",
-        "line": 125,
+        "line": 177,
         "text": "disposers.push(ctx.tools?.register(def) ?? (() => { }));"
       },
       {
@@ -52,7 +62,7 @@
       },
       {
         "file": "ts/index.ts",
-        "line": 18,
+        "line": 21,
         "text": "export const inject = ['tools']"
       }
     ]
@@ -60,6 +70,16 @@
   "childProcess": {
     "hit": true,
     "evidence": [
+      {
+        "file": "scripts/selftest.mjs",
+        "line": 5,
+        "text": "import { spawnSync } from 'node:child_process'"
+      },
+      {
+        "file": "scripts/selftest.mjs",
+        "line": 58,
+        "text": "const sp = spawnSync(PYTHON, [SCRIPT, '--selftest'], {"
+      },
       {
         "file": "src/bridge.js",
         "line": 7,
@@ -74,11 +94,6 @@
         "file": "ts/bridge.ts",
         "line": 8,
         "text": "import { spawn, type ChildProcess } from 'node:child_process'"
-      },
-      {
-        "file": "ts/bridge.ts",
-        "line": 54,
-        "text": "this.proc = spawn(this.python, argv, {"
       }
     ]
   },

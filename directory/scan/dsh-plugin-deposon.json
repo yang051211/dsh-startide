@@ -1,0 +1,110 @@
+{
+  "name": "dsh-plugin-deposon",
+  "version": "0.1.0-preview.16",
+  "scannedAt": "2026-12-17T23:36:17.280Z",
+  "icon": null,
+  "network": {
+    "hit": false,
+    "evidence": []
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "mocks/descrev_calibration_vectors.json",
+        "line": 254,
+        "text": "\"fs\": 0,"
+      },
+      {
+        "file": "mocks/descrev_calibration_vectors.json",
+        "line": 303,
+        "text": "\"fs\": 1,"
+      },
+      {
+        "file": "mocks/descrev_calibration_vectors.json",
+        "line": 353,
+        "text": "\"fs\": 2,"
+      },
+      {
+        "file": "mocks/descrev_calibration_vectors.json",
+        "line": 409,
+        "text": "\"fs\": 1,"
+      },
+      {
+        "file": "plugin/index.js",
+        "line": 47,
+        "text": "import { existsSync, mkdirSync, readFileSync, statSync, watch as fsWatch } from 'node:fs'"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "plugin/index.js",
+        "line": 715,
+        "text": "// Surface 2 — agent tool (R-2/R-3): full ToolDefinition via ctx.tools.register"
+      },
+      {
+        "file": "plugin/index.js",
+        "line": 724,
+        "text": "if (ctx?.tools && typeof ctx.tools.register === 'function') {"
+      },
+      {
+        "file": "plugin/index.js",
+        "line": 725,
+        "text": "ctx.tools.register(toolDefinition(gateToolSpec, async (_args, signal) => {"
+      },
+      {
+        "file": "plugin/index.js",
+        "line": 732,
+        "text": "registered.push('ctx.tools.register#deposon_gate_check')"
+      },
+      {
+        "file": "plugin/index.js",
+        "line": 734,
+        "text": "throw new Error('no ctx.tools.register surface')"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "plugin/index.js",
+        "line": 46,
+        "text": "import { spawn, spawnSync } from 'node:child_process'"
+      },
+      {
+        "file": "plugin/index.js",
+        "line": 136,
+        "text": "const r = spawnSync(cmd, PY_VERSION_ARGS, { timeout: 15000 })"
+      },
+      {
+        "file": "plugin/index.js",
+        "line": 369,
+        "text": "const child = spawn(base.python, [THERMO_CLI, 'brief'], {"
+      },
+      {
+        "file": "plugin/index.js",
+        "line": 410,
+        "text": "const child = spawn(base.python, args, {"
+      },
+      {
+        "file": "plugin/index.js",
+        "line": 520,
+        "text": "const probe = spawnSync(base.python, ['-c', 'import cryptography'], { stdio: 'ignore' })"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [],
+  "setupHints": [],
+  "skippedEntries": []
+}

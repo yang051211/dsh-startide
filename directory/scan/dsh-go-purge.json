@@ -1,0 +1,134 @@
+{
+  "name": "dsh-go-purge",
+  "version": "0.9.1",
+  "scannedAt": "2026-12-17T23:36:16.978Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/dshgo.js",
+        "line": 1320,
+        "text": "// 连 wget 都没有，那条兜底路永远失败。node 22+ 自带 fetch。"
+      },
+      {
+        "file": "lib/netprobe.js",
+        "line": 4,
+        "text": "// 连 wget 都没有。那种机器上只要代码里写 curl，探测永远失败——于是每次更新"
+      },
+      {
+        "file": "lib/netprobe.js",
+        "line": 7,
+        "text": "import https from 'node:https'"
+      },
+      {
+        "file": "lib/netprobe.js",
+        "line": 22,
+        "text": "const req = https.request("
+      },
+      {
+        "file": "lib/unpack-repo.js",
+        "line": 24,
+        "text": "* 不调 curl：实测有平板（dsh-go 装在平板上）根本没装 curl，连 wget 都没有。"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "install.sh",
+        "line": 462,
+        "text": "const fs = require(\"fs\"), p = process.argv[1]"
+      },
+      {
+        "file": "install.sh",
+        "line": 465,
+        "text": "const parsed = JSON.parse(fs.readFileSync(p, \"utf8\"))"
+      },
+      {
+        "file": "install.sh",
+        "line": 473,
+        "text": "if (require(\"fs\").existsSync(p)) require(\"fs\").copyFileSync(p, p + \".bak\")"
+      },
+      {
+        "file": "install.sh",
+        "line": 480,
+        "text": "require(\"fs\").mkdirSync(require(\"path\").dirname(p), { recursive: true })"
+      },
+      {
+        "file": "install.sh",
+        "line": 481,
+        "text": "fs.writeFileSync(p, JSON.stringify(j, null, 2) + \"\\n\")"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 44,
+        "text": "// 然后在 apply 里直接 ctx.tools.register()。用 ctx.inject(['tools'], cb) 的回调式注册，"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 48,
+        "text": "export const inject = ['systemPrompt', 'tools']"
+      },
+      {
+        "file": "lib/tools.js",
+        "line": 683,
+        "text": "const tools = ctx.tools"
+      },
+      {
+        "file": "lib/tools.js",
+        "line": 691,
+        "text": "tools.register(definition)"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/dshgo.js",
+        "line": 21,
+        "text": "import { execFile, spawn } from 'node:child_process'"
+      },
+      {
+        "file": "lib/dshgo.js",
+        "line": 32,
+        "text": "execFile(cmd, args, { cwd, timeout, maxBuffer: 4 * 1024 * 1024 }, (error, stdout, stderr) => {"
+      },
+      {
+        "file": "lib/dshgo.js",
+        "line": 1100,
+        "text": "const child = spawn('sh', [script], {"
+      },
+      {
+        "file": "lib/dshgo.js",
+        "line": 1149,
+        "text": "const child = spawn(process.execPath, [script, home, repoDir], {"
+      },
+      {
+        "file": "lib/dshgo.js",
+        "line": 1225,
+        "text": "const child = spawn(process.execPath, args, {"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "systemPrompt",
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}
