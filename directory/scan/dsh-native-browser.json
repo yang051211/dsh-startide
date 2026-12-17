@@ -1,7 +1,7 @@
 {
   "name": "dsh-native-browser",
-  "version": "0.2.4",
-  "scannedAt": "2026-11-18T09:00:18.296Z",
+  "version": "0.3.0",
+  "scannedAt": "2026-12-17T14:49:32.705Z",
   "icon": null,
   "network": {
     "hit": false,
@@ -22,17 +22,17 @@
       },
       {
         "file": "dist/packages/broker/src/action-journal.js",
-        "line": 67,
+        "line": 82,
         "text": "const data = await fd.readFile();"
       },
       {
         "file": "dist/packages/broker/src/action-journal.js",
-        "line": 145,
+        "line": 160,
         "text": "await this.fd.writeFile(bytes);"
       },
       {
         "file": "dist/packages/broker/src/action-journal.js",
-        "line": 208,
+        "line": 226,
         "text": "await fd.writeFile(data);"
       }
     ]
@@ -68,6 +68,16 @@
       {
         "file": "dist/packages/installer/src/service.js",
         "line": 1,
+        "text": "import { execFile, spawn } from 'node:child_process';"
+      },
+      {
+        "file": "dist/packages/installer/src/service.js",
+        "line": 22,
+        "text": "const child = spawn(entry, [], { detached: true, stdio: 'ignore', windowsHide: true });"
+      },
+      {
+        "file": "dist/packages/platform/src/windows.js",
+        "line": 1,
         "text": "import { execFile } from 'node:child_process';"
       }
     ]
@@ -80,7 +90,12 @@
   "minifiedFiles": [
     "client.js"
   ],
-  "binaryFiles": [],
+  "binaryFiles": [
+    "dist/windows/arm64/broker-host.exe",
+    "dist/windows/arm64/native-host.exe",
+    "dist/windows/x64/broker-host.exe",
+    "dist/windows/x64/native-host.exe"
+  ],
   "requiredServices": [],
   "setupHints": [],
   "skippedEntries": []

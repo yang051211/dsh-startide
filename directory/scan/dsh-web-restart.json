@@ -1,0 +1,84 @@
+{
+  "name": "dsh-web-restart",
+  "version": "0.6.5",
+  "scannedAt": "2026-12-17T14:49:40.312Z",
+  "icon": "dsh-web-restart.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 248,
+        "text": "const response = await fetch(url.href, {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 34,
+        "text": "import { readFileSync, writeFileSync, mkdirSync } from \"node:fs\";"
+      },
+      {
+        "file": "index.js",
+        "line": 141,
+        "text": "parsed = JSON.parse(readFileSync(stateFilePath(), \"utf8\"));"
+      },
+      {
+        "file": "index.js",
+        "line": 164,
+        "text": "mkdirSync(dirname(file), { recursive: true });"
+      },
+      {
+        "file": "index.js",
+        "line": 165,
+        "text": "writeFileSync(file, `${JSON.stringify(override, null, 2)}\\n`, \"utf8\");"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 41,
+        "text": "export const inject = [\"connection\", \"tools\"];"
+      },
+      {
+        "file": "index.js",
+        "line": 520,
+        "text": "ctx.tools.register({"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 33,
+        "text": "import { spawn } from \"node:child_process\";"
+      },
+      {
+        "file": "index.js",
+        "line": 191,
+        "text": "child = spawn(command, args, {"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "connection",
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

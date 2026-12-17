@@ -1,0 +1,80 @@
+{
+  "name": "dsh-betteroffice",
+  "version": "0.1.3",
+  "scannedAt": "2026-12-17T14:49:41.632Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 111,
+        "text": "const response = await fetch(STATUS_URL, { headers: { accept: 'application/json' } })"
+      },
+      {
+        "file": "client.js",
+        "line": 160,
+        "text": "const response = await fetch(ACTION_URL, {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/src/checkpoint.js",
+        "line": 18,
+        "text": "await deps.mkdir(deps.dir);"
+      },
+      {
+        "file": "lib/src/index.js",
+        "line": 2,
+        "text": "import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';"
+      },
+      {
+        "file": "lib/src/index.js",
+        "line": 3,
+        "text": "import { mkdtemp } from 'node:fs/promises';"
+      },
+      {
+        "file": "lib/src/index.js",
+        "line": 45,
+        "text": "read: (path) => readFileSync(path, 'utf8'),"
+      },
+      {
+        "file": "lib/src/index.js",
+        "line": 46,
+        "text": "mkdir: (path) => mkdirSync(path, { recursive: true }),"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": false,
+    "evidence": []
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/src/mcp.js",
+        "line": 1,
+        "text": "import { spawn } from 'node:child_process';"
+      },
+      {
+        "file": "lib/src/mcp.js",
+        "line": 29,
+        "text": "const spawnFn = deps.spawn ?? ((command, args, options) => spawn(command, args, options));"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [],
+  "setupHints": [],
+  "skippedEntries": []
+}

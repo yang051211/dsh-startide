@@ -1,0 +1,97 @@
+{
+  "name": "dsh-suez-security",
+  "version": "0.13.0",
+  "scannedAt": "2026-12-17T14:49:32.869Z",
+  "icon": "dsh-suez-security.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 652,
+        "text": "const res = await fetch(url, { headers: { accept: \"application/json\" } });"
+      },
+      {
+        "file": "client.js",
+        "line": 659,
+        "text": "const res = await fetch(url, {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 30,
+        "text": "import { existsSync, mkdirSync, readFileSync, writeFileSync, appendFileSync, renameSync, readdirSync } from \"node:fs\";"
+      },
+      {
+        "file": "index.js",
+        "line": 129,
+        "text": "mkdirSync(dataDir, { recursive: true });"
+      },
+      {
+        "file": "index.js",
+        "line": 193,
+        "text": "return JSON.parse(readFileSync(gateScanFile, \"utf8\"));"
+      },
+      {
+        "file": "index.js",
+        "line": 214,
+        "text": "appendFileSync(gateAuditFile, line + \"\\n\", \"utf8\");"
+      },
+      {
+        "file": "index.js",
+        "line": 228,
+        "text": "appendFileSync(gateAuditFile, l + \"\\n\", \"utf8\");"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": false,
+    "evidence": []
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/acl.js",
+        "line": 18,
+        "text": "import { execFile } from \"node:child_process\";"
+      },
+      {
+        "file": "lib/acl.js",
+        "line": 23,
+        "text": "execFile(\"icacls\", args, { windowsHide: true, timeout: 15000, maxBuffer: 1024 * 1024 }, (err, stdout, stderr) => {"
+      },
+      {
+        "file": "lib/dpapi.js",
+        "line": 20,
+        "text": "import { spawn } from \"node:child_process\";"
+      },
+      {
+        "file": "lib/dpapi.js",
+        "line": 69,
+        "text": "const child = spawn(\"powershell.exe\", [\"-NoProfile\", \"-NonInteractive\", \"-Command\", script], {"
+      },
+      {
+        "file": "lib/dpapi.js",
+        "line": 117,
+        "text": "const child = spawn(\"powershell.exe\", [\"-NoProfile\", \"-NonInteractive\", \"-Command\", script], {"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 3,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "webServer"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

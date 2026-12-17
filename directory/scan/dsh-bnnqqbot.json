@@ -1,0 +1,141 @@
+{
+  "name": "dsh-bnnqqbot",
+  "version": "3.0.4",
+  "scannedAt": "2026-12-17T14:49:28.439Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/base/qq-api.js",
+        "line": 301,
+        "text": "const put = await fetch(presigned, {"
+      },
+      {
+        "file": "lib/media/vision-tool.js",
+        "line": 48,
+        "text": "const resp = await fetch(image, { signal, redirect: 'error' });"
+      },
+      {
+        "file": "lib/transport/attachment.js",
+        "line": 144,
+        "text": "const resp = await fetch(url, { signal: AbortSignal.timeout(DOWNLOAD_TIMEOUT_MS) });"
+      },
+      {
+        "file": "modules/misc-roam/lib/bili-api.mjs",
+        "line": 158,
+        "text": "res = await fetch(url, {"
+      },
+      {
+        "file": "modules/misc-roam/lib/bili-api.mjs",
+        "line": 199,
+        "text": "res = await fetch(url, { headers: cdnHeaders(), signal: AbortSignal.timeout(TIMEOUT_MS) });"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/base/group-activity.mjs",
+        "line": 13,
+        "text": "import { readdirSync } from 'node:fs';"
+      },
+      {
+        "file": "lib/base/index.js",
+        "line": 23,
+        "text": "import { readdirSync, statSync } from 'node:fs';"
+      },
+      {
+        "file": "lib/base/io/lock.js",
+        "line": 12,
+        "text": "import { openSync, closeSync, unlinkSync, statSync, writeSync, mkdirSync } from 'node:fs';"
+      },
+      {
+        "file": "lib/base/io/lock.js",
+        "line": 46,
+        "text": "try { mkdirSync(dirname(lockFile), { recursive: true }); } catch { /* 建不出来就让下面的 openSync 报错 */ }"
+      },
+      {
+        "file": "lib/base/io/lock.js",
+        "line": 56,
+        "text": "try { unlinkSync(lockFile); } catch { /* 别人先删了 */ }"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/base/tools/index.js",
+        "line": 61,
+        "text": "* 全部基础工具工厂。注册时逐个调用并交给 ctx.tools.register。"
+      },
+      {
+        "file": "lib/base/tools/register.js",
+        "line": 4,
+        "text": "* 官方走 `ctx.get('tools')` + `tools.register(definition)`（见官方"
+      },
+      {
+        "file": "lib/media/send-file-tool.js",
+        "line": 130,
+        "text": "tools.register(definition);"
+      },
+      {
+        "file": "lib/media/vision-tool.js",
+        "line": 283,
+        "text": "tools.register(definition);"
+      },
+      {
+        "file": "lib/modules/index.js",
+        "line": 7,
+        "text": "*   // mods.tools     逐个 ctx.tools.register"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/modules/install.js",
+        "line": 44,
+        "text": "import { spawnSync } from 'node:child_process';"
+      },
+      {
+        "file": "lib/modules/install.js",
+        "line": 267,
+        "text": "const un = spawnSync('unzip', ['-o', '-q', zipPath, '-d', join(dir, 'x')], { encoding: 'utf8' });"
+      },
+      {
+        "file": "lib/setup/presenters.js",
+        "line": 8,
+        "text": "import { spawn } from 'node:child_process';"
+      },
+      {
+        "file": "lib/setup/presenters.js",
+        "line": 74,
+        "text": "const child = spawn(command, args, { detached: true, stdio: 'ignore', windowsHide: true });"
+      },
+      {
+        "file": "lib/ui/persona.js",
+        "line": 20,
+        "text": "import { spawnSync } from 'node:child_process';"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 4,
+  "minifiedFiles": [
+    "lib/vendor/lunar/lunar.cjs"
+  ],
+  "binaryFiles": [],
+  "requiredServices": [
+    "agents",
+    "sessions"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

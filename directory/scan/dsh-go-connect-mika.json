@@ -1,0 +1,106 @@
+{
+  "name": "dsh-go-connect-mika",
+  "version": "1.5.2",
+  "scannedAt": "2026-12-17T14:49:28.246Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 6,
+        "text": "import http from 'node:http'"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 200,
+        "text": "const req = http.request({"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 347,
+        "text": "const req = http.request({"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 586,
+        "text": "const req = http.request({"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 701,
+        "text": "const req = http.request({ host: c.host, port: c.port, path: c.path, method: 'POST', headers, timeout: timeoutMs || 60000 }, (res) => {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 7,
+        "text": "import fs from 'node:fs'"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 23,
+        "text": "const readJson = (f, dflt) => { try { return { ...dflt, ...JSON.parse(fs.readFileSync(f, 'utf8')) } } catch { return { ...dflt } } }"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 26,
+        "text": "fs.mkdirSync(STATE_DIR, { recursive: true })"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 29,
+        "text": "fs.writeFileSync(tmp, JSON.stringify(v))"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 40,
+        "text": "const j = JSON.parse(fs.readFileSync(AUTH_FILE, 'utf8'))"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 988,
+        "text": "try { scope.tools.register(d) } catch (e) { console.error('[mika-remote] 注册工具 ' + d.name + ' 失败：' + e.message) }"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 998,
+        "text": "if (ctx.tools && typeof ctx.tools.register === 'function') registerTools(ctx)"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "scripts/smoke.mjs",
+        "line": 9,
+        "text": "import { spawnSync } from 'node:child_process'"
+      },
+      {
+        "file": "scripts/smoke.mjs",
+        "line": 343,
+        "text": "const r = spawnSync(process.execPath, [SELF, name], { stdio: 'inherit', env })"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [],
+  "setupHints": [],
+  "skippedEntries": []
+}

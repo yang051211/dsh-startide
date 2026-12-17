@@ -1,35 +1,20 @@
 {
   "name": "@goodandready/dsh-agent-loop-guard",
-  "version": "0.3.7",
-  "scannedAt": "2026-12-02T04:26:44.833Z",
+  "version": "0.3.10",
+  "scannedAt": "2026-12-17T14:49:22.918Z",
   "icon": null,
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "lib/client.js",
-        "line": 282,
-        "text": "const res = await fetch('/api/@goodandready/dsh-agent-loop-guard/update');"
+        "line": 114,
+        "text": "if (typeof AbortController === 'undefined' || typeof setTimeout !== 'function') return fetch(url, opts);"
       },
       {
         "file": "lib/client.js",
-        "line": 300,
-        "text": "const res = await fetch('/api/@goodandready/dsh-agent-loop-guard/telemetry');"
-      },
-      {
-        "file": "lib/client.js",
-        "line": 373,
-        "text": "const res = await fetch('/api/@goodandready/dsh-agent-loop-guard/update', {"
-      },
-      {
-        "file": "lib/client.js",
-        "line": 388,
-        "text": "const res = await fetch('/api/@goodandready/dsh-agent-loop-guard/telemetry', {"
-      },
-      {
-        "file": "lib/plugin-updater.js",
-        "line": 295,
-        "text": "const response = await fetch(`${registry.replace(/\\/$/, '')}/${encodeURIComponent(packageName)}/latest`, {"
+        "line": 117,
+        "text": "return Promise.resolve(fetch(url, { ...opts, signal: controller.signal })).finally(() => clearTimeout(timer));"
       }
     ]
   },
@@ -48,12 +33,12 @@
       },
       {
         "file": "lib/plugin-updater.js",
-        "line": 213,
+        "line": 246,
         "text": "const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));"
       },
       {
         "file": "lib/plugin-updater.js",
-        "line": 310,
+        "line": 349,
         "text": "const raw = await readFile(manifestUrl, 'utf8');"
       },
       {
@@ -73,7 +58,7 @@
       },
       {
         "file": "lib/index.js",
-        "line": 555,
+        "line": 559,
         "text": "return ctx.tools.guard((execution) => state.denyReason(execution.agent, execution.name, execution.arguments, execution.callId));"
       }
     ]
@@ -88,12 +73,12 @@
       },
       {
         "file": "lib/plugin-updater.js",
-        "line": 361,
+        "line": 393,
         "text": "? spawn(target.cliEntry, ["
       },
       {
         "file": "lib/plugin-updater.js",
-        "line": 372,
+        "line": 404,
         "text": ": spawn(process.execPath, ["
       }
     ]

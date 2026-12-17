@@ -1,7 +1,7 @@
 {
   "name": "@openviking/dsh-memory-plugin",
-  "version": "1.0.6",
-  "scannedAt": "2026-12-16T10:01:47.835Z",
+  "version": "1.0.8",
+  "scannedAt": "2026-12-17T14:49:15.655Z",
   "icon": "openviking__dsh-memory-plugin.svg",
   "network": {
     "hit": true,
@@ -37,6 +37,11 @@
     "hit": true,
     "evidence": [
       {
+        "file": "policy.mjs",
+        "line": 1,
+        "text": "import { readdirSync } from \"node:fs\";"
+      },
+      {
         "file": "scripts/ov-memory-doctor.mjs",
         "line": 20,
         "text": "import { readFileSync, readdirSync, realpathSync } from \"node:fs\";"
@@ -55,11 +60,6 @@
         "file": "shared/agent-hook-runtime.mjs",
         "line": 3,
         "text": "import { mkdir, readFile, rm, stat, utimes } from \"node:fs/promises\";"
-      },
-      {
-        "file": "shared/agent-hook-runtime.mjs",
-        "line": 176,
-        "text": "await mkdir(dirname(file), { recursive: true, mode: STATE_DIR_MODE });"
       }
     ]
   },
@@ -68,23 +68,28 @@
     "evidence": [
       {
         "file": "index.mjs",
-        "line": 10,
+        "line": 18,
         "text": "export const inject = [\"agents\", \"sessions\", \"tools\"];"
       },
       {
         "file": "index.mjs",
-        "line": 96,
-        "text": "unsupported || skipMemory(exec.agent?.session) ? next() : fillHistorySession(ctx.tools, exec, next, ctx.sessions)"
+        "line": 56,
+        "text": "try { available = ctx.tools?.getAll?.(agent) || []; } catch { /* root may not be ready */ }"
       },
       {
-        "file": "mcp-env.mjs",
-        "line": 10,
-        "text": "* Build the dsh-mcp-client config for the OpenViking stdio proxy."
+        "file": "index.mjs",
+        "line": 67,
+        "text": "if (deny.length > 0 && typeof agent.ctx.tools.restrict === \"function\") {"
       },
       {
-        "file": "mcp.mjs",
-        "line": 1,
-        "text": "import * as mcpClient from \"@deepseek-ai/dsh-mcp-client\";"
+        "file": "index.mjs",
+        "line": 68,
+        "text": "cleanups.push(agent.ctx.tools.restrict({ deny }));"
+      },
+      {
+        "file": "index.mjs",
+        "line": 70,
+        "text": "if (typeof agent.ctx.tools.guard === \"function\") {"
       }
     ]
   },

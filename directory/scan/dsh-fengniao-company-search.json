@@ -1,44 +1,60 @@
 {
   "name": "dsh-fengniao-company-search",
-  "version": "2.0.1",
-  "scannedAt": "2026-12-13T06:04:45.333Z",
+  "version": "2.1.0",
+  "scannedAt": "2026-12-17T14:49:35.468Z",
   "icon": "dsh-fengniao-company-search.svg",
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "client.js",
-        "line": 165,
-        "text": "const response = await fetch(`${ROUTE}${path}`, options);"
-      },
-      {
-        "file": "index.js",
-        "line": 211,
-        "text": "const response = await fetch(url, {"
+        "line": 492,
+        "text": "const response = await fetch(`${ROUTE_PREFIX}${path}`, options);"
       }
     ]
   },
   "fileSystem": {
-    "hit": false,
-    "evidence": []
+    "hit": true,
+    "evidence": [
+      {
+        "file": "src/host/config.js",
+        "line": 5,
+        "text": "import { readFileSync } from 'node:fs';"
+      },
+      {
+        "file": "src/host/config.js",
+        "line": 20,
+        "text": "const raw = readFileSync(new URL('../../package.json', import.meta.url), 'utf8');"
+      }
+    ]
   },
   "agentTools": {
     "hit": true,
     "evidence": [
       {
-        "file": "index.js",
-        "line": 594,
-        "text": "ctx.effect(() => ctx.tools.register(searchTool), 'fengniao: fengniao_search_company');"
-      },
-      {
-        "file": "index.js",
-        "line": 595,
-        "text": "ctx.effect(() => ctx.tools.register(dimensionTool), 'fengniao: fengniao_company_dimension');"
-      },
-      {
-        "file": "index.js",
-        "line": 762,
+        "file": "src/host/plugin.js",
+        "line": 13,
         "text": "export const inject = ['tools'];"
+      },
+      {
+        "file": "src/host/tools.js",
+        "line": 551,
+        "text": "/** Register all Fengniao model-facing tools onto `ctx.tools`. */"
+      },
+      {
+        "file": "src/host/tools.js",
+        "line": 557,
+        "text": "ctx.effect(() => ctx.tools.register(searchTool), `fengniao: ${TOOL_NAMES.search}`);"
+      },
+      {
+        "file": "src/host/tools.js",
+        "line": 558,
+        "text": "ctx.effect(() => ctx.tools.register(dimensionTool), `fengniao: ${TOOL_NAMES.dimension}`);"
+      },
+      {
+        "file": "src/host/tools.js",
+        "line": 559,
+        "text": "ctx.effect(() => ctx.tools.register(reportTool), `fengniao: ${TOOL_NAMES.report}`);"
       }
     ]
   },
@@ -53,9 +69,7 @@
   "dependencies": 0,
   "minifiedFiles": [],
   "binaryFiles": [],
-  "requiredServices": [
-    "tools"
-  ],
+  "requiredServices": [],
   "setupHints": [],
   "skippedEntries": []
 }

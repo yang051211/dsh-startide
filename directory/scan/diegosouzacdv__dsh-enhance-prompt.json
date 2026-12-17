@@ -1,7 +1,7 @@
 {
   "name": "@diegosouzacdv/dsh-enhance-prompt",
-  "version": "1.8.0",
-  "scannedAt": "2026-12-16T22:34:44.998Z",
+  "version": "1.8.1",
+  "scannedAt": "2026-12-17T14:49:25.796Z",
   "icon": "diegosouzacdv__dsh-enhance-prompt.svg",
   "network": {
     "hit": true,
@@ -43,23 +43,23 @@
       },
       {
         "file": "index.js",
-        "line": 336,
+        "line": 408,
+        "text": "fs.writeFileSync(path.join(path.dirname(stateFile), diagFile), JSON.stringify(shimDiag))"
+      },
+      {
+        "file": "index.js",
+        "line": 530,
         "text": "const data = JSON.parse(fs.readFileSync(stateFile, 'utf8'))"
       },
       {
         "file": "index.js",
-        "line": 372,
+        "line": 566,
         "text": "if (Date.now() - fs.statSync(lock).mtimeMs > LOCK_STALE_MS) { fs.unlinkSync(lock); continue }"
       },
       {
         "file": "index.js",
-        "line": 381,
+        "line": 575,
         "text": "try { fs.unlinkSync(lock) } catch { /* already gone */ }"
-      },
-      {
-        "file": "index.js",
-        "line": 387,
-        "text": "fs.mkdirSync(path.dirname(stateFile), { recursive: true }) // a fresh profile has no directory yet"
       }
     ]
   },
@@ -68,23 +68,18 @@
     "evidence": [
       {
         "file": "index.js",
-        "line": 588,
-        "text": "let disposeTodoShim = () => {} // v1.8.0: the todo_write registry included in ctx.tools"
+        "line": 292,
+        "text": "* register the shim in an AgentToolRegistry included in `ctx.tools`, then show it"
       },
       {
         "file": "index.js",
-        "line": 592,
-        "text": "// The shim lives in an `AgentToolRegistry` included once in `ctx.tools`: agents"
-      },
-      {
-        "file": "index.js",
-        "line": 596,
-        "text": "// it is shown only where `ctx.tools.get('todo_write', agent)` answers nothing."
-      },
-      {
-        "file": "index.js",
-        "line": 598,
+        "line": 304,
         "text": "try { toolsSvc = ctx.tools || null } catch { toolsSvc = null }"
+      },
+      {
+        "file": "index.js",
+        "line": 784,
+        "text": "// ctx.tools (rare), and through the `shimOnly` instance inside each agent preset"
       }
     ]
   },

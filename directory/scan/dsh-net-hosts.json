@@ -1,7 +1,7 @@
 {
   "name": "dsh-net-hosts",
-  "version": "0.7.3",
-  "scannedAt": "2026-11-18T21:45:58.750Z",
+  "version": "0.8.0",
+  "scannedAt": "2026-12-17T14:49:39.113Z",
   "icon": "dsh-net-hosts.png",
   "network": {
     "hit": true,
@@ -18,7 +18,7 @@
       },
       {
         "file": "lib/ui.js",
-        "line": 1864,
+        "line": 1874,
         "text": "const response = await fetch(`/net-hosts/api/snapshot${fresh ? '?fresh=1' : ''}`, {"
       }
     ]
@@ -26,6 +26,16 @@
   "fileSystem": {
     "hit": true,
     "evidence": [
+      {
+        "file": "lib/domain-hints.js",
+        "line": 12,
+        "text": "import { readdir, stat, readFile } from 'node:fs/promises'"
+      },
+      {
+        "file": "lib/domain-hints.js",
+        "line": 106,
+        "text": "const text = await readFile(full, 'utf8')"
+      },
       {
         "file": "lib/index.js",
         "line": 17,
@@ -40,16 +50,6 @@
         "file": "lib/index.js",
         "line": 119,
         "text": "pkgVersion = String(JSON.parse(readFileSync(join(PKG_ROOT, 'package.json'), 'utf8')).version || pkgVersion)"
-      },
-      {
-        "file": "lib/index.js",
-        "line": 127,
-        "text": "return readFile(file, 'utf8')"
-      },
-      {
-        "file": "lib/index.js",
-        "line": 133,
-        "text": "const { stat } = await import('node:fs/promises')"
       }
     ]
   },
@@ -73,12 +73,12 @@
       },
       {
         "file": "lib/collect.js",
-        "line": 351,
+        "line": 352,
         "text": "execFile('lsof', ['-nP', '-i', '-F', 'pcnPT'], {"
       },
       {
         "file": "lib/collect.js",
-        "line": 501,
+        "line": 503,
         "text": "execFile('ps', ['-axo', 'pid=,ppid=,comm='], { timeout: 1200, maxBuffer: 2 * 1024 * 1024, env }, (err, out) => {"
       }
     ]

@@ -1,0 +1,100 @@
+{
+  "name": "dsh-timetrack-280w",
+  "version": "0.4.2",
+  "scannedAt": "2026-12-17T14:49:37.594Z",
+  "icon": "dsh-timetrack-280w.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 263,
+        "text": "const response = await fetch(`${API}${path}`, {"
+      },
+      {
+        "file": "lib/api.js",
+        "line": 1,
+        "text": "import { createServer } from 'node:http';"
+      },
+      {
+        "file": "lib/sync.js",
+        "line": 1,
+        "text": "import { createServer } from 'node:http';"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 2,
+        "text": "import { appendFileSync, mkdirSync, writeFileSync, unlinkSync } from 'node:fs';"
+      },
+      {
+        "file": "index.js",
+        "line": 22,
+        "text": "mkdirSync(dirname(BOOT_LOG), { recursive: true });"
+      },
+      {
+        "file": "index.js",
+        "line": 23,
+        "text": "appendFileSync(BOOT_LOG, `${new Date().toISOString()} ${message}\\n`, 'utf8');"
+      },
+      {
+        "file": "index.js",
+        "line": 71,
+        "text": "mkdirSync(settings.collectorDir, { recursive: true });"
+      },
+      {
+        "file": "index.js",
+        "line": 73,
+        "text": "writeFileSync(activeFlag, String(process.pid), 'utf8');"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 15,
+        "text": "export const inject = ['tools', 'llm', 'agentDefaultModel'];"
+      },
+      {
+        "file": "lib/tools.js",
+        "line": 47,
+        "text": "const dispose = ctx.tools.register(definition);"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/collector.js",
+        "line": 1,
+        "text": "import { spawn } from 'node:child_process';"
+      },
+      {
+        "file": "lib/collector.js",
+        "line": 167,
+        "text": "child = spawn(powershell, ["
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "agentDefaultModel",
+    "llm",
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

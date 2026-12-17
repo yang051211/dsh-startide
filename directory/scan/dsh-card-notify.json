@@ -1,0 +1,75 @@
+{
+  "name": "dsh-card-notify",
+  "version": "0.3.0",
+  "scannedAt": "2026-12-17T14:49:34.378Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 19,
+        "text": "const response = await fetch(new URL(OPEN_ROUTE, document.baseURI), { cache: 'no-store' })"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "impl.js",
+        "line": 14,
+        "text": "import { appendFileSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs'"
+      },
+      {
+        "file": "impl.js",
+        "line": 46,
+        "text": "appendFileSync(LOG_PATH, `${new Date().toISOString()} ${message}\\n`)"
+      },
+      {
+        "file": "impl.js",
+        "line": 293,
+        "text": "try { rmSync(clickDir, { recursive: true, force: true }) } catch { /* ignore */ }"
+      },
+      {
+        "file": "impl.js",
+        "line": 312,
+        "text": "const sessionId = readFileSync(file, 'utf8').trim()"
+      },
+      {
+        "file": "impl.js",
+        "line": 314,
+        "text": "rmSync(file, { force: true })"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": false,
+    "evidence": []
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "impl.js",
+        "line": 13,
+        "text": "import { spawn } from 'node:child_process'"
+      },
+      {
+        "file": "impl.js",
+        "line": 223,
+        "text": "const child = spawn("
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [],
+  "setupHints": [],
+  "skippedEntries": []
+}

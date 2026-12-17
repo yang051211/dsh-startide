@@ -1,7 +1,7 @@
 {
   "name": "@nz_in_dva/dsh-conch",
-  "version": "0.4.0",
-  "scannedAt": "2026-12-11T16:21:56.308Z",
+  "version": "0.4.1",
+  "scannedAt": "2026-12-17T14:49:32.267Z",
   "icon": "nz_in_dva__dsh-conch.png",
   "network": {
     "hit": true,
@@ -37,29 +37,29 @@
     "hit": true,
     "evidence": [
       {
-        "file": "lib/adapters/agy/index.js",
-        "line": 1,
-        "text": "import { createReadStream, existsSync, readdirSync, readFileSync, realpathSync } from \"node:fs\";"
+        "file": "lib/adapters/agy/cli-presence.js",
+        "line": 2,
+        "text": "import { existsSync } from \"node:fs\";"
       },
       {
         "file": "lib/adapters/agy/index.js",
         "line": 2,
+        "text": "import { createReadStream, existsSync, readdirSync, readFileSync, realpathSync } from \"node:fs\";"
+      },
+      {
+        "file": "lib/adapters/agy/index.js",
+        "line": 3,
         "text": "import { readdir, readFile, realpath, stat } from \"node:fs/promises\";"
       },
       {
         "file": "lib/adapters/agy/index.js",
-        "line": 59,
+        "line": 117,
         "text": "const parsed = JSON.parse(readFileSync(join(projectsDir, fileName), \"utf8\"));"
       },
       {
         "file": "lib/adapters/agy/index.js",
-        "line": 88,
+        "line": 146,
         "text": "const parsed = JSON.parse(readFileSync(file, \"utf8\"));"
-      },
-      {
-        "file": "lib/adapters/agy/index.js",
-        "line": 259,
-        "text": "const compact = await readFile(files.compactPath, \"utf8\");"
       }
     ]
   },
@@ -73,23 +73,23 @@
       },
       {
         "file": "lib/team-mode.js",
-        "line": 56,
+        "line": 48,
+        "text": "const toolsWithRoot = ctx.tools;"
+      },
+      {
+        "file": "lib/team-mode.js",
+        "line": 99,
         "text": "ctx.tools.guard(({ name }) => name === 'web_search' ? localSearchDenial() : undefined);"
       },
       {
         "file": "lib/team-mode.js",
-        "line": 57,
+        "line": 100,
         "text": "ctx.tools.register(defineTool({ name: 'relay_team_dispatch', description: '按当前 TeamRelay 类型配置提交独立后台子任务。稳定 key 防重复；返回 run_id 后查询状态，不代表已完成。仅 TeamRelay 模式可用。',"
       },
       {
         "file": "lib/team-mode.js",
-        "line": 74,
+        "line": 117,
         "text": "ctx.tools.register(defineTool({ name: 'relay_team_status', description: '读取当前会话的 TeamRelay 子任务结果。运行中最多等待 10 秒，不发送或重试任务；unknown 不得视为完成。',"
-      },
-      {
-        "file": "lib/tools.js",
-        "line": 176,
-        "text": "ctx.tools.register(defineTool({"
       }
     ]
   },
@@ -97,29 +97,29 @@
     "hit": true,
     "evidence": [
       {
-        "file": "lib/adapters/claude/runner.js",
+        "file": "lib/adapters/agy/cli-presence.js",
         "line": 1,
         "text": "import { spawn } from \"node:child_process\";"
       },
       {
+        "file": "lib/adapters/agy/cli-presence.js",
+        "line": 8,
+        "text": "child = spawn(command, args, { stdio: [\"ignore\", \"pipe\", \"pipe\"] });"
+      },
+      {
+        "file": "lib/adapters/agy/index.js",
+        "line": 1,
+        "text": "import { spawn } from \"node:child_process\";"
+      },
+      {
+        "file": "lib/adapters/agy/index.js",
+        "line": 509,
+        "text": "const child = spawn(resolved.command, resolved.args, {"
+      },
+      {
         "file": "lib/adapters/claude/runner.js",
-        "line": 72,
-        "text": "const child = spawn(launch.command, launch.args, {"
-      },
-      {
-        "file": "lib/adapters/codex/proxy.js",
         "line": 1,
-        "text": "import { spawn } from 'node:child_process';"
-      },
-      {
-        "file": "lib/adapters/codex/proxy.js",
-        "line": 11,
-        "text": "const child = spawn(launch.command, launch.args, { ...(childEnv ? { env: childEnv } : {}), stdio: ['pipe', 'pipe', 'pipe'], windowsHide: true });"
-      },
-      {
-        "file": "lib/adapters/codex/stdio.js",
-        "line": 1,
-        "text": "import { spawn } from 'node:child_process';"
+        "text": "import { spawn } from \"node:child_process\";"
       }
     ]
   },

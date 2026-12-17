@@ -1,0 +1,101 @@
+{
+  "name": "dsh-tariff-gate",
+  "version": "1.8.31",
+  "scannedAt": "2026-12-17T14:49:24.820Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client/panel.js",
+        "line": 73,
+        "text": "fetch(ROUTE, { headers: { accept: 'application/json' }, credentials: 'same-origin' })"
+      },
+      {
+        "file": "client/panel.js",
+        "line": 150,
+        "text": "fetch(POLICY_ROUTE, {"
+      },
+      {
+        "file": "client/panel.js",
+        "line": 254,
+        "text": "fetch(DECOMPOSE_ROUTE, {"
+      },
+      {
+        "file": "client/panel.js",
+        "line": 334,
+        "text": "fetch(RECONCILE_ROUTE, {"
+      },
+      {
+        "file": "test/policy-http.mjs",
+        "line": 13,
+        "text": "import http from 'node:http'"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/gate.js",
+        "line": 22,
+        "text": "import { mkdirSync, writeFileSync } from 'node:fs'"
+      },
+      {
+        "file": "lib/gate.js",
+        "line": 874,
+        "text": "mkdirSync(dirname(statePath), { recursive: true })"
+      },
+      {
+        "file": "lib/gate.js",
+        "line": 875,
+        "text": "writeFileSync(statePath, `${JSON.stringify(payload, null, 2)}\\n`, 'utf8')"
+      },
+      {
+        "file": "test/policy-http.mjs",
+        "line": 14,
+        "text": "import { mkdtempSync } from 'node:fs'"
+      },
+      {
+        "file": "test/smoke.mjs",
+        "line": 13,
+        "text": "import { mkdtempSync, readFileSync, readdirSync, statSync } from 'node:fs'"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/gate.js",
+        "line": 30,
+        "text": "export const inject = ['tools', 'timer', 'webServer']"
+      },
+      {
+        "file": "lib/gate.js",
+        "line": 2025,
+        "text": "ctx.tools.register(defineTool({"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": false,
+    "evidence": []
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [],
+  "setupHints": [
+    {
+      "file": "README.md",
+      "line": 482,
+      "text": "要求 npm CLI ≥ 11.5.1（workflow 里已 `npm install -g npm@latest`）。"
+    }
+  ],
+  "skippedEntries": []
+}

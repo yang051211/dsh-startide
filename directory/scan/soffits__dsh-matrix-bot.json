@@ -1,15 +1,15 @@
 {
   "name": "@soffits/dsh-matrix-bot",
-  "version": "0.3.3",
-  "scannedAt": "2026-12-14T15:54:03.839Z",
+  "version": "0.4.0",
+  "scannedAt": "2026-12-17T14:49:36.274Z",
   "icon": "soffits__dsh-matrix-bot.svg",
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "src/matrix.js",
-        "line": 57,
-        "text": "const response = await fetch(new URL('/_matrix/client/v3/login', homeserver), {"
+        "line": 69,
+        "text": "const response = await fetch(new URL('/_matrix/client/v3/login', checkedHomeserver(homeserver, allowInsecureHttp)), {"
       }
     ]
   },
@@ -34,11 +34,11 @@
       {
         "file": "src/app.js",
         "line": 1,
-        "text": "import { mkdir, writeFile } from 'node:fs/promises'"
+        "text": "import { chmod, mkdir, writeFile } from 'node:fs/promises'"
       },
       {
         "file": "src/app.js",
-        "line": 60,
+        "line": 61,
         "text": "await mkdir(dataDir(), { recursive: true, mode: 0o700 })"
       }
     ]
@@ -53,7 +53,7 @@
       },
       {
         "file": "tools.js",
-        "line": 48,
+        "line": 49,
         "text": "ctx.tools.register(createSendTool(() => ctx.get(SERVICE_NAME)))"
       }
     ]

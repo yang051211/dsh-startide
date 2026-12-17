@@ -1,0 +1,97 @@
+{
+  "name": "@zjk01/dsh-connect-atomcode",
+  "version": "0.1.6",
+  "scannedAt": "2026-12-17T14:49:28.187Z",
+  "icon": "zjk01__dsh-connect-atomcode.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/atom.js",
+        "line": 65,
+        "text": "const res = await fetch(`http://127.0.0.1:${port}/health`, { method: \"GET\", signal: signal ?? null });"
+      },
+      {
+        "file": "lib/atom.js",
+        "line": 104,
+        "text": "const res = await fetch(`http://127.0.0.1:${port}/models`, {"
+      },
+      {
+        "file": "lib/atom.js",
+        "line": 129,
+        "text": "const res = await fetch(`http://127.0.0.1:${port}/auth/status`, {"
+      },
+      {
+        "file": "lib/atom.js",
+        "line": 164,
+        "text": "const res = await fetch(`http://127.0.0.1:${port}/codingplan/usage/summary`, {"
+      },
+      {
+        "file": "lib/atom.js",
+        "line": 207,
+        "text": "const res = await fetch(`http://127.0.0.1:${port}/codingplan/usage/daily`, {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/atom.js",
+        "line": 18,
+        "text": "import { readFileSync, existsSync } from \"node:fs\";"
+      },
+      {
+        "file": "lib/atom.js",
+        "line": 37,
+        "text": "const parsed = JSON.parse(readFileSync(join(atomHome(), `daemon-${port}.json`), \"utf8\"));"
+      },
+      {
+        "file": "lib/settings.js",
+        "line": 8,
+        "text": "import { mkdir, readFile, rename, writeFile } from \"node:fs/promises\";"
+      },
+      {
+        "file": "lib/settings.js",
+        "line": 56,
+        "text": "const parsed = JSON.parse(await readFile(this.#file, \"utf8\"));"
+      },
+      {
+        "file": "lib/settings.js",
+        "line": 69,
+        "text": "await mkdir(dirname(this.#file), { recursive: true });"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": false,
+    "evidence": []
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/atom.js",
+        "line": 83,
+        "text": "const { spawn } = await import(\"node:child_process\");"
+      },
+      {
+        "file": "lib/atom.js",
+        "line": 84,
+        "text": "const child = spawn(binary(), [\"daemon\", \"--port\", String(port), \"--no-telemetry\"], {"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "llm"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

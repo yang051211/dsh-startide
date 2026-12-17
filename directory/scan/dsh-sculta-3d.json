@@ -1,0 +1,117 @@
+{
+  "name": "dsh-sculta-3d",
+  "version": "0.1.7",
+  "scannedAt": "2026-12-17T14:49:24.748Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client/index.js",
+        "line": 178,
+        "text": "const response = await fetch(`http://127.0.0.1:${candidate}/health`, { cache: 'no-store' });"
+      },
+      {
+        "file": "lib/updater.js",
+        "line": 70,
+        "text": "const response = await fetch(url, {"
+      },
+      {
+        "file": "lib/viewer-server.js",
+        "line": 4,
+        "text": "import { createServer } from 'node:http';"
+      },
+      {
+        "file": "lib/viewer-server.js",
+        "line": 207,
+        "text": "await fetch(`http://127.0.0.1:${port}/api/root`, {"
+      },
+      {
+        "file": "vendor/sculta-3d/lib/edge.mjs",
+        "line": 413,
+        "text": "return instantiateFromResponse(await fetch(source));"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/commands.js",
+        "line": 4,
+        "text": "import fs from 'node:fs/promises';"
+      },
+      {
+        "file": "lib/commands.js",
+        "line": 78,
+        "text": "return { code: await fs.readFile(resolved, 'utf8'), file: resolved, name: safeName(path.basename(target, path.extname(target))) };"
+      },
+      {
+        "file": "lib/commands.js",
+        "line": 91,
+        "text": "await fs.mkdir(root, { recursive: true });"
+      },
+      {
+        "file": "lib/commands.js",
+        "line": 92,
+        "text": "await fs.writeFile(portFile, String(viewer.port), 'utf8');"
+      },
+      {
+        "file": "lib/commands.js",
+        "line": 142,
+        "text": "await fs.rm(portFile, { force: true }).catch(() => {});"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 11,
+        "text": "export const inject = ['tools'];"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 36,
+        "text": "ctx.effect(() => ctx.tools.register(definition));"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/viewer-server.js",
+        "line": 8,
+        "text": "import { spawn } from 'node:child_process';"
+      },
+      {
+        "file": "lib/viewer-server.js",
+        "line": 79,
+        "text": "const child = spawn(process.execPath, [cliScript, ...args], { cwd: cwd || process.cwd(), windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'] });"
+      },
+      {
+        "file": "vendor/sculta-3d/bin/blend-bridge.mjs",
+        "line": 6,
+        "text": "import { execFile } from \"node:child_process\";"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [
+    "viewer/vendor/three.min.js"
+  ],
+  "binaryFiles": [
+    "vendor/sculta-3d/wasm/sculta.wasm"
+  ],
+  "requiredServices": [
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

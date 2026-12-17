@@ -1,0 +1,121 @@
+{
+  "name": "dsh-remote-file-manager",
+  "version": "1.4.7",
+  "scannedAt": "2026-12-17T14:49:22.962Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 12,
+        "text": "const res = await fetch('/_remote_files?action=' + encodeURIComponent(action), {"
+      },
+      {
+        "file": "client.js",
+        "line": 588,
+        "text": "const r = await fetch('/_remote_files?action=pickdir', { method: 'POST',"
+      },
+      {
+        "file": "client.js",
+        "line": 892,
+        "text": "        try { const r = await fetch('/_remote_files?action=pickdir', { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}' }); const d ="
+      },
+      {
+        "file": "client.js",
+        "line": 1074,
+        "text": "const r = await fetch('/_remote_files?action=pickdir', { method: 'POST',"
+      },
+      {
+        "file": "client.js",
+        "line": 1130,
+        "text": "const r = await fetch('/_remote_files?action=test', { method: 'POST',"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 3,
+        "text": "import { writeFileSync, unlinkSync, mkdirSync, existsSync, readdirSync, statSync, readFileSync, rmSync, chmodSync, renameSync } from 'node:fs';"
+      },
+      {
+        "file": "index.js",
+        "line": 90,
+        "text": "writeFileSync(pwFile, Buffer.from(spec.password, 'utf8').toString('base64'), { mode: 0o600 });"
+      },
+      {
+        "file": "index.js",
+        "line": 91,
+        "text": "writeFileSync(jsFile,"
+      },
+      {
+        "file": "index.js",
+        "line": 92,
+        "text": "\"const fs=require('node:fs');process.stdout.write(Buffer.from(fs.readFileSync(\" + JSON.stringify(pwFile) + \",'utf8').trim(),'base64').toString('utf8'));\","
+      },
+      {
+        "file": "index.js",
+        "line": 94,
+        "text": "writeFileSync(cmdFile, '@echo off\\r\\n\"' + process.execPath + '\" \"' + jsFile + '\"\\r\\n', { mode: 0o600 });"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 921,
+        "text": "toolCtx.tools.register(defineTool({"
+      },
+      {
+        "file": "index.js",
+        "line": 947,
+        "text": "toolCtx.tools.register(defineTool({"
+      },
+      {
+        "file": "index.js",
+        "line": 962,
+        "text": "toolCtx.tools.register(defineTool({"
+      },
+      {
+        "file": "index.js",
+        "line": 976,
+        "text": "toolCtx.tools.register(defineTool({"
+      },
+      {
+        "file": "index.js",
+        "line": 995,
+        "text": "toolCtx.tools.register(defineTool({"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 2,
+        "text": "import { spawn, execFileSync } from 'node:child_process';"
+      },
+      {
+        "file": "index.js",
+        "line": 843,
+        "text": "const p = spawn('ssh', [...conn.args, 'bash', '-s'], { env: conn.env });"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [],
+  "setupHints": [],
+  "skippedEntries": []
+}

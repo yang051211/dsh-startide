@@ -1,0 +1,142 @@
+{
+  "name": "@nimoxie/dsh-db-console",
+  "version": "0.1.7",
+  "scannedAt": "2026-12-17T14:49:25.261Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client/client.js",
+        "line": 32,
+        "text": "const response = await fetch(url, {"
+      },
+      {
+        "file": "client/client.js",
+        "line": 3701,
+        "text": "const del = await fetch(API + '/connections' + (workspace ? '?workspace=' + encodeURIComponent(workspace) : ''), {"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 2065,
+        "text": "const response = await fetch(url, {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 24,
+        "text": "import fs from 'node:fs'"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 263,
+        "text": "return JSON.parse(fs.readFileSync(file, 'utf8'))"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 283,
+        "text": "fs.mkdirSync(path.dirname(file), { recursive: true })"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 285,
+        "text": "fs.writeFileSync(tmp, JSON.stringify(value, null, 2), mode === undefined ? undefined : { mode })"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 488,
+        "text": "fs.mkdirSync(path.join(root, 'connections'), { recursive: true })"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 36,
+        "text": "* `tools` 必须在这里 —— 少了它，apply 时读 `ctx.tools` 会抛"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 40,
+        "text": "export const inject = ['webServer', 'tools']"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 3365,
+        "text": "// 走 effect + ctx.get('tools')：直接读 ctx.tools 在热重载（Fiber._reload）路径上会抛"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 3375,
+        "text": "const dispose = tools.register({"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 23,
+        "text": "import { execFileSync, spawn } from 'node:child_process'"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 1497,
+        "text": "child = spawn(python.path, [script], { windowsHide: true, env })"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 1929,
+        "text": "child = spawn(python.path, [runner.script], { windowsHide: true, env })"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [
+    "client/client.js"
+  ],
+  "binaryFiles": [],
+  "requiredServices": [
+    "tools",
+    "webServer"
+  ],
+  "setupHints": [
+    {
+      "file": "README.md",
+      "line": 113,
+      "text": "python -m pip install oracledb            # Oracle"
+    },
+    {
+      "file": "README.md",
+      "line": 114,
+      "text": "python -m pip install pymysql             # MySQL / MariaDB"
+    },
+    {
+      "file": "README.md",
+      "line": 115,
+      "text": "python -m pip install \"psycopg[binary]\"   # PostgreSQL"
+    },
+    {
+      "file": "README.md",
+      "line": 116,
+      "text": "python -m pip install dmPython            # 达梦 DM"
+    },
+    {
+      "file": "README.md",
+      "line": 171,
+      "text": "按提示 `pip install` 到**同一个解释器**。`/dsh-db-console/api/status` 的 `pythonDrivers` / `pythonDriversMissing` 能看出装了哪些。"
+    }
+  ],
+  "skippedEntries": []
+}

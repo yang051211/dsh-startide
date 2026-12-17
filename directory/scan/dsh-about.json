@@ -1,8 +1,8 @@
 {
   "name": "dsh-about",
-  "version": "2.0.6",
-  "scannedAt": "2026-12-06T09:09:03.608Z",
-  "icon": null,
+  "version": "2.0.7",
+  "scannedAt": "2026-12-17T14:49:35.267Z",
+  "icon": "dsh-about.svg",
   "network": {
     "hit": true,
     "evidence": [
@@ -13,23 +13,23 @@
       },
       {
         "file": "lib/client.js",
-        "line": 117,
-        "text": "const r = await fetch(ENDPOINT + \"/describe\", { cache: \"no-store\" });"
+        "line": 94,
+        "text": "const response = await fetch(url, request);"
       },
       {
-        "file": "lib/client.js",
-        "line": 890,
-        "text": "fetch(ENDPOINT + \"/describe\")"
+        "file": "lib/index.js",
+        "line": 253,
+        "text": "const res = await fetch(url, {"
       },
       {
-        "file": "lib/client.js",
-        "line": 910,
-        "text": "fetch(ENDPOINT + \"/compatibility\").then((r) => r.json()).then((d) => {"
+        "file": "lib/index.js",
+        "line": 276,
+        "text": "const res = await fetch(`${host}/${manifest.name}`, {"
       },
       {
-        "file": "lib/client.js",
-        "line": 918,
-        "text": "fetch(ENDPOINT + \"/source\")"
+        "file": "lib/index.js",
+        "line": 647,
+        "text": "const res = await fetch(url, {"
       }
     ]
   },
@@ -39,26 +39,26 @@
       {
         "file": "bin/dsh-watchdog.mjs",
         "line": 29,
-        "text": "import { appendFileSync, mkdirSync, openSync, writeFileSync, rmSync, readFileSync, closeSync, statSync, realpathSync } from \"node:fs\";"
+        "text": "import { appendFileSync, chmodSync, closeSync, mkdirSync, openSync, readdirSync, readFileSync, realpathSync, rmSync, statSync, writeFileSync } from \"node:fs\";"
       },
       {
         "file": "bin/dsh-watchdog.mjs",
-        "line": 72,
+        "line": 79,
         "text": "try { mkdirSync(path.dirname(LOG), { recursive: true }); } catch { /* 忽略 */ }"
       },
       {
         "file": "bin/dsh-watchdog.mjs",
-        "line": 73,
+        "line": 80,
         "text": "try { mkdirSync(homeDir, { recursive: true }); } catch { /* 忽略 */ }"
       },
       {
         "file": "bin/dsh-watchdog.mjs",
-        "line": 82,
-        "text": "try { appendFileSync(LOG, `${ts()} [${kind}] ${msg}\\n`); } catch { /* 写不进就静默 */ }"
+        "line": 93,
+        "text": "try { appendFileSync(LOG, `${ts()} [${kind}] ${safe}\\n`, { mode: 0o600 }); } catch { /* 写不进就静默 */ }"
       },
       {
         "file": "bin/dsh-watchdog.mjs",
-        "line": 123,
+        "line": 163,
         "text": "const stat = readFileSync(`/proc/${pidNum}/stat`, \"utf8\");"
       }
     ]
@@ -77,23 +77,23 @@
       },
       {
         "file": "bin/dsh-watchdog.mjs",
-        "line": 87,
-        "text": "if (isWin) return spawnSync(\"where\", [cmd], { stdio: \"ignore\", shell: true, windowsHide: true }).status === 0;"
+        "line": 99,
+        "text": "const r = spawnSync(\"where\", [cmd], { stdio: \"ignore\", shell: true, windowsHide: true, timeout: 5000 });"
       },
       {
         "file": "bin/dsh-watchdog.mjs",
-        "line": 90,
-        "text": "return spawnSync(\"sh\", [\"-c\", `command -v ${cmd} >/dev/null 2>&1`]).status === 0;"
+        "line": 104,
+        "text": "const r = spawnSync(\"sh\", [\"-c\", `command -v ${cmd} >/dev/null 2>&1`], { timeout: 5000 });"
       },
       {
         "file": "bin/dsh-watchdog.mjs",
-        "line": 135,
-        "text": "const r = spawnSync(\"ps\", [\"-o\", \"lstart=\", \"-p\", String(pidNum)], { stdio: [\"ignore\", \"pipe\", \"ignore\"], windowsHide: true });"
+        "line": 182,
+        "text": "const r = spawnSync(\"ps\", [\"-o\", \"lstart=\", \"-p\", String(pidNum)], { encoding: \"utf8\", timeout: 2000, windowsHide: true });"
       },
       {
         "file": "bin/dsh-watchdog.mjs",
-        "line": 168,
-        "text": "const r = spawnSync(\"systemctl\", [\"--user\", \"is-active\", unit || UNIT], { stdio: [\"ignore\", \"pipe\", \"ignore\"] });"
+        "line": 201,
+        "text": "const r = spawnSync(\"ps\", [\"-o\", \"stat=\", \"-p\", String(pidNum)], { encoding: \"utf8\", timeout: 2000, windowsHide: true });"
       }
     ]
   },
@@ -110,7 +110,7 @@
   "setupHints": [
     {
       "file": "README.md",
-      "line": 45,
+      "line": 44,
       "text": "> npm install -g --allow-scripts=fs-ext,koffi,node-pty,protobufjs,@google/genai,@deepseek-ai/dsh-subprocess-local @deepseek-ai/dsh@latest"
     }
   ],

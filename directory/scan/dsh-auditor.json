@@ -1,34 +1,34 @@
 {
   "name": "dsh-auditor",
-  "version": "0.1.11",
-  "scannedAt": "2026-12-13T23:18:42.294Z",
+  "version": "0.1.12",
+  "scannedAt": "2026-12-17T14:49:39.320Z",
   "icon": "dsh-auditor.svg",
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "client.js",
-        "line": 445,
+        "line": 813,
         "text": "const get = (path, params) => fetch(`${API}${path}${qs({ ...params, sid: getSessionId() })}`, {"
       },
       {
         "file": "client.js",
-        "line": 452,
+        "line": 820,
         "text": "return fetch(`${API}${path}`, {"
       },
       {
         "file": "client.js",
-        "line": 459,
-        "text": "return fetch(`${API}/upload${qs({ name: file.name, sid: getSessionId() })}`, {"
+        "line": 827,
+        "text": "return fetch(`${API}/upload${qs({"
       },
       {
         "file": "src/env.js",
-        "line": 493,
+        "line": 525,
         "text": "const response = await fetch(url)"
       },
       {
         "file": "src/http.js",
-        "line": 25,
+        "line": 36,
         "text": "* 一个 `fetch('/plugin/journal/...')` 比引入一套 typert 远程调用简单得多，"
       }
     ]
@@ -48,17 +48,17 @@
       },
       {
         "file": "src/env.js",
-        "line": 485,
+        "line": 517,
         "text": "mkdirSync(root, { recursive: true })"
       },
       {
         "file": "src/env.js",
-        "line": 503,
+        "line": 535,
         "text": "writeFileSync(installer, buffer)"
       },
       {
         "file": "src/env.js",
-        "line": 513,
+        "line": 545,
         "text": "try { rmSync(installer, { force: true }) } catch { /* 删不掉也不影响 */ }"
       }
     ]
@@ -68,13 +68,28 @@
     "evidence": [
       {
         "file": "index.js",
-        "line": 26,
+        "line": 27,
         "text": "export const inject = ['tools']"
       },
       {
         "file": "index.js",
-        "line": 48,
-        "text": "const disposers = createTools(ops).map((tool) => ctx.tools.register(tool))"
+        "line": 55,
+        "text": "const disposeLoader = ctx.tools.register(toolset.loader)"
+      },
+      {
+        "file": "src/tools.js",
+        "line": 302,
+        "text": "* - 调用后把该分组的工具注册到 exec.agent.ctx.tools（agent-local scope），"
+      },
+      {
+        "file": "src/tools.js",
+        "line": 354,
+        "text": "if (!agent?.ctx?.tools || typeof agent.ctx.tools.register !== 'function') {"
+      },
+      {
+        "file": "src/tools.js",
+        "line": 372,
+        "text": "const dispose = agent.ctx.tools.register(byName.get(name))"
       }
     ]
   },
@@ -103,7 +118,7 @@
       },
       {
         "file": "src/env.js",
-        "line": 251,
+        "line": 274,
         "text": "child = spawn(python, ['-c', PROBE], { cwd, windowsHide: true })"
       }
     ]
@@ -121,27 +136,27 @@
   "setupHints": [
     {
       "file": "README.md",
-      "line": 131,
+      "line": 134,
       "text": "pip install -r requirements.txt -i https://mirrors.aliyun.com/pypi/simple/"
     },
     {
       "file": "README.md",
-      "line": 134,
+      "line": 137,
       "text": "pip install torch --index-url https://download.pytorch.org/whl/cpu"
     },
     {
       "file": "README.md",
-      "line": 135,
+      "line": 138,
       "text": "pip install -r requirements-nn.txt -i https://mirrors.aliyun.com/pypi/simple/"
     },
     {
       "file": "README.md",
-      "line": 153,
+      "line": 161,
       "text": "> **注意**：`pip install torch` 若不加 `--index-url .../whl/cpu`，装到的是 **CUDA 版**（2.4GB 下载 / 4GB 占用），"
     },
     {
       "file": "README.md",
-      "line": 163,
+      "line": 171,
       "text": "pip install torch --index-url https://download.pytorch.org/whl/cu126"
     }
   ],

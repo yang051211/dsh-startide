@@ -1,0 +1,103 @@
+{
+  "name": "dsh-zhixing",
+  "version": "1.0.2",
+  "scannedAt": "2026-12-17T14:49:40.693Z",
+  "icon": "dsh-zhixing.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 1818,
+        "text": "fetch('/api/zhixing/debug/client-error', {"
+      },
+      {
+        "file": "client.js",
+        "line": 1856,
+        "text": "const response = await fetch(`${API}${path}`, init)"
+      },
+      {
+        "file": "lib/routes.js",
+        "line": 273,
+        "text": "const response = await fetch(`${target}?format=%c+%t&m&lang=zh`, {"
+      },
+      {
+        "file": "lib/routes.js",
+        "line": 1333,
+        "text": "const response = await fetch(link, { headers: { 'user-agent': 'Mozilla/5.0 (compatible; WorkBuddy/1.0)' }, signal: AbortSignal.timeout(10_000) })"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/office.js",
+        "line": 9,
+        "text": "import fs from 'node:fs/promises'"
+      },
+      {
+        "file": "lib/office.js",
+        "line": 117,
+        "text": "fs.mkdir(dir, { recursive: true })"
+      },
+      {
+        "file": "lib/office.js",
+        "line": 118,
+        "text": ".then(() => fs.writeFile(path.join(dir, `input.${ext}`), buffer))"
+      },
+      {
+        "file": "lib/office.js",
+        "line": 126,
+        "text": ".finally(() => fs.rm(dir, { recursive: true, force: true }).catch(() => {}))"
+      },
+      {
+        "file": "lib/office.js",
+        "line": 151,
+        "text": "return fs.readFile(result.path)"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": false,
+    "evidence": []
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/office.js",
+        "line": 8,
+        "text": "import { execFile } from 'node:child_process'"
+      },
+      {
+        "file": "lib/office.js",
+        "line": 120,
+        "text": "execFile('/usr/bin/textutil', ['-convert', 'txt', '-stdout', path.join(dir, `input.${ext}`)], { maxBuffer: 20 * 1024 * 1024 }, (error, stdout) => {"
+      },
+      {
+        "file": "lib/reminders.js",
+        "line": 8,
+        "text": "import { execFile } from 'node:child_process'"
+      },
+      {
+        "file": "lib/reminders.js",
+        "line": 28,
+        "text": "execFile('/usr/bin/osascript', ['-e', script], { timeout: 10_000 }, (error, stdout, stderr) => {"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "timer",
+    "webServer"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

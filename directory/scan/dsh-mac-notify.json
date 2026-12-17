@@ -1,0 +1,85 @@
+{
+  "name": "dsh-mac-notify",
+  "version": "0.4.1",
+  "scannedAt": "2026-12-17T14:49:40.512Z",
+  "icon": "dsh-mac-notify.svg",
+  "network": {
+    "hit": false,
+    "evidence": []
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "dsh/index.js",
+        "line": 13,
+        "text": "import { appendFileSync, existsSync, mkdirSync } from 'node:fs'"
+      },
+      {
+        "file": "dsh/index.js",
+        "line": 111,
+        "text": "mkdirSync(dir, { recursive: true })"
+      },
+      {
+        "file": "dsh/index.js",
+        "line": 112,
+        "text": "appendFileSync(file, new Date().toISOString() + ' ' + message + '\\n')"
+      },
+      {
+        "file": "dsh/notify.js",
+        "line": 12,
+        "text": "import { existsSync } from 'node:fs'"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "dsh/index.js",
+        "line": 410,
+        "text": "scope.tools.register({"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "dsh/config.js",
+        "line": 5,
+        "text": "// execFile() or the notification payload. Unknown keys are ignored on purpose so"
+      },
+      {
+        "file": "dsh/index.js",
+        "line": 12,
+        "text": "import { spawn } from 'node:child_process'"
+      },
+      {
+        "file": "dsh/index.js",
+        "line": 42,
+        "text": "const child = spawn('sh', [script], { detached: true, stdio: 'ignore' })"
+      },
+      {
+        "file": "dsh/notify.js",
+        "line": 11,
+        "text": "import { execFile } from 'node:child_process'"
+      },
+      {
+        "file": "dsh/notify.js",
+        "line": 42,
+        "text": "execFile(command, args, { timeout: timeoutMs, windowsHide: true }, (error, stdout) => {"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [],
+  "setupHints": [],
+  "skippedEntries": []
+}

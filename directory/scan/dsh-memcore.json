@@ -1,0 +1,124 @@
+{
+  "name": "dsh-memcore",
+  "version": "0.2.6",
+  "scannedAt": "2026-12-17T14:49:19.217Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/client.js",
+        "line": 38,
+        "text": "return fetch(API + path, { cache: 'no-store' }).then(readJson)"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 41,
+        "text": "return fetch(API + path, {"
+      },
+      {
+        "file": "lib/memes-site.js",
+        "line": 101,
+        "text": "const r = await fetch(ROOT + path, {"
+      },
+      {
+        "file": "lib/memes-site.js",
+        "line": 146,
+        "text": "const r = await fetch(`${API}/public/memes/${encodeURIComponent(slug)}`, {"
+      },
+      {
+        "file": "scripts/sync-memes.mjs",
+        "line": 20,
+        "text": "import https from 'node:https'"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 18,
+        "text": "import { readFileSync, writeFileSync, statSync, existsSync } from 'node:fs'"
+      },
+      {
+        "file": "index.js",
+        "line": 112,
+        "text": "const extra = JSON.parse(readFileSync(file, 'utf8'))"
+      },
+      {
+        "file": "index.js",
+        "line": 170,
+        "text": "writeFileSync(join(cfg.dataDir, 'persona.md'), lines.join('\\n'), 'utf8')"
+      },
+      {
+        "file": "index.js",
+        "line": 1043,
+        "text": "current = JSON.parse(readFileSync(file, 'utf8'))"
+      },
+      {
+        "file": "index.js",
+        "line": 1119,
+        "text": "content = readFileSync(new URL('./skills/memory.md', import.meta.url), 'utf8')"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 31,
+        "text": "export const inject = ['systemPrompt', 'tools']"
+      },
+      {
+        "file": "index.js",
+        "line": 548,
+        "text": "return ctx.tools.register(tool)"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 16,
+        "text": "import { spawn } from 'node:child_process'"
+      },
+      {
+        "file": "index.js",
+        "line": 1413,
+        "text": "const child = spawn(process.execPath, [run, '--dir', cfg.dataDir, '--pages', '5', '--page-size', '5'], {"
+      },
+      {
+        "file": "lib/jobs.js",
+        "line": 13,
+        "text": "import { spawn } from 'node:child_process'"
+      },
+      {
+        "file": "lib/jobs.js",
+        "line": 101,
+        "text": "child = spawn(cmd.command, cmd.args, {"
+      },
+      {
+        "file": "lib/mind-graph.js",
+        "line": 7,
+        "text": "import { execFileSync } from 'node:child_process'"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "systemPrompt",
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

@@ -1,0 +1,73 @@
+{
+  "name": "dsh-subagent-routing",
+  "version": "0.4.1",
+  "scannedAt": "2026-12-17T14:49:40.867Z",
+  "icon": "dsh-subagent-routing.png",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/client.js",
+        "line": 395,
+        "text": "const res = await fetch(url, Object.assign({ cache: \"no-store\" }, init || {}));"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 984,
+        "text": "const res = await fetch(CONFIG_URL, { cache: \"no-store\" });"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/skill.js",
+        "line": 8,
+        "text": "import { readFile } from \"node:fs/promises\";"
+      },
+      {
+        "file": "lib/skill.js",
+        "line": 39,
+        "text": "const body = await readFile(SKILL_BODY_URL, \"utf8\");"
+      },
+      {
+        "file": "lib/store.js",
+        "line": 10,
+        "text": "import { mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from \"node:fs\";"
+      },
+      {
+        "file": "lib/store.js",
+        "line": 88,
+        "text": "text = readFileSync(SETTINGS_FILE, \"utf8\");"
+      },
+      {
+        "file": "lib/store.js",
+        "line": 115,
+        "text": "mkdirSync(dirname(SETTINGS_FILE), { recursive: true });"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": false,
+    "evidence": []
+  },
+  "childProcess": {
+    "hit": false,
+    "evidence": []
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "commands",
+    "skills",
+    "webServer"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

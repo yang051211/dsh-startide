@@ -1,11 +1,16 @@
 {
   "name": "dsh-plugin-im-remote-control",
-  "version": "0.2.1",
-  "scannedAt": "2026-11-19T21:28:31.125Z",
+  "version": "0.4.0",
+  "scannedAt": "2026-12-17T14:49:36.450Z",
   "icon": "dsh-plugin-im-remote-control.png",
   "network": {
     "hit": true,
     "evidence": [
+      {
+        "file": "lib/asr.js",
+        "line": 48,
+        "text": "response = await fetch(ENDPOINT, {"
+      },
       {
         "file": "lib/client.js",
         "line": 99,
@@ -18,18 +23,13 @@
       },
       {
         "file": "lib/index.js",
-        "line": 912,
+        "line": 344,
+        "text": "response = await fetch(ENDPOINT, {"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 1297,
         "text": "const response = await fetch(\"https://open.feishu.cn/open-apis/auth/v3/tenant_access_token/internal\", {"
-      },
-      {
-        "file": "lib/index.js",
-        "line": 930,
-        "text": "const response = await fetch(\"https://open.feishu.cn/open-apis/bot/v3/info\", {"
-      },
-      {
-        "file": "lib/index.js",
-        "line": 945,
-        "text": "const response = await fetch(\"https://open.feishu.cn/open-apis/im/v1/chats?page_size=1\", {"
       }
     ]
   },
@@ -37,29 +37,29 @@
     "hit": true,
     "evidence": [
       {
-        "file": "lib/index.js",
-        "line": 2,
-        "text": "import { appendFileSync, chmodSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from \"node:fs\";"
+        "file": "lib/asr.js",
+        "line": 3,
+        "text": "import { mkdtempSync, readFileSync, readdirSync, rmSync } from \"node:fs\";"
       },
       {
-        "file": "lib/index.js",
-        "line": 760,
-        "text": "mkdirSync(dirname(LOG_PATH), { recursive: true, mode: 448 });"
+        "file": "lib/asr.js",
+        "line": 34,
+        "text": "const text = readFileSync(credentialsPath, \"utf8\");"
       },
       {
-        "file": "lib/index.js",
-        "line": 763,
-        "text": "appendFileSync(LOG_PATH, `${(/* @__PURE__ */ new Date()).toISOString()} ${level} ${line}"
+        "file": "lib/asr.js",
+        "line": 81,
+        "text": "bytes = readFileSync(filePath);"
       },
       {
-        "file": "lib/index.js",
-        "line": 781,
-        "text": "const parsed = JSON.parse(readFileSync(path, \"utf8\"));"
+        "file": "lib/asr.js",
+        "line": 124,
+        "text": "const segment = readFileSync(join(dir, name));"
       },
       {
-        "file": "lib/index.js",
-        "line": 1386,
-        "text": "mkdirSync(dirname(TOKEN_PATH), { recursive: true, mode: 448 });"
+        "file": "lib/asr.js",
+        "line": 132,
+        "text": "rmSync(dir, { recursive: true, force: true });"
       }
     ]
   },
@@ -71,9 +71,29 @@
     "hit": true,
     "evidence": [
       {
+        "file": "lib/asr.js",
+        "line": 2,
+        "text": "import { execFile } from \"node:child_process\";"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 306,
+        "text": "import { execFile } from \"node:child_process\";"
+      },
+      {
         "file": "lib/platform.mjs",
         "line": 2,
         "text": "import { execFileSync } from \"node:child_process\";"
+      },
+      {
+        "file": "src/asr.ts",
+        "line": 15,
+        "text": "import { execFile } from 'node:child_process'"
+      },
+      {
+        "file": "src/platform/index.ts",
+        "line": 14,
+        "text": "import { execFileSync } from 'node:child_process'"
       }
     ]
   },

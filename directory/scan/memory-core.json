@@ -1,0 +1,147 @@
+{
+  "name": "memory-core",
+  "version": "2.0.0",
+  "scannedAt": "2026-12-17T14:49:34.035Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "eval/locomo-adapter.mjs",
+        "line": 558,
+        "text": "res = await fetch(DATASET_URL);"
+      },
+      {
+        "file": "eval/run-persona-blind.mjs",
+        "line": 200,
+        "text": "const res = await fetch(url, {"
+      },
+      {
+        "file": "plugin/client.js",
+        "line": 127,
+        "text": "const response = await fetch(url, { cache: 'no-store', credentials: 'same-origin', signal })"
+      },
+      {
+        "file": "plugin/client.js",
+        "line": 136,
+        "text": "const response = await fetch(API, {"
+      },
+      {
+        "file": "src/proxy.mjs",
+        "line": 32,
+        "text": "import { createServer } from 'node:http';"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "bin/mem-mcp.mjs",
+        "line": 30,
+        "text": "import { existsSync, mkdirSync, readFileSync, statSync } from 'node:fs';"
+      },
+      {
+        "file": "bin/mem-mcp.mjs",
+        "line": 302,
+        "text": "return parseConfig(readFileSync(p, 'utf8'));"
+      },
+      {
+        "file": "bin/mem-mcp.mjs",
+        "line": 330,
+        "text": "return taskForInject(readFileSync(p, 'utf8'), { mtimeMs, staleHours: cfg.task?.staleHours }) || '';"
+      },
+      {
+        "file": "bin/mem-mcp.mjs",
+        "line": 962,
+        "text": "mkdirSync(join(ROOT, 'nodes'), { recursive: true });"
+      },
+      {
+        "file": "bin/mem.mjs",
+        "line": 10,
+        "text": "import { readFileSync, readdirSync, mkdirSync, existsSync, copyFileSync, statSync, writeFileSync, appendFileSync, renameSync, unlinkSync } from 'node:fs';"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "plugin/lib/index.js",
+        "line": 120,
+        "text": "export const inject = ['systemPrompt', 'tools']"
+      },
+      {
+        "file": "plugin/lib/index.js",
+        "line": 2196,
+        "text": "//   [memorycore-boot] <ISO8601> pid=<pid> apply=start ctx.tools=<t> register=<r> systemPrompt=<s>"
+      },
+      {
+        "file": "plugin/lib/index.js",
+        "line": 2212,
+        "text": "const bootCtx = `ctx.tools=${typeof ctx?.tools} register=${typeof ctx?.tools?.register} systemPrompt=${typeof ctx?.systemPrompt}`"
+      },
+      {
+        "file": "plugin/lib/index.js",
+        "line": 2247,
+        "text": "if (!ctx.tools || typeof ctx.tools.register !== 'function') {"
+      },
+      {
+        "file": "plugin/lib/index.js",
+        "line": 2248,
+        "text": "registerErrors.push('ctx.tools.register 不可用')"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "bin/memory-core.mjs",
+        "line": 12,
+        "text": "import { spawn } from 'node:child_process';"
+      },
+      {
+        "file": "bin/memory-core.mjs",
+        "line": 56,
+        "text": "const child = spawn(process.execPath, [scriptPath, ...extraArgs], {"
+      },
+      {
+        "file": "eval/repro.mjs",
+        "line": 8,
+        "text": "import { execFileSync } from 'node:child_process';"
+      },
+      {
+        "file": "src/connect.mjs",
+        "line": 21,
+        "text": "import { spawn } from 'node:child_process';"
+      },
+      {
+        "file": "src/connect.mjs",
+        "line": 379,
+        "text": "child = spawn(entry.command, entry.args, {"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 1,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [],
+  "setupHints": [
+    {
+      "file": "README.en.md",
+      "line": 30,
+      "text": "npm install -g memory-core"
+    },
+    {
+      "file": "README.md",
+      "line": 29,
+      "text": "npm install -g memory-core"
+    }
+  ],
+  "skippedEntries": []
+}

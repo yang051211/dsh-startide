@@ -1,11 +1,16 @@
 {
   "name": "dsh-qianchuan-ian",
-  "version": "0.1.9",
-  "scannedAt": "2026-12-11T00:31:27.998Z",
+  "version": "0.1.10",
+  "scannedAt": "2026-12-17T14:49:31.593Z",
   "icon": null,
   "network": {
     "hit": true,
     "evidence": [
+      {
+        "file": "assets/cf-product/scripts/align-links.mjs",
+        "line": 35,
+        "text": "const r = await fetch(url, {"
+      },
       {
         "file": "assets/cf-product/scripts/cdp.mjs",
         "line": 12,
@@ -22,14 +27,9 @@
         "text": "await fetch(BASE + '/json/new?' + encodeURIComponent(req.newTab.url), { method: 'PUT' }).catch(() => {})"
       },
       {
-        "file": "assets/cf-product/scripts/notify-media.mjs",
-        "line": 15,
-        "text": "  const r = await fetch('https://bots.qq.com/app/getAppAccessToken', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ a"
-      },
-      {
-        "file": "assets/cf-product/scripts/notify-media.mjs",
-        "line": 23,
-        "text": "  const r = await fetch('https://api.sgroup.qq.com' + p, { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'QQBot ' + auth }, body"
+        "file": "assets/cf-product/scripts/flow.sh",
+        "line": 82,
+        "text": "if ! curl -s -m 3 \"http://127.0.0.1:$PORT/json/version\" | grep -q webSocketDebuggerUrl; then"
       }
     ]
   },
@@ -37,29 +37,29 @@
     "hit": true,
     "evidence": [
       {
-        "file": "assets/cf-product/scripts/align.mjs",
-        "line": 17,
-        "text": "import { readFileSync, writeFileSync, existsSync } from 'node:fs'"
+        "file": "assets/cf-product/scripts/acct-in-plan.mjs",
+        "line": 1,
+        "text": "import fs from 'node:fs'"
       },
       {
-        "file": "assets/cf-product/scripts/align.mjs",
-        "line": 252,
-        "text": "dbRows = JSON.parse(readFileSync(dbPathArg, 'utf8')).rows"
-      },
-      {
-        "file": "assets/cf-product/scripts/align.mjs",
-        "line": 268,
-        "text": "writeFileSync(outJson, JSON.stringify({ generatedAt: new Date().toISOString(), dbRows: dbRows.length, rows: matched }, null, 1), 'utf8')"
-      },
-      {
-        "file": "assets/cf-product/scripts/batch-copy.sh",
-        "line": 62,
-        "text": "f=process.argv[1];const j=JSON.parse(fs.readFileSync(f,\\\"utf8\\\"));j.roi=process.argv[2];fs.writeFileSync(f,JSON.stringify(j,null,1));console.log(\\\"ROI-SET \\\"+j."
-      },
-      {
-        "file": "assets/cf-product/scripts/capture.mjs",
+        "file": "assets/cf-product/scripts/acct-in-plan.mjs",
         "line": 4,
-        "text": "import fs from 'node:fs';"
+        "text": "const j = JSON.parse(fs.readFileSync(f, 'utf8'))"
+      },
+      {
+        "file": "assets/cf-product/scripts/align-add.mjs",
+        "line": 14,
+        "text": "import fs from 'node:fs'"
+      },
+      {
+        "file": "assets/cf-product/scripts/align-add.mjs",
+        "line": 104,
+        "text": "try { const jj = JSON.parse(fs.readFileSync(path.join(dir, x), 'utf8')); if ((jj.rows || []).length) { f = path.join(dir, x); break } } catch (e) {}"
+      },
+      {
+        "file": "assets/cf-product/scripts/align-add.mjs",
+        "line": 108,
+        "text": "const j = JSON.parse(fs.readFileSync(f, 'utf8'))"
       }
     ]
   },
@@ -71,29 +71,29 @@
     "hit": true,
     "evidence": [
       {
+        "file": "assets/cf-product/scripts/align-add.mjs",
+        "line": 17,
+        "text": "import { spawnSync } from 'node:child_process'"
+      },
+      {
+        "file": "assets/cf-product/scripts/align-add.mjs",
+        "line": 496,
+        "text": "const r = spawnSync(process.execPath, args, { cwd: W, encoding: 'utf8', timeout: 6 * 60 * 1000, maxBuffer: 32 * 1024 * 1024 })"
+      },
+      {
         "file": "assets/live-control/scripts/daily-supervisor.mjs",
         "line": 12,
         "text": "import { spawn } from 'node:child_process'"
       },
       {
         "file": "assets/live-control/scripts/daily-supervisor.mjs",
-        "line": 85,
+        "line": 86,
         "text": "    const c = spawn(process.execPath, [WATCHDOG, '--start', START, '--end', END], { stdio: ['ignore', out, out], env: { ...process.env, QC_HOME: HOME }, windows"
       },
       {
         "file": "assets/live-control/scripts/daily-supervisor.mjs",
-        "line": 118,
-        "text": "  const child = spawn(process.execPath, [HOURLY, ...args], { stdio: ['ignore', out, out], env: { ...process.env, QC_HOME: HOME }, detached: true, windowsHide: t"
-      },
-      {
-        "file": "assets/live-control/scripts/watchdog.mjs",
-        "line": 20,
-        "text": "import { spawn } from 'node:child_process'"
-      },
-      {
-        "file": "assets/live-control/scripts/watchdog.mjs",
-        "line": 99,
-        "text": "    const child = spawn(process.execPath, [SUPERVISOR, '--start', START, '--end', END], { stdio: ['ignore', out, out], env: { ...process.env, QC_HOME: HOME }, d"
+        "line": 107,
+        "text": "const c = spawn(process.execPath, [MATERIAL], { stdio: ['ignore', out, out], env: { ...process.env, QC_HOME: HOME }, detached: true, windowsHide: true })"
       }
     ]
   },

@@ -1,0 +1,110 @@
+{
+  "name": "dsh-web-updater-tab",
+  "version": "0.1.1",
+  "scannedAt": "2026-12-17T14:49:40.152Z",
+  "icon": "dsh-web-updater-tab.png",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "bin/dsh-web-update.mjs",
+        "line": 170,
+        "text": "const res = await fetch(url, {"
+      },
+      {
+        "file": "bin/dsh-web-update.mjs",
+        "line": 441,
+        "text": "const res = await fetch(`http://127.0.0.1:${port}/`, { signal: AbortSignal.timeout(4000) })"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 92,
+        "text": "fetch(\"/dsh-updater/status\", { cache: \"no-store\", credentials: \"same-origin\" })"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 112,
+        "text": "return fetch(\"/dsh-updater/config\", {"
+      },
+      {
+        "file": "lib/ui.js",
+        "line": 503,
+        "text": "const response = await fetch(url, { cache: 'no-store', credentials: 'same-origin', ...init })"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "bin/dsh-web-update.mjs",
+        "line": 31,
+        "text": "import { chmodSync, copyFileSync, cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs'"
+      },
+      {
+        "file": "bin/dsh-web-update.mjs",
+        "line": 70,
+        "text": "mkdirSync(STATE_DIR, { recursive: true })"
+      },
+      {
+        "file": "bin/dsh-web-update.mjs",
+        "line": 71,
+        "text": "writeFileSync(LOG_PATH, logLines.join('\\n') + '\\n', { flag: 'a' })"
+      },
+      {
+        "file": "bin/dsh-web-update.mjs",
+        "line": 97,
+        "text": "try { return JSON.parse(readFileSync(path, 'utf8')) } catch { return fallback }"
+      },
+      {
+        "file": "bin/dsh-web-update.mjs",
+        "line": 101,
+        "text": "mkdirSync(STATE_DIR, { recursive: true })"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": false,
+    "evidence": []
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "bin/dsh-web-update.mjs",
+        "line": 30,
+        "text": "import { spawn, spawnSync } from 'node:child_process'"
+      },
+      {
+        "file": "bin/dsh-web-update.mjs",
+        "line": 220,
+        "text": "spawnSync('osascript', ['-e', `display notification ${esc(message)} with title ${esc(title)}`], { stdio: 'ignore' })"
+      },
+      {
+        "file": "bin/dsh-web-update.mjs",
+        "line": 274,
+        "text": "const res = spawnSync(cmdName, args, {"
+      },
+      {
+        "file": "bin/dsh-web-update.mjs",
+        "line": 287,
+        "text": "const found = spawnSync('/usr/bin/env', ['which', 'pnpm'], { encoding: 'utf8' })"
+      },
+      {
+        "file": "bin/dsh-web-update.mjs",
+        "line": 296,
+        "text": "const res = spawnSync('lsof', ['-nP', `-tiTCP:${port}`, '-sTCP:LISTEN'], { encoding: 'utf8' })"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [],
+  "setupHints": [],
+  "skippedEntries": []
+}

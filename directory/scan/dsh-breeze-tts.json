@@ -1,0 +1,113 @@
+{
+  "name": "dsh-breeze-tts",
+  "version": "0.2.0",
+  "scannedAt": "2026-12-17T14:49:36.690Z",
+  "icon": "dsh-breeze-tts.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 358,
+        "text": "const res = await fetch(baseUrl(cfg) + '/health', { signal: AbortSignal.timeout(timeoutMs) })"
+      },
+      {
+        "file": "index.js",
+        "line": 570,
+        "text": "res = await fetch(url, {"
+      },
+      {
+        "file": "test/smoke.mjs",
+        "line": 2,
+        "text": "import { createServer } from 'node:http'"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 25,
+        "text": "} from 'node:fs'"
+      },
+      {
+        "file": "index.js",
+        "line": 128,
+        "text": "const parsed = JSON.parse(readFileSync(DETECT_CACHE, 'utf8'))"
+      },
+      {
+        "file": "index.js",
+        "line": 137,
+        "text": "writeFileSync(DETECT_CACHE, JSON.stringify({ serverExe, checkedAt: new Date().toISOString() }), 'utf8')"
+      },
+      {
+        "file": "index.js",
+        "line": 257,
+        "text": "mkdirSync(cfg.installDir, { recursive: true })"
+      },
+      {
+        "file": "index.js",
+        "line": 258,
+        "text": "writeFileSync(ownerPath(cfg), JSON.stringify({ pid, port: cfg.port, startedAt: new Date().toISOString() }), 'utf8')"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 32,
+        "text": "export const inject = ['tools']"
+      },
+      {
+        "file": "index.js",
+        "line": 1203,
+        "text": "ctx.tools.register(definition),"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 14,
+        "text": "import { execFile, spawn } from 'node:child_process'"
+      },
+      {
+        "file": "index.js",
+        "line": 378,
+        "text": "execFile('powershell', ['-NoProfile', '-Command', script], { timeout: 25000, windowsHide: true }, (error, stdout) => {"
+      },
+      {
+        "file": "index.js",
+        "line": 407,
+        "text": "execFile('taskkill', argv, { timeout: 20000, windowsHide: true }, () => {"
+      },
+      {
+        "file": "index.js",
+        "line": 444,
+        "text": "child = spawn(cfg.serverExe, [cfg.model, '--webui', '--port', String(cfg.port)], {"
+      },
+      {
+        "file": "index.js",
+        "line": 621,
+        "text": "const child = spawn('explorer.exe', [path], { detached: true, stdio: 'ignore', windowsHide: true })"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}
