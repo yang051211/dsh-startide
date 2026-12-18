@@ -1,11 +1,16 @@
 {
   "name": "dsh-hermes-facade",
-  "version": "0.3.0",
-  "scannedAt": "2026-12-03T09:11:21.712Z",
+  "version": "0.5.0",
+  "scannedAt": "2026-12-18T23:32:09.544Z",
   "icon": null,
   "network": {
     "hit": true,
     "evidence": [
+      {
+        "file": "client.js",
+        "line": 23,
+        "text": "const response = await fetch(API + path, body === undefined ? undefined : {"
+      },
       {
         "file": "src/hermes/server.mjs",
         "line": 15,
@@ -22,35 +27,41 @@
     "hit": true,
     "evidence": [
       {
+        "file": "scripts/set-password.mjs",
+        "line": 14,
+        "text": "import { readFileSync } from 'node:fs'"
+      },
+      {
+        "file": "scripts/set-password.mjs",
+        "line": 25,
+        "text": "password = readFileSync(0, 'utf8').replace(/\\r?\\n$/, '')"
+      },
+      {
         "file": "scripts/standalone.mjs",
-        "line": 492,
+        "line": 687,
         "text": "const { readdir, stat } = await import('node:fs/promises')"
       },
       {
         "file": "scripts/standalone.mjs",
-        "line": 522,
+        "line": 717,
         "text": "const { readFile } = await import('node:fs/promises')"
       },
       {
         "file": "scripts/standalone.mjs",
-        "line": 526,
+        "line": 721,
         "text": "const body = await readFile(target).catch(() => undefined)"
-      },
-      {
-        "file": "scripts/standalone.mjs",
-        "line": 551,
-        "text": "const { readFile } = await import('node:fs/promises')"
-      },
-      {
-        "file": "scripts/standalone.mjs",
-        "line": 555,
-        "text": "const body = await readFile(String(reference))"
       }
     ]
   },
   "agentTools": {
-    "hit": false,
-    "evidence": []
+    "hit": true,
+    "evidence": [
+      {
+        "file": "src/host.mjs",
+        "line": 1819,
+        "text": "scope.tools.register({"
+      }
+    ]
   },
   "childProcess": {
     "hit": true,
@@ -62,13 +73,18 @@
       },
       {
         "file": "src/hermes/git.mjs",
-        "line": 23,
+        "line": 33,
         "text": "import { execFile } from 'node:child_process'"
       },
       {
         "file": "src/hermes/git.mjs",
-        "line": 87,
+        "line": 134,
         "text": "execFile('git', ["
+      },
+      {
+        "file": "src/hermes/git.mjs",
+        "line": 886,
+        "text": "execFile('gh', args, { cwd, timeout, maxBuffer: GH_MAX_BUFFER, env: ghEnv() }, (error, stdout, stderr) => {"
       }
     ]
   },
@@ -79,7 +95,10 @@
   "dependencies": 0,
   "minifiedFiles": [],
   "binaryFiles": [],
-  "requiredServices": [],
+  "requiredServices": [
+    "connection",
+    "typertGateway"
+  ],
   "setupHints": [],
   "skippedEntries": []
 }

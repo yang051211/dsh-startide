@@ -1,0 +1,160 @@
+{
+  "name": "agent-capsule",
+  "version": "1.2.3",
+  "scannedAt": "2026-12-18T23:32:10.054Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/cli.js",
+        "line": 9187,
+        "text": "let response = await fetch(new URL(\".well-known/capsule-capabilities\", base), {"
+      },
+      {
+        "file": "lib/cli.js",
+        "line": 9194,
+        "text": "response = await fetch(new URL(\".well-known/agent-go-capabilities\", base), {"
+      },
+      {
+        "file": "lib/cli.js",
+        "line": 17933,
+        "text": "const res = await fetch(url, { redirect: \"error\" });"
+      },
+      {
+        "file": "lib/cli.js",
+        "line": 22525,
+        "text": "const res = await fetch(url, { redirect: \"error\" });"
+      },
+      {
+        "file": "lib/cli.js",
+        "line": 23387,
+        "text": "import { request as httpRequest } from \"node:http\";"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "examples/quickstart/setup.ts",
+        "line": 2,
+        "text": "import {mkdirSync, writeFileSync} from 'node:fs';"
+      },
+      {
+        "file": "examples/quickstart/setup.ts",
+        "line": 10,
+        "text": "mkdirSync(project, {mode:0o700});"
+      },
+      {
+        "file": "examples/quickstart/setup.ts",
+        "line": 11,
+        "text": "mkdirSync(paper, {mode:0o700});"
+      },
+      {
+        "file": "examples/quickstart/setup.ts",
+        "line": 27,
+        "text": "const put = (file:string, data:string) => writeFileSync(file,data,{flag:'wx',mode:0o600});"
+      },
+      {
+        "file": "lib/capture-worker.js",
+        "line": 2,
+        "text": "import { closeSync as closeSync4, createReadStream, createWriteStream, openSync as openSync4 } from \"node:fs\";"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/dsh.js",
+        "line": 11144,
+        "text": "var inject = [\"commands\", \"sessions\", \"sessionPersistence\", \"agents\", \"tools\", \"systemPrompt\", \"llm\"];"
+      },
+      {
+        "file": "lib/dsh.js",
+        "line": 11271,
+        "text": "const toolSet = await ctx.tools.resolve?.({ agent, modelSelection: selection, signal });"
+      },
+      {
+        "file": "lib/dsh.js",
+        "line": 11397,
+        "text": "if (!ctx.tools.resolve && \"getAll\" in ctx.tools && typeof ctx.tools.getAll === \"function\")"
+      },
+      {
+        "file": "lib/dsh.js",
+        "line": 11398,
+        "text": "return ctx.tools.getAll(agent).map((tool) => tool.name);"
+      },
+      {
+        "file": "lib/dsh.js",
+        "line": 11401,
+        "text": "return ctx.tools.schemas(agent).filter((tool) => ctx.tools.executable(tool.name, agent)).map((tool) => tool.name);"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/cli.js",
+        "line": 2958,
+        "text": "import { execFileSync } from \"node:child_process\";"
+      },
+      {
+        "file": "lib/cli.js",
+        "line": 5213,
+        "text": "import { spawnSync } from \"node:child_process\";"
+      },
+      {
+        "file": "lib/cli.js",
+        "line": 5230,
+        "text": "const git = spawnSync(\"git\", [\"-C\", path, \"rev-parse\", \"--git-common-dir\"], { encoding: \"utf8\" });"
+      },
+      {
+        "file": "lib/cli.js",
+        "line": 5233,
+        "text": "const list = (args) => spawnSync(\"git\", [\"-C\", workspace, \"worktree\", \"list\", \"--porcelain\", ...args], { encoding: \"utf8\" });"
+      },
+      {
+        "file": "lib/cli.js",
+        "line": 8239,
+        "text": "import { execFileSync as execFileSync2 } from \"node:child_process\";"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "package.json",
+        "line": 0,
+        "text": "scripts.preinstall: node scripts/check-platform.cjs"
+      },
+      {
+        "file": "package.json",
+        "line": 0,
+        "text": "scripts.postinstall: node scripts/refresh-skills.cjs"
+      }
+    ]
+  },
+  "dependencies": 8,
+  "minifiedFiles": [],
+  "binaryFiles": [
+    "lib/workspace-stat-darwin"
+  ],
+  "requiredServices": [],
+  "setupHints": [
+    {
+      "file": "README.md",
+      "line": 93,
+      "text": "npm install -g agent-capsule && cap setup && cap doctor"
+    },
+    {
+      "file": "README.zh-CN.md",
+      "line": 93,
+      "text": "npm install -g agent-capsule && cap setup && cap doctor"
+    }
+  ],
+  "skippedEntries": []
+}

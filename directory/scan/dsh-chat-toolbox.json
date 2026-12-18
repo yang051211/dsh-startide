@@ -1,49 +1,127 @@
 {
   "name": "dsh-chat-toolbox",
-  "version": "4.1.0",
-  "scannedAt": "2026-12-11T16:21:48.686Z",
+  "version": "0.0.5",
+  "scannedAt": "2026-12-18T23:32:07.826Z",
   "icon": "dsh-chat-toolbox.svg",
   "network": {
-    "hit": false,
-    "evidence": []
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 110,
+        "text": "a.signal:AbortSignal.timeout(o),l=await fetch(e,{...t,signal:i}),s=l?await l.json().catch(()=>({})):{};return{response:l,data:s}}finally{n!==null&&clearTimeout("
+      },
+      {
+        "file": "client.js",
+        "line": 115,
+        "text": "return;let y=new AbortController;return fetch(u+\"?metadata=duration\",{signal:y.signal}).then(w=>w.ok?w.json():null).then(w=>{!y.signal.aborted&&c(w?.durationSec"
+      },
+      {
+        "file": "client.js",
+        "line": 366,
+        "text": "or(\"Invalid task endpoint\");let r=await fetch(o,{headers:{Accept:\"application/json\"}});if(!r.ok)throw new Error(`Task query failed (${r.status})`);return Qc(awa"
+      },
+      {
+        "file": "client.js",
+        "line": 2839,
+        "text": "z=M();z&&T.set(\"session\",z);let V=await fetch(`api/chat-toolbox/tasks?${T}`,{headers:{accept:\"application/json\"}});if(!V.ok)throw new Error(`Task query failed ("
+      },
+      {
+        "file": "src/anything/lib/client.js",
+        "line": 1384,
+        "text": "const response = await fetch(url, { ...options, signal });"
+      }
+    ]
   },
   "fileSystem": {
     "hit": true,
     "evidence": [
       {
-        "file": "index.js",
-        "line": 24,
-        "text": "import { mkdirSync, readFileSync, statSync, writeFileSync, appendFileSync, existsSync } from 'node:fs'"
+        "file": "client.js",
+        "line": 114,
+        "text": "o=Oa(co),xr=Rr(lt,co),kt=co===\"speech\"&&rm(ae,lt,Jt.speechDelivery).option,wr=xr.filter(yo=>!Vr(Jt,KE(yo,o,kt))&&!Jt.lockedParams?.includes(yo[0])),To=new Set(w"
       },
       {
-        "file": "index.js",
-        "line": 25,
-        "text": "import { stat as statAsync, unlink as unlinkAsync, readFile as readFileAsync } from 'node:fs/promises'"
+        "file": "src/anything/lib/audio-read-tool.js",
+        "line": 2,
+        "text": "import { mkdir, rm, writeFile } from 'node:fs/promises';"
       },
       {
-        "file": "index.js",
-        "line": 330,
-        "text": "mkdirSync(dirname(path), { recursive: true })"
+        "file": "src/anything/lib/audio-read-tool.js",
+        "line": 68,
+        "text": "await mkdir(directory, { recursive: true });"
       },
       {
-        "file": "index.js",
-        "line": 331,
-        "text": "appendFileSync(path, `${JSON.stringify(payload)}\\n`, 'utf8')"
+        "file": "src/anything/lib/audio-read-tool.js",
+        "line": 72,
+        "text": "await writeFile(file, (text || '未识别到语音。') + '\\n', { flag: 'wx', signal });"
       },
       {
-        "file": "index.js",
-        "line": 518,
-        "text": "const fs = this.ctx.get('fs')"
+        "file": "src/anything/lib/audio-read-tool.js",
+        "line": 75,
+        "text": "if (error.code !== 'EEXIST') await rm(file, { force: true }).catch(() => {});"
       }
     ]
   },
   "agentTools": {
-    "hit": false,
-    "evidence": []
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 366,
+        "text": "id:\"prompt-enhancer\",order:30,locale:Up,inject:()=>m},fx))})}var yl={common:{\"persistent.label\":\"Persistent 任务计时\",\"persistent.phase.running\":\"运行中\",\"persistent.p"
+      },
+      {
+        "file": "client.js",
+        "line": 2839,
+        "text": "before\":{kind:\"chain\",scope:\"session\"}},inject:()=>({...a,ownsBeforeSlot:!0})},ad))}catch{n.push(e.slots.register({name:\"conversation.chat.node\",key:\"user\",prio"
+      },
+      {
+        "file": "src/anything/lib/config-guard.js",
+        "line": 4,
+        "text": "* 通过 ctx.tools.guard() 注册到宿主，任何工具调用只要“目标”指向插件配置文件"
+      },
+      {
+        "file": "src/anything/lib/index.js",
+        "line": 753,
+        "text": "const available = settingsRegistered && (typeof ctx.tools.get !== 'function'"
+      },
+      {
+        "file": "src/anything/lib/index.js",
+        "line": 754,
+        "text": "|| !!ctx.tools.get('mo_image_settings', context?.scope ?? context?.agent, context?.toolSet));"
+      }
+    ]
   },
   "childProcess": {
-    "hit": false,
-    "evidence": []
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 2831,
+        "text": "gh) (?:was not found|is not recognized)|spawn (?:glab|gh) ENOENT/i.test(e)?\"missing\":null}function HI(e,t,o,r,a){let n=e.ownerDocument,i=n.createElement(\"span\")"
+      },
+      {
+        "file": "src/anything/lib/audio-inference.js",
+        "line": 1,
+        "text": "import { fork } from 'node:child_process';"
+      },
+      {
+        "file": "src/anything/lib/local-media.js",
+        "line": 1,
+        "text": "import { spawn } from 'node:child_process';"
+      },
+      {
+        "file": "src/anything/lib/local-media.js",
+        "line": 108,
+        "text": "child = subprocess.spawn({ argv: [command, ...args], cwd, signal: deadline, graceMs: 1000,"
+      },
+      {
+        "file": "src/anything/lib/local-media.js",
+        "line": 114,
+        "text": "child = spawn(command, args, { cwd, signal: deadline, windowsHide: true,"
+      }
+    ]
   },
   "installScripts": {
     "hit": false,
@@ -51,7 +129,8 @@
   },
   "dependencies": 5,
   "minifiedFiles": [
-    "client.js"
+    "client.js",
+    "src/media/providers/tiny-png.js"
   ],
   "binaryFiles": [],
   "requiredServices": [

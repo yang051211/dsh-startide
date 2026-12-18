@@ -1,7 +1,7 @@
 {
   "name": "dsh-chatgpt-sub",
-  "version": "0.12.1",
-  "scannedAt": "2026-12-16T22:34:43.115Z",
+  "version": "1.0.0",
+  "scannedAt": "2026-12-18T23:32:04.105Z",
   "icon": null,
   "network": {
     "hit": true,
@@ -37,29 +37,29 @@
     "hit": true,
     "evidence": [
       {
-        "file": "lib/codex-quota.js",
-        "line": 15,
-        "text": "import { chmodSync, mkdirSync, readFileSync, renameSync, statSync, writeFileSync } from 'node:fs'"
+        "file": "lib/account-storage.js",
+        "line": 2,
+        "text": "import { chmodSync, closeSync, existsSync, fsyncSync, mkdirSync, openSync, readFileSync, renameSync, unlinkSync, writeFileSync } from 'node:fs'"
       },
       {
-        "file": "lib/codex-quota.js",
-        "line": 38,
-        "text": "try { raw = readFileSync(file, 'utf8') } catch (err) {"
-      },
-      {
-        "file": "lib/codex-quota.js",
-        "line": 94,
-        "text": "mkdirSync(dirname(file), { recursive: true, mode: 0o700 })"
-      },
-      {
-        "file": "lib/codex-quota.js",
-        "line": 95,
-        "text": "writeFileSync(tmp, JSON.stringify(updated, null, 2) + '\\n', { mode: 0o600 })"
-      },
-      {
-        "file": "lib/index.js",
+        "file": "lib/account-storage.js",
         "line": 5,
-        "text": "import { chmodSync, existsSync, mkdirSync, readFileSync, realpathSync, renameSync, unlinkSync, writeFileSync } from 'node:fs'"
+        "text": "import { readdirSync } from 'node:fs'"
+      },
+      {
+        "file": "lib/account-storage.js",
+        "line": 36,
+        "text": "const raw = readFileSync(audit)"
+      },
+      {
+        "file": "lib/account-storage.js",
+        "line": 40,
+        "text": "finally { try { unlinkSync(audit) } catch { } }"
+      },
+      {
+        "file": "lib/account-storage.js",
+        "line": 44,
+        "text": "try { bytes = readFileSync(file) } catch (error) { if (error.code === 'ENOENT') return null; throw error }"
       }
     ]
   },
@@ -70,6 +70,11 @@
   "childProcess": {
     "hit": true,
     "evidence": [
+      {
+        "file": "lib/account-storage.js",
+        "line": 4,
+        "text": "import { execFileSync } from 'node:child_process'"
+      },
       {
         "file": "lib/outbound-proxy.js",
         "line": 12,

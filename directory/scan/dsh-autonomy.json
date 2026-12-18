@@ -1,7 +1,7 @@
 {
   "name": "dsh-autonomy",
-  "version": "0.2.0",
-  "scannedAt": "2026-12-17T14:49:38.981Z",
+  "version": "0.2.1",
+  "scannedAt": "2026-12-18T23:32:08.743Z",
   "icon": null,
   "network": {
     "hit": false,
@@ -17,16 +17,21 @@
       {
         "file": "lib/index.js",
         "line": 113,
-        "text": "const allow = CHAT_TOOLS.filter((name) => ctx.tools.get(name) !== void 0);"
+        "text": "const candidates = \"setRoot\" in ctx.tools ? ["
       },
       {
         "file": "lib/index.js",
-        "line": 118,
+        "line": 117,
+        "text": "] : [CHAT_TOOLS.filter((name) => ctx.tools.get(name) !== void 0)];"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 124,
         "text": "dispose: agent.ctx.tools.restrict({ allow })"
       },
       {
         "file": "lib/index.js",
-        "line": 146,
+        "line": 158,
         "text": "state.guard = agent.ctx.tools.guard(({ name }) => !CHAT_TOOLS.includes(name) && effectiveMode(agent) === \"chat\" ? settings.denyMessage : void 0);"
       }
     ]

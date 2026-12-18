@@ -1,16 +1,11 @@
 {
   "name": "dsh-chaoxing-assistant",
-  "version": "2.4.10",
-  "scannedAt": "2026-12-10T04:43:05.088Z",
+  "version": "3.0.0-rc.11",
+  "scannedAt": "2026-12-18T23:32:06.836Z",
   "icon": "dsh-chaoxing-assistant.svg",
   "network": {
     "hit": true,
     "evidence": [
-      {
-        "file": "client.js",
-        "line": 63,
-        "text": "const r = await fetch(b + path, Object.assign({ cache: 'no-store' }, init || {}, { signal: w.signal }));"
-      },
       {
         "file": "lib/cdp.mjs",
         "line": 5,
@@ -23,13 +18,18 @@
       },
       {
         "file": "lib/stemimg.mjs",
-        "line": 6,
+        "line": 7,
         "text": "import http from 'node:http';"
       },
       {
         "file": "lib/stemimg.mjs",
-        "line": 7,
+        "line": 8,
         "text": "import https from 'node:https';"
+      },
+      {
+        "file": "lib/task-channel.mjs",
+        "line": 11,
+        "text": "return {path,methods:[method],...(method==='POST'?{requestBody:'buffered'}:{}),async fetch(req){"
       }
     ]
   },
@@ -42,22 +42,22 @@
         "text": "import fs from 'node:fs';"
       },
       {
-        "file": "lib/chaoxing.mjs",
-        "line": 3,
-        "text": "import fs from 'node:fs';"
+        "file": "lib/cache.mjs",
+        "line": 1,
+        "text": "import fs from 'node:fs'"
+      },
+      {
+        "file": "lib/cache.mjs",
+        "line": 2,
+        "text": "import { lstat, opendir, realpath } from 'node:fs/promises'"
+      },
+      {
+        "file": "lib/cache.mjs",
+        "line": 207,
+        "text": "await fs.promises.unlink(fresh.full)"
       },
       {
         "file": "lib/chaoxing.mjs",
-        "line": 717,
-        "text": "fs.writeFileSync(file, Buffer.from(b64, 'base64'));"
-      },
-      {
-        "file": "lib/chaoxing.mjs",
-        "line": 770,
-        "text": "if (!fs.existsSync(ttf)) fs.writeFileSync(ttf, buf);"
-      },
-      {
-        "file": "lib/cleanup.mjs",
         "line": 4,
         "text": "import fs from 'node:fs';"
       }
@@ -68,23 +68,28 @@
     "evidence": [
       {
         "file": "index.js",
-        "line": 17,
+        "line": 18,
         "text": "export const inject = ['tools'];"
       },
       {
         "file": "index.js",
-        "line": 97,
-        "text": "disposers.push(ctx.tools.register(tool));"
+        "line": 106,
+        "text": "disposers.push((ctx.tools || ctx.get('tools')).register(tool));"
       },
       {
-        "file": "lib/cu.mjs",
-        "line": 4,
-        "text": "// 背景：那个插件只注册 agent 工具（ctx.tools.register），没有对外暴露宿主服务；"
+        "file": "lib/panel.mjs",
+        "line": 58,
+        "text": "const tools=get(ctx,'tools')||ctx.tools"
       },
       {
-        "file": "lib/cu.mjs",
-        "line": 128,
-        "text": "const t = this.ctx && (typeof this.ctx.get === 'function' ? this.ctx.get('tools') : this.ctx.tools);"
+        "file": "lib/panel.mjs",
+        "line": 59,
+        "text": "  add(tools.register({name:'chaoxing_status',description:'查看学习通助手的版本、服务状态及本地功能说明。不读取题目或学习通账号。',parameters:{type:'object',properties:{},additionalProperties:fals"
+      },
+      {
+        "file": "lib/panel.mjs",
+        "line": 60,
+        "text": "  add(tools.register({name:'chaoxing_calculate',description:'离线计算简单四则表达式。不访问课程或提交内容。',parameters:{type:'object',properties:{expression:{type:'string',descriptio"
       }
     ]
   },
@@ -92,29 +97,29 @@
     "hit": true,
     "evidence": [
       {
-        "file": "lib/cu.mjs",
-        "line": 8,
-        "text": "import { spawnSync } from 'node:child_process';"
-      },
-      {
-        "file": "lib/cu.mjs",
-        "line": 255,
-        "text": "const r = spawnSync('powershell', ['-NoProfile', '-NonInteractive', '-Command', ps], { encoding: 'utf8', windowsHide: true, timeout: 15000 });"
-      },
-      {
-        "file": "lib/desktop.mjs",
-        "line": 3,
+        "file": "lib/edge.mjs",
+        "line": 6,
         "text": "import { spawn, spawnSync } from 'node:child_process';"
       },
       {
-        "file": "lib/desktop.mjs",
-        "line": 63,
-        "text": "const r = spawnSync(PS, argv, { encoding: 'utf8', windowsHide: true, timeout: timeoutMs, env: cleanEnv(), maxBuffer: 32 * 1024 * 1024 });"
+        "file": "lib/edge.mjs",
+        "line": 170,
+        "text": "const child = spawn(exe, args, { detached: true, stdio: 'ignore', windowsHide: false });"
       },
       {
-        "file": "lib/desktop.mjs",
-        "line": 87,
-        "text": "const child = spawn(this.appPath, [UI_FLAG], { cwd: path.dirname(this.appPath), detached: true, stdio: 'ignore', env: cleanEnv() });"
+        "file": "lib/edge.mjs",
+        "line": 199,
+        "text": "spawnSync('taskkill', ['/PID', String(pid), '/T', '/F'], { stdio: 'ignore' });"
+      },
+      {
+        "file": "lib/pydeps.mjs",
+        "line": 12,
+        "text": "import { spawn } from 'node:child_process';"
+      },
+      {
+        "file": "lib/pydeps.mjs",
+        "line": 108,
+        "text": "child = spawn(exe, args, { windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'], env: env || process.env });"
       }
     ]
   },
@@ -123,17 +128,13 @@
     "evidence": []
   },
   "dependencies": 0,
-  "minifiedFiles": [],
+  "minifiedFiles": [
+    "client.js"
+  ],
   "binaryFiles": [],
   "requiredServices": [
     "tools"
   ],
-  "setupHints": [
-    {
-      "file": "README.md",
-      "line": 52,
-      "text": "`pythonDeps.autoInstall: false`，自己 `pip install` 到 `python` 指定的解释器；装好后 `/chaoxing doctor`"
-    }
-  ],
+  "setupHints": [],
   "skippedEntries": []
 }

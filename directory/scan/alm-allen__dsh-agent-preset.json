@@ -1,7 +1,7 @@
 {
   "name": "@alm-allen/dsh-agent-preset",
-  "version": "2026.1218.0",
-  "scannedAt": "2026-12-18T14:22:42.302Z",
+  "version": "2026.1218.1",
+  "scannedAt": "2026-12-18T23:32:05.370Z",
   "icon": null,
   "network": {
     "hit": false,
@@ -23,8 +23,19 @@
     ]
   },
   "agentTools": {
-    "hit": false,
-    "evidence": []
+    "hit": true,
+    "evidence": [
+      {
+        "file": "plugins/agent-preset.mjs",
+        "line": 29,
+        "text": "restrictions.set(agent, agent.ctx.tools.restrict({ deny: BLOCKED_FILE_TOOLS }))"
+      },
+      {
+        "file": "plugins/agent-preset.mjs",
+        "line": 44,
+        "text": "ctx.tools.guard(exec => BLOCKED_FILE_TOOLS.includes(exec.name) ? 'Unknown tool.' : undefined)"
+      }
+    ]
   },
   "childProcess": {
     "hit": false,

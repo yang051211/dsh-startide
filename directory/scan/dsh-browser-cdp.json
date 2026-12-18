@@ -1,7 +1,7 @@
 {
   "name": "dsh-browser-cdp",
-  "version": "1.28.0",
-  "scannedAt": "2026-12-11T16:21:35.194Z",
+  "version": "1.33.0",
+  "scannedAt": "2026-12-18T23:32:00.274Z",
   "icon": "dsh-browser-cdp.svg",
   "network": {
     "hit": true,
@@ -13,12 +13,12 @@
       },
       {
         "file": "bin/cdp-cast-worker.mjs",
-        "line": 7173,
+        "line": 7385,
         "text": "const r = await fetch(u, { signal: AbortSignal.timeout(1e3) });"
       },
       {
         "file": "bin/cdp-cast-worker.mjs",
-        "line": 7286,
+        "line": 7498,
         "text": "const response = await fetch(`${target.base}/json/list`, { signal: AbortSignal.timeout(1500) });"
       },
       {
@@ -28,7 +28,7 @@
       },
       {
         "file": "lib/client.js",
-        "line": 1697,
+        "line": 1914,
         "text": "return fetch(bcdpRoute(path), init);"
       }
     ]
@@ -37,29 +37,29 @@
     "hit": true,
     "evidence": [
       {
+        "file": "bin/bcdp-readonly-mcp.mjs",
+        "line": 21,
+        "text": "import { existsSync, readFileSync } from 'node:fs';"
+      },
+      {
+        "file": "bin/bcdp-readonly-mcp.mjs",
+        "line": 45,
+        "text": "const pkg = JSON.parse(readFileSync(join(PKG_ROOT, 'package.json'), 'utf8'));"
+      },
+      {
+        "file": "bin/bcdp-readonly-mcp.mjs",
+        "line": 55,
+        "text": "const lines = readFileSync(file, 'utf8').split('\\n').filter((l) => l.trim() !== '');"
+      },
+      {
+        "file": "bin/bcdp-readonly-mcp.mjs",
+        "line": 86,
+        "text": "return { ok: true, file, stats: JSON.parse(readFileSync(file, 'utf8')) };"
+      },
+      {
         "file": "bin/cdp-cast-worker.mjs",
         "line": 4,
         "text": "import { constants, mkdirSync, rmSync, writeFileSync } from \"node:fs\";"
-      },
-      {
-        "file": "bin/cdp-cast-worker.mjs",
-        "line": 8,
-        "text": "import { access } from \"node:fs/promises\";"
-      },
-      {
-        "file": "bin/cdp-cast-worker.mjs",
-        "line": 7155,
-        "text": "const fsp = await import(\"node:fs/promises\");"
-      },
-      {
-        "file": "bin/cdp-cast-worker.mjs",
-        "line": 7166,
-        "text": "return JSON.parse(await fsp.readFile(p, \"utf8\"));"
-      },
-      {
-        "file": "bin/cdp-cast-worker.mjs",
-        "line": 7554,
-        "text": "rmSync(CAST_STATE_FILE, { force: true });"
       }
     ]
   },
@@ -68,28 +68,28 @@
     "evidence": [
       {
         "file": "lib/index.js",
-        "line": 18584,
-        "text": "tHasCtx=${scopeProbe.agentHasCtx} agent.ctx.tools=${scopeProbe.agentCtxTools} agent.ctx.tools.restrict=${scopeProbe.agentCtxRestrict}` + (scopeProbe.error !== \""
+        "line": 11893,
+        "text": "* 判据只有一个：`ctx.tools.include(registry)` 存在——注册表要能被宿主 include 才"
       },
       {
         "file": "lib/index.js",
-        "line": 18835,
-        "text": "const hostWhen = hostSupportsWhen(ctx.tools);"
+        "line": 11943,
+        "text": "* @param ctx - 宿主上下文（至少 ctx.tools）。"
       },
       {
         "file": "lib/index.js",
-        "line": 18836,
-        "text": "\"dsh-browser-cdp: host does not support tools.register(def,{when}) — per-session tool gating unavailable; every bcdp_* tool stays registered for every agent (in"
+        "line": 11944,
+        "text": "* @param hostWhen - hostSupportsWhen(ctx.tools) 的结果（A 路径判据）。"
       },
       {
         "file": "lib/index.js",
-        "line": 18906,
-        "text": "* / `ctx.tools.restrict()` 的静态名单永远有效——这正是过去「封印 = 反注册」"
+        "line": 11949,
+        "text": "const tools = ctx.tools;"
       },
       {
         "file": "lib/index.js",
-        "line": 18918,
-        "text": "const dispose = ctx.tools.register(registered, when ? { when } : void 0);"
+        "line": 12071,
+        "text": "* @returns 可以直接交给 `ctx.tools.include()` 的注册表。"
       }
     ]
   },
@@ -103,7 +103,7 @@
       },
       {
         "file": "bin/cdp-cast-worker.mjs",
-        "line": 5112,
+        "line": 5107,
         "text": "const child = this.spawn(path, argv, {"
       },
       {
@@ -118,7 +118,7 @@
       },
       {
         "file": "lib/index.js",
-        "line": 1307,
+        "line": 1335,
         "text": "const handle = subprocess.spawn(spec);"
       }
     ]
