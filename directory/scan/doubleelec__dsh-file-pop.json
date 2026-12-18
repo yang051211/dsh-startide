@@ -1,0 +1,87 @@
+{
+  "name": "@doubleelec/dsh-file-pop",
+  "version": "0.15.5",
+  "scannedAt": "2026-12-18T06:58:32.769Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/client.js",
+        "line": 1308,
+        "text": "return (await fetch(`/dsh-we/api/${method}`, {"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 1854,
+        "text": "const res = await fetch(url);"
+      },
+      {
+        "file": "scripts/test-dev-3090.mjs",
+        "line": 30,
+        "text": "const res = await fetch(BASE, { redirect: 'manual', signal: AbortSignal.timeout(1500) })"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 1,
+        "text": "import { createReadStream } from \"node:fs\";"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 2,
+        "text": "import { open, readFile, readdir, stat, writeFile } from \"node:fs/promises\";"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 220,
+        "text": "const lines = (await readFile(abs)).toString(\"utf-8\").split(\"\\n\");"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 342,
+        "text": "const ptr = (await readFile(dot, \"utf-8\")).trim();"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 347,
+        "text": "const head = (await readFile(join(gitDir, \"HEAD\"), \"utf-8\")).trim();"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": false,
+    "evidence": []
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "scripts/test-dev-3090.mjs",
+        "line": 12,
+        "text": "import { spawn } from 'node:child_process'"
+      },
+      {
+        "file": "scripts/test-dev-3090.mjs",
+        "line": 74,
+        "text": "dsh = spawn(cmd, args, {"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 59,
+  "minifiedFiles": [
+    "lib/client.js"
+  ],
+  "binaryFiles": [],
+  "requiredServices": [],
+  "setupHints": [],
+  "skippedEntries": []
+}

@@ -1,7 +1,7 @@
 {
   "name": "dsh-laimao-site",
-  "version": "0.7.14",
-  "scannedAt": "2026-12-10T04:43:06.909Z",
+  "version": "0.7.15",
+  "scannedAt": "2026-12-18T06:58:36.515Z",
   "icon": "dsh-laimao-site.png",
   "network": {
     "hit": true,
@@ -23,13 +23,13 @@
       },
       {
         "file": "client.js",
-        "line": 3408,
-        "text": "fetch('https://registry.npmjs.org/dsh-laimao-site/latest', { headers: { Accept: 'application/json' } })"
+        "line": 3302,
+        "text": "const response = await fetch('/dsh-laimao/tasks?limit=20', { headers: { Accept: 'application/json' }, cache: 'no-store' });"
       },
       {
         "file": "client.js",
-        "line": 3441,
-        "text": "const response = await fetch(`${API}/wechat-login-token?state=${encodeURIComponent(wechatQr.state)}`, {"
+        "line": 3450,
+        "text": "fetch('https://registry.npmjs.org/dsh-laimao-site/latest', { headers: { Accept: 'application/json' } })"
       }
     ]
   },
@@ -43,8 +43,23 @@
       },
       {
         "file": "index.js",
-        "line": 117,
-        "text": "const data = await readFile(filePath);"
+        "line": 2,
+        "text": "import { mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';"
+      },
+      {
+        "file": "index.js",
+        "line": 15,
+        "text": "const parsed = JSON.parse(readFileSync(TASKS_FILE, 'utf8'));"
+      },
+      {
+        "file": "index.js",
+        "line": 24,
+        "text": "mkdirSync(dir, { recursive: true });"
+      },
+      {
+        "file": "index.js",
+        "line": 26,
+        "text": "writeFileSync(tmp, JSON.stringify(list.slice(0, 500), null, 2));"
       }
     ]
   },
@@ -53,7 +68,7 @@
     "evidence": [
       {
         "file": "index.js",
-        "line": 643,
+        "line": 855,
         "text": "disposers.push(scope.tools.register(definition));"
       }
     ]

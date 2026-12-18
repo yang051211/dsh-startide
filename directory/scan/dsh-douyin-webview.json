@@ -1,0 +1,89 @@
+{
+  "name": "dsh-douyin-webview",
+  "version": "0.2.4",
+  "scannedAt": "2026-12-18T06:58:36.329Z",
+  "icon": "dsh-douyin-webview.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 628,
+        "text": "const response = await fetch('/douyin-plugin/api/panel', {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 14,
+        "text": "import { existsSync, statSync } from 'node:fs'"
+      },
+      {
+        "file": "native-panel.js",
+        "line": 2,
+        "text": "import { copyFileSync, existsSync, mkdirSync, statSync } from 'node:fs'"
+      },
+      {
+        "file": "native-panel.js",
+        "line": 31,
+        "text": "mkdirSync(runtime, { recursive: true })"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": false,
+    "evidence": []
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 13,
+        "text": "import { spawn } from 'node:child_process'"
+      },
+      {
+        "file": "index.js",
+        "line": 98,
+        "text": "child = spawn(bin, args, { windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env } })"
+      },
+      {
+        "file": "native-panel.js",
+        "line": 1,
+        "text": "import { spawn } from 'node:child_process'"
+      },
+      {
+        "file": "native-panel.js",
+        "line": 48,
+        "text": "return spawn(executable(), [id], { windowsHide: true, stdio: ['pipe', 'pipe', 'ignore'] })"
+      },
+      {
+        "file": "native-panel.js",
+        "line": 62,
+        "text": "return spawn(helper, [join(dataRoot, identity), join(cacheRoot, identity)], { stdio: ['pipe', 'pipe', 'ignore'] })"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [
+    "native/linux/arm64/DouyinView",
+    "native/linux/x64/DouyinView",
+    "native/macos/DouyinView.app/Contents/MacOS/DouyinView",
+    "native/win-x64/DouyinView.exe",
+    "native/win-x64/Microsoft.Web.WebView2.Core.dll",
+    "native/win-x64/WebView2Loader.dll"
+  ],
+  "requiredServices": [
+    "webServer"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

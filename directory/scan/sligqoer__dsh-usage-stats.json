@@ -1,35 +1,35 @@
 {
   "name": "@sligqoer/dsh-usage-stats",
-  "version": "0.2.9",
-  "scannedAt": "2026-11-17T22:16:54.633Z",
+  "version": "0.3.0",
+  "scannedAt": "2026-12-18T06:58:35.020Z",
   "icon": "sligqoer__dsh-usage-stats.svg",
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "lib/client.js",
-        "line": 1231,
+        "line": 1443,
         "text": "return fetch('/api/dsh-usage-stats/stats' + (q ? '?' + q : ''), { headers: { accept: 'application/json' } }).then(readJson)"
       },
       {
         "file": "lib/client.js",
-        "line": 1241,
+        "line": 1454,
         "text": "return fetch('/api/dsh-usage-stats/logs?' + search.toString(), { headers: { accept: 'application/json' } }).then(readJson)"
       },
       {
         "file": "lib/client.js",
-        "line": 1250,
+        "line": 1467,
+        "text": "return fetch('/api/dsh-usage-stats/teams' + (suffix ? '?' + suffix : ''), { headers: { accept: 'application/json' } }).then(readJson)"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 1482,
+        "text": "return fetch('/api/dsh-usage-stats/agent-teams' + (suffix ? '?' + suffix : ''), { headers: { accept: 'application/json' } }).then(readJson)"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 1491,
         "text": "return fetch('/api/dsh-usage-stats/costs?' + search.toString(), { headers: { accept: 'application/json' } }).then(readJson)"
-      },
-      {
-        "file": "lib/client.js",
-        "line": 1262,
-        "text": "return fetch('/api/dsh-usage-stats/dashboard?' + search.toString(), { headers: { accept: 'application/json' } }).then(readJson)"
-      },
-      {
-        "file": "lib/client.js",
-        "line": 1265,
-        "text": "return fetch('/api/dsh-usage-stats/prices', {"
       }
     ]
   },
@@ -37,35 +37,46 @@
     "hit": true,
     "evidence": [
       {
+        "file": "lib/agent-teams.js",
+        "line": 12,
+        "text": "import { readdir, stat, readFile } from 'node:fs/promises'"
+      },
+      {
+        "file": "lib/agent-teams.js",
+        "line": 114,
+        "text": "try { summary = parseJournal(readJournalText(await readFile(path))) } catch { break }"
+      },
+      {
         "file": "lib/index.js",
         "line": 27,
         "text": "import { mkdir, readFile, rename, stat, writeFile, readdir } from 'node:fs/promises'"
       },
       {
         "file": "lib/index.js",
-        "line": 409,
+        "line": 410,
         "text": "await mkdir(dirname(storePath), { recursive: true })"
       },
       {
         "file": "lib/index.js",
-        "line": 413,
+        "line": 414,
         "text": "await writeFile(tmp, JSON.stringify(state), { encoding: 'utf8', mode: 0o600 })"
-      },
-      {
-        "file": "lib/index.js",
-        "line": 473,
-        "text": "const raw = await readFile(storePath, 'utf8')"
-      },
-      {
-        "file": "lib/index.js",
-        "line": 1857,
-        "text": "await mkdir(dirname(seatDiagFile), { recursive: true })"
       }
     ]
   },
   "agentTools": {
-    "hit": false,
-    "evidence": []
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/client.js",
+        "line": 12755,
+        "text": "'const workspace = await ctx.effect(() => dispose); return next(ctx.tools.resolve)  ',"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 12756,
+        "text": "'ctx.plugin(agent); yield tool.result; const tools = ctx.tools; await runtime.start  ',"
+      }
+    ]
   },
   "childProcess": {
     "hit": false,

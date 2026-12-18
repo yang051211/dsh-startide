@@ -1,0 +1,82 @@
+{
+  "name": "dsh-compaction-selective",
+  "version": "0.1.14",
+  "scannedAt": "2026-12-18T06:58:41.033Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/client.js",
+        "line": 213,
+        "text": "res = await fetch(url, { cache: 'no-store', ...(init ?? {}) });"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/config.js",
+        "line": 13,
+        "text": "import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';"
+      },
+      {
+        "file": "lib/config.js",
+        "line": 92,
+        "text": "const raw = JSON.parse(readFileSync(path, 'utf8'));"
+      },
+      {
+        "file": "lib/config.js",
+        "line": 122,
+        "text": "mkdirSync(dirname(path), { recursive: true });"
+      },
+      {
+        "file": "lib/config.js",
+        "line": 124,
+        "text": "writeFileSync(tmp, `${JSON.stringify(next, null, 2)}\\n`, 'utf8');"
+      },
+      {
+        "file": "scripts/repair-session-log.mjs",
+        "line": 7,
+        "text": "import { readFileSync, writeFileSync, copyFileSync, mkdirSync } from 'node:fs'"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 119,
+        "text": "export const inject = ['tools', 'agents', 'tokenMeter', 'sessionProjections', 'userQuestions', 'webServer'];"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 659,
+        "text": "ctx.tools.register(defineTool(buildToolSpec({"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": false,
+    "evidence": []
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "agents",
+    "sessionProjections",
+    "tokenMeter",
+    "tools",
+    "userQuestions",
+    "webServer"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}
