@@ -1,7 +1,7 @@
 {
   "name": "@honorshine/dsh-desktop-notify",
-  "version": "0.3.2",
-  "scannedAt": "2026-12-16T22:34:48.047Z",
+  "version": "4.0.0",
+  "scannedAt": "2026-12-18T14:22:43.441Z",
   "icon": "honorshine__dsh-desktop-notify.svg",
   "network": {
     "hit": true,
@@ -17,29 +17,29 @@
     "hit": true,
     "evidence": [
       {
-        "file": "lib/notifier.js",
-        "line": 1,
-        "text": "import { statSync } from 'node:fs'"
-      },
-      {
-        "file": "lib/sound.js",
-        "line": 2,
-        "text": "import { statSync } from 'node:fs'"
-      },
-      {
-        "file": "lib/winrt.js",
+        "file": "assets/macos-notification-agent.mjs",
         "line": 3,
-        "text": "import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, unlinkSync } from 'node:fs'"
+        "text": "import { chmodSync, mkdirSync, readFileSync, realpathSync, renameSync, unlinkSync, writeFileSync } from 'node:fs'"
       },
       {
-        "file": "lib/winrt.js",
-        "line": 251,
-        "text": "mkdirSync(this.#dir, { recursive: true })"
+        "file": "assets/macos-notification-agent.mjs",
+        "line": 34,
+        "text": "try { writeFileSync(temp, value, { mode: 0o600, flag: 'wx' }); renameSync(temp, file) }"
       },
       {
-        "file": "lib/winrt.js",
-        "line": 622,
-        "text": "rmSync(this.#dir, { recursive: true, force: true })"
+        "file": "assets/macos-notification-agent.mjs",
+        "line": 35,
+        "text": "finally { try { unlinkSync(temp) } catch { /* renamed */ } }"
+      },
+      {
+        "file": "assets/macos-notification-agent.mjs",
+        "line": 163,
+        "text": "mkdirSync(runDir, { recursive: true, mode: 0o700 })"
+      },
+      {
+        "file": "assets/macos-notification-agent.mjs",
+        "line": 170,
+        "text": "const published = JSON.parse(readFileSync(path.join(runDir, 'ready.json'), 'utf8'))"
       }
     ]
   },
@@ -51,29 +51,29 @@
     "hit": true,
     "evidence": [
       {
+        "file": "assets/macos-notification-agent.mjs",
+        "line": 4,
+        "text": "import { spawn } from 'node:child_process'"
+      },
+      {
+        "file": "assets/macos-notification-agent.mjs",
+        "line": 76,
+        "text": "const child = spawn(command.executable, command.args, { shell: false, windowsHide: true, stdio: 'ignore' })"
+      },
+      {
         "file": "index.js",
         "line": 1,
         "text": "import { spawn } from 'node:child_process'"
       },
       {
         "file": "index.js",
-        "line": 710,
+        "line": 717,
         "text": "? spawn('cmd.exe', ['/c', 'start', '', url], options)"
       },
       {
         "file": "index.js",
-        "line": 711,
+        "line": 718,
         "text": ": spawn('open', [url], options)"
-      },
-      {
-        "file": "lib/macos.js",
-        "line": 1,
-        "text": "import { execFile } from 'node:child_process'"
-      },
-      {
-        "file": "lib/routes.js",
-        "line": 1,
-        "text": "import { spawn } from 'node:child_process'"
       }
     ]
   },

@@ -1,7 +1,7 @@
 {
   "name": "dsh-update-core-plugin",
-  "version": "0.3.33",
-  "scannedAt": "2026-12-13T23:18:33.596Z",
+  "version": "0.3.34",
+  "scannedAt": "2026-12-18T14:22:44.873Z",
   "icon": null,
   "network": {
     "hit": true,
@@ -44,22 +44,22 @@
       {
         "file": "lib/helper.mjs",
         "line": 3,
-        "text": "import { readFile, unlink } from 'node:fs/promises';"
+        "text": "import { readFile, readdir, rm, unlink } from 'node:fs/promises';"
       },
       {
         "file": "lib/helper.mjs",
-        "line": 339,
+        "line": 290,
+        "text": "await rm(dir, { recursive: true, force: true }).catch(() => {});"
+      },
+      {
+        "file": "lib/helper.mjs",
+        "line": 445,
         "text": "const heartbeat = JSON.parse(await readFile(path, 'utf8'));"
       },
       {
         "file": "lib/helper.mjs",
-        "line": 373,
+        "line": 479,
         "text": "try { text = await readFile(logPath, 'utf8'); } catch { /* log is best effort */ }"
-      },
-      {
-        "file": "lib/helper.mjs",
-        "line": 568,
-        "text": "const manifest = JSON.parse(await readFile(manifestPath, 'utf8'));"
       }
     ]
   },
@@ -73,27 +73,27 @@
       {
         "file": "lib/helper.mjs",
         "line": 1,
-        "text": "import { spawn, spawnSync } from 'node:child_process';"
+        "text": "import { spawn } from 'node:child_process';"
       },
       {
         "file": "lib/helper.mjs",
-        "line": 81,
+        "line": 84,
         "text": "const child = spawn(command, args, {"
       },
       {
         "file": "lib/helper.mjs",
-        "line": 131,
+        "line": 134,
         "text": "const killer = spawn('taskkill', ['/F', '/T', '/PID', String(child.pid)], {"
       },
       {
         "file": "lib/helper.mjs",
-        "line": 173,
-        "text": "const result = spawnSync(installer, args, {"
+        "line": 185,
+        "text": "const child = spawn(installer, args, {"
       },
       {
         "file": "lib/helper.mjs",
-        "line": 203,
-        "text": "child = spawn(exe, [], {"
+        "line": 200,
+        "text": "const killer = spawn('taskkill', ['/F', '/T', '/PID', String(child.pid)], {"
       }
     ]
   },

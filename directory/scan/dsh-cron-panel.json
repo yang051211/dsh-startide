@@ -1,7 +1,7 @@
 {
   "name": "dsh-cron-panel",
-  "version": "0.1.20",
-  "scannedAt": "2026-12-17T14:49:36.802Z",
+  "version": "0.1.22",
+  "scannedAt": "2026-12-18T14:22:42.837Z",
   "icon": null,
   "network": {
     "hit": true,
@@ -13,8 +13,13 @@
       },
       {
         "file": "lib/index.js",
-        "line": 471,
-        "text": "curl -s -m 10 -X POST http://127.0.0.1:3080/gateway/push -H 'content-type: application/json' -d \"$BODY\" >/dev/null 2>&1 || true"
+        "line": 741,
+        "text": "RESP=\"$(curl -sS -m 25 -X POST \"http://127.0.0.1:\\${DSH_CRON_BRIDGE_PORT}/notify\" -H \"x-cron-token: \\${DSH_CRON_BRIDGE_TOKEN}\" -H \"x-cron-exit: \\${EC}\" -H 'cont"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 1064,
+        "text": "import { createServer } from \"node:http\";"
       }
     ]
   },
@@ -24,27 +29,27 @@
       {
         "file": "lib/index.js",
         "line": 7,
-        "text": "const { existsSync, readFileSync, writeFileSync, mkdirSync } = await import(\"node:fs\");"
-      },
-      {
-        "file": "lib/index.js",
-        "line": 15,
-        "text": "return { exitCode: 0, stdout: readFileSync(file, \"utf8\"), stderr: \"\" };"
-      },
-      {
-        "file": "lib/index.js",
-        "line": 22,
-        "text": "mkdirSync(dir, { recursive: true });"
-      },
-      {
-        "file": "lib/index.js",
-        "line": 23,
-        "text": "writeFileSync(file, stdin, \"utf8\");"
+        "text": "const { existsSync: existsSync3, readFileSync: readFileSync2, writeFileSync: writeFileSync2, mkdirSync: mkdirSync2 } = await import(\"node:fs\");"
       },
       {
         "file": "lib/index.js",
         "line": 185,
-        "text": "const { mkdirSync, writeFileSync } = await import(\"node:fs\");"
+        "text": "const { mkdirSync: mkdirSync2, writeFileSync: writeFileSync2 } = await import(\"node:fs\");"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 192,
+        "text": "const { readdirSync: readdirSync2, unlinkSync } = await import(\"node:fs\");"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 198,
+        "text": "unlinkSync(join4(dir, oldest));"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 214,
+        "text": "import { mkdir, readFile, writeFile } from \"node:fs/promises\";"
       }
     ]
   },
@@ -53,7 +58,7 @@
     "evidence": [
       {
         "file": "lib/index.js",
-        "line": 977,
+        "line": 1384,
         "text": "const disposer = tools.register(def);"
       }
     ]
@@ -68,7 +73,17 @@
       },
       {
         "file": "lib/index.js",
-        "line": 638,
+        "line": 408,
+        "text": "import { execFile } from \"node:child_process\";"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 577,
+        "text": "execFile(file, args, { timeout: timeoutMs, maxBuffer: 512 * 1024, windowsHide: true }, (error, stdout, stderr) => {"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 918,
         "text": "const handle = ctx.subprocess.spawn(spec);"
       }
     ]

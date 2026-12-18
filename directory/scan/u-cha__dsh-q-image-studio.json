@@ -1,0 +1,100 @@
+{
+  "name": "@u-cha/dsh-q-image-studio",
+  "version": "0.1.0",
+  "scannedAt": "2026-12-18T14:22:49.210Z",
+  "icon": "u-cha__dsh-q-image-studio.png",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/client.js",
+        "line": 753,
+        "text": "const response = await fetch(path, {"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 2748,
+        "text": "const response = await fetch(fileUrl(cwd, entry.id), {"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 3985,
+        "text": "const response = await fetch(fileUrl(cwd, entry.id), { credentials: \"same-origin\" })"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 10,
+        "text": "import { readFileSync } from \"node:fs\""
+      },
+      {
+        "file": "lib/index.js",
+        "line": 76,
+        "text": "const ICON_BYTES = readFileSync(new URL(\"../icon.png\", import.meta.url))"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 78,
+        "text": "readFileSync(new URL(\"../package.json\", import.meta.url), \"utf8\"),"
+      },
+      {
+        "file": "lib/references.js",
+        "line": 11,
+        "text": "import { readFile, realpath, stat } from \"node:fs/promises\""
+      },
+      {
+        "file": "lib/references.js",
+        "line": 111,
+        "text": "const data = await readFile(real)"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 43,
+        "text": "export const inject = [\"tools\", \"attachments\", \"credentials\"]"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 558,
+        "text": "ctx.effect(() => ctx.tools.register(imageGenerateTool(ctx, config)), \"dsh-q-image-studio: image_generate tool\")"
+      },
+      {
+        "file": "lib/tool.js",
+        "line": 108,
+        "text": "* Build a tool definition compatible with `ctx.tools.register`."
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/store.js",
+        "line": 8,
+        "text": "import { spawn } from \"node:child_process\""
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "attachments",
+    "credentials",
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

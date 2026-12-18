@@ -1,21 +1,36 @@
 {
   "name": "dsh-product-flow",
-  "version": "0.1.4",
-  "scannedAt": "2026-12-17T14:49:34.151Z",
+  "version": "1.0.0",
+  "scannedAt": "2026-12-18T14:22:45.736Z",
   "icon": null,
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "client/client.js",
-        "line": 139,
+        "line": 188,
         "text": "return fetch(STATE_URL, {"
+      },
+      {
+        "file": "client/client.js",
+        "line": 208,
+        "text": "return fetch(DOC_URL, {"
       }
     ]
   },
   "fileSystem": {
     "hit": true,
     "evidence": [
+      {
+        "file": "src/doc-file.mjs",
+        "line": 7,
+        "text": "import fs from 'node:fs';"
+      },
+      {
+        "file": "src/doc-file.mjs",
+        "line": 35,
+        "text": "return { ok: true, file: rel, content: fs.readFileSync(abs, 'utf8'), bytes: stat.size };"
+      },
       {
         "file": "src/git-tags.mjs",
         "line": 18,
@@ -30,16 +45,6 @@
         "file": "src/git-tags.mjs",
         "line": 66,
         "text": "for (const line of fs.readFileSync(packed, 'utf8').split(/\\r?\\n/)) {"
-      },
-      {
-        "file": "src/git-tags.mjs",
-        "line": 93,
-        "text": "sha = fs.readFileSync(full, 'utf8').trim();"
-      },
-      {
-        "file": "src/git-tags.mjs",
-        "line": 109,
-        "text": "raw = zlib.inflateSync(fs.readFileSync(file));"
       }
     ]
   },
