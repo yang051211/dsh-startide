@@ -1,31 +1,15 @@
 {
   "name": "@dsh-gis/dsh-video-studio-skill",
-  "version": "4.0.0",
-  "scannedAt": "2026-12-19T13:52:32.043Z",
+  "version": "4.1.0",
+  "scannedAt": "2026-12-19T22:48:17.287Z",
   "icon": "dsh-gis__dsh-video-studio-skill.svg",
   "network": {
-    "hit": true,
-    "evidence": [
-      {
-        "file": "clients/workbench-client.js",
-        "line": 28,
-        "text": "const response = await fetch(url, { signal, credentials: \"same-origin\", headers: { accept: \"application/json\" } });"
-      }
-    ]
+    "hit": false,
+    "evidence": []
   },
   "fileSystem": {
     "hit": true,
     "evidence": [
-      {
-        "file": "clients/workbench-host.js",
-        "line": 15,
-        "text": "import { readFile, realpath, stat } from \"node:fs/promises\";"
-      },
-      {
-        "file": "clients/workbench-host.js",
-        "line": 389,
-        "text": "let bytes; try { bytes = await readFile(target); } catch { return { ok: false, status: 500, code: \"asset_unreadable\", message: \"证据图片读取失败\" }; }"
-      },
       {
         "file": "index.js",
         "line": 55,
@@ -33,13 +17,23 @@
       },
       {
         "file": "index.js",
-        "line": 466,
+        "line": 473,
         "text": "parsed = parseSkillFile(await readFile(file, \"utf8\"));"
       },
       {
         "file": "index.js",
-        "line": 508,
+        "line": 515,
         "text": "raw = await readFile(file, \"utf8\");"
+      },
+      {
+        "file": "index.js",
+        "line": 910,
+        "text": "parsed = parseSkillFile(await readFile(file, \"utf8\"));"
+      },
+      {
+        "file": "index.js",
+        "line": 968,
+        "text": "const meta = JSON.parse(await readFile(new URL(\"./package.json\", import.meta.url), \"utf8\"));"
       }
     ]
   },
@@ -48,7 +42,7 @@
     "evidence": [
       {
         "file": "index.js",
-        "line": 166,
+        "line": 154,
         "text": "if (!ctx || (typeof ctx.inject !== \"function\" && typeof ctx.tools !== \"object\""
       },
       {
@@ -116,12 +110,12 @@
   "setupHints": [
     {
       "file": "README.en.md",
-      "line": 179,
+      "line": 178,
       "text": "pip install -r skills/video-studio/requirements.txt   # required + strongly recommended; optional lines are commented"
     },
     {
       "file": "README.md",
-      "line": 419,
+      "line": 413,
       "text": "pip install -r skills/video-studio/requirements.txt   # 必需 + 强烈建议；可选项目已注释，按需打开"
     }
   ],

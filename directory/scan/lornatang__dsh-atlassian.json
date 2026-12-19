@@ -1,24 +1,24 @@
 {
   "name": "@lornatang/dsh-atlassian",
-  "version": "0.1.23",
-  "scannedAt": "2026-12-15T15:32:32.121Z",
+  "version": "0.1.24",
+  "scannedAt": "2026-12-19T22:48:20.251Z",
   "icon": null,
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "lib/bridge.js",
-        "line": 81,
+        "line": 83,
         "text": "return network.fetch(value, init);"
       },
       {
         "file": "lib/bridge.js",
-        "line": 98,
+        "line": 100,
         "text": "return network.fetch(value, { ...init, signal });"
       },
       {
         "file": "lib/bridge.js",
-        "line": 155,
+        "line": 157,
         "text": "const response = await network.fetch(value, { ...init, signal: AbortSignal.timeout(Math.min(120000, Math.max(30000, this.#options.toolCallTimeoutMs))) });"
       },
       {
@@ -37,6 +37,16 @@
     "hit": true,
     "evidence": [
       {
+        "file": "lib/bridge.js",
+        "line": 2,
+        "text": "import { readFileSync } from 'node:fs';"
+      },
+      {
+        "file": "lib/bridge.js",
+        "line": 13,
+        "text": "const CLIENT_VERSION = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')).version;"
+      },
+      {
         "file": "lib/server-http.js",
         "line": 3,
         "text": "import { readFileSync } from 'node:fs';"
@@ -50,16 +60,6 @@
         "file": "lib/store.js",
         "line": 2,
         "text": "import { constants } from 'node:fs';"
-      },
-      {
-        "file": "lib/store.js",
-        "line": 3,
-        "text": "import { lstat, mkdir, open, rename, rm } from 'node:fs/promises';"
-      },
-      {
-        "file": "lib/store.js",
-        "line": 76,
-        "text": "await mkdir(dirname(lockFile), { recursive: true, mode: 0o700 });"
       }
     ]
   },

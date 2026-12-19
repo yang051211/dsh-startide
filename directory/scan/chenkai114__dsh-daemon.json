@@ -1,7 +1,7 @@
 {
   "name": "@chenkai114/dsh-daemon",
-  "version": "0.1.42",
-  "scannedAt": "2026-12-15T15:32:03.246Z",
+  "version": "0.1.46",
+  "scannedAt": "2026-12-19T22:48:14.115Z",
   "icon": null,
   "network": {
     "hit": true,
@@ -28,7 +28,7 @@
       },
       {
         "file": "lib/index.js",
-        "line": 2015,
+        "line": 2098,
         "text": "'    try { res = await fetch(HEALTH_URL, { signal: ctrl.signal }); } finally { clearTimeout(t); }\\n' +"
       }
     ]
@@ -37,29 +37,29 @@
     "hit": true,
     "evidence": [
       {
-        "file": "lib/index.js",
-        "line": 254,
-        "text": "try { if (typeof require === 'function') fs = require('node:fs'); } catch (e) { return null; }"
+        "file": "lib/host-cli.js",
+        "line": 25,
+        "text": "const fs = require('node:fs');"
+      },
+      {
+        "file": "lib/host-cli.js",
+        "line": 103,
+        "text": "fs.mkdirSync(path.dirname(target.path), { recursive: true });"
+      },
+      {
+        "file": "lib/host-cli.js",
+        "line": 104,
+        "text": "fs.writeFileSync(target.path, content, 'utf8');"
+      },
+      {
+        "file": "lib/host-cli.js",
+        "line": 107,
+        "text": "async readText(target) { return fs.readFileSync(target.path, 'utf8'); },"
       },
       {
         "file": "lib/index.js",
-        "line": 260,
-        "text": "try { text = fs.readFileSync(cur, 'utf8'); } catch (e) { return null; }"
-      },
-      {
-        "file": "lib/index.js",
-        "line": 657,
-        "text": "const raw = FS.readFileSync(lockFile, 'utf8').trim();"
-      },
-      {
-        "file": "lib/index.js",
-        "line": 676,
-        "text": "try { FS.unlinkSync(lockFile); }"
-      },
-      {
-        "file": "lib/index.js",
-        "line": 692,
-        "text": "try { return FS.readFileSync(lockFile, 'utf8').trim() === token; } catch (e) { return false; }"
+        "line": 241,
+        "text": "\"const FS = require('fs');\","
       }
     ]
   },
@@ -68,12 +68,12 @@
     "evidence": [
       {
         "file": "lib/index.js",
-        "line": 718,
+        "line": 790,
         "text": "registerTool = function (def) { return ctx.tools.register(def); };"
       },
       {
         "file": "lib/index.js",
-        "line": 6483,
+        "line": 6682,
         "text": "inject: [\"tools\", \"shell\", \"fs\", \"timer\", \"webServer\", \"agents\", \"jobs\"],"
       }
     ]
@@ -82,29 +82,29 @@
     "hit": true,
     "evidence": [
       {
-        "file": "lib/index.js",
-        "line": 2164,
-        "text": "        '    const wrapper = CP.spawn(\\'powershell.exe\\', [\\'-NoProfile\\', \\'-NonInteractive\\', \\'-Command\\', ps], { cwd: WEB_CWD, stdio: fd >= 0 ? [\\'ignore\\',"
+        "file": "lib/host-cli.js",
+        "line": 24,
+        "text": "const cp = require('node:child_process');"
       },
       {
         "file": "lib/index.js",
-        "line": 2176,
+        "line": 240,
+        "text": "\"const CP = require('child_process');\","
+      },
+      {
+        "file": "lib/index.js",
+        "line": 248,
+        "text": "'  const child = CP.spawn(CFG.node, CFG.args, {',"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 2274,
+        "text": "        '    const wrapper = CP.spawn(\\'powershell.exe\\', [\\'-NoProfile\\', \\'-NonInteractive\\', \\'-Command\\', ps], { cwd: launcherDir, stdio: [\\'ignore\\', \\'ign"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 2289,
         "text": "        '    const child = CP.spawn(process.execPath, args, { cwd: WEB_CWD, detached: true, stdio: fd >= 0 ? [\\'ignore\\', fd, fd] : \\'ignore\\', env: env, window"
-      },
-      {
-        "file": "lib/index.js",
-        "line": 2519,
-        "text": "'      const c = CP.spawn(\\'powershell.exe\\', [\\'-NoProfile\\', \\'-NonInteractive\\', \\'-Command\\', cmd], { stdio: \\'ignore\\', windowsHide: true });\\n' +"
-      },
-      {
-        "file": "lib/index.js",
-        "line": 2529,
-        "text": "'    const c = CP.spawn(opener, [url], { detached: true, stdio: \\'ignore\\', windowsHide: true });\\n' +"
-      },
-      {
-        "file": "lib/index.js",
-        "line": 2840,
-        "text": "        '    const child = CP.spawn(spec.file, spec.args, { cwd: PROFILE_DIR, stdio: [\\'ignore\\', \\'pipe\\', \\'pipe\\'], shell: spec.shell, windowsVerbatimArgumen"
       }
     ]
   },
@@ -119,12 +119,12 @@
   "setupHints": [
     {
       "file": "README.en.md",
-      "line": 924,
+      "line": 1013,
       "text": "(`npm i -g --prefix ~/.local`) was not found; `download` mode reverted to `restart` after a plugin upgrade; and a"
     },
     {
       "file": "README.md",
-      "line": 783,
+      "line": 864,
       "text": "加 `update FAILED: … version mismatch`；用户前缀安装（`npm i -g --prefix ~/.local`）的 dsh 找不到；"
     }
   ],

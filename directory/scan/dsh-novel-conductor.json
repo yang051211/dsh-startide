@@ -1,7 +1,7 @@
 {
   "name": "dsh-novel-conductor",
-  "version": "0.2.3",
-  "scannedAt": "2026-12-01T03:57:34.404Z",
+  "version": "0.2.4",
+  "scannedAt": "2026-12-19T22:48:21.911Z",
   "icon": "dsh-novel-conductor.svg",
   "network": {
     "hit": false,
@@ -12,28 +12,28 @@
     "evidence": [
       {
         "file": "index.js",
-        "line": 18,
+        "line": 16,
+        "text": "import { readFile } from 'node:fs/promises'"
+      },
+      {
+        "file": "index.js",
+        "line": 19,
         "text": "import { readFileSync } from 'node:fs'"
       },
       {
         "file": "index.js",
-        "line": 20,
+        "line": 21,
         "text": "const VERSION = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8')).version"
+      },
+      {
+        "file": "index.js",
+        "line": 32,
+        "text": "return 'sha1:' + createHash('sha1').update(await readFile(file)).digest('hex')"
       },
       {
         "file": "lib/gateway.js",
         "line": 7,
         "text": "import { readFile } from 'node:fs/promises'"
-      },
-      {
-        "file": "lib/gateway.js",
-        "line": 63,
-        "text": "const raw = JSON.parse(await readFile(file, 'utf8'))"
-      },
-      {
-        "file": "lib/locks.js",
-        "line": 5,
-        "text": "import { open, readFile, unlink, mkdir, stat, rename, writeFile } from 'node:fs/promises'"
       }
     ]
   },
@@ -42,12 +42,12 @@
     "evidence": [
       {
         "file": "index.js",
-        "line": 30,
+        "line": 44,
         "text": "export const inject = ['tools', 'commands', 'workingDirectory', 'agents']"
       },
       {
         "file": "index.js",
-        "line": 304,
+        "line": 335,
         "text": "ctx.effect(() => ctx.tools.register(guarded, {"
       },
       {

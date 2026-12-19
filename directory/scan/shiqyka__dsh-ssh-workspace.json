@@ -1,34 +1,34 @@
 {
   "name": "@shiqyka/dsh-ssh-workspace",
-  "version": "0.4.5",
-  "scannedAt": "2026-12-16T22:34:47.243Z",
+  "version": "0.4.6",
+  "scannedAt": "2026-12-19T22:48:16.072Z",
   "icon": "shiqyka__dsh-ssh-workspace.svg",
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "lib/client/client.js",
-        "line": 1559,
+        "line": 1558,
         "text": "const response = await fetch(`${route}${query}`, controller === null ? undefined : { signal: controller.signal })"
       },
       {
         "file": "lib/client/client.kernel.js",
-        "line": 99,
+        "line": 96,
         "text": "const res = await fetch(url, init)"
       },
       {
         "file": "lib/client/client.kernel.js",
-        "line": 121,
+        "line": 118,
         "text": "const res = await fetch(url, init)"
       },
       {
         "file": "lib/client/client.kernel.js",
-        "line": 133,
+        "line": 130,
         "text": "const res = await fetch(API.supportBundle)"
       },
       {
         "file": "lib/client/client.kernel.js",
-        "line": 1567,
+        "line": 1548,
         "text": "const response = await fetch(API.uploadChunk, {"
       }
     ]
@@ -58,7 +58,7 @@
       },
       {
         "file": "lib/core/file-lock.js",
-        "line": 20,
+        "line": 17,
         "text": "import { closeSync, openSync, readFileSync, statSync, unlinkSync, writeFileSync } from 'node:fs'"
       }
     ]
@@ -68,13 +68,28 @@
     "evidence": [
       {
         "file": "lib/index.js",
-        "line": 66,
+        "line": 56,
         "text": "export const inject = ['tools']"
       },
       {
         "file": "lib/index.js",
-        "line": 590,
-        "text": "const installed = workspaceTools(ctx, engine, router, forwards, shells, reverseForwards, remoteSkills).map(tool => ctx.tools.register(tool))"
+        "line": 588,
+        "text": "if (typeof ctx.tools.include === 'function') {"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 594,
+        "text": "return ctx.tools.include({"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 606,
+        "text": "const installed = tools.map(tool => ctx.tools.register(tool, { when }))"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 607,
+        "text": "if (typeof ctx.tools.resolve !== 'function') {"
       }
     ]
   },

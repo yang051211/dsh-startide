@@ -1,14 +1,14 @@
 {
   "name": "dsh-plugin-image-tools",
-  "version": "0.7.5",
-  "scannedAt": "2026-12-17T14:49:37.272Z",
+  "version": "0.7.6",
+  "scannedAt": "2026-12-19T22:48:20.705Z",
   "icon": null,
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "lib/index.js",
-        "line": 502,
+        "line": 520,
         "text": "response = await fetch(image.url, { signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) })"
       }
     ]
@@ -18,28 +18,28 @@
     "evidence": [
       {
         "file": "lib/index.js",
-        "line": 34,
-        "text": "import { mkdir, readFile, writeFile } from 'node:fs/promises'"
+        "line": 38,
+        "text": "import { mkdir, readFile, rm, writeFile } from 'node:fs/promises'"
       },
       {
         "file": "lib/index.js",
-        "line": 295,
+        "line": 257,
+        "text": "for (const dir of expiredDirs) rm(dir, { recursive: true, force: true }).catch(() => {})"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 313,
         "text": "bytes = await readFile(location)"
       },
       {
         "file": "lib/index.js",
-        "line": 517,
+        "line": 535,
         "text": "bytes = await readFile(target)"
       },
       {
         "file": "lib/index.js",
-        "line": 948,
-        "text": "await mkdir(targetDir, { recursive: true })"
-      },
-      {
-        "file": "lib/index.js",
-        "line": 955,
-        "text": "await writeFile(filePath, data)"
+        "line": 837,
+        "text": "await mkdir(showDir, { recursive: true })"
       }
     ]
   },
@@ -48,28 +48,28 @@
     "evidence": [
       {
         "file": "lib/index.js",
-        "line": 30,
+        "line": 34,
         "text": "* 工具定义走 ctx.tools.register 的原始 definition 形状）。"
       },
       {
         "file": "lib/index.js",
-        "line": 40,
+        "line": 45,
         "text": "export const inject = ['tools', 'userQuestions', 'webServer', 'attachments', 'llm']"
       },
       {
         "file": "lib/index.js",
-        "line": 565,
+        "line": 583,
         "text": "* ask_user_choice 工具定义（ctx.tools.register 原始 definition 形状）。"
       },
       {
         "file": "lib/index.js",
-        "line": 1065,
+        "line": 1096,
         "text": "const disposeChoice = ctx.effect(() => ctx.tools.register(choiceTool(ctx)), 'dsh-plugin-image-tools: ask_user_choice tool')"
       },
       {
         "file": "lib/index.js",
-        "line": 1066,
-        "text": "const disposeShow = ctx.effect(() => ctx.tools.register(showImagesTool(ctx)), 'dsh-plugin-image-tools: show_images tool')"
+        "line": 1097,
+        "text": "const disposeShow = ctx.effect(() => ctx.tools.register(showImagesTool()), 'dsh-plugin-image-tools: show_images tool')"
       }
     ]
   },

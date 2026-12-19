@@ -1,7 +1,7 @@
 {
   "name": "dsh-bnnqqbot",
-  "version": "3.7.22",
-  "scannedAt": "2026-12-19T13:52:28.546Z",
+  "version": "3.7.40",
+  "scannedAt": "2026-12-19T22:48:11.462Z",
   "icon": null,
   "network": {
     "hit": true,
@@ -37,29 +37,29 @@
     "hit": true,
     "evidence": [
       {
-        "file": "lib/base/index.js",
-        "line": 23,
-        "text": "import { readdirSync, statSync } from 'node:fs';"
+        "file": "lib/backup/export.js",
+        "line": 1,
+        "text": "import { existsSync, readdirSync, statSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';"
       },
       {
-        "file": "lib/base/io/lock.js",
-        "line": 12,
-        "text": "import { openSync, closeSync, unlinkSync, statSync, writeSync, mkdirSync } from 'node:fs';"
+        "file": "lib/backup/export.js",
+        "line": 41,
+        "text": "const data = readFileSync(full);"
       },
       {
-        "file": "lib/base/io/lock.js",
-        "line": 46,
-        "text": "try { mkdirSync(dirname(lockFile), { recursive: true }); } catch { /* 建不出来就让下面的 openSync 报错 */ }"
+        "file": "lib/backup/export.js",
+        "line": 57,
+        "text": "entries.push({ path: '人格/persona-config.json', data: readFileSync(cfgFile) });"
       },
       {
-        "file": "lib/base/io/lock.js",
-        "line": 56,
-        "text": "try { unlinkSync(lockFile); } catch { /* 别人先删了 */ }"
+        "file": "lib/backup/export.js",
+        "line": 81,
+        "text": "mkdirSync(dir, { recursive: true });"
       },
       {
-        "file": "lib/base/io/lock.js",
-        "line": 71,
-        "text": "try { unlinkSync(lockFile); } catch { /* 已释放 */ }"
+        "file": "lib/backup/export.js",
+        "line": 84,
+        "text": "writeFileSync(file, zip);"
       }
     ]
   },

@@ -1,0 +1,129 @@
+{
+  "name": "dsh-mikan",
+  "version": "0.4.0",
+  "scannedAt": "2026-12-19T22:48:21.204Z",
+  "icon": "dsh-mikan.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 61,
+        "text": "const res = await fetch(API + path, init);"
+      },
+      {
+        "file": "lib/net.js",
+        "line": 10,
+        "text": "import https from 'node:https';"
+      },
+      {
+        "file": "lib/net.js",
+        "line": 11,
+        "text": "import http from 'node:http';"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "core/bili.js",
+        "line": 11,
+        "text": "import fsSync from 'node:fs';"
+      },
+      {
+        "file": "core/bili.js",
+        "line": 12,
+        "text": "import fs from 'node:fs/promises';"
+      },
+      {
+        "file": "core/bili.js",
+        "line": 110,
+        "text": "const raw = await fs.readFile(p, 'utf8');"
+      },
+      {
+        "file": "core/bili.js",
+        "line": 228,
+        "text": "await fs.mkdir(tmpDir, { recursive: true });"
+      },
+      {
+        "file": "core/bili.js",
+        "line": 256,
+        "text": "await fs.mkdir(path.dirname(out), { recursive: true });"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 152,
+        "text": "export const inject = ['tools', 'webServer'];"
+      },
+      {
+        "file": "lib/tooldef.js",
+        "line": 6,
+        "text": "* plain JSON Schema. `ctx.tools.register()` only validates `output.schema`"
+      },
+      {
+        "file": "lib/tooldef.js",
+        "line": 17,
+        "text": "* @returns {object} a definition accepted by `ctx.tools.register`."
+      },
+      {
+        "file": "tools/register.js",
+        "line": 66,
+        "text": "ctx.tools.register(defineTool({"
+      },
+      {
+        "file": "tools/register.js",
+        "line": 96,
+        "text": "ctx.tools.register(defineTool({"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "core/bili.js",
+        "line": 288,
+        "text": "const { execFile } = await import('node:child_process');"
+      },
+      {
+        "file": "core/ffmpeg.js",
+        "line": 11,
+        "text": "import { spawnSync, execFile } from 'node:child_process';"
+      },
+      {
+        "file": "core/ffmpeg.js",
+        "line": 50,
+        "text": "const res = spawnSync(bin, args, { encoding: 'utf8', timeout, windowsHide: true });"
+      },
+      {
+        "file": "core/mkv.js",
+        "line": 13,
+        "text": "import { spawnSync, execFile } from 'node:child_process';"
+      },
+      {
+        "file": "core/mkv.js",
+        "line": 43,
+        "text": "const res = spawnSync(bin, args, { encoding: 'utf8', timeout, windowsHide: true });"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "tools",
+    "webServer"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

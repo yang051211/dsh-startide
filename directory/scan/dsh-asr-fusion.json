@@ -1,7 +1,7 @@
 {
   "name": "dsh-asr-fusion",
-  "version": "0.1.10",
-  "scannedAt": "2026-12-03T09:11:01.151Z",
+  "version": "0.1.11",
+  "scannedAt": "2026-12-19T22:48:22.211Z",
   "icon": "dsh-asr-fusion.svg",
   "network": {
     "hit": true,
@@ -18,7 +18,17 @@
       },
       {
         "file": "lib/index.js",
-        "line": 245,
+        "line": 281,
+        "text": "const response = await fetch(`${baseUrl}/health`, { signal: controller.signal })"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 335,
+        "text": "response = await fetch(`${baseUrl}/transcribe?language=${encodeURIComponent(language)}`, {"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 428,
         "text": "const response = await fetch(endpoint, {"
       }
     ]
@@ -26,6 +36,16 @@
   "fileSystem": {
     "hit": true,
     "evidence": [
+      {
+        "file": "bin/asr-fusion-service.js",
+        "line": 7,
+        "text": "import fs from 'node:fs'"
+      },
+      {
+        "file": "bin/asr-fusion-service.js",
+        "line": 34,
+        "text": "raw = JSON.parse(fs.readFileSync(configPath, 'utf8'))"
+      },
       {
         "file": "lib/credentials.js",
         "line": 5,
@@ -40,16 +60,6 @@
         "file": "lib/engines.js",
         "line": 5,
         "text": "import fs from 'node:fs'"
-      },
-      {
-        "file": "lib/engines.js",
-        "line": 108,
-        "text": "fs.writeFileSync(file, Buffer.from(audio))"
-      },
-      {
-        "file": "lib/engines.js",
-        "line": 118,
-        "text": "fs.rmSync(dir, { recursive: true, force: true })"
       }
     ]
   },
@@ -58,7 +68,7 @@
     "evidence": [
       {
         "file": "lib/index.js",
-        "line": 411,
+        "line": 216,
         "text": "ctx.effect(() => tools.register(defineTool({"
       }
     ]
