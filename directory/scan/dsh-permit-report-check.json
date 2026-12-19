@@ -1,7 +1,7 @@
 {
   "name": "dsh-permit-report-check",
-  "version": "0.2.15",
-  "scannedAt": "2026-11-22T21:06:44.217Z",
+  "version": "0.2.25",
+  "scannedAt": "2026-12-19T06:47:27.118Z",
   "icon": "dsh-permit-report-check.svg",
   "network": {
     "hit": false,
@@ -13,7 +13,7 @@
       {
         "file": "lib/index.mjs",
         "line": 1,
-        "text": "import { readFile } from \"node:fs/promises\";"
+        "text": "import { readFile, stat } from \"node:fs/promises\";"
       },
       {
         "file": "lib/index.mjs",
@@ -22,12 +22,12 @@
       },
       {
         "file": "lib/index.mjs",
-        "line": 2563,
-        "text": "const pending = readFile(path, \"utf8\").then((text) => loadRuleset(text));"
+        "line": 750,
+        "text": "return loadRuleset(await readFile(path, \"utf8\"));"
       },
       {
         "file": "lib/index.mjs",
-        "line": 2612,
+        "line": 2825,
         "text": "text: await readFile(path, {"
       },
       {
@@ -42,17 +42,17 @@
     "evidence": [
       {
         "file": "lib/index.mjs",
-        "line": 2570,
+        "line": 2783,
         "text": "const inject = [\"tools\"];"
       },
       {
         "file": "lib/index.mjs",
-        "line": 2628,
+        "line": 2841,
         "text": "* Registration is an effect: `ctx.tools.register` returns the disposer that"
       },
       {
         "file": "lib/index.mjs",
-        "line": 2636,
+        "line": 2849,
         "text": "return ctx.tools.register(defineTool({"
       }
     ]

@@ -1,7 +1,7 @@
 {
   "name": "dsh-archive-check",
-  "version": "0.2.14",
-  "scannedAt": "2026-11-22T21:06:43.883Z",
+  "version": "0.2.24",
+  "scannedAt": "2026-12-19T06:47:27.351Z",
   "icon": "dsh-archive-check.svg",
   "network": {
     "hit": false,
@@ -13,7 +13,7 @@
       {
         "file": "lib/index.mjs",
         "line": 1,
-        "text": "import { readFile } from \"node:fs/promises\";"
+        "text": "import { readFile, stat } from \"node:fs/promises\";"
       },
       {
         "file": "lib/index.mjs",
@@ -22,17 +22,17 @@
       },
       {
         "file": "lib/index.mjs",
-        "line": 1299,
-        "text": "const pending = readFile(path, \"utf8\").then((text) => loadRuleset(text));"
+        "line": 868,
+        "text": "return loadRuleset(await readFile(path, \"utf8\"));"
       },
       {
         "file": "lib/index.mjs",
-        "line": 1348,
+        "line": 1587,
         "text": "text: await readFile(path, {"
       },
       {
         "file": "samples/quickstart/run.mjs",
-        "line": 1,
+        "line": 15,
         "text": "import { readFile } from 'node:fs/promises'"
       }
     ]
@@ -42,17 +42,17 @@
     "evidence": [
       {
         "file": "lib/index.mjs",
-        "line": 1306,
+        "line": 1545,
         "text": "const inject = [\"tools\"];"
       },
       {
         "file": "lib/index.mjs",
-        "line": 1364,
+        "line": 1603,
         "text": "* Registration is an effect: `ctx.tools.register` returns the disposer that"
       },
       {
         "file": "lib/index.mjs",
-        "line": 1372,
+        "line": 1611,
         "text": "return ctx.tools.register(defineTool({"
       }
     ]

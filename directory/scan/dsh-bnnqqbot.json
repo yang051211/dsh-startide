@@ -1,7 +1,7 @@
 {
   "name": "dsh-bnnqqbot",
-  "version": "3.3.1",
-  "scannedAt": "2026-12-18T23:32:03.795Z",
+  "version": "3.6.4",
+  "scannedAt": "2026-12-19T06:47:21.834Z",
   "icon": null,
   "network": {
     "hit": true,
@@ -37,11 +37,6 @@
     "hit": true,
     "evidence": [
       {
-        "file": "lib/base/group-activity.mjs",
-        "line": 13,
-        "text": "import { readdirSync } from 'node:fs';"
-      },
-      {
         "file": "lib/base/index.js",
         "line": 23,
         "text": "import { readdirSync, statSync } from 'node:fs';"
@@ -60,6 +55,11 @@
         "file": "lib/base/io/lock.js",
         "line": 56,
         "text": "try { unlinkSync(lockFile); } catch { /* 别人先删了 */ }"
+      },
+      {
+        "file": "lib/base/io/lock.js",
+        "line": 71,
+        "text": "try { unlinkSync(lockFile); } catch { /* 已释放 */ }"
       }
     ]
   },
@@ -97,16 +97,6 @@
     "hit": true,
     "evidence": [
       {
-        "file": "lib/modules/install.js",
-        "line": 44,
-        "text": "import { spawnSync } from 'node:child_process';"
-      },
-      {
-        "file": "lib/modules/install.js",
-        "line": 267,
-        "text": "const un = spawnSync('unzip', ['-o', '-q', zipPath, '-d', join(dir, 'x')], { encoding: 'utf8' });"
-      },
-      {
         "file": "lib/setup/presenters.js",
         "line": 8,
         "text": "import { spawn } from 'node:child_process';"
@@ -120,6 +110,11 @@
         "file": "lib/ui/persona.js",
         "line": 20,
         "text": "import { spawnSync } from 'node:child_process';"
+      },
+      {
+        "file": "lib/ui/persona.js",
+        "line": 265,
+        "text": "const r = spawnSync(unzipBin, ['-o', '-q', zipPath, '-d', out], { encoding: 'utf8' });"
       }
     ]
   },

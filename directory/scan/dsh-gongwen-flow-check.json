@@ -1,7 +1,7 @@
 {
   "name": "dsh-gongwen-flow-check",
-  "version": "0.2.14",
-  "scannedAt": "2026-11-22T21:06:43.776Z",
+  "version": "0.2.23",
+  "scannedAt": "2026-12-19T06:47:27.466Z",
   "icon": "dsh-gongwen-flow-check.svg",
   "network": {
     "hit": false,
@@ -13,7 +13,7 @@
       {
         "file": "lib/index.mjs",
         "line": 1,
-        "text": "import { readFile } from \"node:fs/promises\";"
+        "text": "import { readFile, stat } from \"node:fs/promises\";"
       },
       {
         "file": "lib/index.mjs",
@@ -22,12 +22,12 @@
       },
       {
         "file": "lib/index.mjs",
-        "line": 2557,
-        "text": "const pending = readFile(path, \"utf8\").then((text) => loadRuleset(text));"
+        "line": 737,
+        "text": "return loadRuleset(await readFile(path, \"utf8\"));"
       },
       {
         "file": "lib/index.mjs",
-        "line": 2606,
+        "line": 2853,
         "text": "text: await readFile(path, {"
       },
       {
@@ -42,17 +42,17 @@
     "evidence": [
       {
         "file": "lib/index.mjs",
-        "line": 2564,
+        "line": 2811,
         "text": "const inject = [\"tools\"];"
       },
       {
         "file": "lib/index.mjs",
-        "line": 2622,
+        "line": 2869,
         "text": "* Registration is an effect: `ctx.tools.register` returns the disposer that"
       },
       {
         "file": "lib/index.mjs",
-        "line": 2630,
+        "line": 2877,
         "text": "return ctx.tools.register(defineTool({"
       }
     ]

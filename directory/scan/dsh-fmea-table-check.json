@@ -1,7 +1,7 @@
 {
   "name": "dsh-fmea-table-check",
-  "version": "0.2.13",
-  "scannedAt": "2026-11-22T21:06:41.575Z",
+  "version": "0.2.21",
+  "scannedAt": "2026-12-19T06:47:26.531Z",
   "icon": "dsh-fmea-table-check.svg",
   "network": {
     "hit": false,
@@ -13,7 +13,7 @@
       {
         "file": "lib/index.mjs",
         "line": 1,
-        "text": "import { readFile } from \"node:fs/promises\";"
+        "text": "import { readFile, stat } from \"node:fs/promises\";"
       },
       {
         "file": "lib/index.mjs",
@@ -22,12 +22,12 @@
       },
       {
         "file": "lib/index.mjs",
-        "line": 2592,
-        "text": "const pending = readFile(path, \"utf8\").then((text) => loadRuleset(text));"
+        "line": 737,
+        "text": "return loadRuleset(await readFile(path, \"utf8\"));"
       },
       {
         "file": "lib/index.mjs",
-        "line": 2641,
+        "line": 2888,
         "text": "text: await readFile(path, {"
       },
       {
@@ -42,17 +42,17 @@
     "evidence": [
       {
         "file": "lib/index.mjs",
-        "line": 2599,
+        "line": 2846,
         "text": "const inject = [\"tools\"];"
       },
       {
         "file": "lib/index.mjs",
-        "line": 2657,
+        "line": 2904,
         "text": "* Registration is an effect: `ctx.tools.register` returns the disposer that"
       },
       {
         "file": "lib/index.mjs",
-        "line": 2665,
+        "line": 2912,
         "text": "return ctx.tools.register(defineTool({"
       }
     ]

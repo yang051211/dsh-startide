@@ -1,7 +1,7 @@
 {
   "name": "dsh-power-loss-split",
-  "version": "0.3.2",
-  "scannedAt": "2026-11-22T21:06:42.975Z",
+  "version": "0.3.10",
+  "scannedAt": "2026-12-19T06:47:27.437Z",
   "icon": "dsh-power-loss-split.svg",
   "network": {
     "hit": false,
@@ -13,7 +13,7 @@
       {
         "file": "lib/index.mjs",
         "line": 1,
-        "text": "import { readFile } from \"node:fs/promises\";"
+        "text": "import { readFile, stat } from \"node:fs/promises\";"
       },
       {
         "file": "lib/index.mjs",
@@ -22,12 +22,12 @@
       },
       {
         "file": "lib/index.mjs",
-        "line": 1136,
-        "text": "const pending = readFile(path, \"utf8\").then((text) => loadRuleset(text));"
+        "line": 874,
+        "text": "return loadRuleset(await readFile(path, \"utf8\"));"
       },
       {
         "file": "lib/index.mjs",
-        "line": 1185,
+        "line": 1390,
         "text": "text: await readFile(path, {"
       },
       {
@@ -42,17 +42,17 @@
     "evidence": [
       {
         "file": "lib/index.mjs",
-        "line": 1143,
+        "line": 1348,
         "text": "const inject = [\"tools\"];"
       },
       {
         "file": "lib/index.mjs",
-        "line": 1201,
+        "line": 1406,
         "text": "* Registration is an effect: `ctx.tools.register` returns the disposer that"
       },
       {
         "file": "lib/index.mjs",
-        "line": 1209,
+        "line": 1414,
         "text": "return ctx.tools.register(defineTool({"
       }
     ]

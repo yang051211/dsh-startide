@@ -1,7 +1,7 @@
 {
   "name": "dsh-locator",
-  "version": "0.22.3",
-  "scannedAt": "2026-11-22T21:06:28.300Z",
+  "version": "0.24.7",
+  "scannedAt": "2026-12-19T06:47:23.798Z",
   "icon": "dsh-locator.svg",
   "network": {
     "hit": true,
@@ -13,8 +13,8 @@
       },
       {
         "file": "lib/refs.js",
-        "line": 457,
-        "text": "const response = await fetch(parsedUrl, { method: 'GET', headers, redirect: 'follow', signal: controller.signal });"
+        "line": 608,
+        "text": "const candidate = await fetch(currentUrl, { method: 'GET', headers, redirect: 'manual', signal: controller.signal });"
       },
       {
         "file": "lib/scope.js",
@@ -23,13 +23,13 @@
       },
       {
         "file": "src/http.ts",
-        "line": 38,
+        "line": 54,
         "text": "import type { IncomingHttpHeaders, IncomingMessage, ServerResponse } from 'node:http'"
       },
       {
         "file": "src/refs.ts",
-        "line": 574,
-        "text": "const response = await fetch(parsedUrl, { method: 'GET', headers, redirect: 'follow', signal: controller.signal })"
+        "line": 691,
+        "text": "const candidate = await fetch(currentUrl, { method: 'GET', headers, redirect: 'manual', signal: controller.signal })"
       }
     ]
   },
@@ -38,7 +38,7 @@
     "evidence": [
       {
         "file": "lib/agent-find.js",
-        "line": 18,
+        "line": 22,
         "text": "import { stat } from 'node:fs/promises';"
       },
       {
@@ -68,28 +68,28 @@
     "evidence": [
       {
         "file": "lib/index.js",
-        "line": 26,
+        "line": 27,
         "text": "export const inject = ['tools'];"
       },
       {
         "file": "lib/index.js",
-        "line": 211,
-        "text": "ctx.tools.register(makeSearchTool(rt, {"
-      },
-      {
-        "file": "lib/index.js",
-        "line": 220,
+        "line": 230,
         "text": "ctx.tools.register(makeAgentFindTool(rt, content, ensureContent, {"
       },
       {
         "file": "lib/index.js",
-        "line": 225,
-        "text": "ctx.tools.register(makeAgentReadTool(rt, content));"
+        "line": 235,
+        "text": "ctx.tools.register(makeAgentStatusTool(rt, content, scope));"
       },
       {
         "file": "lib/index.js",
-        "line": 226,
-        "text": "ctx.tools.register(makeAgentStatusTool(rt, content, scope));"
+        "line": 241,
+        "text": "ctx.tools.register(makeAgentAdminTool({ rt, ...(content === undefined ? {} : { content }), ensure: ensureContent }));"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 243,
+        "text": "ctx.tools.register(makeAgentReadTool(rt, content, { scope }));"
       }
     ]
   },
@@ -113,12 +113,12 @@
       },
       {
         "file": "lib/runtime.js",
-        "line": 132,
+        "line": 239,
         "text": "this.spawn();"
       },
       {
         "file": "lib/runtime.js",
-        "line": 134,
+        "line": 241,
         "text": "spawn() {"
       }
     ]

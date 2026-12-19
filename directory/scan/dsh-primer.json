@@ -1,16 +1,11 @@
 {
   "name": "dsh-primer",
-  "version": "0.4.8",
-  "scannedAt": "2026-11-23T09:10:31.114Z",
+  "version": "0.5.1",
+  "scannedAt": "2026-12-19T06:47:26.960Z",
   "icon": "dsh-primer.svg",
   "network": {
     "hit": true,
     "evidence": [
-      {
-        "file": "references/official-docs/docs/dependency-catalog.json",
-        "line": 7168,
-        "text": "\"name\": \"undici\","
-      },
       {
         "file": "scripts/archive-discussions.ps1",
         "line": 11,
@@ -30,6 +25,11 @@
         "file": "scripts/download-community-repos.ps1",
         "line": 194,
         "text": "$hdr = & $curl -sI --connect-timeout 10 --max-time 40 \"https://codeload.github.com/$r/tar.gz/$cand\" 2>&1 | Out-String"
+      },
+      {
+        "file": "scripts/download-community-repos.ps1",
+        "line": 211,
+        "text": "  $code = & $curl -sS -L --retry 1 --retry-delay 2 --connect-timeout 10 --max-time 120 -o $tgz -w '%{http_code}' \"https://codeload.github.com/$r/tar.gz/$branch\""
       }
     ]
   },
@@ -43,22 +43,22 @@
       },
       {
         "file": "dist/dsh-plugin-dev.js",
-        "line": 110,
+        "line": 114,
         "text": "rmSync(dir, {"
       },
       {
         "file": "dist/dsh-plugin-dev.js",
-        "line": 121,
+        "line": 125,
         "text": "return readFileSync(path, \"utf8\");"
       },
       {
         "file": "dist/dsh-plugin-dev.js",
-        "line": 138,
+        "line": 142,
         "text": "mkdirSync(dirname(path), { recursive: true });"
       },
       {
         "file": "dist/dsh-plugin-dev.js",
-        "line": 139,
+        "line": 143,
         "text": "writeFileSync(path, content, \"utf8\");"
       }
     ]
@@ -68,18 +68,18 @@
     "evidence": [
       {
         "file": "data/seams/index.json",
-        "line": 52,
+        "line": 55,
         "text": "\"ctx.tools.presentAs('both')\""
       },
       {
-        "file": "references/official-docs/docs/dependency-catalog.json",
-        "line": 1876,
-        "text": "\"name\": \"@deepseek-ai/dsh-mcp-client\","
+        "file": "data/upgrade-guides.json",
+        "line": 1632,
+        "text": " executor packages become root tool registries that ctx.tools routes to, and step-time tool conditions are replaced by tools that providers add for each Agent.\""
       },
       {
-        "file": "references/official-docs/docs/dependency-catalog.json",
-        "line": 1880,
-        "text": "\"location\": \"node_modules/@deepseek-ai/dsh-mcp-client\","
+        "file": "references/official-docs/packages/preset/agent-preset/skills/dsh-doc/templates/mcp/cordis.patch.yml",
+        "line": 3,
+        "text": "name: '@deepseek-ai/dsh-mcp-client'"
       },
       {
         "file": "templates/js/index.js",
@@ -103,17 +103,17 @@
       },
       {
         "file": "dist/dsh-plugin-dev.js",
-        "line": 1572,
+        "line": 2066,
         "text": "if (process.platform === \"win32\") return spawn(winCommandLine(command, args), {"
       },
       {
         "file": "dist/dsh-plugin-dev.js",
-        "line": 1584,
+        "line": 2078,
         "text": "return spawn(command, args, {"
       },
       {
         "file": "scripts/check-docs-drift-detail.mjs",
-        "line": 19,
+        "line": 18,
         "text": "import { execFileSync } from 'node:child_process'"
       },
       {

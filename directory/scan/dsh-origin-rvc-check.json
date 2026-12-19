@@ -1,7 +1,7 @@
 {
   "name": "dsh-origin-rvc-check",
-  "version": "0.2.14",
-  "scannedAt": "2026-11-22T21:06:43.049Z",
+  "version": "0.2.24",
+  "scannedAt": "2026-12-19T06:47:27.611Z",
   "icon": "dsh-origin-rvc-check.svg",
   "network": {
     "hit": false,
@@ -13,7 +13,7 @@
       {
         "file": "lib/index.mjs",
         "line": 1,
-        "text": "import { readFile } from \"node:fs/promises\";"
+        "text": "import { readFile, stat } from \"node:fs/promises\";"
       },
       {
         "file": "lib/index.mjs",
@@ -22,12 +22,12 @@
       },
       {
         "file": "lib/index.mjs",
-        "line": 2612,
-        "text": "const pending = readFile(path, \"utf8\").then((text) => loadRuleset(text));"
+        "line": 743,
+        "text": "return loadRuleset(await readFile(path, \"utf8\"));"
       },
       {
         "file": "lib/index.mjs",
-        "line": 2662,
+        "line": 2938,
         "text": "text: await readFile(path, {"
       },
       {
@@ -42,17 +42,17 @@
     "evidence": [
       {
         "file": "lib/index.mjs",
-        "line": 2620,
+        "line": 2896,
         "text": "const inject = [\"tools\"];"
       },
       {
         "file": "lib/index.mjs",
-        "line": 2678,
+        "line": 2954,
         "text": "* Registration is an effect: `ctx.tools.register` returns the disposer that"
       },
       {
         "file": "lib/index.mjs",
-        "line": 2686,
+        "line": 2962,
         "text": "return ctx.tools.register(defineTool({"
       }
     ]

@@ -1,20 +1,25 @@
 {
   "name": "dsh-security-pack",
-  "version": "3.0.5",
-  "scannedAt": "2026-11-26T09:54:59.128Z",
+  "version": "3.0.6",
+  "scannedAt": "2026-12-19T06:47:28.535Z",
   "icon": null,
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "lib/vet/checks.js",
-        "line": 384,
+        "line": 398,
         "text": "const DOWNLOAD = /(curl|wget|iwr\\b|Invoke-WebRequest|Invoke-RestMethod|bitsadmin|certutil|Start-BitsTransfer)\\b/i;"
       },
       {
         "file": "lib/vet/checks.js",
-        "line": 385,
+        "line": 399,
         "text": "curl|wget|\\bfetch\\s*\\(|https?\\.(?:get|request)\\s*\\(|Invoke-WebRequest|Invoke-RestMethod|axios|\\bgot\\s*\\(|undici|prebuild-install|node-pre-gyp|node-gyp-build)/i;"
+      },
+      {
+        "file": "lib/vet/checks.js",
+        "line": 478,
+        "text": "// Inline remote execution (e.g. `node -e \"fetch(...)\"`) never names a"
       },
       {
         "file": "lib/vet/fetch.js",
@@ -43,12 +48,12 @@
       },
       {
         "file": "lib/vet/engine.js",
-        "line": 43,
+        "line": 38,
         "text": "const head = (await readFile(join(root, '.git', 'HEAD'), 'utf8')).trim();"
       },
       {
         "file": "lib/vet/engine.js",
-        "line": 50,
+        "line": 45,
         "text": "const ref = (await readFile(join(root, '.git', refMatch[1]), 'utf8')).trim();"
       },
       {
