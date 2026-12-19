@@ -1,15 +1,31 @@
 {
   "name": "@dsh-gis/dsh-video-studio-skill",
-  "version": "3.10.0",
-  "scannedAt": "2026-12-13T06:04:31.089Z",
+  "version": "4.0.0",
+  "scannedAt": "2026-12-19T13:52:32.043Z",
   "icon": "dsh-gis__dsh-video-studio-skill.svg",
   "network": {
-    "hit": false,
-    "evidence": []
+    "hit": true,
+    "evidence": [
+      {
+        "file": "clients/workbench-client.js",
+        "line": 28,
+        "text": "const response = await fetch(url, { signal, credentials: \"same-origin\", headers: { accept: \"application/json\" } });"
+      }
+    ]
   },
   "fileSystem": {
     "hit": true,
     "evidence": [
+      {
+        "file": "clients/workbench-host.js",
+        "line": 15,
+        "text": "import { readFile, realpath, stat } from \"node:fs/promises\";"
+      },
+      {
+        "file": "clients/workbench-host.js",
+        "line": 389,
+        "text": "let bytes; try { bytes = await readFile(target); } catch { return { ok: false, status: 500, code: \"asset_unreadable\", message: \"证据图片读取失败\" }; }"
+      },
       {
         "file": "index.js",
         "line": 55,
@@ -17,33 +33,54 @@
       },
       {
         "file": "index.js",
-        "line": 409,
+        "line": 466,
         "text": "parsed = parseSkillFile(await readFile(file, \"utf8\"));"
       },
       {
         "file": "index.js",
-        "line": 451,
+        "line": 508,
         "text": "raw = await readFile(file, \"utf8\");"
-      },
-      {
-        "file": "index.js",
-        "line": 837,
-        "text": "parsed = parseSkillFile(await readFile(file, \"utf8\"));"
-      },
-      {
-        "file": "index.js",
-        "line": 895,
-        "text": "const meta = JSON.parse(await readFile(new URL(\"./package.json\", import.meta.url), \"utf8\"));"
       }
     ]
   },
   "agentTools": {
-    "hit": false,
-    "evidence": []
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 166,
+        "text": "if (!ctx || (typeof ctx.inject !== \"function\" && typeof ctx.tools !== \"object\""
+      },
+      {
+        "file": "tools/native_entry_host_check.mjs",
+        "line": 7,
+        "text": "*   - NATIVE_TOOL_NAMES 的全部工具真的可见（ctx.tools.get / getAll），NATIVE_COMMAND_NAMES 的命令真的 discovery 得到；"
+      },
+      {
+        "file": "tools/native_entry_host_check.mjs",
+        "line": 8,
+        "text": "*   - ctx.tools.execute() 能执行 video_status / video_next / video_evidence，返回规范 value；"
+      },
+      {
+        "file": "tools/native_entry_host_check.mjs",
+        "line": 105,
+        "text": "check(tools !== undefined, \"真 ToolRuntime 没有挂到 ctx.tools\");"
+      },
+      {
+        "file": "tools/native_entry_host_check.mjs",
+        "line": 129,
+        "text": "eq(JSON.stringify(names), JSON.stringify([...plugin.NATIVE_TOOL_NAMES].sort()), \"ctx.tools 可见工具恰为 4 个约定工具\");"
+      }
+    ]
   },
   "childProcess": {
     "hit": true,
     "evidence": [
+      {
+        "file": "providers/native-entry.js",
+        "line": 24,
+        "text": "import { spawn } from \"node:child_process\";"
+      },
       {
         "file": "tools/compat_report.mjs",
         "line": 18,
@@ -63,11 +100,6 @@
         "file": "tools/diagnose_selftest.mjs",
         "line": 18,
         "text": "import { spawnSync } from \"node:child_process\";"
-      },
-      {
-        "file": "tools/diagnose_selftest.mjs",
-        "line": 256,
-        "text": "const bad = spawnSync(process.execPath, [join(root, \"tools\", \"diagnose.mjs\")], { encoding: \"utf8\" });"
       }
     ]
   },
@@ -84,12 +116,12 @@
   "setupHints": [
     {
       "file": "README.en.md",
-      "line": 177,
+      "line": 179,
       "text": "pip install -r skills/video-studio/requirements.txt   # required + strongly recommended; optional lines are commented"
     },
     {
       "file": "README.md",
-      "line": 373,
+      "line": 419,
       "text": "pip install -r skills/video-studio/requirements.txt   # 必需 + 强烈建议；可选项目已注释，按需打开"
     }
   ],

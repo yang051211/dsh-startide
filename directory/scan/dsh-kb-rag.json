@@ -1,25 +1,35 @@
 {
   "name": "dsh-kb-rag",
-  "version": "1.6.8",
-  "scannedAt": "2026-10-26T10:05:53.772Z",
+  "version": "1.7.1",
+  "scannedAt": "2026-12-19T13:52:32.879Z",
   "icon": null,
   "network": {
     "hit": true,
     "evidence": [
       {
-        "file": "scripts/doi_pdf.mjs",
-        "line": 50,
-        "text": "return await fetch(url, { headers, redirect: \"manual\" });"
+        "file": "scripts/doi_pdf_browser.mjs",
+        "line": 179,
+        "text": "const ws = new WebSocket(url);"
       },
       {
-        "file": "scripts/doi_pdf.mjs",
-        "line": 167,
-        "text": "    const r = await fetch(`https://api.unpaywall.org/v2/${encodeURIComponent(d)}?email=${encodeURIComponent(process.env.UNPAYWALL_EMAIL || \"researcher@universit"
+        "file": "scripts/doi_pdf_browser.mjs",
+        "line": 314,
+        "text": "const r = await fetch(url, { credentials: 'include' });"
       },
       {
-        "file": "scripts/doi_pdf.mjs",
-        "line": 177,
-        "text": "const r = await fetch(`https://api.crossref.org/works/${encodeURIComponent(d)}`, { headers: { \"User-Agent\": UA } });"
+        "file": "scripts/doi_pdf_browser.mjs",
+        "line": 639,
+        "text": "const ver = await (await fetch(`http://${addr}/json/version`)).json();"
+      },
+      {
+        "file": "scripts/doi_pdf_browser.mjs",
+        "line": 654,
+        "text": "const ver = await (await fetch(`http://127.0.0.1:${port}/json/version`)).json();"
+      },
+      {
+        "file": "scripts/doi_pdf_browser.mjs",
+        "line": 669,
+        "text": "const ver = await (await fetch(`http://127.0.0.1:${port}/json/version`)).json();"
       }
     ]
   },
@@ -27,29 +37,29 @@
     "hit": true,
     "evidence": [
       {
-        "file": "lib/index.js",
-        "line": 8,
-        "text": "import { readdirSync } from \"node:fs\";"
+        "file": "agents/export-marketplace.mjs",
+        "line": 19,
+        "text": "import fs from \"node:fs\";"
       },
       {
-        "file": "scripts/doi_pdf.mjs",
-        "line": 12,
-        "text": "import { writeFileSync, mkdirSync, existsSync, readFileSync } from \"node:fs\";"
+        "file": "agents/export-marketplace.mjs",
+        "line": 91,
+        "text": "fs.mkdirSync(outDir, { recursive: true });"
       },
       {
-        "file": "scripts/doi_pdf.mjs",
-        "line": 26,
-        "text": "const txt = readFileSync(p, \"utf8\");"
+        "file": "agents/export-marketplace.mjs",
+        "line": 95,
+        "text": "if (fs.existsSync(p)) fs.rmSync(p, { recursive: true, force: true });"
       },
       {
-        "file": "scripts/doi_pdf.mjs",
-        "line": 36,
-        "text": "mkdirSync(outDir, { recursive: true });"
+        "file": "agents/export-marketplace.mjs",
+        "line": 102,
+        "text": "if (entry.name === \"__pycache__\") fs.rmSync(p, { recursive: true, force: true });"
       },
       {
-        "file": "scripts/doi_pdf.mjs",
-        "line": 216,
-        "text": "writeFileSync(p, g.buf);"
+        "file": "agents/export-marketplace.mjs",
+        "line": 105,
+        "text": "fs.rmSync(p, { force: true });"
       }
     ]
   },
@@ -58,17 +68,22 @@
     "evidence": [
       {
         "file": "lib/index.js",
-        "line": 16,
+        "line": 22,
         "text": "const inject = [\"tools\", \"timer\", \"subprocess\"];"
       },
       {
         "file": "lib/index.js",
-        "line": 142,
+        "line": 110,
+        "text": "if (ctx.tools.get(\"skill\", context && context.scope) === undefined) return \"\";"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 266,
         "text": "const toolDisposers = [];      // 硬关闭用：ctx.tools.register 返回的 disposer"
       },
       {
         "file": "lib/index.js",
-        "line": 200,
+        "line": 336,
         "text": "const dispose = ctx.tools.register(wrapped);"
       }
     ]
@@ -77,29 +92,29 @@
     "hit": true,
     "evidence": [
       {
-        "file": "install.mjs",
-        "line": 11,
+        "file": "agents/lib/detect.mjs",
+        "line": 10,
         "text": "import { spawnSync } from \"node:child_process\";"
       },
       {
-        "file": "install.mjs",
-        "line": 41,
-        "text": "const r = spawnSync("
+        "file": "agents/lib/detect.mjs",
+        "line": 103,
+        "text": "return spawnSync(invocation.file, invocation.args, {"
       },
       {
-        "file": "install.mjs",
-        "line": 48,
-        "text": "const r = spawnSync(\"bash\", [join(here, \"scripts\", \"install.sh\"), ...finalArgs], { stdio: \"inherit\", shell: false });"
+        "file": "agents/lib/hostcli.mjs",
+        "line": 5,
+        "text": "//     直接 spawn 会 EINVAL，必须经 cmd.exe。而 spawn(..., {shell:true}) 只是把参数用空格拼起来"
       },
       {
-        "file": "lib/index.js",
-        "line": 514,
-        "text": "const handle = subprocess.spawn({"
+        "file": "agents/lib/hostcli.mjs",
+        "line": 17,
+        "text": "import { spawnSync } from \"node:child_process\";"
       },
       {
-        "file": "lib/index.js",
-        "line": 645,
-        "text": "handle = subprocess.spawn({"
+        "file": "agents/lib/hostcli.mjs",
+        "line": 105,
+        "text": "const res = spawnSync(invocation.file, invocation.args, {"
       }
     ]
   },
@@ -111,17 +126,6 @@
   "minifiedFiles": [],
   "binaryFiles": [],
   "requiredServices": [],
-  "setupHints": [
-    {
-      "file": "README.md",
-      "line": 149,
-      "text": "pip install pymupdf faiss-cpu sentence-transformers"
-    },
-    {
-      "file": "README.md",
-      "line": 152,
-      "text": " checks these at startup and reports the complete missing list. Missing packages do not block plugin loading; tool calls return the exact `pip install` command."
-    }
-  ],
+  "setupHints": [],
   "skippedEntries": []
 }

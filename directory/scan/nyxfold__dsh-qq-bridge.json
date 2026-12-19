@@ -1,0 +1,106 @@
+{
+  "name": "@nyxfold/dsh-qq-bridge",
+  "version": "2.1.0",
+  "scannedAt": "2026-12-19T13:52:35.327Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "scripts/smoke.mjs",
+        "line": 13,
+        "text": "import http from 'node:http'"
+      },
+      {
+        "file": "scripts/smoke.mjs",
+        "line": 284,
+        "text": "const res = await fetch(`http://127.0.0.1:${PORT}/`, {"
+      },
+      {
+        "file": "scripts/smoke.mjs",
+        "line": 310,
+        "text": "await fetch(`http://127.0.0.1:${PORT}/`, {"
+      },
+      {
+        "file": "scripts/smoke.mjs",
+        "line": 344,
+        "text": "await fetch(`http://127.0.0.1:${PORT}/`, {"
+      },
+      {
+        "file": "scripts/verify-hardening.mjs",
+        "line": 8,
+        "text": "import http from 'node:http'"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "scripts/smoke.mjs",
+        "line": 14,
+        "text": "import { mkdtemp, rm, writeFile } from 'node:fs/promises'"
+      },
+      {
+        "file": "scripts/smoke.mjs",
+        "line": 128,
+        "text": "await writeFile("
+      },
+      {
+        "file": "scripts/smoke.mjs",
+        "line": 395,
+        "text": "await rm(dataDir, { recursive: true, force: true })"
+      },
+      {
+        "file": "scripts/test-file-intake.mjs",
+        "line": 6,
+        "text": "import { mkdtemp, readFile, rm, stat, writeFile } from 'node:fs/promises'"
+      },
+      {
+        "file": "scripts/test-file-intake.mjs",
+        "line": 39,
+        "text": "await import('node:fs/promises').then((fs) => fs.mkdir(srcDir, { recursive: true }))"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "src/bridge.js",
+        "line": 53,
+        "text": "export const inject = ['tools', 'sessionController', 'workingDirectory', 'commands']"
+      },
+      {
+        "file": "src/tools.js",
+        "line": 45,
+        "text": "* 包一层参数校验再交给宿主。宿主 ctx.tools.register 不做 schema 校验，"
+      },
+      {
+        "file": "src/tools.js",
+        "line": 100,
+        "text": "const reg = (def) => ctx.tools.register(withValidation(def))"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "src/util.js",
+        "line": 2,
+        "text": "import { execFile } from 'node:child_process'"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [],
+  "setupHints": [],
+  "skippedEntries": []
+}

@@ -1,7 +1,7 @@
 {
   "name": "dsh-almanac",
-  "version": "0.27.0",
-  "scannedAt": "2026-12-18T23:32:05.499Z",
+  "version": "0.31.2",
+  "scannedAt": "2026-12-19T13:52:31.741Z",
   "icon": "dsh-almanac.svg",
   "network": {
     "hit": false,
@@ -17,17 +17,17 @@
       },
       {
         "file": "lib/calendar-store.js",
-        "line": 30,
+        "line": 31,
         "text": "raw = readFileSync(file, 'utf8');"
       },
       {
         "file": "lib/calendar-store.js",
-        "line": 50,
+        "line": 51,
         "text": "mkdirSync(dirname(file), { recursive: true });"
       },
       {
         "file": "lib/calendar-store.js",
-        "line": 52,
+        "line": 53,
         "text": "writeFileSync(tmp, `${JSON.stringify({ version: 1, events }, null, 2)}\\n`, 'utf8');"
       },
       {
@@ -42,24 +42,45 @@
     "evidence": [
       {
         "file": "lib/index.js",
-        "line": 3628,
+        "line": 3981,
         "text": "var inject = [\"tools\"];"
       },
       {
         "file": "lib/index.js",
-        "line": 5041,
+        "line": 5408,
         "text": "if (ctx.tools.get(tool.name) !== void 0) {"
       },
       {
         "file": "lib/index.js",
-        "line": 5047,
+        "line": 5414,
         "text": "ctx.tools.register(tool);"
       }
     ]
   },
   "childProcess": {
-    "hit": false,
-    "evidence": []
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 3858,
+        "text": "import { execFile } from \"node:child_process\";"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 3913,
+        "text": "execFile(command.command, command.args, { windowsHide: true, timeout: 15e3 }, (error) => {"
+      },
+      {
+        "file": "lib/notify.js",
+        "line": 10,
+        "text": "import { execFile } from 'node:child_process';"
+      },
+      {
+        "file": "lib/notify.js",
+        "line": 71,
+        "text": "execFile(command.command, command.args, { windowsHide: true, timeout: 15_000 }, error => {"
+      }
+    ]
   },
   "installScripts": {
     "hit": false,

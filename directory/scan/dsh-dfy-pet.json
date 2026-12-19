@@ -1,35 +1,35 @@
 {
   "name": "dsh-dfy-pet",
-  "version": "2.16.0",
-  "scannedAt": "2026-12-16T10:02:06.539Z",
+  "version": "2.17.0",
+  "scannedAt": "2026-12-19T13:52:33.101Z",
   "icon": "dsh-dfy-pet.png",
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "client.js",
-        "line": 1323,
-        "text": "const response = await fetch(hostRoute(`${OPENCODE_ROUTE}/history?limit=20`), { headers: { accept: 'application/json' } }); // 请求历史"
+        "line": 1391,
+        "text": "              const response = await fetch(hostRoute(`${OPENCODE_ROUTE}/history?limit=20`), { headers: { accept: 'application/json' }, signal: requestSignal(sco"
       },
       {
         "file": "client.js",
-        "line": 1336,
-        "text": "const response = await fetch(hostRoute(`${OPENCODE_ROUTE}/status`), { headers: { accept: 'application/json' } }); // 请求状态"
+        "line": 1406,
+        "text": "const response = await fetch(hostRoute(`${OPENCODE_ROUTE}/status`), { headers: { accept: 'application/json' }, signal: requestSignal(scope) }); // 请求状态，带超时与卸载取消"
       },
       {
         "file": "client.js",
-        "line": 1608,
-        "text": "const response = await fetch(hostRoute(`${TOKEN_USAGE_ROUTE}?${query}`), { headers: { accept: 'application/json' } }); // 请求统计路由"
+        "line": 1689,
+        "text": "              const response = await fetch(hostRoute(`${TOKEN_USAGE_ROUTE}?${query}`), { headers: { accept: 'application/json' }, signal: requestSignal(scope, S"
       },
       {
         "file": "client.js",
-        "line": 1745,
-        "text": "const response = await fetch(hostRoute(`${OPENCODE_ANALYSIS_PATH}?${query}`), { headers: { accept: 'application/json' } }); // 请求分析路由"
+        "line": 1832,
+        "text": "              const response = await fetch(hostRoute(`${OPENCODE_ANALYSIS_PATH}?${query}`), { headers: { accept: 'application/json' }, signal: requestSignal(sco"
       },
       {
         "file": "client.js",
-        "line": 2007,
-        "text": "fetch(hostRoute(`${TOKEN_USAGE_ROUTE}?timeZone=${encodeURIComponent(zone)}&period=day`), { headers: { accept: 'application/json' } }) // 只取本日周期，序列不必传"
+        "line": 2155,
+        "text": "            fetch(hostRoute(`${TOKEN_USAGE_ROUTE}?timeZone=${encodeURIComponent(zone)}&period=day`), { headers: { accept: 'application/json' }, signal: requestS"
       }
     ]
   },
@@ -48,18 +48,18 @@
       },
       {
         "file": "monitor.js",
-        "line": 360,
-        "text": "await fs.rm(path.join(dir, file), { force: true }); // 删除"
+        "line": 377,
+        "text": "const parsed = JSON.parse(await fs.readFile(historyIndexPath(dir), 'utf8')); // 读出 JSON"
       },
       {
         "file": "monitor.js",
-        "line": 365,
-        "text": "await fs.mkdir(dir, { recursive: true, mode: 0o700 }); // 创建目录"
+        "line": 386,
+        "text": "await fs.mkdir(dir, { recursive: true, mode: 0o700 }); // 保证目录存在且仅本人可读"
       },
       {
         "file": "monitor.js",
-        "line": 371,
-        "text": "await fs.writeFile(temp, JSON.stringify(snapshot, null, 2), { mode: 0o600 }); // 写入内容"
+        "line": 390,
+        "text": "await fs.writeFile(temp, JSON.stringify({ entries: entries.slice(0, MAX_SNAPSHOTS) }), { mode: 0o600 }); // 紧凑写入并限制条数"
       }
     ]
   },

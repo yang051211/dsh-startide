@@ -1,7 +1,7 @@
 {
   "name": "dsh-zen-remote",
-  "version": "3.1.3",
-  "scannedAt": "2026-12-17T14:49:18.777Z",
+  "version": "3.1.4",
+  "scannedAt": "2026-12-19T13:52:29.469Z",
   "icon": "dsh-zen-remote.svg",
   "network": {
     "hit": true,
@@ -23,7 +23,7 @@
       },
       {
         "file": "lib/cli/ipc-server.js",
-        "line": 25,
+        "line": 26,
         "text": "import { createServer, get } from 'node:http';"
       },
       {
@@ -49,7 +49,7 @@
       {
         "file": "lib/cli/bootstrap.js",
         "line": 2,
-        "text": "import { existsSync, readdirSync, readFileSync } from 'node:fs';"
+        "text": "import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';"
       },
       {
         "file": "lib/cli/bootstrap.js",
@@ -78,7 +78,7 @@
     "evidence": [
       {
         "file": "lan-gate.mjs",
-        "line": 176,
+        "line": 187,
         "text": "handle = ctx.subprocess.spawn({"
       },
       {
@@ -88,18 +88,18 @@
       },
       {
         "file": "lib/cli/bootstrap.js",
-        "line": 482,
-        "text": "execFile(command, [...args], { timeout: 120_000 }, (error) => {"
+        "line": 581,
+        "text": "execFile(comSpec, ['/d', '/s', '/c', `\"${cmdLine}\"`], { timeout: 120_000, windowsVerbatimArguments: true, env }, (error) => {"
       },
       {
         "file": "lib/cli/bootstrap.js",
-        "line": 553,
+        "line": 592,
+        "text": "execFile(resolved, [...args], { timeout: 120_000, ...(options?.env === undefined ? {} : { env }) }, (error) => {"
+      },
+      {
+        "file": "lib/cli/bootstrap.js",
+        "line": 663,
         "text": "code = await spawn('dsh', ['plugin', '--profile', profile, 'add', 'dsh-zen-remote']);"
-      },
-      {
-        "file": "lib/cli/bootstrap.js",
-        "line": 575,
-        "text": "execFile(command, [...args], { timeout: 10_000 }, (error, stdout) => {"
       }
     ]
   },
