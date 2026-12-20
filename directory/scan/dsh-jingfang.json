@@ -1,0 +1,98 @@
+{
+  "name": "dsh-jingfang",
+  "version": "0.3.0",
+  "scannedAt": "2026-12-20T06:40:01.090Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/engine/evidence.js",
+        "line": 182,
+        "text": "const searchRes = await fetch(searchUrl, { signal })"
+      },
+      {
+        "file": "lib/engine/evidence.js",
+        "line": 194,
+        "text": "const summaryRes = await fetch(summaryUrl, { signal })"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/tools.js",
+        "line": 44,
+        "text": "import { mkdir, readFile, stat, writeFile } from 'node:fs/promises'"
+      },
+      {
+        "file": "lib/tools.js",
+        "line": 1409,
+        "text": "await mkdir(dir, { recursive: true })"
+      },
+      {
+        "file": "lib/tools.js",
+        "line": 1421,
+        "text": "const previous = await readFile(target, 'utf8')"
+      },
+      {
+        "file": "lib/tools.js",
+        "line": 1424,
+        "text": "await writeFile(target, content, 'utf8')"
+      },
+      {
+        "file": "lib/tools.js",
+        "line": 1427,
+        "text": "await writeFile(target, content, 'utf8')"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/engine/literature.js",
+        "line": 40,
+        "text": "return (typeof ctx.get === 'function' ? ctx.get('tools') : ctx.tools) ?? undefined"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 20,
+        "text": "export const inject = ['tools', 'systemPrompt']"
+      },
+      {
+        "file": "lib/tools.js",
+        "line": 281,
+        "text": "ctx.tools.register("
+      },
+      {
+        "file": "lib/tools.js",
+        "line": 363,
+        "text": "ctx.tools.register("
+      },
+      {
+        "file": "lib/tools.js",
+        "line": 633,
+        "text": "ctx.tools.register("
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": false,
+    "evidence": []
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "systemPrompt",
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

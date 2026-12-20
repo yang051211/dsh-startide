@@ -1,0 +1,100 @@
+{
+  "name": "dsh-zhongchengyao",
+  "version": "0.4.0",
+  "scannedAt": "2026-12-20T06:40:01.637Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/engine/evidence.js",
+        "line": 43,
+        "text": "const searchRes = await fetch(searchUrl, { signal })"
+      },
+      {
+        "file": "lib/engine/evidence.js",
+        "line": 55,
+        "text": "const summaryRes = await fetch(summaryUrl, { signal })"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/tools.js",
+        "line": 36,
+        "text": "import { mkdir, readFile, stat, writeFile } from 'node:fs/promises'"
+      },
+      {
+        "file": "lib/tools.js",
+        "line": 1186,
+        "text": "await mkdir(dir, { recursive: true })"
+      },
+      {
+        "file": "lib/tools.js",
+        "line": 1197,
+        "text": "const previous = await readFile(target, 'utf8')"
+      },
+      {
+        "file": "lib/tools.js",
+        "line": 1200,
+        "text": "await writeFile(target, content, 'utf8')"
+      },
+      {
+        "file": "lib/tools.js",
+        "line": 1203,
+        "text": "await writeFile(target, content, 'utf8')"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/engine/literature.js",
+        "line": 40,
+        "text": "return (typeof ctx.get === 'function' ? ctx.get('tools') : ctx.tools) ?? undefined"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 16,
+        "text": "export const inject = ['tools', 'systemPrompt']"
+      },
+      {
+        "file": "lib/tools.js",
+        "line": 227,
+        "text": "ctx.tools.register("
+      },
+      {
+        "file": "lib/tools.js",
+        "line": 317,
+        "text": "ctx.tools.register("
+      },
+      {
+        "file": "lib/tools.js",
+        "line": 547,
+        "text": "ctx.tools.register("
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": false,
+    "evidence": []
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [
+    "lib/data/chp-entries.js"
+  ],
+  "binaryFiles": [],
+  "requiredServices": [
+    "systemPrompt",
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}
