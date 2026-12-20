@@ -1,0 +1,122 @@
+{
+  "name": "dsh-acp-idea",
+  "version": "0.1.8",
+  "scannedAt": "2026-12-20T13:58:09.540Z",
+  "icon": "dsh-acp-idea.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/mcp.js",
+        "line": 16,
+        "text": "import { validateHeaderName, validateHeaderValue } from 'node:http'"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "bin/dsh-acp-idea.mjs",
+        "line": 23,
+        "text": "import { appendFileSync, existsSync, writeFileSync } from 'node:fs'"
+      },
+      {
+        "file": "bin/dsh-acp-idea.mjs",
+        "line": 114,
+        "text": "writeFileSync(patchPath, yamlText, 'utf8')"
+      },
+      {
+        "file": "bin/dsh-acp-idea.mjs",
+        "line": 123,
+        "text": "appendFileSync(resolved, `${new Date().toISOString()} [${dir}] ${line}\\n`, 'utf8')"
+      },
+      {
+        "file": "bin/setup-idea.mjs",
+        "line": 17,
+        "text": "import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'"
+      },
+      {
+        "file": "bin/setup-idea.mjs",
+        "line": 117,
+        "text": "existing = JSON.parse(readFileSync(opts.configPath, 'utf8'))"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/dsh-runtime.js",
+        "line": 202,
+        "text": "mcpClient: requireDshModuleSync('@deepseek-ai/dsh-mcp-client'),"
+      },
+      {
+        "file": "lib/dsh-runtime.js",
+        "line": 233,
+        "text": "importDshModule('@deepseek-ai/dsh-mcp-client'),"
+      },
+      {
+        "file": "lib/mcp.js",
+        "line": 8,
+        "text": "* `session/new` / `session/load` succeed (while `dsh-mcp-client` continues background"
+      },
+      {
+        "file": "lib/mcp.js",
+        "line": 136,
+        "text": "* @param {any} McpClient - `@deepseek-ai/dsh-mcp-client` module."
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "bin/dsh-acp-idea.mjs",
+        "line": 21,
+        "text": "import { spawn } from 'node:child_process'"
+      },
+      {
+        "file": "bin/dsh-acp-idea.mjs",
+        "line": 543,
+        "text": "const child = spawn(spawnExe, spawnArgs, {"
+      },
+      {
+        "file": "lib/dsh-runtime.js",
+        "line": 14,
+        "text": "import { spawnSync } from 'node:child_process'"
+      },
+      {
+        "file": "lib/dsh-runtime.js",
+        "line": 263,
+        "text": "const res = spawnSync(nodePath, ['-p', 'process.versions.node'], {"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "agents",
+    "llm",
+    "sessionPersistence",
+    "sessions"
+  ],
+  "setupHints": [
+    {
+      "file": "README.md",
+      "line": 46,
+      "text": "> Or install the launcher globally for standalone CLI mode: `npm install -g dsh-acp-idea && dsh-acp-idea-setup --runtime cli`."
+    },
+    {
+      "file": "README.zh-CN.md",
+      "line": 59,
+      "text": "> 也可直接全局安装启动器：`npm install -g dsh-acp-idea && dsh-acp-idea-setup --runtime cli`，启动器会自动生成面向 `dsh --profile acp` 的隔离补丁并保证 stdout 纯净。"
+    }
+  ],
+  "skippedEntries": []
+}

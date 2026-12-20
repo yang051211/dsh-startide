@@ -1,7 +1,7 @@
 {
   "name": "dsh-xiaoman-cover",
-  "version": "0.4.2",
-  "scannedAt": "2026-12-15T15:31:57.984Z",
+  "version": "0.4.3",
+  "scannedAt": "2026-12-20T13:58:09.871Z",
   "icon": null,
   "network": {
     "hit": true,
@@ -13,23 +13,23 @@
       },
       {
         "file": "bridge/server.mjs",
-        "line": 74,
-        "text": "const r = await fetch(ENGINE + '/health', { signal: AbortSignal.timeout(1500) });"
-      },
-      {
-        "file": "bridge/server.mjs",
-        "line": 83,
-        "text": "const r = await fetch(ENGINE + '/health', { signal: AbortSignal.timeout(1500) });"
-      },
-      {
-        "file": "bridge/server.mjs",
         "line": 95,
-        "text": "try { await fetch(ENGINE + '/shutdown', { method: 'POST', signal: AbortSignal.timeout(3000) }); } catch { /* 引擎已经不在 */ }"
+        "text": "const r = await fetch(ENGINE + '/health', { headers: engineHeaders, signal: AbortSignal.timeout(1500) });"
       },
       {
         "file": "bridge/server.mjs",
-        "line": 146,
-        "text": "/** 直接走 node:http 调引擎：Node 的 fetch(undici) 有 300 秒响应头超时，整首长歌会在这里被掐断（实测 5 分 18 秒必断）。"
+        "line": 104,
+        "text": "const r = await fetch(ENGINE + '/health', { headers: engineHeaders, signal: AbortSignal.timeout(1500) });"
+      },
+      {
+        "file": "bridge/server.mjs",
+        "line": 122,
+        "text": "try { await fetch(ENGINE + '/shutdown', { method: 'POST', headers: engineHeaders, signal: AbortSignal.timeout(3000) }); } catch { /* 引擎已经不在 */ }"
+      },
+      {
+        "file": "bridge/server.mjs",
+        "line": 179,
+        "text": "const r = await fetch(F0 + '/health', { headers: engineHeaders, signal: AbortSignal.timeout(1500) });"
       }
     ]
   },
@@ -43,22 +43,22 @@
       },
       {
         "file": "bridge/server.mjs",
-        "line": 26,
+        "line": 38,
         "text": "mkdirSync(WORK, { recursive: true });"
       },
       {
         "file": "bridge/server.mjs",
-        "line": 32,
+        "line": 46,
         "text": "try { const t = readFileSync(f, 'utf8').trim(); if (t) return t; } catch {}"
       },
       {
         "file": "bridge/server.mjs",
-        "line": 34,
-        "text": "try { writeFileSync(f, t, { mode: 0o600 }); } catch {}"
+        "line": 48,
+        "text": "try { writeFileSync(f, t, { mode: 0o600, flag: 'wx' }); return t; } catch (e) { if (e?.code !== 'EEXIST') return t; }"
       },
       {
         "file": "bridge/server.mjs",
-        "line": 48,
+        "line": 63,
         "text": "appendFileSync(LOG, line + '\\n');"
       }
     ]
@@ -68,27 +68,27 @@
     "evidence": [
       {
         "file": "lib/agent.js",
-        "line": 5895,
+        "line": 5886,
         "text": "this.tools = ctx.tools;"
       },
       {
         "file": "lib/agent.js",
-        "line": 7016,
+        "line": 7007,
         "text": "/** Whether `ctx.tools` is calling into a root, which must not read `ctx.tools`. */"
       },
       {
         "file": "lib/agent.js",
-        "line": 7056,
+        "line": 7047,
         "text": "if (guidance === void 0) return this.layers.effect(this.ctx, (layer) => layer.tools.insert(tool.name, tool), { label: \"tools.register()\" });"
       },
       {
         "file": "lib/agent.js",
-        "line": 7059,
+        "line": 7050,
         "text": "yield this.layers.effect(this.ctx, (layer) => layer.tools.insert(tool.name, tool), { label: \"tools.register()\" });"
       },
       {
         "file": "lib/agent.js",
-        "line": 7074,
+        "line": 7065,
         "text": "}.bind(this), \"tools.register()\");"
       }
     ]
@@ -103,23 +103,23 @@
       },
       {
         "file": "bridge/server.mjs",
-        "line": 111,
-        "text": "engine = spawn(DSVC_PY, ['-u', DSVC_SERVER], {"
+        "line": 139,
+        "text": "const child = spawn(DSVC_PY, ['-u', DSVC_SERVER], {"
+      },
+      {
+        "file": "bridge/server.mjs",
+        "line": 222,
+        "text": "const child = spawn(DSVC_PY, ['-u', F0_SERVER], {"
       },
       {
         "file": "lib/index.js",
-        "line": 13,
-        "text": "import { spawn as spawn7 } from \"node:child_process\";"
+        "line": 53,
+        "text": "import { spawn as spawn10 } from \"node:child_process\";"
       },
       {
         "file": "lib/index.js",
-        "line": 21,
+        "line": 144,
         "text": "import { spawn } from \"node:child_process\";"
-      },
-      {
-        "file": "lib/index.js",
-        "line": 25,
-        "text": "const p = spawn(exe, args, { cwd: opts.cwd, windowsHide: true });"
       }
     ]
   },

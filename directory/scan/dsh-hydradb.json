@@ -1,7 +1,7 @@
 {
   "name": "dsh-hydradb",
-  "version": "0.1.2",
-  "scannedAt": "2026-10-26T10:05:55.108Z",
+  "version": "0.2.0",
+  "scannedAt": "2026-12-20T13:58:13.960Z",
   "icon": null,
   "network": {
     "hit": true,
@@ -17,6 +17,11 @@
     "hit": true,
     "evidence": [
       {
+        "file": "scripts/check-runner.mjs",
+        "line": 4,
+        "text": "import { existsSync } from \"node:fs\";"
+      },
+      {
         "file": "scripts/lib/config.mjs",
         "line": 1,
         "text": "import fs from \"node:fs/promises\";"
@@ -27,19 +32,14 @@
         "text": "const raw = await fs.readFile(filePath, \"utf8\");"
       },
       {
-        "file": "scripts/lib/state.mjs",
-        "line": 1,
-        "text": "import fs from \"node:fs/promises\";"
+        "file": "scripts/lib/hydra/index.mjs",
+        "line": 13,
+        "text": "import { readFileSync } from \"node:fs\";"
       },
       {
-        "file": "scripts/lib/state.mjs",
-        "line": 107,
-        "text": "await fs.mkdir(dataDir, { recursive: true });"
-      },
-      {
-        "file": "scripts/lib/state.mjs",
-        "line": 115,
-        "text": "const raw = await fs.readFile(statePath, \"utf8\");"
+        "file": "scripts/lib/hydra/index.mjs",
+        "line": 22,
+        "text": "const { version } = JSON.parse(readFileSync(new URL(\"../../../package.json\", import.meta.url), \"utf8\"));"
       }
     ]
   },
@@ -51,14 +51,29 @@
     "hit": true,
     "evidence": [
       {
-        "file": "index.js",
-        "line": 1,
-        "text": "import { spawnSync } from \"node:child_process\""
+        "file": "scripts/check-runner.mjs",
+        "line": 5,
+        "text": "import { execFileSync } from \"node:child_process\";"
       },
       {
-        "file": "index.js",
-        "line": 36,
-        "text": "const res = spawnSync(\"bash\", [RUNNER, subcommand], {"
+        "file": "scripts/lib/engine-runner.mjs",
+        "line": 16,
+        "text": "import { spawn } from \"node:child_process\";"
+      },
+      {
+        "file": "scripts/lib/engine-runner.mjs",
+        "line": 49,
+        "text": "child = spawn(\"bash\", [runner, subcommand], {"
+      },
+      {
+        "file": "tests/engine.test.mjs",
+        "line": 8,
+        "text": "import { execFile, execFileSync, spawn } from \"node:child_process\";"
+      },
+      {
+        "file": "tests/engine.test.mjs",
+        "line": 37,
+        "text": "const child = spawn(process.execPath, [PLUGIN, subcommand], { cwd, env: { ...CLEAN_ENV, ...env } });"
       }
     ]
   },

@@ -1,39 +1,45 @@
 {
   "name": "dsh-sensitive-replace",
-  "version": "0.7.5",
-  "scannedAt": "2026-11-11T21:01:23.171Z",
+  "version": "0.8.0",
+  "scannedAt": "2026-12-20T13:58:13.805Z",
   "icon": "dsh-sensitive-replace.svg",
   "network": {
-    "hit": false,
-    "evidence": []
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client/client.js",
+        "line": 51,
+        "text": "const res = await fetch('/sensitive-replace' + path, body === undefined"
+      }
+    ]
   },
   "fileSystem": {
     "hit": true,
     "evidence": [
       {
+        "file": "lib/gui-host.js",
+        "line": 10,
+        "text": "import { readFileSync, writeFileSync, renameSync, statSync, existsSync, copyFileSync } from 'node:fs';"
+      },
+      {
+        "file": "lib/gui-host.js",
+        "line": 32,
+        "text": "return { exists: true, text: readFileSync(path, 'utf8'), mtimeMs: st.mtimeMs };"
+      },
+      {
+        "file": "lib/gui-host.js",
+        "line": 182,
+        "text": "writeFileSync(tmp, text, { mode });"
+      },
+      {
         "file": "lib/index.js",
         "line": 4,
-        "text": "import { statSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';"
+        "text": "import { statSync, readFileSync, writeFileSync, mkdirSync, renameSync, copyFileSync, existsSync } from 'node:fs';"
       },
       {
         "file": "lib/index.js",
-        "line": 256,
+        "line": 271,
         "text": "mkdirSync(dirname(path), { recursive: true });"
-      },
-      {
-        "file": "lib/index.js",
-        "line": 257,
-        "text": "writeFileSync(path, template, { flag: 'wx' });"
-      },
-      {
-        "file": "lib/index.js",
-        "line": 278,
-        "text": "const text = readFileSync(path, 'utf8');"
-      },
-      {
-        "file": "tests/auto-v041.test.mjs",
-        "line": 6,
-        "text": "import { mkdtempSync, writeFileSync, rmSync } from 'node:fs'"
       }
     ]
   },
@@ -42,17 +48,17 @@
     "evidence": [
       {
         "file": "lib/index.js",
-        "line": 9,
+        "line": 13,
         "text": "export const inject = ['tools'];"
       },
       {
         "file": "lib/index.js",
-        "line": 757,
+        "line": 837,
         "text": "ctx.tools.register(defineTool({"
       },
       {
         "file": "lib/index.js",
-        "line": 874,
+        "line": 954,
         "text": "ctx.tools.register(defineTool({"
       }
     ]

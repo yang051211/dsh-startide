@@ -1,14 +1,24 @@
 {
   "name": "dsh-remote-plugin",
-  "version": "0.9.4",
-  "scannedAt": "2026-12-16T10:01:56.600Z",
+  "version": "0.9.5",
+  "scannedAt": "2026-12-20T13:58:08.733Z",
   "icon": null,
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "client.js",
-        "line": 155,
+        "line": 300,
+        "text": "const response = await fetch('/remote/admin/api/phone-settings', {"
+      },
+      {
+        "file": "client.js",
+        "line": 1384,
+        "text": "const response = await fetch('/remote/admin/api/cua-source', {"
+      },
+      {
+        "file": "client.js",
+        "line": 1455,
         "text": "var response = await fetch('/remote/admin/api/browser-launch', { method: 'POST', credentials: 'same-origin',"
       },
       {
@@ -20,16 +30,6 @@
         "file": "gateway.cjs",
         "line": 33,
         "text": "const https = require('node:https')"
-      },
-      {
-        "file": "gateway.cjs",
-        "line": 262,
-        "text": "const https = require('node:https')"
-      },
-      {
-        "file": "gateway.cjs",
-        "line": 279,
-        "text": "    const request = https.request(url, { method: 'POST', ca, headers: { 'content-type': 'application/json', 'content-length': data.length }, timeout: 12000 }, r"
       }
     ]
   },
@@ -37,29 +37,29 @@
     "hit": true,
     "evidence": [
       {
-        "file": "doctor-skill.mjs",
-        "line": 4,
-        "text": "import { readFileSync } from 'node:fs'"
-      },
-      {
-        "file": "doctor-skill.mjs",
-        "line": 22,
-        "text": "const raw = readFileSync(SKILL_PATH, 'utf8').replace(/^\\uFEFF/, '')"
-      },
-      {
-        "file": "doctor-target.mjs",
-        "line": 2,
-        "text": "import {readFileSync,realpathSync} from 'node:fs'"
-      },
-      {
-        "file": "doctor-target.mjs",
-        "line": 17,
-        "text": "try { const pkg=JSON.parse(readFileSync(join(DOCTOR_PLUGIN_ROOT,'package.json'),'utf8'));if(pkg.name==='dsh-remote-plugin')version=pkg.version } catch {}"
-      },
-      {
-        "file": "file-delivery.mjs",
+        "file": "desktop-sponsor.mjs",
         "line": 3,
-        "text": "import { realpathSync } from 'node:fs'"
+        "text": "import { mkdirSync, readFileSync, renameSync, unlinkSync, writeFileSync } from 'node:fs'"
+      },
+      {
+        "file": "desktop-sponsor.mjs",
+        "line": 83,
+        "text": "const saved = JSON.parse(readFileSync(path, 'utf8'))"
+      },
+      {
+        "file": "desktop-sponsor.mjs",
+        "line": 96,
+        "text": "mkdirSync(directory, { recursive: true, mode: 0o700 })"
+      },
+      {
+        "file": "desktop-sponsor.mjs",
+        "line": 97,
+        "text": "writeFileSync(tmp, JSON.stringify(state), { flag: 'wx', mode: 0o600 })"
+      },
+      {
+        "file": "desktop-sponsor.mjs",
+        "line": 101,
+        "text": "try { unlinkSync(tmp) } catch {}"
       }
     ]
   },
@@ -93,12 +93,12 @@
       },
       {
         "file": "gateway.cjs",
-        "line": 619,
+        "line": 665,
         "text": "const { spawnSync } = require('node:child_process')"
       },
       {
         "file": "gateway.cjs",
-        "line": 672,
+        "line": 718,
         "text": "const result = spawnSync('powershell.exe', ['-NoProfile', '-NonInteractive', '-EncodedCommand', Buffer.from(script, 'utf16le').toString('base64')], {"
       }
     ]

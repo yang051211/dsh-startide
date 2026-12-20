@@ -1,0 +1,141 @@
+{
+  "name": "dsh-pixiv-kindred-gallery-linux-compatible",
+  "version": "1.13.4",
+  "scannedAt": "2026-12-20T13:58:14.429Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 35,
+        "text": "const r = await fetch(b + '/ping', { credentials: 'same-origin', signal: AbortSignal.timeout(3000) })"
+      },
+      {
+        "file": "client.js",
+        "line": 65,
+        "text": "const res = await fetch(b + p, { credentials: 'same-origin', ...init, signal: ctl.signal })"
+      },
+      {
+        "file": "client.js",
+        "line": 1329,
+        "text": "const r = await fetch(p, { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: '{}' })"
+      },
+      {
+        "file": "client.js",
+        "line": 1358,
+        "text": "fetch(BASE + '/client-log', {"
+      },
+      {
+        "file": "client.js",
+        "line": 1406,
+        "text": "fetch(BASE + '/client-log', {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "duty/index.js",
+        "line": 21,
+        "text": "import { existsSync } from 'node:fs'"
+      },
+      {
+        "file": "duty/lib/agents.mjs",
+        "line": 13,
+        "text": "import { readdirSync, existsSync } from 'node:fs'"
+      },
+      {
+        "file": "duty/lib/config.mjs",
+        "line": 18,
+        "text": "import { existsSync, readFileSync, writeFileSync, renameSync } from 'node:fs'"
+      },
+      {
+        "file": "duty/lib/config.mjs",
+        "line": 260,
+        "text": "try { raw = JSON.parse(readFileSync(configFile(stateDir), 'utf8')) } catch { /* 第一次跑 */ }"
+      },
+      {
+        "file": "duty/lib/config.mjs",
+        "line": 269,
+        "text": "writeFileSync(tmp, JSON.stringify(next, null, 2), 'utf8')"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "duty/agent.js",
+        "line": 29,
+        "text": "export const inject = ['tools']"
+      },
+      {
+        "file": "duty/index.js",
+        "line": 36,
+        "text": "export const inject = ['webServer', 'tools']"
+      },
+      {
+        "file": "duty/lib/mcp.mjs",
+        "line": 4,
+        "text": "* 为什么不用 `@deepseek-ai/dsh-mcp-client`：那是个\"把 MCP 挂成 dsh 工具\"的完整插件，"
+      },
+      {
+        "file": "duty/lib/toolset.mjs",
+        "line": 253,
+        "text": "const reg = (spec) => ctx.tools.register(defineTool({"
+      },
+      {
+        "file": "index.js",
+        "line": 9717,
+        "text": "工作区与谷时定时器。等 tools 服务就绪后再启动：它的 toolset 会向 ctx.tools 注册工具。"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "duty/lib/http.mjs",
+        "line": 19,
+        "text": "import { spawn } from 'node:child_process'"
+      },
+      {
+        "file": "duty/lib/http.mjs",
+        "line": 40,
+        "text": "const child = spawn('xdg-open', [String(url)], { detached: true, stdio: 'ignore' })"
+      },
+      {
+        "file": "duty/lib/http.mjs",
+        "line": 68,
+        "text": "const child = spawn(cmd, args, { cwd, env: { ...process.env, PYTHONUTF8: '1', ...env } })"
+      },
+      {
+        "file": "duty/lib/http.mjs",
+        "line": 536,
+        "text": "const child = spawn('xdg-open', [page], { detached: true, stdio: 'ignore' })"
+      },
+      {
+        "file": "duty/lib/http.mjs",
+        "line": 578,
+        "text": "const child = spawn('xdg-open', [target], { detached: true, stdio: 'ignore' })"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 3,
+  "minifiedFiles": [
+    "client.js"
+  ],
+  "binaryFiles": [],
+  "requiredServices": [
+    "llm",
+    "webServer"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

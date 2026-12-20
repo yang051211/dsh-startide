@@ -1,7 +1,7 @@
 {
   "name": "@eduwork/dsh-knowledge-studio",
-  "version": "0.6.9",
-  "scannedAt": "2026-12-15T15:32:15.949Z",
+  "version": "0.6.10",
+  "scannedAt": "2026-12-20T13:58:11.209Z",
   "icon": null,
   "network": {
     "hit": true,
@@ -67,19 +67,19 @@
     "hit": true,
     "evidence": [
       {
-        "file": "lib/artifacts.js",
-        "line": 540,
-        "text": ":now(),provider:execution?.agent&&this.#ctx.tools?.get({docx:'office_document',pptx:'office_presentation',xlsx:'office_spreadsheet'}[officeFormat])?'office-tool"
-      },
-      {
         "file": "lib/index.js",
         "line": 16,
         "text": "static inject = ['tools', 'workspaceRegistry', 'fs', 'settings', 'skills', 'llm', 'agents', 'agentDefaultModel', 'artifactServices']"
       },
       {
         "file": "lib/office-tools.js",
-        "line": 11,
-        "text": "if(!name||!execution?.agent||!ctx.tools?.get(name))return null"
+        "line": 13,
+        "text": "return Boolean(name&&execution?.agent&&(ctx.tools?.get(name,execution.agent)||ctx.tools?.get(name)))"
+      },
+      {
+        "file": "lib/office-tools.js",
+        "line": 20,
+        "text": "if(!name||!execution?.agent||!ctx.tools?.get(name,execution.agent))throw new Error('当前会话无权使用此 Office 工具，请检查工具权限')"
       },
       {
         "file": "lib/tools.js",
