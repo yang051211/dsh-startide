@@ -1,0 +1,116 @@
+{
+  "name": "dsh-egolite-browser",
+  "version": "0.4.0",
+  "scannedAt": "2026-12-20T23:06:11.702Z",
+  "icon": "dsh-egolite-browser.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/client.js",
+        "line": 144,
+        "text": "return fetch(\"/api/dsh-egolite-browser\", {"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 605,
+        "text": "const response = await fetch(\"/api/dsh-egolite-browser\", {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/capture.js",
+        "line": 55,
+        "text": "const { writeFile } = await import(\"node:fs/promises\");"
+      },
+      {
+        "file": "lib/capture.js",
+        "line": 56,
+        "text": "await writeFile(path, bytes, { flag: \"wx\", mode: 0o600 });"
+      },
+      {
+        "file": "lib/ego.js",
+        "line": 4,
+        "text": "import { mkdtemp, readFile, rm, stat } from \"node:fs/promises\";"
+      },
+      {
+        "file": "lib/ego.js",
+        "line": 299,
+        "text": "const image = await readFile(path, { signal });"
+      },
+      {
+        "file": "lib/ego.js",
+        "line": 305,
+        "text": "if (dir) await rm(dir, { recursive: true, force: true });"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 9,
+        "text": "export const inject = [\"tools\", \"sessions\", \"connection\", \"attachments\"];"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 85,
+        "text": "ctx.tools.guard(({ agent, name, arguments: args }) => {"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 178,
+        "text": "ctx.tools.register(defineTool({"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/ego.js",
+        "line": 1,
+        "text": "import { execFile } from \"node:child_process\";"
+      },
+      {
+        "file": "lib/ego.js",
+        "line": 254,
+        "text": "const child = execFile(binary, [\"nodejs\"], { signal, timeout, killSignal: \"SIGKILL\", maxBuffer: 512 * 1024 },"
+      },
+      {
+        "file": "lib/live.js",
+        "line": 1,
+        "text": "import { spawn } from \"node:child_process\";"
+      },
+      {
+        "file": "lib/live.js",
+        "line": 63,
+        "text": "child = spawn(target.binary ?? join(homedir(), \".local/bin/ego-browser\"), [\"nodejs\"], { stdio: [\"pipe\", \"ignore\", \"ignore\"] });"
+      },
+      {
+        "file": "lib/viewport.js",
+        "line": 1,
+        "text": "import { spawn } from 'node:child_process';"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "attachments",
+    "connection",
+    "sessions",
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

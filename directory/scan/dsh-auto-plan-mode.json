@@ -1,0 +1,79 @@
+{
+  "name": "dsh-auto-plan-mode",
+  "version": "0.2.5",
+  "scannedAt": "2026-12-20T23:06:13.315Z",
+  "icon": "dsh-auto-plan-mode.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 220,
+        "text": "const response = await fetch(STATE_BASE + '/state?session=' + encodeURIComponent(String(sessionId)),"
+      },
+      {
+        "file": "client.js",
+        "line": 246,
+        "text": "const response = await fetch(STATE_BASE + '/set', {"
+      },
+      {
+        "file": "index.js",
+        "line": 53,
+        "text": "import { createServer } from 'node:http'"
+      },
+      {
+        "file": "index.js",
+        "line": 464,
+        "text": "void fetch('http://127.0.0.1:' + port + '/set', {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 55,
+        "text": "import { appendFileSync, copyFileSync, existsSync, mkdirSync, readFileSync, renameSync, statSync, writeFileSync } from 'node:fs'"
+      },
+      {
+        "file": "index.js",
+        "line": 216,
+        "text": "mkdirSync(STATE_DIR, { recursive: true })"
+      },
+      {
+        "file": "index.js",
+        "line": 224,
+        "text": "const kept = readFileSync(file, 'utf8').split('\\n').filter(line => line !== '').slice(-20)"
+      },
+      {
+        "file": "index.js",
+        "line": 225,
+        "text": "writeFileSync(file, kept.join('\\n') + '\\n', 'utf8')"
+      },
+      {
+        "file": "index.js",
+        "line": 227,
+        "text": "appendFileSync(file, JSON.stringify({ at: new Date().toISOString(), ...record }) + '\\n', 'utf8')"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": false,
+    "evidence": []
+  },
+  "childProcess": {
+    "hit": false,
+    "evidence": []
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [],
+  "setupHints": [],
+  "skippedEntries": []
+}

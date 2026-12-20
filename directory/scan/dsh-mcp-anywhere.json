@@ -1,0 +1,131 @@
+{
+  "name": "dsh-mcp-anywhere",
+  "version": "1.6.3",
+  "scannedAt": "2026-12-20T23:06:14.194Z",
+  "icon": "dsh-mcp-anywhere.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 14,
+        "text": "const response = await fetch(BASE + path, { cache: 'no-store', ...init });"
+      },
+      {
+        "file": "src/endpoints.js",
+        "line": 16,
+        "text": "const response = await fetch(url, { signal: AbortSignal.timeout(4000) });"
+      },
+      {
+        "file": "src/endpoints.js",
+        "line": 229,
+        "text": "const r = await fetch(\"http://127.0.0.1:4040/api/tunnels\", { signal: AbortSignal.timeout(1500) });"
+      },
+      {
+        "file": "src/gateway.js",
+        "line": 237,
+        "text": "await fetch(\"http://127.0.0.1:\" + port + \"/shutdown\", { method: \"POST\", headers: { Authorization: \"Bearer \" + token }, signal: AbortSignal.timeout(2000) });"
+      },
+      {
+        "file": "src/gateway/browser.js",
+        "line": 81,
+        "text": "this.ws = new WebSocket(this.url);"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "server.js",
+        "line": 1,
+        "text": "import { appendFileSync } from \"node:fs\";"
+      },
+      {
+        "file": "server.js",
+        "line": 14,
+        "text": "if (errorLog) { try { appendFileSync(errorLog, line); } catch {} }"
+      },
+      {
+        "file": "src/boot-autostart.js",
+        "line": 2,
+        "text": "import { existsSync, mkdirSync, writeFileSync } from \"node:fs\";"
+      },
+      {
+        "file": "src/boot-autostart.js",
+        "line": 22,
+        "text": "if (!existsSync(dir)) mkdirSync(dir, { recursive: true, mode: 0o700 });"
+      },
+      {
+        "file": "src/boot-autostart.js",
+        "line": 44,
+        "text": "writeFileSync(cmdPath, cmd.join(\"\\r\\n\") + \"\\r\\n\");"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "cordis.patch.yml",
+        "line": 14,
+        "text": "name: \"@deepseek-ai/dsh-mcp-client\""
+      },
+      {
+        "file": "src/tools.js",
+        "line": 20,
+        "text": "disposers.push(ctx.tools.register(defineTool({"
+      },
+      {
+        "file": "src/tools.js",
+        "line": 28,
+        "text": "disposers.push(ctx.tools.register(defineTool({"
+      },
+      {
+        "file": "src/tools.js",
+        "line": 43,
+        "text": "disposers.push(ctx.tools.register(defineTool({"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "src/boot-autostart.js",
+        "line": 1,
+        "text": "import { execFileSync } from \"node:child_process\";"
+      },
+      {
+        "file": "src/endpoints.js",
+        "line": 4,
+        "text": "import { execFileSync } from \"node:child_process\";"
+      },
+      {
+        "file": "src/gateway.js",
+        "line": 4,
+        "text": "import { execFileSync, spawn } from \"node:child_process\";"
+      },
+      {
+        "file": "src/gateway.js",
+        "line": 217,
+        "text": "const child = spawn(process.execPath, [\"server.js\"], {"
+      },
+      {
+        "file": "src/gateway/browser.js",
+        "line": 11,
+        "text": "import { spawn, execFileSync } from \"node:child_process\";"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 3,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [],
+  "setupHints": [],
+  "skippedEntries": []
+}

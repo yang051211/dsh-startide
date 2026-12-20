@@ -1,0 +1,146 @@
+{
+  "name": "@kioju/dsh-computer-use-win",
+  "version": "0.6.11-ja.1",
+  "scannedAt": "2026-12-20T23:06:15.921Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "extension/popup.js",
+        "line": 80,
+        "text": "const response = await fetch(chrome.runtime.getURL('manifest.json'), { cache: 'no-store' });"
+      },
+      {
+        "file": "mcp/browser.mjs",
+        "line": 2575,
+        "text": "const response = await fetch(new URL('/json/version', url), { signal: AbortSignal.timeout(3000) });"
+      },
+      {
+        "file": "mcp/client.js",
+        "line": 3646,
+        "text": "        const response=await fetch(url,{method,cache:'no-store',credentials:'same-origin',headers:{...(body===undefined?{}:{'content-type':'application/json'}),"
+      },
+      {
+        "file": "mcp/client.js",
+        "line": 5675,
+        "text": "fetch('/dsh-computer-use-win/api/session-tools?sessionId='+encodeURIComponent(sessionId),{headers:{'x-wcu-request':'1'}})"
+      },
+      {
+        "file": "mcp/npm-update.mjs",
+        "line": 185,
+        "text": "response = await fetch(source + '/' + name + '/latest', {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "extension-host/host.mjs",
+        "line": 13,
+        "text": " { appendFileSync, closeSync, fstatSync, lstatSync, openSync, readFileSync, readSync, renameSync, rmSync, unlinkSync, writeFileSync, writeSync } from 'node:fs';"
+      },
+      {
+        "file": "extension-host/host.mjs",
+        "line": 64,
+        "text": "writeFileSync(tmp, text, { encoding: 'utf8', flag: 'wx' });"
+      },
+      {
+        "file": "extension-host/host.mjs",
+        "line": 80,
+        "text": "try { rmSync(tmp, { force: true }); } catch { }"
+      },
+      {
+        "file": "extension-host/host.mjs",
+        "line": 88,
+        "text": "writeFileSync(lockPath, String(process.pid), { encoding: 'utf8', flag: 'wx' });"
+      },
+      {
+        "file": "extension-host/host.mjs",
+        "line": 95,
+        "text": "rmSync(lockPath, { force: true });"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "cordis.patch.yml",
+        "line": 4,
+        "text": "# @deepseek-ai/dsh-mcp-client bridge. After DSH starts, the model sees tools"
+      },
+      {
+        "file": "locale/en.json",
+        "line": 4,
+        "text": "ws computer use for DeepSeek Harness with a Japanese interface: an MCP stdio server + PowerShell UIA backend, bridged into DSH via @deepseek-ai/dsh-mcp-client.\""
+      },
+      {
+        "file": "locale/zh.json",
+        "line": 4,
+        "text": "\"description\": \"面向 DeepSeek Harness 的 Windows 电脑操控（日语界面）：MCP stdio 服务 + PowerShell UIA 后端，通过 @deepseek-ai/dsh-mcp-client 接入 DSH。\""
+      },
+      {
+        "file": "mcp/diagnostics.mjs",
+        "line": 568,
+        "text": ".join(' / ')}` : ''}${facts.mcpClient ? `, dsh-mcp-client ${facts.mcpClient}` : ''}${facts.electron ? `, Electron ${facts.electron}` : ''}, Node ${facts.node}`,"
+      },
+      {
+        "file": "mcp/dsh-plugin.mjs",
+        "line": 46,
+        "text": "export const inject = ['tools'];"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "mcp/background-desktop.mjs",
+        "line": 1,
+        "text": "import { spawn } from 'node:child_process';"
+      },
+      {
+        "file": "mcp/background-desktop.mjs",
+        "line": 19,
+        "text": "const child = spawn(DEFAULT_POWERSHELL, [...backgroundDesktopArgs(name), '-Own'], { cwd: WORK_DIR, windowsHide: true });"
+      },
+      {
+        "file": "mcp/browser-bidi.mjs",
+        "line": 5,
+        "text": "import { execFile, spawn } from 'node:child_process';"
+      },
+      {
+        "file": "mcp/browser-bidi.mjs",
+        "line": 39,
+        "text": "const regBytes = args => new Promise(resolve => execFile('reg.exe', args,"
+      },
+      {
+        "file": "mcp/browser-check.mjs",
+        "line": 5,
+        "text": "import { execFile, spawn } from 'node:child_process';"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [
+    "mcp/client.js",
+    "mcp/public-suffix-list.mjs"
+  ],
+  "binaryFiles": [
+    "scripts/native/wcu-clipboard-netfx.dll",
+    "scripts/native/wcu-native-netfx.dll",
+    "scripts/native/wcu-ocr-netfx.dll",
+    "scripts/native/wcu-takeover-netfx.dll"
+  ],
+  "requiredServices": [
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

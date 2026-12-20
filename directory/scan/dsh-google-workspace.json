@@ -1,11 +1,21 @@
 {
   "name": "dsh-google-workspace",
-  "version": "0.10.1",
-  "scannedAt": "2026-12-16T22:34:55.141Z",
+  "version": "0.12.1",
+  "scannedAt": "2026-12-20T23:06:11.103Z",
   "icon": "dsh-google-workspace.svg",
   "network": {
     "hit": true,
     "evidence": [
+      {
+        "file": "lib/gemini.js",
+        "line": 7,
+        "text": "import { createServer } from 'node:http';"
+      },
+      {
+        "file": "lib/gemini.js",
+        "line": 248,
+        "text": "const response = await fetch(url, init);"
+      },
       {
         "file": "lib/google.js",
         "line": 155,
@@ -20,16 +30,6 @@
         "file": "lib/google.js",
         "line": 467,
         "text": "const response = await fetch(UPLOAD_BASE + '?uploadType=multipart&fields=id,name,mimeType,webViewLink', {"
-      },
-      {
-        "file": "lib/oauth.js",
-        "line": 7,
-        "text": "import { createServer } from 'node:http';"
-      },
-      {
-        "file": "lib/oauth.js",
-        "line": 129,
-        "text": "const response = await fetch(TOKEN_ENDPOINT, {"
       }
     ]
   },
@@ -38,12 +38,12 @@
     "evidence": [
       {
         "file": "index.js",
-        "line": 19,
+        "line": 20,
         "text": "import { appendFileSync, mkdirSync } from 'node:fs';"
       },
       {
         "file": "index.js",
-        "line": 128,
+        "line": 159,
         "text": "    try { mkdirSync(dirname(cfg.auditLog), { recursive: true }); appendFileSync(cfg.auditLog, JSON.stringify(entry) + '\\n'); } catch { /* журнал не должен ломат"
       },
       {
@@ -78,17 +78,17 @@
       },
       {
         "file": "index.js",
-        "line": 26,
+        "line": 27,
         "text": "export const inject = ['tools', 'skills'];"
       },
       {
         "file": "index.js",
-        "line": 112,
+        "line": 130,
         "text": "* @param ctx контекст хоста (нужен ctx.tools.register)."
       },
       {
         "file": "index.js",
-        "line": 121,
+        "line": 152,
         "text": "ctx.tools.register(definition),"
       }
     ]
@@ -119,6 +119,12 @@
     "skills",
     "tools"
   ],
-  "setupHints": [],
+  "setupHints": [
+    {
+      "file": "README.md",
+      "line": 316,
+      "text": "- `checks/gemini.setup.mjs` поднимает настоящий loopback-сервер формы `gemini_auth action=setup` и проверяет валидацию, сохранение ключа и проекта в credentials"
+    }
+  ],
   "skippedEntries": []
 }

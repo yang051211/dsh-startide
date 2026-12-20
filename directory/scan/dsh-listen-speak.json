@@ -1,0 +1,154 @@
+{
+  "name": "dsh-listen-speak",
+  "version": "1.3.0",
+  "scannedAt": "2026-12-20T23:06:14.809Z",
+  "icon": "dsh-listen-speak.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 95,
+        "text": "const response = await fetch(`${API}${path}`, {"
+      },
+      {
+        "file": "lib/cloud.js",
+        "line": 45,
+        "text": "const response = await fetch(`${base(cfg.cloudBaseUrl)}/audio/speech`, {"
+      },
+      {
+        "file": "lib/cloud.js",
+        "line": 88,
+        "text": "const response = await fetch(`${base(cfg.cloudAsrBaseUrl)}/audio/transcriptions`, {"
+      },
+      {
+        "file": "lib/cosyvoice.js",
+        "line": 27,
+        "text": "const response = await fetch(`${this.baseUrl}/health`, { signal: AbortSignal.timeout(2_000) });"
+      },
+      {
+        "file": "lib/cosyvoice.js",
+        "line": 112,
+        "text": "const response = await fetch(`${this.baseUrl}/tts`, {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 13,
+        "text": "import { appendFileSync, readFileSync } from 'node:fs';"
+      },
+      {
+        "file": "index.js",
+        "line": 65,
+        "text": "appendFileSync("
+      },
+      {
+        "file": "index.js",
+        "line": 928,
+        "text": "send(res, 200, { text: readFileSync(path, 'utf8') });"
+      },
+      {
+        "file": "lib/clones.js",
+        "line": 7,
+        "text": "import { copyFileSync, existsSync, mkdirSync, readFileSync, unlinkSync, writeFileSync } from 'node:fs';"
+      },
+      {
+        "file": "lib/clones.js",
+        "line": 20,
+        "text": "const parsed = JSON.parse(readFileSync(indexPath(settingsFile), 'utf8'));"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 21,
+        "text": "export const inject = ['tools'];"
+      },
+      {
+        "file": "index.js",
+        "line": 486,
+        "text": "ctx.tools.register(earDevices),"
+      },
+      {
+        "file": "index.js",
+        "line": 487,
+        "text": "ctx.tools.register(earListen),"
+      },
+      {
+        "file": "index.js",
+        "line": 488,
+        "text": "ctx.tools.register(earChat),"
+      },
+      {
+        "file": "index.js",
+        "line": 489,
+        "text": "ctx.tools.register(mouthSpeak),"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/asr.js",
+        "line": 8,
+        "text": "import { spawn } from 'node:child_process';"
+      },
+      {
+        "file": "lib/asr.js",
+        "line": 63,
+        "text": "const child = spawn(cfg.asrPython, args, {"
+      },
+      {
+        "file": "lib/cosyvoice.js",
+        "line": 8,
+        "text": "import { spawn } from 'node:child_process';"
+      },
+      {
+        "file": "lib/cosyvoice.js",
+        "line": 52,
+        "text": "const child = spawn("
+      },
+      {
+        "file": "lib/emotion-worker.js",
+        "line": 4,
+        "text": "import { spawn } from 'node:child_process';"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "tools"
+  ],
+  "setupHints": [
+    {
+      "file": "README.md",
+      "line": 50,
+      "text": "python -m pip install faster-whisper"
+    },
+    {
+      "file": "README.md",
+      "line": 65,
+      "text": ".\\.venv\\Scripts\\pip install torch==2.3.1+cu121 torchaudio==2.3.1+cu121 --index-url https://download.pytorch.org/whl/cu121"
+    },
+    {
+      "file": "README.md",
+      "line": 66,
+      "text": ".\\.venv\\Scripts\\pip install -r requirements.txt"
+    }
+  ],
+  "skippedEntries": []
+}

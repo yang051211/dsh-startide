@@ -1,19 +1,19 @@
 {
   "name": "dsh-lmemory",
-  "version": "2.3.3",
-  "scannedAt": "2026-12-08T20:04:43.690Z",
+  "version": "2.4.2",
+  "scannedAt": "2026-12-20T23:06:16.297Z",
   "icon": null,
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "bin/lmemory-install.mjs",
-        "line": 610,
+        "line": 739,
         "text": "const sumsRes = await fetch(`${base}/SHA256SUMS`, { signal: AbortSignal.timeout(15_000) });"
       },
       {
         "file": "bin/lmemory-install.mjs",
-        "line": 622,
+        "line": 751,
         "text": "const binRes = await fetch(`${base}/${asset}`, { signal: AbortSignal.timeout(60_000) });"
       },
       {
@@ -23,12 +23,12 @@
       },
       {
         "file": "scripts/bootstrap.ps1",
-        "line": 47,
+        "line": 48,
         "text": "try { Invoke-WebRequest \"$Base/SHA256SUMS\" -OutFile $Sums -UseBasicParsing } catch { $haveSums = $false }"
       },
       {
         "file": "scripts/bootstrap.ps1",
-        "line": 50,
+        "line": 51,
         "text": "try { Invoke-WebRequest \"$Base/dsh-lmemory-$Ver.tgz\" -OutFile $Pkg -UseBasicParsing } catch {"
       }
     ]
@@ -43,23 +43,23 @@
       },
       {
         "file": "bin/lmemory-install.mjs",
-        "line": 112,
+        "line": 118,
         "text": "return JSON.parse(fs.readFileSync(path.join(PKG_ROOT, \"package.json\"), \"utf8\")).version || \"2.2.0\";"
       },
       {
         "file": "bin/lmemory-install.mjs",
-        "line": 213,
+        "line": 240,
         "text": "const txt = fs.readFileSync(filePath, \"utf8\").trim();"
       },
       {
         "file": "bin/lmemory-install.mjs",
-        "line": 231,
-        "text": "fs.mkdirSync(path.dirname(filePath), { recursive: true });"
+        "line": 261,
+        "text": "const original = fs.existsSync(filePath) ? fs.readFileSync(filePath) : null;"
       },
       {
         "file": "bin/lmemory-install.mjs",
-        "line": 233,
-        "text": "fs.writeFileSync(tmp, content, \"utf8\");"
+        "line": 272,
+        "text": "fs.mkdirSync(path.dirname(filePath), { recursive: true });"
       }
     ]
   },
@@ -88,23 +88,23 @@
       },
       {
         "file": "bin/lmemory-install.mjs",
-        "line": 633,
-        "text": "const untar = spawnSync(\"tar\", [\"-xzf\", tgzPath, \"-C\", tmpDir], { encoding: \"utf8\" });"
+        "line": 340,
+        "text": "const result = spawnSync(py, [\"-B\", path.join(PKG_ROOT, \"scripts/host_config.py\")], {"
       },
       {
         "file": "bin/lmemory-install.mjs",
-        "line": 1239,
-        "text": "const child = spawn(cmd, args, { env, stdio: [\"ignore\", \"pipe\", \"pipe\"] });"
+        "line": 724,
+        "text": "const probe = spawnSync(bin, [\"--version\"], { encoding: \"utf8\", env, timeout: 15_000 });"
       },
       {
-        "file": "extras/dsh/lib/route.js",
-        "line": 5,
-        "text": "import { spawnSync } from \"node:child_process\";"
+        "file": "bin/lmemory-install.mjs",
+        "line": 764,
+        "text": "const untar = spawnSync(\"tar\", [\"-xzf\", tgzPath, \"-C\", tmpDir, \"--\", name], { encoding: \"utf8\", env });"
       },
       {
-        "file": "extras/dsh/lib/route.js",
-        "line": 97,
-        "text": "? spawnSync(...pythonArgv(script, args), {"
+        "file": "bin/lmemory-install.mjs",
+        "line": 854,
+        "text": "const result = spawnSync(\"python3\", [path.join(PKG_ROOT, \"extras/shared-mcp/install.py\"), action,"
       }
     ]
   },

@@ -1,41 +1,56 @@
 {
   "name": "dsh-claude-project-ui",
-  "version": "0.5.3",
-  "scannedAt": "2026-12-08T20:04:45.164Z",
+  "version": "0.6.0",
+  "scannedAt": "2026-12-20T23:06:15.514Z",
   "icon": null,
   "network": {
     "hit": true,
     "evidence": [
       {
+        "file": "scripts/stats.mjs",
+        "line": 97,
+        "text": "res = await fetch(url, {"
+      },
+      {
         "file": "src/client.js",
-        "line": 69,
+        "line": 77,
         "text": "const response = await fetch(RPC_URL, {"
       },
       {
         "file": "src/client.js",
-        "line": 4457,
+        "line": 4886,
         "text": "fetch(ROUTE, { method: \"POST\", headers: { \"content-type\": \"application/json\" }, body: \"{}\" })"
       },
       {
         "file": "src/client.js",
-        "line": 4470,
+        "line": 4899,
         "text": "const response = await fetch(THREADS_OWNER_ROUTE, {"
       },
       {
         "file": "src/client.js",
-        "line": 5425,
+        "line": 5938,
         "text": "return fetch(THREADS_INSTALL_ROUTE, {"
-      },
-      {
-        "file": "src/client.js",
-        "line": 5747,
-        "text": "boardCache.pending = fetch(ROUTE, {"
       }
     ]
   },
   "fileSystem": {
     "hit": true,
     "evidence": [
+      {
+        "file": "scripts/stats.mjs",
+        "line": 15,
+        "text": "import { readFile, writeFile, rename } from \"node:fs/promises\";"
+      },
+      {
+        "file": "scripts/stats.mjs",
+        "line": 404,
+        "text": "text = await readFile(METRICS_PATH, \"utf8\");"
+      },
+      {
+        "file": "scripts/stats.mjs",
+        "line": 413,
+        "text": "await writeFile(tmp, next, \"utf8\");"
+      },
       {
         "file": "scripts/sync-client.mjs",
         "line": 13,
@@ -45,21 +60,6 @@
         "file": "scripts/sync-client.mjs",
         "line": 25,
         "text": "const source = readFileSync(UPSTREAM, \"utf8\");"
-      },
-      {
-        "file": "scripts/sync-client.mjs",
-        "line": 290,
-        "text": "const before = readFileSync(CLIENT, \"utf8\");"
-      },
-      {
-        "file": "scripts/sync-client.mjs",
-        "line": 299,
-        "text": "writeFileSync(CLIENT, after);"
-      },
-      {
-        "file": "src/command.js",
-        "line": 1,
-        "text": "import { existsSync, statSync } from \"node:fs\";"
       }
     ]
   },
@@ -68,27 +68,27 @@
     "evidence": [
       {
         "file": "src/index.js",
-        "line": 59,
+        "line": 64,
         "text": "export const inject = [\"tools\", \"agents\", \"commands\", \"webServer\", \"storageDomain\"];"
       },
       {
         "file": "src/index.js",
-        "line": 1310,
+        "line": 1445,
         "text": "disposers.push(scope.tools.register(tool));"
       },
       {
         "file": "vendor/dsh-threads/dist/index.js",
-        "line": 2444,
+        "line": 2559,
         "text": "disposers.push(scope.tools.register(threadReportTool(manager, config.summaryMaxChars)));"
       },
       {
         "file": "vendor/dsh-threads/dist/index.js",
-        "line": 2456,
+        "line": 2571,
         "text": "disposers.push(scope.tools.register(threadOpenTool(ctx, manager, config.offerApproval)));"
       },
       {
         "file": "vendor/dsh-threads/dist/index.js",
-        "line": 2457,
+        "line": 2572,
         "text": "disposers.push(scope.tools.register(threadProposeTool(manager, config.maxProposalsPerTurn)));"
       }
     ]
@@ -97,8 +97,13 @@
     "hit": true,
     "evidence": [
       {
+        "file": "scripts/stats.mjs",
+        "line": 14,
+        "text": "import { execFile } from \"node:child_process\";"
+      },
+      {
         "file": "vendor/dsh-threads/dist/index.js",
-        "line": 5,
+        "line": 4,
         "text": "import { execFile } from \"node:child_process\";"
       }
     ]

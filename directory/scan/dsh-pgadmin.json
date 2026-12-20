@@ -1,0 +1,65 @@
+{
+  "name": "dsh-pgadmin",
+  "version": "0.1.2",
+  "scannedAt": "2026-12-20T23:06:16.429Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/client.js",
+        "line": 135,
+        "text": "void fetch(`${url}/__dsh-pgadmin/${action}`, {"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 6,
+        "text": "} from \"node:http\";"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": false,
+    "evidence": []
+  },
+  "agentTools": {
+    "hit": false,
+    "evidence": []
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 2,
+        "text": "import { spawn, spawnSync } from \"node:child_process\";"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 161,
+        "text": "if (process.platform === \"win32\") spawnSync(\"taskkill\", [\"/PID\", String(spawned.pid), \"/T\", \"/F\"], { stdio: \"ignore\" });"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 169,
+        "text": "const spawned = spawn(config.command, [...config.commandArgs], {"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [],
+  "setupHints": [
+    {
+      "file": "README.md",
+      "line": 24,
+      "text": "- pgAdmin 4 installed so that `pgadmin4` runs from the harness's `PATH`. A pip install qualifies; if it lives elsewhere, set `command` to its absolute path."
+    }
+  ],
+  "skippedEntries": []
+}

@@ -1,0 +1,131 @@
+{
+  "name": "@wilshi/dsh-agent-deck",
+  "version": "0.3.0",
+  "scannedAt": "2026-12-20T23:06:13.569Z",
+  "icon": "wilshi__dsh-agent-deck.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/client.js",
+        "line": 249,
+        "text": "const resp = await fetch(BASE + path, {"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 2731,
+        "text": "const r = await fetch(\"/agent-deck/api/repos\");"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 3610,
+        "text": "const r = await fetch(\"/agent-deck/api/repos\");"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "src/host-v10/agents.js",
+        "line": 8,
+        "text": "import { readFileSync, existsSync, statSync, copyFileSync, writeFileSync } from 'node:fs'"
+      },
+      {
+        "file": "src/host-v10/agents.js",
+        "line": 9,
+        "text": "import { rm } from 'node:fs/promises'"
+      },
+      {
+        "file": "src/host-v10/agents.js",
+        "line": 56,
+        "text": "const pkg = JSON.parse(readFileSync(join(pkgDir, 'package.json'), 'utf8'))"
+      },
+      {
+        "file": "src/host-v10/agents.js",
+        "line": 132,
+        "text": "await rm(join(PLUGIN_ROOT, '.agents', id), { recursive: true, force: true })"
+      },
+      {
+        "file": "src/host-v10/agents.js",
+        "line": 167,
+        "text": "const buf = readFileSync(abs)"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "src/host-v10/index.js",
+        "line": 15,
+        "text": "export const inject = ['webServer', 'subprocess', 'tools']"
+      },
+      {
+        "file": "src/host-v10/tools.js",
+        "line": 22,
+        "text": "const register = tool => { disposers.push(ctx.tools.register(tool)) }"
+      },
+      {
+        "file": "src/host-v11/index.js",
+        "line": 15,
+        "text": "export const inject = ['webServer', 'subprocess', 'tools']"
+      },
+      {
+        "file": "src/host-v11/tools.js",
+        "line": 22,
+        "text": "const register = tool => { disposers.push(ctx.tools.register(tool)) }"
+      },
+      {
+        "file": "src/host-v12/index.js",
+        "line": 15,
+        "text": "export const inject = ['webServer', 'subprocess', 'tools']"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "src/host-v10/acp.js",
+        "line": 90,
+        "text": "this.child = this.ctx.subprocess.spawn({"
+      },
+      {
+        "file": "src/host-v10/agents.js",
+        "line": 105,
+        "text": "const handle = this.ctx.subprocess.spawn({"
+      },
+      {
+        "file": "src/host-v10/agents.js",
+        "line": 187,
+        "text": "const handle = this.ctx.subprocess.spawn({ argv, cwd: homedir(), stdio: { stdin: 'ignore', stdout: 'ignore', stderr: 'ignore' }, graceMs: 2000, env: {} })"
+      },
+      {
+        "file": "src/host-v10/git.js",
+        "line": 28,
+        "text": "const handle = this.ctx.subprocess.spawn({"
+      },
+      {
+        "file": "src/host-v11/acp.js",
+        "line": 90,
+        "text": "this.child = this.ctx.subprocess.spawn({"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 6,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "mcpManager",
+    "subprocess",
+    "tools",
+    "webServer"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}
