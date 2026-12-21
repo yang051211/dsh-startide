@@ -1,0 +1,118 @@
+{
+  "name": "dsh-saylo",
+  "version": "0.11.1",
+  "scannedAt": "2026-12-21T16:54:37.568Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/approvals.js",
+        "line": 55,
+        "text": "const response = await handler.fetch(new Request('http://localhost/api/' + method, {"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 29,
+        "text": "const response = await fetch(route, data === undefined ? {} : {"
+      },
+      {
+        "file": "scripts/setup-audio-models.mjs",
+        "line": 32,
+        "text": "const res = await fetch(model.url, { redirect: 'follow' })"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/audio-core.js",
+        "line": 2,
+        "text": "import { existsSync, readFileSync } from 'node:fs'"
+      },
+      {
+        "file": "lib/audio-core.js",
+        "line": 38,
+        "text": "try { profile = JSON.parse(readFileSync(voiceprintPath, 'utf8')) } catch {}"
+      },
+      {
+        "file": "lib/ime-memory.js",
+        "line": 2,
+        "text": "import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs'"
+      },
+      {
+        "file": "lib/ime-memory.js",
+        "line": 244,
+        "text": "const parsed = JSON.parse(readFileSync(memoryPath, 'utf8'))"
+      },
+      {
+        "file": "lib/ime-memory.js",
+        "line": 261,
+        "text": "mkdirSync(dirname(memoryPath), { recursive: true })"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": false,
+    "evidence": []
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/audio-core.js",
+        "line": 1,
+        "text": "import { spawn } from 'node:child_process'"
+      },
+      {
+        "file": "lib/ime-sync.js",
+        "line": 1,
+        "text": "import { execFile } from 'node:child_process'"
+      },
+      {
+        "file": "lib/ndjson-worker.js",
+        "line": 1,
+        "text": "import { spawn } from 'node:child_process'"
+      },
+      {
+        "file": "lib/qwen-installer.js",
+        "line": 1,
+        "text": "import { spawn, execFileSync } from 'node:child_process'"
+      },
+      {
+        "file": "lib/qwen-installer.js",
+        "line": 183,
+        "text": "const child = spawn(cmd, args, {"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [
+    "bin/dsh-voice-audio-linux",
+    "bin/dsh-voice-audio-macos",
+    "bin/dsh-voice-audio-win.exe",
+    "bin/dsh-voice-widget-linux",
+    "bin/dsh-voice-widget-macos",
+    "bin/dsh-voice-widget-win.exe"
+  ],
+  "requiredServices": [
+    "agents",
+    "configEditor",
+    "connection",
+    "sessionController",
+    "speechController",
+    "speechToText",
+    "subprocess",
+    "typertGateway",
+    "voiceEnhance",
+    "webServer"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

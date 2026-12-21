@@ -1,0 +1,137 @@
+{
+  "name": "serialkit",
+  "version": "0.3.5",
+  "scannedAt": "2026-12-21T16:54:29.065Z",
+  "icon": "serialkit.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "bin/mcp-uart.mjs",
+        "line": 67,
+        "text": "const res = await fetch(`${url.replace(/\\/+$/, '')}/api/health`, { signal: AbortSignal.timeout(400) })"
+      },
+      {
+        "file": "dist/hub/public/uart-ui.js",
+        "line": 508,
+        "text": "const response = await fetch(apiUrl(path), { headers: { accept: 'application/json' }, credentials: 'same-origin' })"
+      },
+      {
+        "file": "dist/hub/public/uart-ui.js",
+        "line": 515,
+        "text": "const response = await fetch(apiUrl(path), {"
+      },
+      {
+        "file": "dsh-plugin/client.js",
+        "line": 530,
+        "text": "const response = await fetch(apiUrl(path), { headers: { accept: 'application/json' }, credentials: 'same-origin' })"
+      },
+      {
+        "file": "dsh-plugin/client.js",
+        "line": 537,
+        "text": "const response = await fetch(apiUrl(path), {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "bin/mcp-uart-hub.mjs",
+        "line": 4,
+        "text": "import { readFileSync } from 'node:fs'"
+      },
+      {
+        "file": "bin/mcp-uart-hub.mjs",
+        "line": 30,
+        "text": "const version = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8')).version ?? '0.0.0'"
+      },
+      {
+        "file": "bin/mcp-uart.mjs",
+        "line": 12,
+        "text": "import { readFileSync } from 'node:fs'"
+      },
+      {
+        "file": "bin/mcp-uart.mjs",
+        "line": 22,
+        "text": "return JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8')).version ?? '0.0.0'"
+      },
+      {
+        "file": "bin/mcp-uart.mjs",
+        "line": 79,
+        "text": "const parsed = JSON.parse(readFileSync(hubFile, 'utf8'))"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "dsh-plugin/tools/index.js",
+        "line": 84,
+        "text": "const dispose = state.tools.register(definition)"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "bin/mcp-uart-hub.mjs",
+        "line": 3,
+        "text": "import { spawn } from 'node:child_process'"
+      },
+      {
+        "file": "bin/mcp-uart-hub.mjs",
+        "line": 44,
+        "text": "const child = spawn(bin, ['hub', ...args], { stdio: 'inherit', env: buildUartdEnv() })"
+      },
+      {
+        "file": "bin/mcp-uart.mjs",
+        "line": 11,
+        "text": "import { spawn, spawnSync } from 'node:child_process'"
+      },
+      {
+        "file": "bin/mcp-uart.mjs",
+        "line": 57,
+        "text": "spawn('cmd', ['/c', 'start', '', url], { stdio: 'ignore', detached: true }).unref()"
+      },
+      {
+        "file": "bin/mcp-uart.mjs",
+        "line": 59,
+        "text": "spawn('open', [url], { stdio: 'ignore', detached: true }).unref()"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [],
+  "setupHints": [
+    {
+      "file": "README.md",
+      "line": 36,
+      "text": "npm install -g serialkit"
+    },
+    {
+      "file": "README.md",
+      "line": 83,
+      "text": "- If installed globally with `npm i -g serialkit`, `\"command\": \"serialkit\", \"args\": []` starts even faster."
+    },
+    {
+      "file": "README.zh-CN.md",
+      "line": 36,
+      "text": "npm install -g serialkit"
+    },
+    {
+      "file": "README.zh-CN.md",
+      "line": 83,
+      "text": "- 若已全局安装 `npm i -g serialkit`，可改用 `\"command\": \"serialkit\", \"args\": []`，启动更快。"
+    }
+  ],
+  "skippedEntries": []
+}

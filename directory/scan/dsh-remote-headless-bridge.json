@@ -1,0 +1,56 @@
+{
+  "name": "dsh-remote-headless-bridge",
+  "version": "0.1.0",
+  "scannedAt": "2026-12-21T16:54:37.345Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "dist/httpServer.js",
+        "line": 1,
+        "text": "import { createServer } from 'node:http';"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": false,
+    "evidence": []
+  },
+  "agentTools": {
+    "hit": false,
+    "evidence": []
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "dist/childProcessRunner.js",
+        "line": 1,
+        "text": "import { spawn } from 'node:child_process';"
+      },
+      {
+        "file": "dist/childProcessRunner.js",
+        "line": 8,
+        "text": "spawn('taskkill', ['/pid', String(child.pid), '/T', '/F'], { windowsHide: true, stdio: 'ignore' });"
+      },
+      {
+        "file": "dist/childProcessRunner.js",
+        "line": 37,
+        "text": "child = spawn(this.dshBin, ['--print', '--', input.prompt], {"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "logger"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

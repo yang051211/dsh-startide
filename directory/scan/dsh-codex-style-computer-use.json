@@ -1,15 +1,15 @@
 {
   "name": "dsh-codex-style-computer-use",
-  "version": "4.0.6",
-  "scannedAt": "2026-12-14T15:53:45.856Z",
+  "version": "5.0.1",
+  "scannedAt": "2026-12-21T16:54:29.649Z",
   "icon": "dsh-codex-style-computer-use.svg",
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "build/windows-foreground/Build.ps1",
-        "line": 21,
-        "text": "else { Invoke-WebRequest -Uri $url -OutFile $out }"
+        "line": 28,
+        "text": "else { Invoke-WebRequest -Uri $url -OutFile $out -MaximumRetryCount 2 -RetryIntervalSec 2 }"
       },
       {
         "file": "client.js",
@@ -67,6 +67,21 @@
     "hit": true,
     "evidence": [
       {
+        "file": "lib/approved-read.js",
+        "line": 168,
+        "text": "if (ctx.tools.registered?.(READ_TOOL,agent)) prepare(exec,matches)"
+      },
+      {
+        "file": "lib/approved-read.js",
+        "line": 269,
+        "text": "ctx.tools.guard(exec => {"
+      },
+      {
+        "file": "lib/approved-read.js",
+        "line": 277,
+        "text": "ctx.tools.register(defineTool({"
+      },
+      {
         "file": "lib/browser/host.js",
         "line": 325,
         "text": "const scoped = agent.ctx && typeof agent.ctx.tools?.register === 'function' && this.scopeOwner(agent)"
@@ -75,21 +90,6 @@
         "file": "lib/browser/host.js",
         "line": 339,
         "text": "for (const definition of definitions) disposers.push(agent.ctx.tools.register(definition))"
-      },
-      {
-        "file": "lib/browser/host.js",
-        "line": 356,
-        "text": "for (const definition of this.definitions()) disposers.push(this.ctx.tools.register(definition))"
-      },
-      {
-        "file": "lib/browser/host.js",
-        "line": 388,
-        "text": "const inherited = BROWSER_TOOLS.filter(name => this.ctx.tools.get(name, agent))"
-      },
-      {
-        "file": "lib/browser/host.js",
-        "line": 389,
-        "text": "if (inherited.length) this.boundaries.set(agent, agent.ctx.tools.restrict({ deny: inherited }))"
       }
     ]
   },
@@ -113,13 +113,13 @@
       },
       {
         "file": "lib/core/index.js",
-        "line": 212,
-        "text": "this.proc = spawn(binary, [], { cwd: dirname(binary), env, windowsHide: true, stdio: ['pipe', 'pipe', 'pipe'] })"
+        "line": 277,
+        "text": "child = spawn(binary, ['--standby'], { cwd: dirname(binary), env, windowsHide: true, stdio: ['pipe', 'pipe', 'pipe'] })"
       },
       {
         "file": "lib/core/index.js",
-        "line": 1357,
-        "text": "*  is exactly why this is an op and not a Node-side spawn (see worker.cs Launch). */"
+        "line": 408,
+        "text": "this.proc = standby?.child || spawn(binary, [], { cwd: dirname(binary), env, windowsHide: true, stdio: ['pipe', 'pipe', 'pipe'] })"
       }
     ]
   },

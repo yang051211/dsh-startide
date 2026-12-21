@@ -1,0 +1,105 @@
+{
+  "name": "dsh-plugin-scene-memory",
+  "version": "1.9.4",
+  "scannedAt": "2026-12-21T16:54:36.481Z",
+  "icon": "dsh-plugin-scene-memory.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "plugin/index.js",
+        "line": 471,
+        "text": "const r = await fetch(base + '/api/chat', {"
+      },
+      {
+        "file": "server.mjs",
+        "line": 2,
+        "text": "import http from 'node:http'"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "cli.mjs",
+        "line": 32,
+        "text": "const fs = await import('node:fs')"
+      },
+      {
+        "file": "cli.mjs",
+        "line": 33,
+        "text": "const content = fs.readFileSync(args[2], 'utf8')"
+      },
+      {
+        "file": "cli.mjs",
+        "line": 39,
+        "text": "const fs = await import('node:fs')"
+      },
+      {
+        "file": "cli.mjs",
+        "line": 40,
+        "text": "const content = args[2] ? fs.readFileSync(args[2], 'utf8') : fs.readFileSync(0, 'utf8')"
+      },
+      {
+        "file": "core/memory.mjs",
+        "line": 3,
+        "text": "import fs from 'node:fs'"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "plugin/index.js",
+        "line": 3,
+        "text": "//   1) export const inject —— 不声明就拿不到 ctx.tools / ctx.systemPrompt（Cordis 会直接抛错）"
+      },
+      {
+        "file": "plugin/index.js",
+        "line": 4,
+        "text": "//   2) ctx.tools.register({ name, description, parameters: JSON Schema, output: { schema, render }, execute })"
+      },
+      {
+        "file": "plugin/index.js",
+        "line": 25,
+        "text": "export const inject = ['tools', 'systemPrompt', 'llm']"
+      },
+      {
+        "file": "plugin/index.js",
+        "line": 80,
+        "text": "const off = ctx.tools.register({"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "plugin/index.js",
+        "line": 7,
+        "text": "import { spawn } from 'node:child_process'"
+      },
+      {
+        "file": "plugin/index.js",
+        "line": 297,
+        "text": "const p = spawn(process.execPath, [path.join(__dir, '..', 'server.mjs')], {"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "llm",
+    "systemPrompt",
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

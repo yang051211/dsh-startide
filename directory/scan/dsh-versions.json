@@ -1,14 +1,14 @@
 {
   "name": "dsh-versions",
-  "version": "0.6.0",
-  "scannedAt": "2026-12-07T09:55:30.741Z",
+  "version": "0.9.1",
+  "scannedAt": "2026-12-21T16:54:34.557Z",
   "icon": null,
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "lib/client.js",
-        "line": 189,
+        "line": 580,
         "text": "const response = await fetch(path, body === undefined"
       },
       {
@@ -17,18 +17,18 @@
         "text": "import { request as httpsRequest } from 'node:https'"
       },
       {
+        "file": "lib/desktop-worker.ps1",
+        "line": 48,
+        "text": "Invoke-WebRequest -UseBasicParsing -MaximumRedirection 0 -TimeoutSec 600 -Uri \"$base/stable/$name\" -OutFile $tmp"
+      },
+      {
+        "file": "lib/desktop-worker.ps1",
+        "line": 52,
+        "text": "Invoke-WebRequest -UseBasicParsing -MaximumRedirection 0 -TimeoutSec 600 -Uri \"$base/develop/$name\" -OutFile $tmp"
+      },
+      {
         "file": "lib/index.js",
         "line": 27,
-        "text": "import { request as httpsRequest } from 'node:https'"
-      },
-      {
-        "file": "lib/index.js",
-        "line": 262,
-        "text": "\"    $r = Invoke-WebRequest -Uri ('http://127.0.0.1:' + $port) -UseBasicParsing -TimeoutSec 3 -ErrorAction Stop\","
-      },
-      {
-        "file": "lib/plugin-align.js",
-        "line": 26,
         "text": "import { request as httpsRequest } from 'node:https'"
       }
     ]
@@ -52,24 +52,55 @@
         "text": "try { source = readFileSync(pkgPath.replace('package.json', 'index.js'), 'utf8') } catch {}"
       },
       {
-        "file": "lib/index.js",
-        "line": 22,
-        "text": "import { readFileSync, writeFileSync, appendFileSync, existsSync, mkdirSync, readdirSync, copyFileSync, statSync } from 'node:fs'"
+        "file": "lib/desktop-worker.ps1",
+        "line": 71,
+        "text": "$version = & $cfg.executable '-p' \"JSON.parse(require('node:fs').readFileSync(process.env.DSH_VERSIONS_MANIFEST,'utf8')).version\" | Out-String"
       },
       {
-        "file": "lib/index.js",
-        "line": 99,
-        "text": "const raw = JSON.parse(readFileSync(pluginAlignFile(), 'utf8'))"
+        "file": "lib/desktop.js",
+        "line": 2,
+        "text": "import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'"
       }
     ]
   },
   "agentTools": {
-    "hit": false,
-    "evidence": []
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/agent-tools.js",
+        "line": 17,
+        "text": "* 工具定义遵循 ctx.tools.register 的原始 JSON Schema 子集（同 dsh-graded-mode）。"
+      },
+      {
+        "file": "lib/agent-tools.js",
+        "line": 71,
+        "text": "* @returns {object[]} tool definitions ready for ctx.tools.register"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 46,
+        "text": "export const inject = ['webServer', 'loader', 'tools']"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 1568,
+        "text": "const dispose = ctx.tools.register(def)"
+      }
+    ]
   },
   "childProcess": {
     "hit": true,
     "evidence": [
+      {
+        "file": "lib/desktop.js",
+        "line": 1,
+        "text": "import { execFile } from 'node:child_process'"
+      },
+      {
+        "file": "lib/desktop.js",
+        "line": 100,
+        "text": "execFile(powershell, ['-NoProfile', '-NonInteractive', '-EncodedCommand', Buffer.from(schedule, 'utf16le').toString('base64')], {"
+      },
       {
         "file": "lib/index.js",
         "line": 28,
@@ -77,23 +108,13 @@
       },
       {
         "file": "lib/index.js",
-        "line": 602,
+        "line": 163,
+        "text": "execFile(file, args, { windowsHide: true, timeout: 10_000 }, (error, stdout) => {"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 662,
         "text": "execFile('schtasks.exe', ['/create', '/f', '/tn', taskName, '/tr', tr, '/sc', 'once', '/st', '00:00'], { windowsHide: true }, (error) => {"
-      },
-      {
-        "file": "lib/index.js",
-        "line": 604,
-        "text": "\t\t\t\ttry { execFile('powershell.exe', ['-NoProfile', '-WindowStyle', 'Hidden', '-ExecutionPolicy', 'Bypass', '-File', ps1], { windowsHide: true, detached: true, "
-      },
-      {
-        "file": "lib/index.js",
-        "line": 613,
-        "text": "execFile('schtasks.exe', ['/run', '/tn', taskName], { windowsHide: true }, (runError) => {"
-      },
-      {
-        "file": "lib/plugin-align.js",
-        "line": 27,
-        "text": "import { execFile, execFileSync } from 'node:child_process'"
       }
     ]
   },
@@ -106,6 +127,7 @@
   "binaryFiles": [],
   "requiredServices": [
     "loader",
+    "tools",
     "webServer"
   ],
   "setupHints": [],

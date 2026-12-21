@@ -1,14 +1,14 @@
 {
   "name": "dsh-skill-toggles",
-  "version": "0.6.2",
-  "scannedAt": "2026-11-10T08:49:01.548Z",
+  "version": "0.7.1",
+  "scannedAt": "2026-12-21T16:54:33.735Z",
   "icon": null,
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "lib/client.js",
-        "line": 190,
+        "line": 202,
         "text": "const res = await fetch(RPC_PATH, {"
       }
     ]
@@ -16,6 +16,11 @@
   "fileSystem": {
     "hit": true,
     "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 105,
+        "text": "import { statSync } from 'node:fs';"
+      },
       {
         "file": "lib/store.js",
         "line": 17,
@@ -35,11 +40,6 @@
         "file": "lib/store.js",
         "line": 62,
         "text": "state = normalizeState(JSON.parse(await readFile(file, 'utf8')));"
-      },
-      {
-        "file": "lib/store.js",
-        "line": 88,
-        "text": "await mkdir(dir, { recursive: true });"
       }
     ]
   },
@@ -48,12 +48,12 @@
     "evidence": [
       {
         "file": "lib/index.js",
-        "line": 108,
+        "line": 111,
         "text": "export const inject = ['skills', 'tools', 'agents', 'sessions', 'loader'];"
       },
       {
         "file": "lib/index.js",
-        "line": 560,
+        "line": 627,
         "text": "toolDisposers.push(ctx.tools.register({"
       }
     ]
