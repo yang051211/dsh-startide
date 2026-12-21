@@ -1,0 +1,113 @@
+{
+  "name": "@tmmk/media-runninghub",
+  "version": "0.2.2",
+  "scannedAt": "2026-12-21T07:15:33.127Z",
+  "icon": "tmmk__media-runninghub.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 167,
+        "text": "const response = await fetch(statusUrlOf('cn'), {"
+      },
+      {
+        "file": "lib/pool/client.js",
+        "line": 71,
+        "text": "response = await fetch(url, {"
+      },
+      {
+        "file": "lib/pool/upload.js",
+        "line": 66,
+        "text": "response = await fetch(url, { method: 'POST', body: form, signal: AbortSignal.timeout(UPLOAD_TIMEOUT_MS) })"
+      },
+      {
+        "file": "lib/pool/upload.js",
+        "line": 116,
+        "text": "const response = await fetch(url, { signal: AbortSignal.timeout(DOWNLOAD_TIMEOUT_MS) })"
+      },
+      {
+        "file": "lib/shared.js",
+        "line": 79,
+        "text": "response = await fetch(statusUrlOf('cn'), {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/pool/skill.js",
+        "line": 8,
+        "text": "import { readFile } from 'node:fs/promises'"
+      },
+      {
+        "file": "lib/pool/skill.js",
+        "line": 22,
+        "text": "content = await readFile(SKILL_PATH, 'utf8')"
+      },
+      {
+        "file": "lib/pool/store.js",
+        "line": 10,
+        "text": "import { mkdir } from 'node:fs/promises'"
+      },
+      {
+        "file": "lib/pool/store.js",
+        "line": 109,
+        "text": "await mkdir(dirname(DB_PATH), { recursive: true })"
+      },
+      {
+        "file": "lib/pool/tools.js",
+        "line": 607,
+        "text": "const fs = await import('node:fs/promises')"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 51,
+        "text": "export const inject = ['credentials', 'tools']"
+      },
+      {
+        "file": "lib/image.js",
+        "line": 314,
+        "text": "() => ctx.tools.register(createRunningHubImageTool(ctx)),"
+      },
+      {
+        "file": "lib/pool/tools.js",
+        "line": 44,
+        "text": "() => ctx.tools.register(createSubmitTool(ctx)),"
+      },
+      {
+        "file": "lib/pool/tools.js",
+        "line": 48,
+        "text": "() => ctx.tools.register(createTypesTool()),"
+      },
+      {
+        "file": "lib/pool/tools.js",
+        "line": 52,
+        "text": "() => ctx.tools.register(createStatusTool()),"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": false,
+    "evidence": []
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "credentials",
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

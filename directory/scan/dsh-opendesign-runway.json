@@ -1,29 +1,29 @@
 {
   "name": "dsh-opendesign-runway",
-  "version": "1.0.5",
-  "scannedAt": "2026-12-08T20:04:57.399Z",
+  "version": "1.1.0",
+  "scannedAt": "2026-12-21T07:15:33.300Z",
   "icon": "dsh-opendesign-runway.svg",
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "client.js",
-        "line": 437,
-        "text": "const response = await fetch(path, init)"
+        "line": 469,
+        "text": "const response = await Promise.race([fetch(path, requestInit), timeoutPromise])"
       },
       {
         "file": "lib/http.js",
         "line": 13,
-        "text": "import { request as httpsRequest } from 'node:https'"
+        "text": "import { Agent, request as httpsRequest } from 'node:https'"
       },
       {
         "file": "login/session-harvest.js",
-        "line": 125,
+        "line": 185,
         "text": "const socket = new WebSocket(wsUrl)"
       },
       {
         "file": "login/session-harvest.js",
-        "line": 182,
+        "line": 243,
         "text": "const response = await fetch(endpoint, { signal: AbortSignal.timeout(2000) })"
       }
     ]
@@ -38,7 +38,7 @@
       },
       {
         "file": "lib/credentials.js",
-        "line": 123,
+        "line": 237,
         "text": "doc = JSON.parse(readFile(path, 'utf8'))"
       },
       {
@@ -48,12 +48,12 @@
       },
       {
         "file": "login/session-harvest.js",
-        "line": 259,
+        "line": 343,
         "text": "try { rmSync(dir, { recursive: true, force: true }); break } catch { await delay(250) }"
       },
       {
         "file": "login/session-harvest.js",
-        "line": 289,
+        "line": 374,
         "text": "mkdirSync(profileDir, { recursive: true })"
       }
     ]
@@ -63,17 +63,17 @@
     "evidence": [
       {
         "file": "index.js",
-        "line": 23,
+        "line": 25,
         "text": "export const inject = ['tools']"
       },
       {
         "file": "index.js",
-        "line": 61,
+        "line": 81,
         "text": "const tools = ctx.tools"
       },
       {
         "file": "index.js",
-        "line": 178,
+        "line": 313,
         "text": "ctx.effect(() => tools.register(quotaTool), 'opendesign-runway: quota_lens')"
       }
     ]

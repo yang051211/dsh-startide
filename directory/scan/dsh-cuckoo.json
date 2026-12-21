@@ -1,14 +1,19 @@
 {
   "name": "dsh-cuckoo",
-  "version": "0.0.13",
-  "scannedAt": "2026-12-16T10:01:54.943Z",
+  "version": "0.0.14",
+  "scannedAt": "2026-12-21T07:15:25.442Z",
   "icon": "dsh-cuckoo.png",
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "client/client.js",
-        "line": 84219,
+        "line": 99426,
+        "text": "const res = await fetch(path, init);"
+      },
+      {
+        "file": "client/client.js",
+        "line": 100871,
         "text": "const res = await fetch(path, init);"
       },
       {
@@ -25,11 +30,6 @@
         "file": "lib/cuko/client.js",
         "line": 20,
         "text": "return await fetch(url, init);"
-      },
-      {
-        "file": "lib/net.js",
-        "line": 51,
-        "text": "res = await fetch(url, init);"
       }
     ]
   },
@@ -81,19 +81,19 @@
         "text": "const child = spawn(exe, args, { detached: true, stdio: \"ignore\", windowsHide: false });"
       },
       {
-        "file": "lib/net.js",
-        "line": 1,
+        "file": "lib/magpie/host.js",
+        "line": 6,
         "text": "import { spawn } from \"node:child_process\";"
       },
       {
-        "file": "lib/net.js",
-        "line": 72,
-        "text": "child = spawn(curlBin(), args, { windowsHide: true });"
+        "file": "lib/magpie/host.js",
+        "line": 35,
+        "text": "child = spawn(process.execPath, [LOADER], { cwd: this.cwd, env, stdio: [\"pipe\", \"pipe\", \"pipe\"], windowsHide: true });"
       },
       {
-        "file": "lib/routes.js",
-        "line": 4,
-        "text": "import { execFileSync } from \"node:child_process\";"
+        "file": "lib/magpie/install.js",
+        "line": 13,
+        "text": "import { spawn } from \"node:child_process\";"
       }
     ]
   },
@@ -110,12 +110,12 @@
   "setupHints": [
     {
       "file": "README.en.md",
-      "line": 45,
+      "line": 46,
       "text": "Note: npm install -g dsh-cuckoo does not work; DSH resolves plugins from the profile's node_modules only."
     },
     {
       "file": "README.md",
-      "line": 45,
+      "line": 46,
       "text": "注意：npm install -g dsh-cuckoo 不生效，DSH 只从 profile 的 node_modules 解析插件。"
     }
   ],

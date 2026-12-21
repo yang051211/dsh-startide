@@ -1,7 +1,7 @@
 {
   "name": "dsh-subagent-bridge",
-  "version": "1.1.0",
-  "scannedAt": "2026-12-19T22:48:19.301Z",
+  "version": "1.2.1",
+  "scannedAt": "2026-12-21T07:15:28.018Z",
   "icon": "dsh-subagent-bridge.svg",
   "network": {
     "hit": true,
@@ -9,26 +9,26 @@
       {
         "file": "client.js",
         "line": 2,
-        "text": "t(),3e3),{signal:s}=e;try{const r=await fetch(n+\"?asset=events\",{signal:s,headers:{\"x-bridge-panel\":\"1\"}});if(!r.ok||!r.headers.get(\"content-type\")?.startsWith("
+        "text": "t(),3e3),{signal:o}=e;try{const r=await fetch(n+\"?asset=events\",{signal:o,headers:{\"x-bridge-panel\":\"1\"}});if(!r.body||!r.ok||!r.headers.get(\"content-type\")?.st"
       },
       {
         "file": "client.js",
         "line": 4,
-        "text": "=setTimeout(async()=>{try{const C=await fetch(t+\"?asset=rev\",{signal:S.signal});if(!C.ok)return;const v=await C.json();if(S!==s)return;f=v.active,g(v.rev,v.flow"
+        "text": "=setTimeout(async()=>{try{const w=await fetch(t+\"?asset=rev\",{signal:C.signal});if(!w.ok)return;const I=await w.json();if(C!==o)return;d=I.active,g(I.rev,I.flow"
       },
       {
         "file": "client.js",
-        "line": 8,
-        "text": "nc function l(){s(!0);try{const h=await fetch(\"api/usage-panel?provider=\"+encodeURIComponent(f),{signal:c.signal}),u=h.ok&&await h.json();i({provider:f,windows:"
+        "line": 11,
+        "text": "sync function yg(e,t){try{const n=await fetch(\"api/usage-panel?provider=\"+encodeURIComponent(e),{signal:t}),s=n.ok&&await n.json();return s.configured&&s.window"
       },
       {
-        "file": "src-1.1.0-275854a530b0/codex-hook.js",
-        "line": 5,
-        "text": "import { request } from 'node:http'"
+        "file": "server-1.2.1-d359811c5895/server/codex-hook.js",
+        "line": 6,
+        "text": "import { request } from 'node:http';"
       },
       {
-        "file": "src-1.1.0-275854a530b0/dashboard.js",
-        "line": 50,
+        "file": "server-1.2.1-d359811c5895/server/dashboard.js",
+        "line": 62,
         "text": "async fetch(request) {"
       }
     ]
@@ -37,29 +37,29 @@
     "hit": true,
     "evidence": [
       {
-        "file": "client.js",
+        "file": "server-1.2.1-d359811c5895/server/codex-hook.js",
         "line": 4,
-        "text": "play\"}),y(\"playExample\")]})]})}function rm({space:e,items:t,pick:n,exit:o}){const{dark:s,lang:r,detail:i}=It(),[c,f]=F.useState(),[d,l]=F.useState(e.sample?0:vo"
+        "text": "import { readFile, realpath, unlink, writeFile } from 'node:fs/promises';"
       },
       {
-        "file": "src-1.1.0-275854a530b0/codex-hook.js",
-        "line": 3,
-        "text": "import { readFile } from 'node:fs/promises'"
+        "file": "server-1.2.1-d359811c5895/server/codex-hook.js",
+        "line": 9,
+        "text": "const { port, token } = JSON.parse(await readFile(config.endpointFile, 'utf8'));"
       },
       {
-        "file": "src-1.1.0-275854a530b0/codex-hook.js",
-        "line": 10,
-        "text": "const { port, token } = JSON.parse(await readFile(config.endpointFile, 'utf8'))"
+        "file": "server-1.2.1-d359811c5895/server/codex-hook.js",
+        "line": 53,
+        "text": "prefs = JSON.parse(await readFile(config.workersFile, 'utf8')).preferences;"
       },
       {
-        "file": "src-1.1.0-275854a530b0/codex-hook.js",
-        "line": 54,
-        "text": "prefs = JSON.parse(await readFile(config.workersFile, 'utf8')).preferences"
+        "file": "server-1.2.1-d359811c5895/server/codex-hook.js",
+        "line": 137,
+        "text": "const { expires, digest } = JSON.parse(await readFile(path, 'utf8'));"
       },
       {
-        "file": "src-1.1.0-275854a530b0/codex-hooks.js",
-        "line": 2,
-        "text": "import { access, constants, lstat, mkdir, readFile, readdir, rename, unlink, writeFile } from 'node:fs/promises'"
+        "file": "server-1.2.1-d359811c5895/server/codex-hook.js",
+        "line": 142,
+        "text": "await unlink(path);"
       }
     ]
   },
@@ -67,9 +67,9 @@
     "hit": true,
     "evidence": [
       {
-        "file": "src-1.1.0-275854a530b0/context.js",
-        "line": 15,
-        "text": "const tools = agent.ctx.get?.('tools') ?? agent.ctx.tools"
+        "file": "server-1.2.1-d359811c5895/server/context.js",
+        "line": 16,
+        "text": "const tools = agent.ctx.get?.('tools') ?? agent.ctx.tools;"
       }
     ]
   },
@@ -77,24 +77,24 @@
     "hit": true,
     "evidence": [
       {
-        "file": "src-1.1.0-275854a530b0/api.js",
-        "line": 258,
+        "file": "server-1.2.1-d359811c5895/server/api.js",
+        "line": 318,
         "text": "async spawn({ taskName, message, forkTurns, from, cwd, agentPreset, model, reasoningEffort, workspace, mode, team, type, budget, isolation, workflowId }) {"
       },
       {
-        "file": "src-1.1.0-275854a530b0/http.js",
-        "line": 225,
-        "text": "await api.spawn({"
+        "file": "server-1.2.1-d359811c5895/server/http.js",
+        "line": 229,
+        "text": "return ok(id, text(await api.spawn({"
       },
       {
-        "file": "src-1.1.0-275854a530b0/workflows.js",
-        "line": 296,
+        "file": "server-1.2.1-d359811c5895/server/workflows.js",
+        "line": 283,
         "text": ": await api.spawn({"
       },
       {
-        "file": "src-1.1.0-275854a530b0/worktrees.js",
+        "file": "server-1.2.1-d359811c5895/server/worktrees.js",
         "line": 1,
-        "text": "import { execFile } from 'node:child_process'"
+        "text": "import { execFile } from 'node:child_process';"
       }
     ]
   },
