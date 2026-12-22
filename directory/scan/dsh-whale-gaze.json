@@ -1,0 +1,93 @@
+{
+  "name": "dsh-whale-gaze",
+  "version": "0.2.2",
+  "scannedAt": "2026-12-22T15:42:38.450Z",
+  "icon": "dsh-whale-gaze.svg",
+  "network": {
+    "hit": false,
+    "evidence": []
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 20,
+        "text": "import fs from 'node:fs';"
+      },
+      {
+        "file": "index.js",
+        "line": 41,
+        "text": "const pkg = JSON.parse(fs.readFileSync(new URL('./package.json', import.meta.url), 'utf8'));"
+      },
+      {
+        "file": "index.js",
+        "line": 84,
+        "text": "fs.appendFileSync(file, `${line}\\n`, 'utf8');"
+      },
+      {
+        "file": "index.js",
+        "line": 88,
+        "text": "fs.mkdirSync(path.dirname(file), { recursive: true });"
+      },
+      {
+        "file": "index.js",
+        "line": 89,
+        "text": "fs.appendFileSync(file, `${line}\\n`, 'utf8');"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 49,
+        "text": "export const inject = ['tools', 'systemPrompt'];"
+      },
+      {
+        "file": "index.js",
+        "line": 493,
+        "text": "const disposeTool = ctx.tools.register(createEyeTool(state));"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/frames.js",
+        "line": 21,
+        "text": "import { spawn } from 'node:child_process';"
+      },
+      {
+        "file": "lib/frames.js",
+        "line": 201,
+        "text": "const child = spawn(ffmpegPath, ffmpegArgsFor(cfg), {"
+      },
+      {
+        "file": "lib/frames.js",
+        "line": 302,
+        "text": "const killer = spawn('taskkill', ['/PID', String(pid), '/T', '/F'], {"
+      },
+      {
+        "file": "scripts/selftest-frames.mjs",
+        "line": 15,
+        "text": "import { execFileSync } from 'node:child_process';"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "systemPrompt",
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

@@ -1,0 +1,100 @@
+{
+  "name": "@unihc/dsh-process-manager",
+  "version": "1.0.2",
+  "scannedAt": "2026-12-22T15:42:40.133Z",
+  "icon": "unihc__dsh-process-manager.svg",
+  "network": {
+    "hit": false,
+    "evidence": []
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "native.js",
+        "line": 11,
+        "text": "import { readFile, rm } from 'node:fs/promises'"
+      },
+      {
+        "file": "native.js",
+        "line": 92,
+        "text": "const text = await readFile(resultPath, 'utf8')"
+      },
+      {
+        "file": "native.js",
+        "line": 97,
+        "text": "await rm(resultPath, { force: true }).catch(() => {})"
+      },
+      {
+        "file": "operations.js",
+        "line": 7,
+        "text": "import { mkdir, rename, rm, writeFile } from 'node:fs/promises'"
+      },
+      {
+        "file": "operations.js",
+        "line": 57,
+        "text": "await mkdir(dir, { recursive: true })"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 17,
+        "text": "export const inject = ['commands', 'tools', 'llm', 'agentDefaultModel']"
+      },
+      {
+        "file": "index.js",
+        "line": 158,
+        "text": "ctx.tools.register({"
+      },
+      {
+        "file": "index.js",
+        "line": 191,
+        "text": "ctx.tools.register({"
+      },
+      {
+        "file": "index.js",
+        "line": 221,
+        "text": "ctx.tools.register({"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "native.js",
+        "line": 10,
+        "text": "import { spawn } from 'node:child_process'"
+      },
+      {
+        "file": "native.js",
+        "line": 56,
+        "text": "child = spawn(POWERSHELL, args, { windowsHide: true, stdio: 'ignore' })"
+      },
+      {
+        "file": "native.js",
+        "line": 851,
+        "text": "const child = spawn(entry[0], entry[1], { detached: true, stdio: 'ignore', windowsHide: true })"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "agentDefaultModel",
+    "commands",
+    "llm",
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

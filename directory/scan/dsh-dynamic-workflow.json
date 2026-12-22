@@ -1,0 +1,126 @@
+{
+  "name": "dsh-dynamic-workflow",
+  "version": "0.4.1",
+  "scannedAt": "2026-12-22T15:42:39.317Z",
+  "icon": "dsh-dynamic-workflow.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "dist/engine/analyzer.js",
+        "line": 25,
+        "text": "'XMLHttpRequest',"
+      },
+      {
+        "file": "src/engine/analyzer.ts",
+        "line": 33,
+        "text": "'XMLHttpRequest',"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "dist/engine/compiler.js",
+        "line": 17,
+        "text": "import { readFileSync } from 'node:fs';"
+      },
+      {
+        "file": "dist/engine/compiler.js",
+        "line": 31,
+        "text": "const text = readFileSync(join(ASSET_ROOT, kind === 'eval' ? 'facade-eval.d.ts' : 'facade.d.ts'), 'utf8');"
+      },
+      {
+        "file": "dist/engine/compiler.js",
+        "line": 78,
+        "text": "return readFile(fileName);"
+      },
+      {
+        "file": "dist/engine/journal.js",
+        "line": 11,
+        "text": "import { appendFileSync, existsSync, mkdirSync, readFileSync } from 'node:fs';"
+      },
+      {
+        "file": "dist/engine/journal.js",
+        "line": 22,
+        "text": "const lines = readFileSync(path, 'utf8').split('\\n');"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "dist/index.js",
+        "line": 19,
+        "text": "export const inject = ['tools', 'commands', 'workingDirectory', 'subagents'];"
+      },
+      {
+        "file": "dist/tools.js",
+        "line": 126,
+        "text": "ctx.tools.register(defineTool({"
+      },
+      {
+        "file": "dist/tools.js",
+        "line": 142,
+        "text": "ctx.tools.register(defineTool({"
+      },
+      {
+        "file": "dist/tools.js",
+        "line": 302,
+        "text": "ctx.tools.register(defineTool({"
+      },
+      {
+        "file": "dist/tools.js",
+        "line": 370,
+        "text": "ctx.tools.register(defineTool({"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "dist/engine/runtime.js",
+        "line": 306,
+        "text": "const result = await world.execFile(String(cmd), args, {"
+      },
+      {
+        "file": "dist/engine/world.js",
+        "line": 9,
+        "text": "import { spawn } from 'node:child_process';"
+      },
+      {
+        "file": "dist/engine/world.js",
+        "line": 157,
+        "text": "export function execFile(command, args, options) {"
+      },
+      {
+        "file": "dist/engine/world.js",
+        "line": 164,
+        "text": "child = spawn(command, args, { cwd: options.cwd, shell: false, stdio: ['pipe', 'pipe', 'pipe'] });"
+      },
+      {
+        "file": "dist/engine/world.js",
+        "line": 245,
+        "text": "return execFile('git', args, { cwd: workspace }).then((result) => {"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 5,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "commands",
+    "subagents",
+    "tools",
+    "workingDirectory"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

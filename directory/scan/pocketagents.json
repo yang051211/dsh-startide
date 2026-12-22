@@ -1,19 +1,24 @@
 {
   "name": "pocketagents",
-  "version": "1.2.16",
-  "scannedAt": "2026-12-21T16:54:28.297Z",
+  "version": "1.2.20",
+  "scannedAt": "2026-12-22T15:42:29.006Z",
   "icon": "pocketagents.svg",
   "network": {
     "hit": true,
     "evidence": [
       {
+        "file": "connect-host.ps1",
+        "line": 184,
+        "text": "    $joinResp = Invoke-RestMethod -Uri \"$HubUrl/api/hosts/join\" -Method Post -ContentType \"application/json; charset=utf-8\" -Body ([System.Text.Encoding]::UTF8."
+      },
+      {
         "file": "connect-host.sh",
-        "line": 151,
+        "line": 164,
         "text": "JOIN_RESP=\"$(curl -sS -X POST \"${HUB_URL}/api/hosts/join\" \\"
       },
       {
         "file": "connect-host.sh",
-        "line": 242,
+        "line": 255,
         "text": "# 支持通过 curl -fsSL <HUB_URL>/install.sh | bash 一键安装：若当前已在仓库目录则直接复用，否则克隆到 ~/.dsh/remotecontrol"
       },
       {
@@ -25,17 +30,27 @@
         "file": "dsh-feishu/lib/harnesses/workbuddy-adapter.js",
         "line": 4,
         "text": "import http from 'node:http'"
-      },
-      {
-        "file": "dsh-feishu/lib/harnesses/workbuddy-adapter.js",
-        "line": 661,
-        "text": "const req = http.request("
       }
     ]
   },
   "fileSystem": {
     "hit": true,
     "evidence": [
+      {
+        "file": "dsh-feishu/daemon.mjs",
+        "line": 33,
+        "text": "import { existsSync, readFileSync } from 'node:fs'"
+      },
+      {
+        "file": "dsh-feishu/daemon.mjs",
+        "line": 179,
+        "text": "initialControlChat = readFileSync(config.controlChatFile, 'utf8').trim()"
+      },
+      {
+        "file": "dsh-feishu/daemon.mjs",
+        "line": 184,
+        "text": "initialRemoteState = JSON.parse(readFileSync(config.remoteStateFile, 'utf8'))"
+      },
       {
         "file": "dsh-feishu/index.js",
         "line": 1,
@@ -45,21 +60,6 @@
         "file": "dsh-feishu/index.js",
         "line": 24,
         "text": "return JSON.parse(await readFile(path, 'utf8'))"
-      },
-      {
-        "file": "dsh-feishu/index.js",
-        "line": 33,
-        "text": "return (await readFile(path, 'utf8')).trim()"
-      },
-      {
-        "file": "dsh-feishu/lib/antigravity-acp.js",
-        "line": 3,
-        "text": "import { access, readFile, stat } from 'node:fs/promises'"
-      },
-      {
-        "file": "dsh-feishu/lib/antigravity-acp.js",
-        "line": 860,
-        "text": "const data = (await readFile(imgPath)).toString('base64')"
       }
     ]
   },
@@ -91,7 +91,7 @@
         "text": "const child = spawn('pbcopy', [], { stdio: ['pipe', 'ignore', 'ignore'], env })"
       },
       {
-        "file": "dsh-feishu/lib/harnesses/claude-adapter.js",
+        "file": "dsh-feishu/lib/cli-setup.js",
         "line": 1,
         "text": "import { execFile, spawn } from 'node:child_process'"
       }
@@ -103,62 +103,63 @@
   },
   "dependencies": 0,
   "minifiedFiles": [
-    "hub/public/assets/index-CNRNLX3x.js",
+    "hub/public/assets/index-6UkFMSsD.js",
     "hub/public/assets/pdf.worker.min-yatZIOMy.mjs",
-    "hub/public/assets/vendor-architectureDiagram-IL7IU62B-DUk_rIa5.js",
-    "hub/public/assets/vendor-blockDiagram-3D66Y6MK-Fwg_IYVB.js",
-    "hub/public/assets/vendor-bpmnIcons-YJSSVMIT-B0BvkOBo.js",
-    "hub/public/assets/vendor-c4Diagram-GBHN4UT3-bEi-3auH.js",
-    "hub/public/assets/vendor-chunk-CPAW7BRR-CS9wln-f.js",
-    "hub/public/assets/vendor-chunk-CQYJW6SN-Bvi_51fq.js",
-    "hub/public/assets/vendor-chunk-ELN4OFEY-DAwiSV3F.js",
-    "hub/public/assets/vendor-chunk-G35KUZXD-DhRtJmV2.js",
-    "hub/public/assets/vendor-chunk-H3Y7VZGV-C3GPiqys.js",
-    "hub/public/assets/vendor-chunk-MQIIWTNC-DjwDTBpc.js",
-    "hub/public/assets/vendor-chunk-QW6KHEEF-DmwSgWXP.js",
-    "hub/public/assets/vendor-classDiagram-v2-A6HJZZGT-5KDAPfsm.js",
-    "hub/public/assets/vendor-cose-bilkent-U4P6ZWTA-H-k_duDW.js",
-    "hub/public/assets/vendor-cynefinDiagram-A5AHSZAT-Bf62c0A2.js",
-    "hub/public/assets/vendor-dagre-HYZIYJDO-BKisSjF9.js",
+    "hub/public/assets/vendor-architectureDiagram-IL7IU62B-DM0mRiZ6.js",
+    "hub/public/assets/vendor-blockDiagram-3D66Y6MK-Cr0x7FQr.js",
+    "hub/public/assets/vendor-bpmnIcons-YJSSVMIT--3KJ1C84.js",
+    "hub/public/assets/vendor-c4Diagram-GBHN4UT3-7GRqmTzb.js",
+    "hub/public/assets/vendor-chunk-CPAW7BRR-DxDx3o2g.js",
+    "hub/public/assets/vendor-chunk-CQYJW6SN-CgSd8t-f.js",
+    "hub/public/assets/vendor-chunk-ELN4OFEY-vaDC0HeH.js",
+    "hub/public/assets/vendor-chunk-G35KUZXD-C6cBdwuB.js",
+    "hub/public/assets/vendor-chunk-H3Y7VZGV-D--tCoq4.js",
+    "hub/public/assets/vendor-chunk-MQIIWTNC-D7bTPDqg.js",
+    "hub/public/assets/vendor-chunk-QW6KHEEF-jCI2s51f.js",
+    "hub/public/assets/vendor-classDiagram-v2-A6HJZZGT-tVVYXqVB.js",
+    "hub/public/assets/vendor-cose-bilkent-U4P6ZWTA-S3rbvFfB.js",
+    "hub/public/assets/vendor-cynefinDiagram-A5AHSZAT-Csas81QN.js",
+    "hub/public/assets/vendor-dagre-HYZIYJDO-COOsoK5C.js",
     "hub/public/assets/vendor-demo-sandbox-DRQ1uMaI.js",
-    "hub/public/assets/vendor-diagram-F7IKVJMA-BRXtWfi1.js",
-    "hub/public/assets/vendor-diagram-SAZH5X32-gGPa4Ssj.js",
-    "hub/public/assets/vendor-diagram-T67PE4JN-DvxFVgJd.js",
+    "hub/public/assets/vendor-diagram-F7IKVJMA-C7ki5uyh.js",
+    "hub/public/assets/vendor-diagram-SAZH5X32-CY-PIRcj.js",
+    "hub/public/assets/vendor-diagram-T67PE4JN-CZoxXRlo.js",
     "hub/public/assets/vendor-dist-8bqHWaQ0.js",
     "hub/public/assets/vendor-docx-preview-BXqpi2mC.js",
-    "hub/public/assets/vendor-elk-QQWTBHY4-CdVMwazS.js",
-    "hub/public/assets/vendor-erDiagram-UUMUZHPS-DfUYADoM.js",
-    "hub/public/assets/vendor-ganttDiagram-GN364HNL-DIdeFlUO.js",
-    "hub/public/assets/vendor-gitGraphDiagram-QG6JBAR7-ByprC8mS.js",
-    "hub/public/assets/vendor-grid-W32CYDBB-C9VTp8Yl.js",
+    "hub/public/assets/vendor-elk-QQWTBHY4-C07WhAen.js",
+    "hub/public/assets/vendor-erDiagram-UUMUZHPS-BCaQe9O0.js",
+    "hub/public/assets/vendor-ganttDiagram-GN364HNL-CMjcir9k.js",
+    "hub/public/assets/vendor-gitGraphDiagram-QG6JBAR7-CfUJL3wf.js",
+    "hub/public/assets/vendor-grid-W32CYDBB-CXcxc4uo.js",
     "hub/public/assets/vendor-hls.light-CjYkzROb.js",
-    "hub/public/assets/vendor-ishikawaDiagram-2ZXUGCYK-DsgfFNfJ.js",
-    "hub/public/assets/vendor-journeyDiagram-2SUPLQBY-D6z4q_Vu.js",
-    "hub/public/assets/vendor-kanban-definition-SELDEDH5-Bvj77yL5.js",
-    "hub/public/assets/vendor-katex-HEAVHIDR-DjlW3mBQ.js",
+    "hub/public/assets/vendor-ishikawaDiagram-2ZXUGCYK-CYKpyrII.js",
+    "hub/public/assets/vendor-journeyDiagram-2SUPLQBY-m-bRU9B9.js",
+    "hub/public/assets/vendor-kanban-definition-SELDEDH5-ChhF0pRb.js",
+    "hub/public/assets/vendor-katex-HEAVHIDR-DLMUlhIk.js",
     "hub/public/assets/vendor-markdownPdfExport-DkYDJfJg.js",
-    "hub/public/assets/vendor-member-management-controller-CeGcytWL.js",
-    "hub/public/assets/vendor-mermaid.esm.min-CluNW1N2.js",
-    "hub/public/assets/vendor-mindmap-definition-2D7YT2ZJ-CqLEhuvF.js",
-    "hub/public/assets/vendor-officeViewer-Dg95HhG8.js",
+    "hub/public/assets/vendor-member-management-controller-Bd6LmTS0.js",
+    "hub/public/assets/vendor-mermaid.esm.min-D9ZE0gxO.js",
+    "hub/public/assets/vendor-mindmap-definition-2D7YT2ZJ-D1zt9YkI.js",
+    "hub/public/assets/vendor-officeViewer-CgkbhQNK.js",
     "hub/public/assets/vendor-pdf.min-JHNBCJbF.js",
-    "hub/public/assets/vendor-pdfViewer-BugNaDgJ.js",
-    "hub/public/assets/vendor-pocketagents-plugin-studio-DWwq1qgK.js",
-    "hub/public/assets/vendor-quadrantDiagram-QNHY3IBA-CD-KDUGm.js",
-    "hub/public/assets/vendor-render-PW5OJKYG-DOwW9PW3.js",
-    "hub/public/assets/vendor-requirementDiagram-YMORLZYA-CLHcME3E.js",
-    "hub/public/assets/vendor-sankeyDiagram-JEI7VBZA-DY-9idBN.js",
-    "hub/public/assets/vendor-sequenceDiagram-DCJAD4SQ-DSqml1C0.js",
-    "hub/public/assets/vendor-settings-panel-BSy44k8Q.js",
-    "hub/public/assets/vendor-stateDiagram-v2-BW4IQ426-D98YygvP.js",
-    "hub/public/assets/vendor-swimlanes-DU5IQERN-9ReHNMLr.js",
-    "hub/public/assets/vendor-timeline-definition-TF7M6UJW-Dr0Cfg_c.js",
-    "hub/public/assets/vendor-usecaseDiagram-ZLFVPL4F-DZ_10g8W.js",
-    "hub/public/assets/vendor-vennDiagram-NNVOKFJ7-8mcw93YG.js",
-    "hub/public/assets/vendor-VoiceCopilotSheets-139cri2b.js",
-    "hub/public/assets/vendor-VoiceProviderSheet-B9ucUeG7.js",
-    "hub/public/assets/vendor-wardleyDiagram-C5LJ6XWG-W19fGKLM.js",
-    "hub/public/assets/vendor-xychartDiagram-4O3Y5BC3-BIL5aO0c.js"
+    "hub/public/assets/vendor-pdfViewer-DnOTSdAu.js",
+    "hub/public/assets/vendor-pocketagents-plugin-studio-DcqWZXUg.js",
+    "hub/public/assets/vendor-quadrantDiagram-QNHY3IBA-BMMWUcN2.js",
+    "hub/public/assets/vendor-relay-controller-DMB9SFDZ.js",
+    "hub/public/assets/vendor-render-PW5OJKYG-asJeW1if.js",
+    "hub/public/assets/vendor-requirementDiagram-YMORLZYA-Cyi4epNP.js",
+    "hub/public/assets/vendor-sankeyDiagram-JEI7VBZA-DpFi_WcX.js",
+    "hub/public/assets/vendor-sequenceDiagram-DCJAD4SQ-CyEN0Bjj.js",
+    "hub/public/assets/vendor-settings-panel-BL_Ljul-.js",
+    "hub/public/assets/vendor-stateDiagram-v2-BW4IQ426-Zr6QFRHA.js",
+    "hub/public/assets/vendor-swimlanes-DU5IQERN-OGiNk2Dr.js",
+    "hub/public/assets/vendor-timeline-definition-TF7M6UJW-CSoMJ2Nt.js",
+    "hub/public/assets/vendor-usecaseDiagram-ZLFVPL4F-BTjW5PwB.js",
+    "hub/public/assets/vendor-vennDiagram-NNVOKFJ7-6XY7k2m8.js",
+    "hub/public/assets/vendor-VoiceCopilotSheets-D0giM-Az.js",
+    "hub/public/assets/vendor-VoiceProviderSheet-C7Me3Xg4.js",
+    "hub/public/assets/vendor-wardleyDiagram-C5LJ6XWG-C08K7aaF.js",
+    "hub/public/assets/vendor-xychartDiagram-4O3Y5BC3-o_pF5iFW.js"
   ],
   "binaryFiles": [],
   "requiredServices": [],

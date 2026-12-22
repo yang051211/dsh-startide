@@ -1,0 +1,92 @@
+{
+  "name": "dsh-ego-google-search",
+  "version": "2.0.0",
+  "scannedAt": "2026-12-22T15:42:39.515Z",
+  "icon": "dsh-ego-google-search.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "engines.js",
+        "line": 58,
+        "text": "    const res = await fetch(url, { signal: ctl.signal, redirect: 'follow', headers: { 'user-agent': UA, accept: 'text/html,application/json;q=0.9,*/*;q=0.8', .."
+      },
+      {
+        "file": "engines.js",
+        "line": 235,
+        "text": "const res = await fetch('https://api.exa.ai/search', {"
+      },
+      {
+        "file": "engines.js",
+        "line": 245,
+        "text": "const res = await fetch(`https://api.search.brave.com/res/v1/web/search?q=${q}&count=${maxResults || 10}`, {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 12,
+        "text": "import { existsSync, mkdirSync, readFileSync, writeFileSync, rmSync } from 'node:fs'"
+      },
+      {
+        "file": "index.js",
+        "line": 90,
+        "text": "const template = readFileSync(join(HERE, 'ego-task.mjs'), 'utf8')"
+      },
+      {
+        "file": "index.js",
+        "line": 116,
+        "text": "mkdirSync(workDir, { recursive: true })"
+      },
+      {
+        "file": "index.js",
+        "line": 128,
+        "text": "writeFileSync(scriptPath, inlined, 'utf8')"
+      },
+      {
+        "file": "index.js",
+        "line": 133,
+        "text": "const cleanup = () => { try { rmSync(scriptPath, { force: true }) } catch {} }"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": false,
+    "evidence": []
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 11,
+        "text": "import { spawn } from 'node:child_process'"
+      },
+      {
+        "file": "index.js",
+        "line": 135,
+        "text": "const child = spawn(egoPath, ['nodejs', '-e', `await import('${fileUrl}')`], {"
+      },
+      {
+        "file": "index.js",
+        "line": 151,
+        "text": "try { spawn('taskkill', ['/pid', String(child.pid), '/T', '/F'], { windowsHide: true, stdio: 'ignore' }) } catch {}"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 1,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "web"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

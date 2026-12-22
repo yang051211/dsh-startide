@@ -1,25 +1,35 @@
 {
   "name": "dsh-botgroup",
-  "version": "0.7.10",
-  "scannedAt": "2026-12-13T23:18:39.858Z",
+  "version": "0.8.0",
+  "scannedAt": "2026-12-22T15:42:36.153Z",
   "icon": "dsh-botgroup.svg",
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "lib/client.js",
-        "line": 322,
+        "line": 356,
         "text": "1. 在云电脑终端执行：curl -fsSL https://code.kimi.com/kimi-code/install.sh | bash"
+      },
+      {
+        "file": "lib/host/external-dispatch/acp-text.js",
+        "line": 3,
+        "text": "import { createServer } from 'node:http';"
+      },
+      {
+        "file": "lib/host/external-dispatch/acp-text.js",
+        "line": 139,
+        "text": "const upstream = await fetch(`${profile.endpoint}/chat/completions`, {"
+      },
+      {
+        "file": "lib/host/external-dispatch/codex-thread.js",
+        "line": 6,
+        "text": "import { STATUS_CODES } from 'node:http';"
       },
       {
         "file": "lib/host/proactive/executors/loopback.js",
         "line": 49,
         "text": "const response = await fetch(`${endpoint}${path}`, {"
-      },
-      {
-        "file": "lib/shared/town-catalog.js",
-        "line": 624,
-        "text": "适合的活交给 Kimi。\\n\\n【安装（只做一次）】\\n1. 在云电脑终端执行：curl -fsSL https://code.kimi.com/kimi-code/install.sh | bash\\n   （也可以用 npm install -g @moonshot-ai/kimi-code）\\n2. 打开新终端，"
       }
     ]
   },
@@ -27,29 +37,29 @@
     "hit": true,
     "evidence": [
       {
-        "file": "lib/host/capabilities/service.js",
-        "line": 3,
-        "text": "import { readdir, writeFile, unlink, rename } from 'node:fs/promises';"
+        "file": "lib/host/bot-context.js",
+        "line": 28,
+        "text": "import { realpath } from 'node:fs/promises';"
       },
       {
-        "file": "lib/host/capabilities/service.js",
-        "line": 131,
-        "text": "await unlink(file);"
-      },
-      {
-        "file": "lib/host/capabilities/service.js",
-        "line": 149,
-        "text": "await writeFile(temporary, r.content, { flag: 'wx', mode: 0o600 });"
-      },
-      {
-        "file": "lib/host/capabilities/service.js",
-        "line": 155,
-        "text": "await unlink(temporary).catch(() => { });"
-      },
-      {
-        "file": "lib/host/composer.js",
+        "file": "lib/host/bot-file-inventory.js",
         "line": 1,
-        "text": "import { mkdir } from 'node:fs/promises';"
+        "text": "import { lstat, readdir } from 'node:fs/promises';"
+      },
+      {
+        "file": "lib/host/bot-files.js",
+        "line": 2,
+        "text": "import { constants } from 'node:fs';"
+      },
+      {
+        "file": "lib/host/bot-files.js",
+        "line": 3,
+        "text": "import { chmod, link, lstat, mkdir, open, readdir, realpath, rename, rm, unlink, writeFile } from 'node:fs/promises';"
+      },
+      {
+        "file": "lib/host/bot-files.js",
+        "line": 66,
+        "text": "await writeFile(tmp, content, { flag: 'wx', mode: 0o600 });"
       }
     ]
   },
@@ -58,28 +68,28 @@
     "evidence": [
       {
         "file": "lib/host/bot-context.js",
-        "line": 51,
+        "line": 79,
+        "text": "if (masked.has(name) || !agent.ctx.tools.get(name, agent))"
+      },
+      {
+        "file": "lib/host/bot-context.js",
+        "line": 84,
+        "text": "releaseMasks.push(agent.ctx.tools.restrict({ deny: [name] }));"
+      },
+      {
+        "file": "lib/host/bot-context.js",
+        "line": 105,
         "text": "export const inject = ['dshBots', 'tools', 'llm', 'systemPrompt', 'agents'];"
       },
       {
         "file": "lib/host/bot-context.js",
-        "line": 237,
+        "line": 349,
         "text": "const workspaceRoot = !child && typeof agent.ctx.tools.setRoot === 'function';"
       },
       {
         "file": "lib/host/bot-context.js",
-        "line": 252,
+        "line": 365,
         "text": "releases.push(agent.ctx.tools.restrict({ deny: inheritedDeny }));"
-      },
-      {
-        "file": "lib/host/bot-context.js",
-        "line": 256,
-        "text": "releases.push(agent.ctx.tools.guard(exec => denied.has(exec.name) && agent.ctx.tools.get(exec.name, agent) !== undefined"
-      },
-      {
-        "file": "lib/host/bot-context.js",
-        "line": 259,
-        "text": "if (denied.has(exec.name) && agent.ctx.tools.get(exec.name, agent) !== undefined)"
       }
     ]
   },
@@ -87,29 +97,29 @@
     "hit": true,
     "evidence": [
       {
-        "file": "lib/host/home-volume.js",
-        "line": 1,
+        "file": "lib/host/bot-files.js",
+        "line": 7,
         "text": "import { execFile } from 'node:child_process';"
       },
       {
-        "file": "lib/host/proactive/coordinator-client.js",
-        "line": 47,
+        "file": "lib/host/extensions/harmony/harmony-process.js",
+        "line": 37,
         "text": "const handle = runtime.spawn({"
       },
       {
-        "file": "lib/host/proactive/executors/json-command-bridge.js",
-        "line": 1,
-        "text": "import { spawn } from \"node:child_process\";"
+        "file": "lib/host/external-dispatch/cli-status.js",
+        "line": 34,
+        "text": "const child = service.spawn({"
       },
       {
-        "file": "lib/host/proactive/executors/json-command-bridge.js",
-        "line": 70,
-        "text": "const child = spawn(executable, args, {"
+        "file": "lib/host/external-dispatch/cli-status.js",
+        "line": 142,
+        "text": "const child = service.spawn({"
       },
       {
-        "file": "lib/host/proactive/repair.js",
-        "line": 90,
-        "text": "const handle = runtime.spawn({"
+        "file": "lib/host/external-dispatch/codex-thread.js",
+        "line": 87,
+        "text": "const child = subprocess.spawn({ argv: [...command, 'app-server', '--stdio'],"
       }
     ]
   },
@@ -117,7 +127,7 @@
     "hit": false,
     "evidence": []
   },
-  "dependencies": 6,
+  "dependencies": 8,
   "minifiedFiles": [
     "lib/client.js"
   ],

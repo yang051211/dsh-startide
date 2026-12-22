@@ -1,0 +1,96 @@
+{
+  "name": "dshgo-ego-remote",
+  "version": "0.1.1",
+  "scannedAt": "2026-12-22T15:42:37.970Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 46,
+        "text": "const r = await fetch(`http://127.0.0.1:${port}/api/status?t=${token}`, { signal: ctl.signal })"
+      },
+      {
+        "file": "server/server.mjs",
+        "line": 16,
+        "text": "import http from 'node:http'"
+      },
+      {
+        "file": "server/server.mjs",
+        "line": 96,
+        "text": "const ws = new WebSocket(this.url)"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 7,
+        "text": "import fs from 'node:fs'"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 24,
+        "text": "try { return fs.readFileSync(f, 'utf8').trim() } catch { return '' }"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 64,
+        "text": "try { fs.writeFileSync(PID_FILE, String(child.pid) + '\\n') } catch {}"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 240,
+        "text": "try { cmd = fs.readFileSync(`/proc/${d}/cmdline`, 'utf8').replace(/\\0/g, ' ').trim() } catch { continue }"
+      },
+      {
+        "file": "server/server.mjs",
+        "line": 15,
+        "text": "import fs from 'node:fs'"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": false,
+    "evidence": []
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 11,
+        "text": "import { spawn } from 'node:child_process'"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 57,
+        "text": "const child = spawn(process.execPath, [SERVER, '--port', String(port)], {"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [],
+  "setupHints": [
+    {
+      "file": "README.md",
+      "line": 10,
+      "text": "cp -r dshgo-ego-remote \"$DSH_HOME/dsh-go/plugins/local-ego-remote\""
+    },
+    {
+      "file": "README.md",
+      "line": 11,
+      "text": "dsh plugin --profile web add \"$DSH_HOME/dsh-go/plugins/local-ego-remote\""
+    }
+  ],
+  "skippedEntries": []
+}

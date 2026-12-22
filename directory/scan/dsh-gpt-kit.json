@@ -1,0 +1,64 @@
+{
+  "name": "dsh-gpt-kit",
+  "version": "0.1.3",
+  "scannedAt": "2026-12-22T15:42:35.417Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "src/client.js",
+        "line": 374,
+        "text": "const response = await fetch(`/api/dsh-gpt-kit/${path}`, { credentials: 'same-origin', cache: 'no-store', ...options })"
+      },
+      {
+        "file": "src/oauth.js",
+        "line": 2,
+        "text": "import { createServer } from 'node:http'"
+      },
+      {
+        "file": "src/transport.js",
+        "line": 1,
+        "text": "import { fetch as proxyFetch, ProxyAgent } from 'undici'"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": false,
+    "evidence": []
+  },
+  "agentTools": {
+    "hit": false,
+    "evidence": []
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "src/protected-data.js",
+        "line": 1,
+        "text": "import { execFile } from 'node:child_process'"
+      },
+      {
+        "file": "src/protected-data.js",
+        "line": 18,
+        "text": "const child = execFile(powershell, ['-NoProfile', '-NonInteractive', '-Command', script], {"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 1,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "connection",
+    "credentials",
+    "llm",
+    "sessions"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

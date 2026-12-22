@@ -1,14 +1,14 @@
 {
   "name": "dsh-memtree",
-  "version": "0.19.1",
-  "scannedAt": "2026-12-16T10:02:18.742Z",
+  "version": "0.20.0",
+  "scannedAt": "2026-12-22T15:42:32.860Z",
   "icon": "dsh-memtree.svg",
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "client.js",
-        "line": 570,
+        "line": 946,
         "text": "const response = await fetch(`api/long-term-memory/${name}`, {"
       },
       {
@@ -33,8 +33,13 @@
       },
       {
         "file": "index.js",
-        "line": 227,
-        "text": "const text = readFileSync(path, 'utf8')"
+        "line": 265,
+        "text": "const text = renderCoreForInjection(readFileSync(path, 'utf8'))"
+      },
+      {
+        "file": "src/core-memory.js",
+        "line": 13,
+        "text": "import { realpathSync } from 'node:fs'"
       },
       {
         "file": "src/settings.js",
@@ -45,11 +50,6 @@
         "file": "src/settings.js",
         "line": 21,
         "text": "import { readFileSync } from 'node:fs'"
-      },
-      {
-        "file": "src/settings.js",
-        "line": 60,
-        "text": "const text = await readFile(this.file, 'utf8')"
       }
     ]
   },
@@ -58,18 +58,23 @@
     "evidence": [
       {
         "file": "index.js",
-        "line": 42,
+        "line": 47,
         "text": "export const inject = ['tools', 'systemPrompt', 'agents']"
       },
       {
         "file": "index.js",
-        "line": 852,
+        "line": 996,
         "text": "ctx.effect(() => ctx.tools.register(tool), `long-term-memory.tool.${tool.name}`)"
       },
       {
         "file": "index.js",
-        "line": 1153,
+        "line": 1297,
         "text": "agent.ctx.tools.restrict({"
+      },
+      {
+        "file": "src/nudge.js",
+        "line": 618,
+        "text": "return ctx.tools?.get?.('memory_write', agent) !== undefined"
       },
       {
         "file": "src/tools.js",

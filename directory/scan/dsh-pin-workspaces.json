@@ -1,0 +1,62 @@
+{
+  "name": "dsh-pin-workspaces",
+  "version": "0.4.1",
+  "scannedAt": "2026-12-22T15:42:39.403Z",
+  "icon": "dsh-pin-workspaces.png",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/client.js",
+        "line": 102,
+        "text": "var response = await fetch(ROUTE + path, init);"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/state.js",
+        "line": 1,
+        "text": "import { mkdir, readFile, writeFile } from 'node:fs/promises'"
+      },
+      {
+        "file": "lib/state.js",
+        "line": 27,
+        "text": "raw = await readFile(file, 'utf8')"
+      },
+      {
+        "file": "lib/state.js",
+        "line": 49,
+        "text": "await mkdir(dirname(file), { recursive: true })"
+      },
+      {
+        "file": "lib/state.js",
+        "line": 51,
+        "text": "await writeFile(file, `${JSON.stringify(body, null, 2)}\\n`, 'utf8')"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": false,
+    "evidence": []
+  },
+  "childProcess": {
+    "hit": false,
+    "evidence": []
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "webServer",
+    "workspaceRegistry"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

@@ -1,0 +1,130 @@
+{
+  "name": "dsh-yuhui",
+  "version": "0.88.1",
+  "scannedAt": "2026-12-22T15:42:39.771Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "api-write.js",
+        "line": 149,
+        "text": "const r = await fetch('https://api.deepseek.com/chat/completions', {"
+      },
+      {
+        "file": "automem.js",
+        "line": 126,
+        "text": "const res = await fetch(API, {"
+      },
+      {
+        "file": "client.js",
+        "line": 51,
+        "text": "const res = await fetch(API + path, { credentials: \"same-origin\" })"
+      },
+      {
+        "file": "diary.js",
+        "line": 114,
+        "text": "const res = await fetch(API, {"
+      },
+      {
+        "file": "page.js",
+        "line": 51,
+        "text": "async function get(p) { const r = await fetch(API + p, { credentials: \"same-origin\" }); if (!r.ok) throw new Error(\"HTTP \" + r.status); return r.json() }"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "api-util.js",
+        "line": 5,
+        "text": "import { writeFileSync, unlinkSync, readFileSync, mkdirSync } from 'node:fs'"
+      },
+      {
+        "file": "api-write.js",
+        "line": 5,
+        "text": "import { writeFileSync, unlinkSync, readFileSync, mkdirSync } from 'node:fs'"
+      },
+      {
+        "file": "api-write.js",
+        "line": 67,
+        "text": "try { mkdirSync(dir, { recursive: true }) } catch { /* 已有 */ }"
+      },
+      {
+        "file": "api-write.js",
+        "line": 70,
+        "text": "if (body.injectOn) { try { unlinkSync(f) } catch { /* 本来就没有 */ } }"
+      },
+      {
+        "file": "api-write.js",
+        "line": 71,
+        "text": "else writeFileSync(f, new Date().toISOString())"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 49,
+        "text": "export const inject = ['tools', 'webServer', 'systemPrompt']"
+      },
+      {
+        "file": "index.js",
+        "line": 858,
+        "text": "ctx.effect(() => ctx.tools.register({"
+      },
+      {
+        "file": "index.js",
+        "line": 1003,
+        "text": "ctx.effect(() => ctx.tools.register({"
+      },
+      {
+        "file": "index.js",
+        "line": 1067,
+        "text": "ctx.effect(() => ctx.tools.register({"
+      },
+      {
+        "file": "index.js",
+        "line": 1124,
+        "text": "ctx.effect(() => ctx.tools.register({"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 37,
+        "text": "execFile(process.execPath, [script], { timeout: 120000 }, (err, out) => {"
+      },
+      {
+        "file": "index.js",
+        "line": 981,
+        "text": "execFile(process.execPath, [join(tools, 'weekly.mjs'), '--write'], { timeout: 120000 }, (err, out) => {"
+      },
+      {
+        "file": "index.js",
+        "line": 988,
+        "text": "execFile(process.execPath, [join(tools, 'vocab-llm.mjs'), '--days', '7', '--write'], { timeout: 180000 }, (err) => {"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "systemPrompt",
+    "tools",
+    "webServer"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

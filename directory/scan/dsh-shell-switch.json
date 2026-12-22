@@ -1,29 +1,29 @@
 {
   "name": "dsh-shell-switch",
-  "version": "0.5.0",
-  "scannedAt": "2026-12-18T14:22:45.220Z",
+  "version": "0.5.1",
+  "scannedAt": "2026-12-22T15:42:33.427Z",
   "icon": "dsh-shell-switch.svg",
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "client.js",
-        "line": 595,
+        "line": 733,
         "text": "const response = await fetch(`${apiBase()}${tail}`, init);"
       },
       {
         "file": "embedded.js",
-        "line": 253,
+        "line": 273,
         "text": "/** Retries for the small SHA256SUMS manifest fetch (transient link failures). */"
       },
       {
         "file": "embedded.js",
-        "line": 280,
+        "line": 300,
         "text": "const response = await fetch(url, { signal: controller.signal, redirect: 'follow', headers });"
       },
       {
         "file": "embedded.js",
-        "line": 778,
+        "line": 803,
         "text": "const response = await fetch(`${apiBase}/latest`, {"
       }
     ]
@@ -38,23 +38,23 @@
       },
       {
         "file": "background.js",
-        "line": 214,
-        "text": "fs.writeFileSync(opts.scriptPath, body, 'utf8');"
+        "line": 101,
+        "text": "try { fs.unlinkSync(artifact); } catch { /* already gone */ }"
       },
       {
         "file": "background.js",
-        "line": 263,
-        "text": "fs.writeFileSync(ps1, `${prelude}\\n${pidLine}\\n${opts.command}\\n`, 'utf8');"
+        "line": 110,
+        "text": "try { fs.unlinkSync(`${base}${ext}`); } catch { /* already gone */ }"
       },
       {
         "file": "background.js",
-        "line": 272,
-        "text": "fs.writeFileSync(bat, lines.join('\\r\\n') + '\\r\\n', 'utf8');"
+        "line": 161,
+        "text": "fs.unlinkSync(lock);"
       },
       {
         "file": "background.js",
-        "line": 367,
-        "text": "fs.mkdirSync(jobsDir(), { recursive: true });"
+        "line": 173,
+        "text": "try { fs.unlinkSync(lock); } catch { /* already released */ }"
       }
     ]
   },
@@ -63,12 +63,12 @@
     "evidence": [
       {
         "file": "index.js",
-        "line": 2894,
+        "line": 3140,
         "text": "inject: ['subprocess', 'sandbox', 'sandboxPolicy', 'tools', 'workingDirectory'],"
       },
       {
         "file": "index.js",
-        "line": 2954,
+        "line": 3258,
         "text": "const reg = inner.tools.register(def);"
       }
     ]
@@ -88,17 +88,17 @@
       },
       {
         "file": "background.js",
-        "line": 238,
+        "line": 329,
         "text": "* On Windows `spawn(pwsh, ..., {detached:true})` exits immediately without"
       },
       {
         "file": "background.js",
-        "line": 250,
+        "line": 341,
         "text": "* @returns {import('node:child_process').ChildProcess} the launcher process."
       },
       {
         "file": "background.js",
-        "line": 274,
+        "line": 365,
         "text": "const launcher = spawn('cmd.exe', ['/c', 'start', '', '/b', bat], {"
       }
     ]

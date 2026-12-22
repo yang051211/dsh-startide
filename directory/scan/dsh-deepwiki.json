@@ -1,0 +1,83 @@
+{
+  "name": "dsh-deepwiki",
+  "version": "0.9.3",
+  "scannedAt": "2026-12-22T15:42:35.460Z",
+  "icon": "dsh-deepwiki.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 544,
+        "text": "const resp = await fetch(API_BASE + path, init)"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 14,
+        "text": "import fs from 'node:fs';"
+      },
+      {
+        "file": "index.js",
+        "line": 42,
+        "text": "fs.readFileSync(new URL('./package.json', import.meta.url), 'utf8'),"
+      },
+      {
+        "file": "lib/brief.js",
+        "line": 8,
+        "text": "import fs from 'node:fs/promises';"
+      },
+      {
+        "file": "lib/brief.js",
+        "line": 184,
+        "text": "raw = await fs.readFile(path.join(dir, p.file), 'utf8');"
+      },
+      {
+        "file": "lib/brief.js",
+        "line": 242,
+        "text": "try { code = firstCodeBlock(await fs.readFile(path.join(dir, p.file), 'utf8'), maxCodeChars); } catch { code = null; }"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 32,
+        "text": "export const inject = ['tools', 'webServer'];"
+      },
+      {
+        "file": "index.js",
+        "line": 134,
+        "text": "dispose = ctx.tools.register(def);"
+      },
+      {
+        "file": "lib/tools.js",
+        "line": 2,
+        "text": "// Task 9 registers these via ctx.tools.register. Every text output here is"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": false,
+    "evidence": []
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "tools",
+    "webServer"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

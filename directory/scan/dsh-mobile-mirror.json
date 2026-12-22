@@ -1,0 +1,130 @@
+{
+  "name": "dsh-mobile-mirror",
+  "version": "0.10.0",
+  "scannedAt": "2026-12-22T15:42:37.929Z",
+  "icon": "dsh-mobile-mirror.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 46,
+        "text": "const response = await fetch(`${base}/window/open`, {"
+      },
+      {
+        "file": "client.js",
+        "line": 255,
+        "text": "const response = await fetch(url, { signal })"
+      },
+      {
+        "file": "client.js",
+        "line": 408,
+        "text": "const response = await fetch(api(base, '/ios/devices'))"
+      },
+      {
+        "file": "client.js",
+        "line": 425,
+        "text": "const response = await fetch(api(base, '/health'))"
+      },
+      {
+        "file": "client.js",
+        "line": 457,
+        "text": "const response = await fetch(api(base, `/control?serial=${encodeURIComponent(serial)}`))"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 12,
+        "text": "import { mkdir, writeFile } from 'node:fs/promises'"
+      },
+      {
+        "file": "index.js",
+        "line": 380,
+        "text": "await writeFile(target, captured.buffer)"
+      },
+      {
+        "file": "index.js",
+        "line": 784,
+        "text": "await mkdir(dir, { recursive: true })"
+      },
+      {
+        "file": "lib/adb.js",
+        "line": 10,
+        "text": "import { createWriteStream, existsSync } from 'node:fs'"
+      },
+      {
+        "file": "lib/adb.js",
+        "line": 11,
+        "text": "import { chmod, mkdir, readdir, rename, rm, stat } from 'node:fs/promises'"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 40,
+        "text": "export const inject = ['tools']"
+      },
+      {
+        "file": "index.js",
+        "line": 314,
+        "text": "ctx.effect(() => ctx.tools.register(definition))"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/adb.js",
+        "line": 8,
+        "text": "import { execFile } from 'node:child_process'"
+      },
+      {
+        "file": "lib/adb.js",
+        "line": 59,
+        "text": "execFile(command, args, { timeout: 120_000, windowsHide: true, ...options }, (error, stdout, stderr) => {"
+      },
+      {
+        "file": "lib/adb.js",
+        "line": 145,
+        "text": "execFile("
+      },
+      {
+        "file": "lib/ios.js",
+        "line": 10,
+        "text": "import { spawn, execFile } from 'node:child_process'"
+      },
+      {
+        "file": "lib/ios.js",
+        "line": 180,
+        "text": "execFile('taskkill', ['/PID', String(child.pid), '/T', '/F'], { windowsHide: true }, () => {})"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [
+    "lib/window-helper/DshMobileMirror.Window.exe",
+    "lib/window-helper/loaders/arm64/WebView2Loader.dll",
+    "lib/window-helper/loaders/x64/WebView2Loader.dll",
+    "lib/window-helper/loaders/x86/WebView2Loader.dll",
+    "lib/window-helper/Microsoft.Web.WebView2.Core.dll",
+    "lib/window-helper/Microsoft.Web.WebView2.WinForms.dll"
+  ],
+  "requiredServices": [
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

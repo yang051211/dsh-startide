@@ -1,0 +1,102 @@
+{
+  "name": "cognitex",
+  "version": "0.6.53",
+  "scannedAt": "2026-12-22T15:42:38.016Z",
+  "icon": "cognitex.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 150,
+        "text": "const poll = () => fetch('/cognitex/window?session=' + encodeURIComponent(sessionId))"
+      },
+      {
+        "file": "client.js",
+        "line": 235,
+        "text": "// delay: a failed first fetch (server not ready at bundle load) would"
+      },
+      {
+        "file": "client.js",
+        "line": 238,
+        "text": "const loadEffective = attempt => fetch('/cognitex/window')"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "adaptive.js",
+        "line": 21,
+        "text": "import { mkdirSync, readFileSync, writeFileSync, renameSync, unlinkSync } from 'node:fs'"
+      },
+      {
+        "file": "adaptive.js",
+        "line": 111,
+        "text": "data = JSON.parse(readFileSync(path, 'utf8'))"
+      },
+      {
+        "file": "adaptive.js",
+        "line": 146,
+        "text": "mkdirSync(dirname(path), { recursive: true })"
+      },
+      {
+        "file": "adaptive.js",
+        "line": 147,
+        "text": "writeFileSync(tmp, JSON.stringify({ version: 1, entries: out }), 'utf8')"
+      },
+      {
+        "file": "adaptive.js",
+        "line": 151,
+        "text": "try { unlinkSync(tmp) } catch { /* nothing to clean up */ }"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 2,
+        "text": "* dsh plugin: registers a `compact_now` tool on `ctx.tools` so the model can"
+      },
+      {
+        "file": "index.js",
+        "line": 54,
+        "text": "export const inject = ['tools']"
+      },
+      {
+        "file": "index.js",
+        "line": 356,
+        "text": "live = ctx.plugin({ name: 'cognitex-live', inject: ['tools'], apply: child => body(child, values) })"
+      },
+      {
+        "file": "index.js",
+        "line": 526,
+        "text": "ctx.tools.register(defineTool({"
+      },
+      {
+        "file": "index.js",
+        "line": 569,
+        "text": "ctx.tools.register(defineTool({"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": false,
+    "evidence": []
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}
