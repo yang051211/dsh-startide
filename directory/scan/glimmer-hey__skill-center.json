@@ -1,0 +1,98 @@
+{
+  "name": "@glimmer-hey/skill-center",
+  "version": "2.2.0",
+  "scannedAt": "2026-12-22T02:01:33.546Z",
+  "icon": "glimmer-hey__skill-center.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 25,
+        "text": "try { res = await fetch(url, init) } catch (e) { throw new Error('无法连接技能中心：' + (e && e.message ? e.message : e)) }"
+      },
+      {
+        "file": "lib/openpstack.js",
+        "line": 505,
+        "text": "return await fetch(url, { signal: ac.signal, headers: { accept: 'application/json, application/octet-stream, */*' } })"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "bundled/open-pstack/skills/poteto-mode/scripts/bootstrap.ts",
+        "line": 10,
+        "text": "} from \"node:fs\";"
+      },
+      {
+        "file": "bundled/open-pstack/skills/poteto-mode/scripts/bootstrap.ts",
+        "line": 70,
+        "text": "writeFileSync(join(staging, \"package.json\"), files.packageJson);"
+      },
+      {
+        "file": "bundled/open-pstack/skills/poteto-mode/scripts/bootstrap.ts",
+        "line": 71,
+        "text": "writeFileSync(join(staging, \"bun.lock\"), files.lockfile);"
+      },
+      {
+        "file": "bundled/open-pstack/skills/poteto-mode/scripts/bootstrap.ts",
+        "line": 97,
+        "text": "rmSync(staging, { recursive: true, force: true });"
+      },
+      {
+        "file": "bundled/open-pstack/skills/poteto-mode/scripts/bootstrap.ts",
+        "line": 102,
+        "text": "const packageJson = readFileSync(join(import.meta.dir, \"package.json\"));"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": false,
+    "evidence": []
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "bundled/open-pstack/skills/poteto-mode/scripts/bootstrap.ts",
+        "line": 72,
+        "text": "const result = Bun.spawnSync("
+      },
+      {
+        "file": "bundled/open-pstack/skills/poteto-mode/scripts/resume.mjs",
+        "line": 2,
+        "text": "import { execFileSync } from 'node:child_process';"
+      },
+      {
+        "file": "bundled/open-pstack/skills/poteto-mode/scripts/watch-pr/cloud-reader.test.ts",
+        "line": 6,
+        "text": "import { spawnSync } from \"node:child_process\";"
+      },
+      {
+        "file": "bundled/open-pstack/skills/poteto-mode/scripts/watch-pr/cloud-reader.test.ts",
+        "line": 119,
+        "text": "const result = spawnSync("
+      },
+      {
+        "file": "bundled/open-pstack/skills/poteto-mode/scripts/watch-pr/fresh-install.test.ts",
+        "line": 2,
+        "text": "import { spawnSync } from \"node:child_process\";"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "skills",
+    "webServer"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

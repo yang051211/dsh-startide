@@ -1,0 +1,116 @@
+{
+  "name": "dsh-yt-downloader",
+  "version": "1.2.1",
+  "scannedAt": "2026-12-22T02:01:38.289Z",
+  "icon": "dsh-yt-downloader.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 299,
+        "text": "return fetch(API + path, {"
+      },
+      {
+        "file": "client.js",
+        "line": 307,
+        "text": "return fetch(API + path, { cache: 'no-store' }).then(readJson)"
+      },
+      {
+        "file": "vendor/yt_dlp/extractor/youtube/jsc/_builtin/vendor/yt.solver.core.js",
+        "line": 178,
+        "text": "    `\\nif (typeof globalThis.XMLHttpRequest === \"undefined\") {\\n    globalThis.XMLHttpRequest = { prototype: {} };\\n}\\nif (typeof URL === \"undefined\") {\\n    gl"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 15,
+        "text": "import { createReadStream, existsSync } from 'node:fs'"
+      },
+      {
+        "file": "index.js",
+        "line": 16,
+        "text": "import { mkdir, readdir, readFile, stat, writeFile } from 'node:fs/promises'"
+      },
+      {
+        "file": "index.js",
+        "line": 101,
+        "text": "const raw = await readFile(CONFIG_PATH, 'utf8')"
+      },
+      {
+        "file": "index.js",
+        "line": 127,
+        "text": "await mkdir(CONFIG_DIR, { recursive: true })"
+      },
+      {
+        "file": "index.js",
+        "line": 128,
+        "text": "await writeFile(CONFIG_PATH, JSON.stringify(config, null, 2), 'utf8')"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 1099,
+        "text": "export const inject = ['tools', 'webServer']"
+      },
+      {
+        "file": "index.js",
+        "line": 1307,
+        "text": "ctx.tools.register({"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 14,
+        "text": "import { execFile, spawn } from 'node:child_process'"
+      },
+      {
+        "file": "index.js",
+        "line": 169,
+        "text": "execFile("
+      },
+      {
+        "file": "index.js",
+        "line": 801,
+        "text": "const child = spawn(python, args, {"
+      },
+      {
+        "file": "index.js",
+        "line": 911,
+        "text": "const child = spawn(VNOTE_PYTHON, args, { cwd: PLUGIN_DIR, env, windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'] })"
+      },
+      {
+        "file": "scripts/setup-vnote.mjs",
+        "line": 8,
+        "text": "import { execFile } from 'node:child_process'"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [
+    "vendor/bin/yt-dlp.exe"
+  ],
+  "requiredServices": [
+    "tools",
+    "webServer"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

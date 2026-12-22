@@ -1,35 +1,35 @@
 {
   "name": "dsh-ziliaoku",
-  "version": "1.2.1",
-  "scannedAt": "2026-12-20T13:58:12.702Z",
+  "version": "1.3.0",
+  "scannedAt": "2026-12-22T02:01:31.759Z",
   "icon": "dsh-ziliaoku.svg",
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "lib/client.js",
-        "line": 373,
-        "text": "const res = await fetch('/dsh-ziliaoku/index?' + sp.toString(), { cache: 'no-store' })"
+        "line": 387,
+        "text": "const res = await fetch('/dsh-ziliaoku/index?' + sp.toString(), {"
       },
       {
         "file": "lib/client.js",
-        "line": 397,
-        "text": "fetch('/dsh-ziliaoku/text?' + sp.toString(), { cache: 'no-store' })"
+        "line": 422,
+        "text": "fetch('/dsh-ziliaoku/text?' + sp.toString(), { cache: 'no-store', ...(controller ? { signal: controller.signal } : {}) })"
       },
       {
         "file": "lib/client.js",
-        "line": 437,
+        "line": 462,
         "text": "const res = await fetch('/dsh-ziliaoku/knowledge?' + sp.toString(), { cache: 'no-store' })"
       },
       {
         "file": "lib/client.js",
-        "line": 490,
-        "text": "const res = await fetch('/api/dsh-ziliaoku/knowledge', {"
+        "line": 501,
+        "text": "const res = await fetch('/api/dsh-ziliaoku/visual-setup', {"
       },
       {
         "file": "lib/client.js",
-        "line": 544,
-        "text": "const res = await fetch('/api/dsh-ziliaoku/knowledge', {"
+        "line": 521,
+        "text": "const res = await fetch('/api/dsh-ziliaoku/visual-setup', {"
       }
     ]
   },
@@ -54,7 +54,7 @@
       {
         "file": "lib/index.mjs",
         "line": 19,
-        "text": "import { existsSync, mkdirSync, readFileSync, renameSync, statSync, writeFileSync } from 'node:fs'"
+        "text": "import { existsSync, mkdirSync, readFileSync, renameSync, statSync, writeFileSync, realpathSync } from 'node:fs'"
       },
       {
         "file": "lib/index.mjs",
@@ -68,27 +68,27 @@
     "evidence": [
       {
         "file": "lib/index.mjs",
-        "line": 1606,
+        "line": 2309,
         "text": "tools.register({"
       },
       {
         "file": "lib/index.mjs",
-        "line": 1631,
+        "line": 2334,
         "text": "tools.register({"
       },
       {
         "file": "lib/index.mjs",
-        "line": 1647,
+        "line": 2350,
         "text": "tools.register({"
       },
       {
         "file": "lib/index.mjs",
-        "line": 1670,
+        "line": 2370,
         "text": "tools.register({"
       },
       {
         "file": "lib/index.mjs",
-        "line": 1692,
+        "line": 2393,
         "text": "tools.register({"
       }
     ]
@@ -99,27 +99,27 @@
       {
         "file": "lib/index.mjs",
         "line": 21,
-        "text": "import { spawn } from 'node:child_process'"
+        "text": "import { spawn, spawnSync } from 'node:child_process'"
       },
       {
         "file": "lib/index.mjs",
-        "line": 732,
-        "text": "child = spawn(py, [VISUAL_SCRIPT, '--index', INDEX_FILE, '--out', VISUAL_FILE], {"
+        "line": 885,
+        "text": "const run = spawnSync(py, args, { encoding: 'utf8', timeout: timeoutMs, windowsHide: true, maxBuffer: 4 * 1024 * 1024 })"
       },
       {
         "file": "lib/index.mjs",
-        "line": 855,
+        "line": 902,
+        "text": "child = spawn(command, args, { windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'] })"
+      },
+      {
+        "file": "lib/index.mjs",
+        "line": 1187,
+        "text": "child = spawn(py, [VISUAL_SCRIPT, '--index', stagedIndex, '--out', VISUAL_FILE], {"
+      },
+      {
+        "file": "lib/index.mjs",
+        "line": 1340,
         "text": "child = spawn(py, [THUMB_SCRIPT, '--src', src, '--dst', dst, '--size', String(size)], {"
-      },
-      {
-        "file": "lib/index.mjs",
-        "line": 904,
-        "text": "spawn('explorer.exe', ['/select,' + p.replace(/\\//g, '\\\\')], {"
-      },
-      {
-        "file": "lib/index.mjs",
-        "line": 910,
-        "text": "spawn('open', ['-R', p], { detached: true, stdio: 'ignore' }).unref()"
       }
     ]
   },

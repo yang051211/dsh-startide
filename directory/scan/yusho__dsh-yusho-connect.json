@@ -1,0 +1,123 @@
+{
+  "name": "@yusho/dsh-yusho-connect",
+  "version": "0.1.10",
+  "scannedAt": "2026-12-22T02:01:39.759Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "bin/yusho-connect.mjs",
+        "line": 31,
+        "text": "  const r = await fetch(`http://127.0.0.1:${s.port}/api/${name}`, { method: body ? 'POST' : 'GET', headers: { cookie: 'yc=' + s.token, ...(body ? { 'content-typ"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 27,
+        "text": "          const r = await fetch(new URL('api/yusho-connect/repair', document.baseURI).href, { method: 'POST', headers: { 'content-type': 'application/json' }, b"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 72,
+        "text": "const get = async (p) => { const r = await fetch(url(p)); const j = await r.json(); if (!r.ok) throw new Error(j.error || 'HTTP ' + r.status); return j }"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 73,
+        "text": " async (p, b = {}) => { const r = await fetch(url(p), { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(b) }); const j = a"
+      },
+      {
+        "file": "lib/connector.mjs",
+        "line": 110,
+        "text": "    const r = await fetch(url, { method: 'POST', headers: { 'x-yusho-kind': 'computer', authorization: 'Nostr ' + Buffer.from(JSON.stringify(ev)).toString('base"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "bin/yusho-connect.mjs",
+        "line": 10,
+        "text": "import fs from 'node:fs'"
+      },
+      {
+        "file": "bin/yusho-connect.mjs",
+        "line": 20,
+        "text": "const readJ = (f) => { try { return JSON.parse(fs.readFileSync(path.join(HOME, f), 'utf8')) } catch { return null } }"
+      },
+      {
+        "file": "bin/yusho-connect.mjs",
+        "line": 38,
+        "text": "fs.mkdirSync(path.join(HOME, 'logs'), { recursive: true })"
+      },
+      {
+        "file": "bin/yusho-connect.mjs",
+        "line": 47,
+        "text": "const tail = fs.readFileSync(logf, 'utf8').trim().split('\\n').slice(-5).join('\\n')"
+      },
+      {
+        "file": "bin/yusho-connect.mjs",
+        "line": 85,
+        "text": ")); if (!x) fail('没有这部手机'); x.revoked = Date.now(); fs.writeFileSync(path.join(HOME, 'devices.json'), JSON.stringify(d, null, 1)); say('已断开 ' + x.label + '。') }"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": false,
+    "evidence": []
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "bin/yusho-connect.mjs",
+        "line": 13,
+        "text": "import { spawn, execFile } from 'node:child_process'"
+      },
+      {
+        "file": "bin/yusho-connect.mjs",
+        "line": 40,
+        "text": "const child = spawn(process.execPath, [BIN, 'serve'], { detached: true, stdio: ['ignore', out, out], windowsHide: true, env: process.env })"
+      },
+      {
+        "file": "bin/yusho-connect.mjs",
+        "line": 51,
+        "text": "if (process.platform === 'win32') execFile('rundll32', ['url.dll,FileProtocolHandler', url], () => {})"
+      },
+      {
+        "file": "bin/yusho-connect.mjs",
+        "line": 52,
+        "text": "else execFile(process.platform === 'darwin' ? 'open' : 'xdg-open', [url], () => {})"
+      },
+      {
+        "file": "lib/autostart.mjs",
+        "line": 8,
+        "text": "import { execFileSync } from 'node:child_process'"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 4,
+  "minifiedFiles": [
+    "lib/client.js"
+  ],
+  "binaryFiles": [],
+  "requiredServices": [],
+  "setupHints": [
+    {
+      "file": "README.md",
+      "line": 33,
+      "text": "npm install -g @yusho/dsh-yusho-connect --registry=https://registry.npmmirror.com"
+    },
+    {
+      "file": "README.md",
+      "line": 76,
+      "text": "- 改名 `@yusho/dsh-yusho-connect`，发到 npm：`npm install -g @yusho/dsh-yusho-connect`，DSH 里 `dsh plugin --profile web add @yusho/dsh-yusho-connect`。从旧名字换过来见上面。"
+    }
+  ],
+  "skippedEntries": []
+}

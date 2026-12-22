@@ -1,0 +1,113 @@
+{
+  "name": "dsh-go-codegraph",
+  "version": "0.1.2",
+  "scannedAt": "2026-12-22T02:01:38.689Z",
+  "icon": null,
+  "network": {
+    "hit": false,
+    "evidence": []
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/cg.js",
+        "line": 8,
+        "text": "import { access, appendFile, mkdir, readFile, rename, stat } from 'node:fs/promises'"
+      },
+      {
+        "file": "lib/cg.js",
+        "line": 150,
+        "text": "const current = await readFile(file, 'utf8').catch(() => '')"
+      },
+      {
+        "file": "lib/cg.js",
+        "line": 152,
+        "text": "await appendFile(file, `${current.endsWith('\\n') || !current ? '' : '\\n'}${INDEX_DIR}/\\n`)"
+      },
+      {
+        "file": "lib/cg.js",
+        "line": 169,
+        "text": "await mkdir(path.dirname(file), { recursive: true })"
+      },
+      {
+        "file": "lib/cg.js",
+        "line": 172,
+        "text": "await appendFile(file, `${JSON.stringify({ at: new Date().toISOString(), ...entry })}\\n`, 'utf8')"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 32,
+        "text": "export const inject = ['tools']"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 148,
+        "text": "ctx.tools.register("
+      },
+      {
+        "file": "lib/index.js",
+        "line": 191,
+        "text": "ctx.tools.register("
+      },
+      {
+        "file": "lib/index.js",
+        "line": 225,
+        "text": "ctx.tools.register("
+      },
+      {
+        "file": "lib/index.js",
+        "line": 267,
+        "text": "ctx.tools.register("
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/cg.js",
+        "line": 7,
+        "text": "import { execFile } from 'node:child_process'"
+      },
+      {
+        "file": "lib/cg.js",
+        "line": 59,
+        "text": "execFile("
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "tools"
+  ],
+  "setupHints": [
+    {
+      "file": "README.md",
+      "line": 33,
+      "text": "npm i -g @colbymchenry/codegraph"
+    },
+    {
+      "file": "README.md",
+      "line": 42,
+      "text": "cp -r dsh-go-codegraph \"$DSH_HOME/dsh-go/plugins/dsh-go-codegraph\""
+    },
+    {
+      "file": "README.md",
+      "line": 43,
+      "text": "dsh plugin --profile web add \"$DSH_HOME/dsh-go/plugins/dsh-go-codegraph\""
+    }
+  ],
+  "skippedEntries": []
+}

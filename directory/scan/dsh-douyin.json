@@ -1,0 +1,95 @@
+{
+  "name": "dsh-douyin",
+  "version": "0.6.1",
+  "scannedAt": "2026-12-22T02:01:36.235Z",
+  "icon": "dsh-douyin.png",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/cli.js",
+        "line": 190,
+        "text": "hint: '未找到 douyin-open-cli。插件会自动尝试安装官方安装脚本（curl -fsSL https://lf-aihub.douyinpic.com/obj/developer/douyin-open-cli/install.sh | sh），也可在插件配置 cliPath 指定二进制路径。',"
+      },
+      {
+        "file": "lib/install.js",
+        "line": 74,
+        "text": "TALL_UNVERIFIED', message: '安装脚本执行完成，但未在常见目录找到 douyin-open-cli；可手动安装：curl -fsSL https://lf-aihub.douyinpic.com/obj/developer/douyin-open-cli/install.sh | sh' },"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 33,
+        "text": "const { realpathSync } = await import('node:fs')"
+      },
+      {
+        "file": "lib/cli.js",
+        "line": 14,
+        "text": "import { promises as fs } from 'node:fs'"
+      },
+      {
+        "file": "lib/install.js",
+        "line": 13,
+        "text": "import { promises as fs } from 'node:fs'"
+      },
+      {
+        "file": "lib/install.js",
+        "line": 51,
+        "text": "await fs.mkdir(stateDir, { recursive: true })"
+      },
+      {
+        "file": "lib/install.js",
+        "line": 54,
+        "text": "await fs.rm(tmp, { force: true })"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 99,
+        "text": "const remove = tools.register(def)"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/cli.js",
+        "line": 13,
+        "text": "import { execFile } from 'node:child_process'"
+      },
+      {
+        "file": "lib/install.js",
+        "line": 12,
+        "text": "import { execFile } from 'node:child_process'"
+      },
+      {
+        "file": "lib/porter.js",
+        "line": 19,
+        "text": "import { execFile, execFileSync } from 'node:child_process'"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 1,
+  "minifiedFiles": [
+    "lib/client.js"
+  ],
+  "binaryFiles": [],
+  "requiredServices": [
+    "typert"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

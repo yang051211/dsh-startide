@@ -1,0 +1,84 @@
+{
+  "name": "dsh-model-capability-sync",
+  "version": "0.2.1",
+  "scannedAt": "2026-12-22T02:01:39.283Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 60,
+        "text": "const response2 = await fetch(CATALOG_URL, { signal });"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 64,
+        "text": "const specifier = \"undici\";"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 69,
+        "text": "throw new Error('a proxy URL was set but the host cannot load \"undici\"; clear the proxy or install it');"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 72,
+        "text": "const response = await undici.fetch(CATALOG_URL, { signal, dispatcher });"
+      },
+      {
+        "file": "src/catalog.ts",
+        "line": 132,
+        "text": "const response = await fetch(CATALOG_URL, { signal })"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 2,
+        "text": "import { mkdir, readFile, writeFile } from \"node:fs/promises\";"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 14,
+        "text": "await mkdir(dirname(CACHE_FILE), { recursive: true });"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 15,
+        "text": "await writeFile(CACHE_FILE, JSON.stringify(envelope), \"utf8\");"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 21,
+        "text": "const parsed = JSON.parse(await readFile(CACHE_FILE, \"utf8\"));"
+      },
+      {
+        "file": "scripts/smoke.mjs",
+        "line": 9,
+        "text": "import { readFileSync, existsSync } from 'node:fs'"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": false,
+    "evidence": []
+  },
+  "childProcess": {
+    "hit": false,
+    "evidence": []
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [],
+  "setupHints": [],
+  "skippedEntries": []
+}

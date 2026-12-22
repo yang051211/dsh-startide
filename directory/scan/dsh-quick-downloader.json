@@ -1,0 +1,118 @@
+{
+  "name": "dsh-quick-downloader",
+  "version": "1.0.2",
+  "scannedAt": "2026-12-22T02:01:39.669Z",
+  "icon": "dsh-quick-downloader.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 646,
+        "text": "const response = await fetch(method === 'GET' ? `${API}?${new URLSearchParams({ action, ...(payload || {}) })}` : API, options)"
+      },
+      {
+        "file": "client.js",
+        "line": 1007,
+        "text": "const response = await fetch(`${API}${query}`, { cache: 'no-store' })"
+      },
+      {
+        "file": "engine.js",
+        "line": 388,
+        "text": "const response = await fetch(url, {"
+      },
+      {
+        "file": "engine.js",
+        "line": 442,
+        "text": "const response = await fetch(url, { method: 'HEAD', headers, signal: perRequest(), redirect: 'follow' })"
+      },
+      {
+        "file": "engine.js",
+        "line": 461,
+        "text": "const response = await fetch(url, {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "engine.js",
+        "line": 13,
+        "text": "import fs from 'node:fs'"
+      },
+      {
+        "file": "engine.js",
+        "line": 14,
+        "text": "import fsp from 'node:fs/promises'"
+      },
+      {
+        "file": "engine.js",
+        "line": 503,
+        "text": "fs.writeFileSync(tmp, JSON.stringify(value))"
+      },
+      {
+        "file": "engine.js",
+        "line": 566,
+        "text": "const saved = JSON.parse(fs.readFileSync(this.settingsFile, 'utf8'))"
+      },
+      {
+        "file": "engine.js",
+        "line": 603,
+        "text": "const raw = JSON.parse(fs.readFileSync(this.stateFile, 'utf8'))"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 797,
+        "text": "const dispose = tools.register(tool)"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "engine.js",
+        "line": 18,
+        "text": "import { spawn } from 'node:child_process'"
+      },
+      {
+        "file": "engine.js",
+        "line": 284,
+        "text": "child = spawn('tar', ['-xzf', file, '-C', target, '--strip-components=1'], {"
+      },
+      {
+        "file": "installer.js",
+        "line": 23,
+        "text": "import { spawn } from 'node:child_process'"
+      },
+      {
+        "file": "installer.js",
+        "line": 479,
+        "text": "child = spawn(command, args, {"
+      },
+      {
+        "file": "resolution-fetch.js",
+        "line": 2,
+        "text": "import { spawn } from 'node:child_process'"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "webServer"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

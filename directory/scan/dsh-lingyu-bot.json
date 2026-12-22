@@ -1,0 +1,122 @@
+{
+  "name": "dsh-lingyu-bot",
+  "version": "0.3.0",
+  "scannedAt": "2026-12-22T02:01:32.438Z",
+  "icon": "dsh-lingyu-bot.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/host/napcat-login.js",
+        "line": 36,
+        "text": "response = await fetch(url, {"
+      },
+      {
+        "file": "lib/media/transfer.js",
+        "line": 365,
+        "text": "const response = await fetch(current, { redirect: 'manual', signal: AbortSignal.timeout(Math.max(0, deadline - Date.now())) });"
+      },
+      {
+        "file": "lib/onebot/connection.js",
+        "line": 363,
+        "text": "socket = new WebSocket(this.config.url, { headers, handshakeTimeout: 10_000, maxPayload: MAX_FRAME_BYTES });"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/actions/commands/workspace.js",
+        "line": 1,
+        "text": "import { readFile, readdir, realpath, stat } from 'node:fs/promises';"
+      },
+      {
+        "file": "lib/actions/commands/workspace.js",
+        "line": 100,
+        "text": "const matched = /^name\\s*:\\s*(.+?)\\s*$/m.exec(await readFile(join(root, entry.name, 'preset.yml'), 'utf8'));"
+      },
+      {
+        "file": "lib/actions/tools/stickers.js",
+        "line": 1,
+        "text": "import { mkdir, open, readdir, realpath, stat } from 'node:fs/promises';"
+      },
+      {
+        "file": "lib/actions/tools/stickers.js",
+        "line": 28,
+        "text": "await mkdir(root, { recursive: true });"
+      },
+      {
+        "file": "lib/asr/recognize.js",
+        "line": 3,
+        "text": "import { access, mkdir, readFile, readdir, rm } from 'node:fs/promises';"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/actions/ask.js",
+        "line": 366,
+        "text": "const disposer = agentCtx.tools.register(tool);"
+      },
+      {
+        "file": "lib/actions/tools.js",
+        "line": 31,
+        "text": "disposers.push(agentCtx.tools.register(gated));"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/host/health.js",
+        "line": 4,
+        "text": "import { execFileSync } from 'node:child_process';"
+      },
+      {
+        "file": "lib/host/settings-remote.js",
+        "line": 1,
+        "text": "import { spawn } from 'node:child_process';"
+      },
+      {
+        "file": "lib/host/settings-remote.js",
+        "line": 433,
+        "text": "const child = spawn('su', ['-c', 'am start -S -n ' + pkg + '/.MainActivity'], { detached: true, stdio: 'ignore' });"
+      },
+      {
+        "file": "lib/media/audio.js",
+        "line": 2,
+        "text": "import { spawn } from 'node:child_process';"
+      },
+      {
+        "file": "lib/media/audio.js",
+        "line": 81,
+        "text": "const child = spawn(program, args, { stdio: ['ignore', 'ignore', 'pipe'] });"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 5,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "agentDefaultModel",
+    "agentPresets",
+    "agents",
+    "commands",
+    "llm",
+    "sessionPersistence",
+    "sessions",
+    "systemPrompt",
+    "tools",
+    "workspaceRegistry"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

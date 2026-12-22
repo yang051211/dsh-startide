@@ -1,7 +1,7 @@
 {
   "name": "yumingtao-diagram-generator",
-  "version": "1.0.4",
-  "scannedAt": "2026-11-26T09:55:04.216Z",
+  "version": "2.1.0",
+  "scannedAt": "2026-12-22T02:01:36.533Z",
   "icon": null,
   "network": {
     "hit": false,
@@ -31,9 +31,9 @@
         "text": "mkdirSync(targetDir, { recursive: true })"
       },
       {
-        "file": "skill/scripts/check-diagram.mjs",
-        "line": 25,
-        "text": "import { readFileSync } from 'node:fs';"
+        "file": "skill/scripts/browser-check.mjs",
+        "line": 5,
+        "text": "import { mkdirSync } from 'node:fs';"
       }
     ]
   },
@@ -42,8 +42,14 @@
     "evidence": []
   },
   "childProcess": {
-    "hit": false,
-    "evidence": []
+    "hit": true,
+    "evidence": [
+      {
+        "file": "skill/tests/renderer.test.mjs",
+        "line": 3,
+        "text": "import { execFileSync } from 'node:child_process';"
+      }
+    ]
   },
   "installScripts": {
     "hit": false,

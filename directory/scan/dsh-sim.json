@@ -1,0 +1,123 @@
+{
+  "name": "dsh-sim",
+  "version": "0.1.9",
+  "scannedAt": "2026-12-22T02:01:38.830Z",
+  "icon": "dsh-sim.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/client.js",
+        "line": 307,
+        "text": "fetch(url, { signal: this.abort.signal, cache: \"no-store\" })"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 331,
+        "text": "fetch(ROUTE + \"/control\", {"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 651,
+        "text": "const response = await fetch(ROUTE + path, {"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 666,
+        "text": "const response = await fetch(ROUTE + \"/devices\", { cache: \"no-store\" });"
+      },
+      {
+        "file": "lib/host/android.js",
+        "line": 83,
+        "text": "const response = await fetch(SCRCPY_URL, { redirect: 'follow' })"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/host/android.js",
+        "line": 17,
+        "text": "import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'"
+      },
+      {
+        "file": "lib/host/android.js",
+        "line": 80,
+        "text": "mkdirSync(CACHE_DIR, { recursive: true })"
+      },
+      {
+        "file": "lib/host/android.js",
+        "line": 87,
+        "text": "writeFileSync(cached, bytes, { mode: 0o644 })"
+      },
+      {
+        "file": "lib/host/android.js",
+        "line": 297,
+        "text": "writeFileSync(path, result.stdout)"
+      },
+      {
+        "file": "lib/host/android.js",
+        "line": 398,
+        "text": "const bytes = readFileSync(path)"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 15,
+        "text": "export const inject = ['tools']"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 24,
+        "text": "disposers.push(ctx.effect(() => ctx.tools.register(tool), `dsh-sim:${key}`))"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/host/android.js",
+        "line": 15,
+        "text": "import { execFile, spawn } from 'node:child_process'"
+      },
+      {
+        "file": "lib/host/android.js",
+        "line": 28,
+        "text": "execFile(file, args, { timeout: opts.timeout ?? 60_000, maxBuffer: 32 * 1024 * 1024, ...opts }, (error, stdout, stderr) => {"
+      },
+      {
+        "file": "lib/host/android.js",
+        "line": 57,
+        "text": "const child = spawn(sdk.emulator, ['-avd', avdName, '-no-boot-anim', '-no-audio', '-gpu', 'auto'], {"
+      },
+      {
+        "file": "lib/host/android.js",
+        "line": 127,
+        "text": "this.serverProcess = spawn(adbPath(), ["
+      },
+      {
+        "file": "lib/host/devices.js",
+        "line": 11,
+        "text": "import { execFile } from 'node:child_process'"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 2,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

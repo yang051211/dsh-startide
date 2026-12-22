@@ -1,0 +1,70 @@
+{
+  "name": "dsh-browser-suite",
+  "version": "0.3.14",
+  "scannedAt": "2026-12-22T02:01:39.207Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/client.js",
+        "line": 114,
+        "text": "return fetch(BRIDGE + pathname, init).then(function (res) {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/host/paths.js",
+        "line": 1,
+        "text": "import fs from 'node:fs';"
+      },
+      {
+        "file": "lib/host/paths.js",
+        "line": 44,
+        "text": "fs.mkdirSync(root, { recursive: true });"
+      },
+      {
+        "file": "lib/host/paths.js",
+        "line": 45,
+        "text": "for (const sub of SUBDIRS) fs.mkdirSync(path.join(root, sub), { recursive: true });"
+      },
+      {
+        "file": "lib/host/routes.js",
+        "line": 1,
+        "text": "import fs from 'node:fs';"
+      },
+      {
+        "file": "lib/host/routes.js",
+        "line": 39,
+        "text": "if (fs.statSync(file).size > DIAG_LIMIT) fs.writeFileSync(file, '');"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": false,
+    "evidence": []
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/host/open.js",
+        "line": 1,
+        "text": "import { spawn } from 'node:child_process';"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [],
+  "setupHints": [],
+  "skippedEntries": []
+}

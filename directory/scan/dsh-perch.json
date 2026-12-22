@@ -1,35 +1,35 @@
 {
   "name": "dsh-perch",
-  "version": "0.6.2",
-  "scannedAt": "2026-12-17T14:49:26.739Z",
+  "version": "1.1.0",
+  "scannedAt": "2026-12-22T02:01:35.626Z",
   "icon": null,
   "network": {
     "hit": true,
     "evidence": [
       {
-        "file": "lib/channels/douyin.js",
-        "line": 148,
-        "text": "`fetch(${JSON.stringify(target)}, { credentials: 'include' }).then((r) => r.text()).then((t) => t.slice(0, 400000)).catch((e) => 'ERR:' + e.message)`,"
+        "file": "plugin/client.js",
+        "line": 75,
+        "text": "const res = await fetch(url, { cache: 'no-store' });"
       },
       {
-        "file": "lib/client.js",
-        "line": 206,
-        "text": "const r = await fetch(API + path, { headers: { accept: 'application/json' } })"
+        "file": "plugin/client.js",
+        "line": 86,
+        "text": "        const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, cache: 'no-store', body: JSON.stringify(body == null ? {"
       },
       {
-        "file": "lib/client.js",
-        "line": 216,
-        "text": "const r = await fetch(API + path, {"
+        "file": "plugin/client.js",
+        "line": 169,
+        "text": "const res = await fetch(url, opt);"
       },
       {
-        "file": "lib/client.js",
-        "line": 3634,
-        "text": "fetch(API + '/state', { headers: { accept: 'application/json' } })"
+        "file": "plugin/index.js",
+        "line": 1973,
+        "text": "// 渠道先建：全关时这里是纯值 {client:null, accountId:null}，不 new WebSocket、不建文件/定时器、不连网。"
       },
       {
-        "file": "lib/douyinlook.js",
-        "line": 163,
-        "text": "return `fetch('${FEED_PATH}${n}&refresh_index=1',{credentials:'include'}).then(function(r){return r.text()})`"
+        "file": "src/worlddouyin.js",
+        "line": 152,
+        "text": "return `fetch('${FEED_PATH}${n}&refresh_index=1',{credentials:'include'}).then(function(r){return r.text()})`;"
       }
     ]
   },
@@ -37,29 +37,29 @@
     "hit": true,
     "evidence": [
       {
-        "file": "lib/audio.js",
-        "line": 21,
-        "text": "import { promises as fs } from 'node:fs'"
+        "file": "plugin/index.js",
+        "line": 11,
+        "text": "import { existsSync, readFileSync, statSync, writeFileSync, mkdirSync, renameSync, unlinkSync, rmSync } from 'node:fs';"
       },
       {
-        "file": "lib/audio.js",
-        "line": 158,
-        "text": "const wav = await fs.readFile(out)"
+        "file": "plugin/index.js",
+        "line": 410,
+        "text": "try { const pv = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')); if (typeof pv.version === 'string') PLUGIN_VERSION = pv.version;"
       },
       {
-        "file": "lib/audio.js",
-        "line": 165,
-        "text": "await fs.unlink(out).catch(() => {})"
+        "file": "plugin/index.js",
+        "line": 474,
+        "text": "const raw = fsi && typeof fsi.readFileSync === 'function' ? fsi.readFileSync(settingsFile(root), 'utf8') : readFileSync(settingsFile(root), 'utf8');"
       },
       {
-        "file": "lib/audio.js",
-        "line": 238,
-        "text": "await fs.writeFile(path, bytes, { mode: 0o600 })"
+        "file": "plugin/index.js",
+        "line": 981,
+        "text": "const o = JSON.parse(readFileSync(file, 'utf8'));"
       },
       {
-        "file": "lib/audio.js",
-        "line": 246,
-        "text": "cleanup: async () => { await fs.unlink(path).catch(() => {}) },"
+        "file": "plugin/index.js",
+        "line": 988,
+        "text": "mkdirSync(path.dirname(file), { recursive: true });"
       }
     ]
   },
@@ -67,29 +67,29 @@
     "hit": true,
     "evidence": [
       {
-        "file": "lib/ask.js",
-        "line": 289,
-        "text": "return ctx.tools.register("
+        "file": "plugin/index.js",
+        "line": 85,
+        "text": "export const inject = ['webServer', 'tools', 'systemPrompt', 'workspaceRegistry', 'sessionController'];"
       },
       {
-        "file": "lib/capture.js",
-        "line": 105,
-        "text": "return ctx.tools.register("
+        "file": "plugin/index.js",
+        "line": 389,
+        "text": "  try { const t = agent.ctx && agent.ctx.tools; if (t && typeof t.restrict === 'function') t.restrict({ allow: [...allowedHostToolsOf(config), ...PERCH_TOOLS] }"
       },
       {
-        "file": "lib/douyinlook.js",
-        "line": 573,
-        "text": "return ctx.tools.register("
+        "file": "plugin/index.js",
+        "line": 2192,
+        "text": "try { tools = ctx && ctx.tools; } catch { /* no tools surface */ }"
       },
       {
-        "file": "lib/herdiary.js",
-        "line": 70,
-        "text": "return ctx.tools.register("
+        "file": "plugin/index.js",
+        "line": 2207,
+        "text": "add(tools.register({"
       },
       {
-        "file": "lib/herdiary.js",
-        "line": 147,
-        "text": "return ctx.tools.register("
+        "file": "plugin/index.js",
+        "line": 2274,
+        "text": "// core-228 per-agent 收窄：只对她的 agent 调 agent.ctx.tools.restrict；禁止任何 profile/全局 scope 调 restrict。"
       }
     ]
   },
@@ -97,29 +97,24 @@
     "hit": true,
     "evidence": [
       {
-        "file": "lib/audio.js",
-        "line": 20,
-        "text": "import { spawn } from 'node:child_process'"
+        "file": "src/worlddouyin.js",
+        "line": 6,
+        "text": "import { spawn } from 'node:child_process';"
       },
       {
-        "file": "lib/audio.js",
-        "line": 108,
-        "text": "child = spawn(bin, args, { windowsHide: true, stdio: ['ignore', 'ignore', 'pipe'] })"
+        "file": "src/worlddouyin.js",
+        "line": 216,
+        "text": "try { child = spawn(exe, args, { stdio: 'ignore', windowsHide: true }); } catch { return { ok: false, why: 'browser-failed' }; }"
       },
       {
-        "file": "lib/bridge.js",
-        "line": 16,
-        "text": "import { spawn } from 'node:child_process'"
+        "file": "src/worldmedia.js",
+        "line": 7,
+        "text": "import { spawn } from 'node:child_process';"
       },
       {
-        "file": "lib/bridge.js",
-        "line": 89,
-        "text": "const child = spawn(p, Array.isArray(args) ? args : [], {"
-      },
-      {
-        "file": "lib/media.js",
-        "line": 17,
-        "text": "import { spawn, spawnSync } from 'node:child_process'"
+        "file": "src/worldmedia.js",
+        "line": 58,
+        "text": "try { child = spawn(bin, args, { windowsHide: true, stdio: ['ignore', 'ignore', 'pipe'] }); }"
       }
     ]
   },
@@ -128,13 +123,18 @@
     "evidence": []
   },
   "dependencies": 0,
-  "minifiedFiles": [],
-  "binaryFiles": [],
+  "minifiedFiles": [
+    "plugin/client.js"
+  ],
+  "binaryFiles": [
+    "bin/win32-x64/ffmpeg.exe"
+  ],
   "requiredServices": [
-    "connection",
     "sessionController",
+    "systemPrompt",
     "tools",
-    "webServer"
+    "webServer",
+    "workspaceRegistry"
   ],
   "setupHints": [],
   "skippedEntries": []
