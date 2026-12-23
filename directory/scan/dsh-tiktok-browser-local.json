@@ -1,0 +1,121 @@
+{
+  "name": "dsh-tiktok-browser-local",
+  "version": "0.2.9",
+  "scannedAt": "2026-12-23T07:36:58.851Z",
+  "icon": "dsh-tiktok-browser-local.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "browser-host.mjs",
+        "line": 216,
+        "text": "const response = await fetch(`${endpoint}/json/version`, { signal: AbortSignal.timeout(2000) });"
+      },
+      {
+        "file": "collect/archive.mjs",
+        "line": 148,
+        "text": "const res = await fetch(target, {"
+      },
+      {
+        "file": "proxy-check.mjs",
+        "line": 3,
+        "text": "import http from 'node:http';"
+      },
+      {
+        "file": "proxy-check.mjs",
+        "line": 159,
+        "text": "const request = http.request({"
+      },
+      {
+        "file": "services/aix-adapter.mjs",
+        "line": 229,
+        "text": "const response = await fetch(`https://api-h2.tiktokv.com/aweme/v1/feed/${query}`, {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "browser-host.mjs",
+        "line": 5,
+        "text": "import { copyFileSync, existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';"
+      },
+      {
+        "file": "browser-host.mjs",
+        "line": 42,
+        "text": "const parsed = JSON.parse(readFileSync(file, 'utf8'));"
+      },
+      {
+        "file": "browser-host.mjs",
+        "line": 52,
+        "text": "rmSync(file, { force: true });"
+      },
+      {
+        "file": "browser-host.mjs",
+        "line": 59,
+        "text": "mkdirSync(controlDir, { recursive: true });"
+      },
+      {
+        "file": "browser-host.mjs",
+        "line": 62,
+        "text": "writeFileSync(tmp, JSON.stringify(state, null, 2), 'utf8');"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "dsh-plugin.mjs",
+        "line": 9,
+        "text": "export const inject = ['tools'];"
+      },
+      {
+        "file": "dsh-plugin.mjs",
+        "line": 114,
+        "text": "for (const tool of definitions) disposers.push(ctx.tools.register(tool));"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "browser-host.mjs",
+        "line": 4,
+        "text": "import { spawn } from 'node:child_process';"
+      },
+      {
+        "file": "browser-host.mjs",
+        "line": 167,
+        "text": "const child = spawn(installation.path, args, { detached: false, stdio: 'ignore', windowsHide: false });"
+      },
+      {
+        "file": "collect/frames.mjs",
+        "line": 4,
+        "text": "import { execFileSync } from 'node:child_process';"
+      },
+      {
+        "file": "collect/pipeline.mjs",
+        "line": 14,
+        "text": "import { spawnSync } from 'node:child_process';"
+      },
+      {
+        "file": "collect/pipeline.mjs",
+        "line": 58,
+        "text": "const result = spawnSync("
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 1,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [],
+  "setupHints": [],
+  "skippedEntries": []
+}

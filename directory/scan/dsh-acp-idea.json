@@ -1,7 +1,7 @@
 {
   "name": "dsh-acp-idea",
-  "version": "0.1.10",
-  "scannedAt": "2026-12-21T16:54:26.135Z",
+  "version": "0.1.12",
+  "scannedAt": "2026-12-23T07:36:47.410Z",
   "icon": "dsh-acp-idea.svg",
   "network": {
     "hit": true,
@@ -19,27 +19,27 @@
       {
         "file": "bin/dsh-acp-idea.mjs",
         "line": 23,
-        "text": "import { appendFileSync, existsSync, writeFileSync } from 'node:fs'"
+        "text": "import { appendFileSync, existsSync, mkdirSync, writeFileSync } from 'node:fs'"
       },
       {
         "file": "bin/dsh-acp-idea.mjs",
-        "line": 114,
+        "line": 135,
         "text": "writeFileSync(patchPath, yamlText, 'utf8')"
       },
       {
         "file": "bin/dsh-acp-idea.mjs",
-        "line": 123,
+        "line": 144,
+        "text": "mkdirSync(dirname(resolved), { recursive: true })"
+      },
+      {
+        "file": "bin/dsh-acp-idea.mjs",
+        "line": 145,
         "text": "appendFileSync(resolved, `${new Date().toISOString()} [${dir}] ${line}\\n`, 'utf8')"
       },
       {
         "file": "bin/setup-idea.mjs",
         "line": 17,
         "text": "import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'"
-      },
-      {
-        "file": "bin/setup-idea.mjs",
-        "line": 117,
-        "text": "existing = JSON.parse(readFileSync(opts.configPath, 'utf8'))"
       }
     ]
   },
@@ -48,12 +48,12 @@
     "evidence": [
       {
         "file": "lib/dsh-runtime.js",
-        "line": 202,
+        "line": 234,
         "text": "mcpClient: requireDshModuleSync('@deepseek-ai/dsh-mcp-client'),"
       },
       {
         "file": "lib/dsh-runtime.js",
-        "line": 233,
+        "line": 265,
         "text": "importDshModule('@deepseek-ai/dsh-mcp-client'),"
       },
       {
@@ -78,7 +78,7 @@
       },
       {
         "file": "bin/dsh-acp-idea.mjs",
-        "line": 543,
+        "line": 618,
         "text": "const child = spawn(spawnExe, spawnArgs, {"
       },
       {
@@ -88,7 +88,7 @@
       },
       {
         "file": "lib/dsh-runtime.js",
-        "line": 263,
+        "line": 295,
         "text": "const res = spawnSync(nodePath, ['-p', 'process.versions.node'], {"
       }
     ]
@@ -106,6 +106,17 @@
     "sessionPersistence",
     "sessions"
   ],
-  "setupHints": [],
+  "setupHints": [
+    {
+      "file": "README.md",
+      "line": 60,
+      "text": "> Or install the launcher globally: `npm install -g dsh-acp-idea && dsh-acp-idea-setup --runtime cli`."
+    },
+    {
+      "file": "README.zh-CN.md",
+      "line": 73,
+      "text": "> 也可直接全局安装启动器：`npm install -g dsh-acp-idea && dsh-acp-idea-setup --runtime cli`。"
+    }
+  ],
   "skippedEntries": []
 }

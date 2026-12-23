@@ -1,0 +1,138 @@
+{
+  "name": "dsh-pure-search",
+  "version": "1.6.3",
+  "scannedAt": "2026-12-23T07:36:53.048Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 334,
+        "text": "const res = await fetch(`${API}${path}`, { headers: { accept: 'application/json' } });"
+      },
+      {
+        "file": "client.js",
+        "line": 341,
+        "text": "const res = await fetch(`${API}${path}`, {"
+      },
+      {
+        "file": "client.js",
+        "line": 406,
+        "text": "const res = await fetch(`${API}/dense`, {"
+      },
+      {
+        "file": "client.js",
+        "line": 444,
+        "text": "const res = await fetch(`${API}/reveal`, {"
+      },
+      {
+        "file": "scripts/check-release.mjs",
+        "line": 54,
+        "text": "const npmRes = await fetch(`https://registry.npmjs.org/${encodeURIComponent(pkg.name)}/latest`, {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/plugin.js",
+        "line": 8,
+        "text": "import fs from 'node:fs'"
+      },
+      {
+        "file": "lib/plugin.js",
+        "line": 827,
+        "text": "fs.readFileSync(path.join(kbRoot, 'sync-roots.json'), 'utf8').replace(/^\\uFEFF/, ''),"
+      },
+      {
+        "file": "lib/plugin.js",
+        "line": 842,
+        "text": "const parsed = JSON.parse(fs.readFileSync(path.join(kbRoot, 'sync-state.json'), 'utf8'))"
+      },
+      {
+        "file": "lib/plugin.js",
+        "line": 851,
+        "text": "fs.mkdirSync(kbRoot, { recursive: true })"
+      },
+      {
+        "file": "lib/plugin.js",
+        "line": 852,
+        "text": "fs.writeFileSync(path.join(kbRoot, 'sync-state.json'), JSON.stringify(next, null, 2))"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 7,
+        "text": "export const inject = ['tools']"
+      },
+      {
+        "file": "lib/plugin.js",
+        "line": 112,
+        "text": "* @param {object} ctx              DSH context (uses ctx.tools.register, ctx.effect)"
+      },
+      {
+        "file": "lib/plugin.js",
+        "line": 130,
+        "text": "if (!ctx || !ctx.tools || typeof ctx.tools.register !== 'function') {"
+      },
+      {
+        "file": "lib/plugin.js",
+        "line": 131,
+        "text": "throw new TypeError('applyPlugin requires ctx.tools.register')"
+      },
+      {
+        "file": "lib/plugin.js",
+        "line": 1424,
+        "text": "ctx.tools.register(defineTool(definition))"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/plugin.js",
+        "line": 11,
+        "text": "import { spawn } from 'node:child_process'"
+      },
+      {
+        "file": "lib/plugin.js",
+        "line": 1520,
+        "text": "spawn('explorer.exe', ['/select,', target], { detached: true, stdio: 'ignore' }).unref()"
+      },
+      {
+        "file": "lib/plugin.js",
+        "line": 1524,
+        "text": "spawn('open', ['-R', target], { detached: true, stdio: 'ignore' }).unref()"
+      },
+      {
+        "file": "lib/plugin.js",
+        "line": 1527,
+        "text": "spawn('xdg-open', [path.dirname(target)], { detached: true, stdio: 'ignore' }).unref()"
+      },
+      {
+        "file": "lib/plugin.js",
+        "line": 1678,
+        "text": "const child = spawn(enginePythonPath(),"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

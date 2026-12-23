@@ -1,0 +1,81 @@
+{
+  "name": "@beiwen/dsh-session-cleaner",
+  "version": "0.2.4",
+  "scannedAt": "2026-12-23T07:36:58.405Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/client.js",
+        "line": 55,
+        "text": "const response = await fetch(API + path, options)"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/artifact.js",
+        "line": 19,
+        "text": "import * as fs from 'node:fs/promises'"
+      },
+      {
+        "file": "lib/artifact.js",
+        "line": 147,
+        "text": "const text = await decodeArtifact(await fs.readFile(path), { isZstd })"
+      },
+      {
+        "file": "lib/artifact.js",
+        "line": 244,
+        "text": "await handle.writeFile(data)"
+      },
+      {
+        "file": "lib/artifact.js",
+        "line": 248,
+        "text": "try { await fs.rm(temp, { force: true }) } catch { /* uncommitted temp */ }"
+      },
+      {
+        "file": "lib/ops.js",
+        "line": 14,
+        "text": "import * as fs from 'node:fs/promises'"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/switches.js",
+        "line": 15,
+        "text": "*         name: \"@deepseek-ai/dsh-mcp-client\""
+      },
+      {
+        "file": "lib/switches.js",
+        "line": 42,
+        "text": "'  name: \"@deepseek-ai/dsh-mcp-client\"',"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": false,
+    "evidence": []
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "agents",
+    "sessionPersistence",
+    "sessions",
+    "webServer",
+    "workspaceRegistry"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

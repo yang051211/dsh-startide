@@ -1,0 +1,100 @@
+{
+  "name": "dsh-ocr-assist",
+  "version": "1.0.1",
+  "scannedAt": "2026-12-23T07:36:58.725Z",
+  "icon": "dsh-ocr-assist.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 23,
+        "text": "const response = await fetch('/ocr-assist' + route, {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 160,
+        "text": "const stat = await import('node:fs/promises').then((m) => m.stat(pathArg))"
+      },
+      {
+        "file": "index.js",
+        "line": 375,
+        "text": "const { mkdir } = await import('node:fs/promises')"
+      },
+      {
+        "file": "index.js",
+        "line": 376,
+        "text": "await mkdir(dir, { recursive: true })"
+      },
+      {
+        "file": "index.js",
+        "line": 381,
+        "text": "const { readdir, stat, unlink } = await import('node:fs/promises')"
+      },
+      {
+        "file": "index.js",
+        "line": 393,
+        "text": "await unlink(file)"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 18,
+        "text": "export const inject = ['tools', 'systemPrompt', 'webServer']"
+      },
+      {
+        "file": "index.js",
+        "line": 215,
+        "text": "ctx.tools.register({"
+      },
+      {
+        "file": "index.js",
+        "line": 264,
+        "text": "ctx.tools.register({"
+      },
+      {
+        "file": "index.js",
+        "line": 315,
+        "text": "ctx.tools.register({"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 12,
+        "text": "import { spawn } from 'node:child_process'"
+      },
+      {
+        "file": "index.js",
+        "line": 92,
+        "text": "const child = spawn("
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 2,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "systemPrompt",
+    "tools",
+    "webServer"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

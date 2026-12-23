@@ -1,0 +1,133 @@
+{
+  "name": "dsh-threadlight",
+  "version": "0.1.0",
+  "scannedAt": "2026-12-23T07:36:59.587Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/dsh-client.js",
+        "line": 290,
+        "text": "const response = await fetch(url, { headers: { accept: 'application/json' } })"
+      },
+      {
+        "file": "lib/dsh-drafts.js",
+        "line": 149,
+        "text": "const response = await fetch('api/' + route + (method === 'GET' ? '?' + new URLSearchParams(body) : ''), method === 'GET'"
+      },
+      {
+        "file": "lib/dsh-launch.js",
+        "line": 17,
+        "text": "const response = await fetch('api/' + route, {"
+      },
+      {
+        "file": "lib/dsh-notes.js",
+        "line": 56,
+        "text": "const response = await fetch(route, options)"
+      },
+      {
+        "file": "lib/dsh-review.js",
+        "line": 68,
+        "text": "const response = await fetch(url, { method, signal, ...(method !== 'GET' ? {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "bin/dsh-threadlight.mjs",
+        "line": 2,
+        "text": "import { lstat, readdir } from 'node:fs/promises'"
+      },
+      {
+        "file": "index.mjs",
+        "line": 10,
+        "text": "export const inject = ['tools', 'fs', 'workingDirectory']"
+      },
+      {
+        "file": "lib/document-session.mjs",
+        "line": 2,
+        "text": "import { access, lstat, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'"
+      },
+      {
+        "file": "lib/document-session.mjs",
+        "line": 75,
+        "text": "await mkdir(home)"
+      },
+      {
+        "file": "lib/document-session.mjs",
+        "line": 76,
+        "text": "await mkdir(taskFiles, { recursive: true })"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.mjs",
+        "line": 10,
+        "text": "export const inject = ['tools', 'fs', 'workingDirectory']"
+      },
+      {
+        "file": "index.mjs",
+        "line": 289,
+        "text": "ctx.effect(() => ctx.tools.register({"
+      },
+      {
+        "file": "index.mjs",
+        "line": 326,
+        "text": "ctx.effect(() => ctx.tools.register({"
+      },
+      {
+        "file": "index.mjs",
+        "line": 346,
+        "text": "ctx.effect(() => ctx.tools.register({"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/document-session.mjs",
+        "line": 1,
+        "text": "import { spawn } from 'node:child_process'"
+      },
+      {
+        "file": "lib/document-session.mjs",
+        "line": 37,
+        "text": "const child = spawn(process.execPath, [cli, '--profile', 'headless',"
+      },
+      {
+        "file": "lib/git-workspace.mjs",
+        "line": 1,
+        "text": "import { execFile } from 'node:child_process'"
+      },
+      {
+        "file": "lib/implementation-evidence.mjs",
+        "line": 1,
+        "text": "import { execFile } from 'node:child_process'"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [
+    "dist/draft-diagram.js",
+    "dist/dsh-floating.js"
+  ],
+  "binaryFiles": [],
+  "requiredServices": [
+    "fs",
+    "tools",
+    "workingDirectory"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

@@ -1,0 +1,77 @@
+{
+  "name": "@ponydev/dsh-im",
+  "version": "0.11.1",
+  "scannedAt": "2026-12-23T07:36:53.639Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/channels/qq.js",
+        "line": 912,
+        "text": "/** 建立一条网关连接：取 token → GET /gateway → new WebSocket（不等待 READY，状态由帧驱动）。 */"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 578,
+        "text": "res = await fetch('/im', init)"
+      },
+      {
+        "file": "lib/engine/engine.js",
+        "line": 566,
+        "text": "const response = await handler.fetch(new Request(url, { signal: AbortSignal.timeout(120_000) }))"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/channels/dingtalk.js",
+        "line": 24,
+        "text": "import { openAsBlob } from 'node:fs'"
+      },
+      {
+        "file": "lib/channels/dingtalk.js",
+        "line": 25,
+        "text": "import { mkdtemp, rm, writeFile } from 'node:fs/promises'"
+      },
+      {
+        "file": "lib/channels/dingtalk.js",
+        "line": 701,
+        "text": "await writeFile(path, data, { mode: 0o600 })"
+      },
+      {
+        "file": "lib/channels/dingtalk.js",
+        "line": 711,
+        "text": "await rm(dir, { recursive: true, force: true })"
+      },
+      {
+        "file": "lib/channels/wecom.js",
+        "line": 29,
+        "text": "import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": false,
+    "evidence": []
+  },
+  "childProcess": {
+    "hit": false,
+    "evidence": []
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "agents",
+    "webServer"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}
