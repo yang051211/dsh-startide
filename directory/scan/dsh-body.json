@@ -1,0 +1,86 @@
+{
+  "name": "dsh-body",
+  "version": "0.1.2",
+  "scannedAt": "2026-12-23T00:39:24.461Z",
+  "icon": "dsh-body.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 592,
+        "text": "const r = await fetch(`${t.baseUrl}/health`, { signal: AbortSignal.timeout(timeoutMs) })"
+      },
+      {
+        "file": "index.js",
+        "line": 606,
+        "text": "const r = await fetch(`${t.baseUrl}/prompt`, { signal: AbortSignal.timeout(timeoutMs) })"
+      },
+      {
+        "file": "index.js",
+        "line": 625,
+        "text": "const r = await fetch(`${t.baseUrl}/state`, { signal: AbortSignal.timeout(timeoutMs) })"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 56,
+        "text": "import fs from 'node:fs'"
+      },
+      {
+        "file": "index.js",
+        "line": 105,
+        "text": "fs.appendFileSync(LOG_PATH, `[${new Date().toISOString()}] ${line}\\n`, 'utf8')"
+      },
+      {
+        "file": "index.js",
+        "line": 180,
+        "text": "raw = fs.readFileSync(file, 'utf8')"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": false,
+    "evidence": []
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 59,
+        "text": "import { execFile } from 'node:child_process'"
+      },
+      {
+        "file": "index.js",
+        "line": 239,
+        "text": "child = execFile("
+      },
+      {
+        "file": "index.js",
+        "line": 305,
+        "text": "execFile("
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [],
+  "setupHints": [
+    {
+      "file": "README.md",
+      "line": 15,
+      "text": "The kernel uses only the Python standard library, so there is no `pip install` step."
+    }
+  ],
+  "skippedEntries": []
+}

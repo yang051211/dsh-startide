@@ -1,0 +1,103 @@
+{
+  "name": "dshgo-vmbridge",
+  "version": "1.0.0",
+  "scannedAt": "2026-12-23T00:39:22.213Z",
+  "icon": null,
+  "network": {
+    "hit": false,
+    "evidence": []
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 13,
+        "text": "import fs from 'node:fs'"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 29,
+        "text": "try { return JSON.parse(fs.readFileSync(STATE, 'utf8')) } catch { return {} }"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 32,
+        "text": "try { fs.writeFileSync(STATE, JSON.stringify(s, null, 2)) } catch {}"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 117,
+        "text": "try { fs.mkdirSync(path.join(os.tmpdir(), 'vmbridge'), { recursive: true }) } catch {}"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 382,
+        "text": "try { fs.appendFileSync(dbgFile, line) } catch {}"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 21,
+        "text": "// cordis 靠这个数组把服务注入进 apply 的 ctx；不写就拿不到 ctx.tools"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 22,
+        "text": "export const inject = ['tools']"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 386,
+        "text": "const reg = (t) => { ctx.tools.register(t) }"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 17,
+        "text": "import { execFile, execFileSync } from 'node:child_process'"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 67,
+        "text": "execFile(ADB, args, {"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "tools"
+  ],
+  "setupHints": [
+    {
+      "file": "README.md",
+      "line": 69,
+      "text": "cp -r dshgo-vmbridge \"$DSH_HOME/dsh-go/plugins/local-vmbridge\""
+    },
+    {
+      "file": "README.md",
+      "line": 72,
+      "text": "dsh plugin --profile web add \"$DSH_HOME/dsh-go/plugins/local-vmbridge\""
+    },
+    {
+      "file": "README.md",
+      "line": 77,
+      "text": "也可以直接把本目录软链到 `$DSH_HOME/dsh-go/plugins/local-vmbridge` 再执行第 2 步。"
+    }
+  ],
+  "skippedEntries": []
+}

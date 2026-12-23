@@ -1,0 +1,84 @@
+{
+  "name": "dsh-plugin-sandbox-mode",
+  "version": "0.1.4",
+  "scannedAt": "2026-12-23T00:39:24.746Z",
+  "icon": "dsh-plugin-sandbox-mode.svg",
+  "network": {
+    "hit": false,
+    "evidence": []
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 14,
+        "text": "import { promises as fs } from 'node:fs'"
+      },
+      {
+        "file": "index.js",
+        "line": 299,
+        "text": "await fs.mkdir(root, { recursive: true })"
+      },
+      {
+        "file": "index.js",
+        "line": 302,
+        "text": "await fs.writeFile(ignore, '*\\n!.gitignore\\n', 'utf8')"
+      },
+      {
+        "file": "index.js",
+        "line": 326,
+        "text": "return await fs.readFile(sandbox.doc, 'utf8')"
+      },
+      {
+        "file": "index.js",
+        "line": 335,
+        "text": "await fs.writeFile(sandbox.doc, text, 'utf8')"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 71,
+        "text": "export const inject = ['tools', 'shell', 'systemPrompt']"
+      },
+      {
+        "file": "index.js",
+        "line": 662,
+        "text": "const disposers = tools.map((tool) => ctx.tools.register(tool))"
+      },
+      {
+        "file": "index.js",
+        "line": 709,
+        "text": "const globalNames = ctx.tools"
+      },
+      {
+        "file": "index.js",
+        "line": 714,
+        "text": "const next = ctx.tools.restrict({ deny: globalNames })"
+      },
+      {
+        "file": "index.js",
+        "line": 726,
+        "text": "const stopGuard = ctx.tools.guard((execution) => {"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": false,
+    "evidence": []
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [],
+  "setupHints": [],
+  "skippedEntries": []
+}

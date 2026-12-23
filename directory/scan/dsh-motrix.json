@@ -1,35 +1,35 @@
 {
   "name": "dsh-motrix",
-  "version": "0.0.3",
-  "scannedAt": "2026-11-09T08:10:18.983Z",
+  "version": "0.0.4",
+  "scannedAt": "2026-12-23T00:39:22.324Z",
   "icon": "dsh-motrix.svg",
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "lib/guard.js",
-        "line": 88,
+        "line": 14,
+        "text": "* （写 stdout）、`curl -o /dev/null`、`-o -`、`curl -I`、`wget --spider`、"
+      },
+      {
+        "file": "lib/guard.js",
+        "line": 96,
         "text": "[\"iwr\", \"Invoke-WebRequest\"],"
       },
       {
         "file": "lib/guard.js",
-        "line": 89,
+        "line": 97,
         "text": "[\"invoke-webrequest\", \"Invoke-WebRequest\"],"
       },
       {
         "file": "lib/guard.js",
-        "line": 97,
-        "text": "* wget 也有默认落盘，但 `-O -` / `-qO-` / `--spider` 例外，单独处理。"
+        "line": 105,
+        "text": "* （wget 同样默认落盘，但 `-O -` / `-qO-` / `--spider` 例外，单独处理）。"
       },
       {
         "file": "lib/guard.js",
-        "line": 205,
-        "text": "/** PowerShell 的显式落盘参数（iwr / Invoke-WebRequest）。 */"
-      },
-      {
-        "file": "lib/guard.js",
-        "line": 213,
-        "text": "/** wget 只取头：`--spider`。 */"
+        "line": 143,
+        "text": "* 否则 `curl -o 'data(beta).zip'`、`-d '{\"a\":\"b\"}'` 会被切成两段而丢掉文件名。"
       }
     ]
   },
@@ -67,19 +67,29 @@
     "hit": true,
     "evidence": [
       {
+        "file": "lib/guard.js",
+        "line": 5,
+        "text": "* 通过 `ctx.tools.guard` 做一次窄口径检查——shell 类工具里出现"
+      },
+      {
         "file": "lib/index.js",
         "line": 51,
         "text": "const inject = [\"tools\", \"systemPrompt\"];"
       },
       {
         "file": "lib/index.js",
-        "line": 129,
-        "text": "text: ({ scope }) => ctx.tools.get(\"motrix\", scope) === undefined ? \"\" : SYSTEM_SECTION_TEXT"
+        "line": 112,
+        "text": "// 内置下载守卫：用单调的 ctx.tools.guard 拦截 shell 大文件下载；自身异常一律放行。"
       },
       {
-        "file": "lib/tools.js",
-        "line": 832,
-        "text": "ctx.tools.register(defineTool({"
+        "file": "lib/index.js",
+        "line": 114,
+        "text": "ctx.tools.guard((exec) => {"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 130,
+        "text": "text: ({ scope }) => ctx.tools.get(\"motrix\", scope) === undefined ? \"\" : MOTRIX_GUIDANCE_TEXT"
       }
     ]
   },
@@ -120,7 +130,7 @@
     {
       "file": "cordis.patch.yml",
       "line": 8,
-      "text": "# 前置：Motrix 桌面应用 + `npm install -g @motrix/cli@latest`。"
+      "text": "# 前置：Motrix 桌面应用、`npm install -g @motrix/cli@latest`、"
     },
     {
       "file": "README.md",

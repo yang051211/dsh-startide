@@ -1,0 +1,71 @@
+{
+  "name": "dsh-session-detox",
+  "version": "0.3.3",
+  "scannedAt": "2026-12-23T00:39:25.534Z",
+  "icon": null,
+  "network": {
+    "hit": false,
+    "evidence": []
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/blocks.js",
+        "line": 3,
+        "text": "import fs from 'node:fs';"
+      },
+      {
+        "file": "lib/config.js",
+        "line": 2,
+        "text": "import fs from 'node:fs';"
+      },
+      {
+        "file": "lib/config.js",
+        "line": 26,
+        "text": "return normalizeConfig(JSON.parse(fs.readFileSync(CONFIG_FILE, 'utf8')));"
+      },
+      {
+        "file": "lib/config.js",
+        "line": 42,
+        "text": "fs.mkdirSync(path.dirname(CONFIG_FILE), { recursive: true });"
+      },
+      {
+        "file": "lib/config.js",
+        "line": 43,
+        "text": "fs.writeFileSync(CONFIG_FILE, JSON.stringify(next, null, 2) + '\\n', 'utf8');"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 17,
+        "text": "export const inject = ['tools'];"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 356,
+        "text": "ctx.effect(() => ctx.tools.register(tool), `dsh-session-detox: ${tool.name}`);"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": false,
+    "evidence": []
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

@@ -1,0 +1,131 @@
+{
+  "name": "powerdsh",
+  "version": "0.5.4",
+  "scannedAt": "2026-12-23T00:39:20.608Z",
+  "icon": "powerdsh.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 1506,
+        "text": "var pending = fetch(url, { headers: { accept: 'application/json' } }).then(function (res) {"
+      },
+      {
+        "file": "client.js",
+        "line": 1523,
+        "text": "return fetch('/pdsh/api?' + qs.toString(), {"
+      },
+      {
+        "file": "host/exec-policy.js",
+        "line": 312,
+        "text": "/\\b(iwr|irm|Invoke-WebRequest|Invoke-RestMethod)\\b[^\\n|]*\\|\\s*(iex|Invoke-Expression)\\b/i.test(code),"
+      },
+      {
+        "file": "host/surface.js",
+        "line": 278,
+        "text": "const response = await fetch(url, {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "host/accommodate.js",
+        "line": 16,
+        "text": "import fs from 'node:fs/promises'"
+      },
+      {
+        "file": "host/accommodate.js",
+        "line": 117,
+        "text": "return fs.readFile(path.join(root, '.pdsh', 'nodes', `${id}.md`), 'utf8').catch(() => null)"
+      },
+      {
+        "file": "host/accommodate.js",
+        "line": 126,
+        "text": "await fs.writeFile(path.join(root, '.pdsh', 'nodes', `${id}.md`), next, 'utf8')"
+      },
+      {
+        "file": "host/accommodate.js",
+        "line": 142,
+        "text": "await fs.writeFile(path.join(root, '.pdsh', 'nodes', `${id}.md`), withoutConflictFlag(mine), 'utf8')"
+      },
+      {
+        "file": "host/accommodate.js",
+        "line": 144,
+        "text": "await fs.writeFile(path.join(root, '.pdsh', 'nodes', `${other}.md`), nextTheirs, 'utf8')"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "host/prompt.js",
+        "line": 9,
+        "text": "* { temperature, topP, maxTokens, reasoningEffort }。工具限制走 `ctx.tools.guard`，"
+      },
+      {
+        "file": "host/surface.js",
+        "line": 315,
+        "text": "* 名字不是 `run_code`：宿主的 `ctx.tools.register()` 把 `run_code` 保留给 PTC 模式的"
+      },
+      {
+        "file": "host/surface.js",
+        "line": 1380,
+        "text": "* `ctx.tools.guard` 的返回值契约：放行 = `undefined`，拒绝 = 理由字符串。"
+      },
+      {
+        "file": "host/surface.js",
+        "line": 1390,
+        "text": "*   1. 注入层 `agent.ctx.tools.restrict({ deny })`——schema 不进 systemPrompt（agent/created）;"
+      },
+      {
+        "file": "host/surface.js",
+        "line": 4352,
+        "text": "* 工具注册结果。`ctx.tools.register()` 会抛错（保留名 `run_code`、同层重名、缺 output"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "host/browser.js",
+        "line": 26,
+        "text": "import { spawn } from 'node:child_process'"
+      },
+      {
+        "file": "host/core.js",
+        "line": 13,
+        "text": "import { execFile } from 'node:child_process'"
+      },
+      {
+        "file": "host/exec.js",
+        "line": 8,
+        "text": "import { spawn } from 'node:child_process'"
+      },
+      {
+        "file": "host/exec.js",
+        "line": 210,
+        "text": "const probe = spawn('systemd-run', ['--user', '--scope', '--quiet', '--', 'true'], { stdio: 'ignore', env })"
+      },
+      {
+        "file": "host/exec.js",
+        "line": 358,
+        "text": "spawn('taskkill', ['/pid', String(child.pid), '/T', '/F'], { windowsHide: true, stdio: 'ignore' }).on('error', () => {})"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [],
+  "setupHints": [],
+  "skippedEntries": []
+}

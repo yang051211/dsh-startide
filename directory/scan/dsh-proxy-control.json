@@ -1,0 +1,65 @@
+{
+  "name": "dsh-proxy-control",
+  "version": "1.0.0",
+  "scannedAt": "2026-12-23T00:39:25.260Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client/client.js",
+        "line": 166,
+        "text": "const response = await fetch(path, Object.assign({ cache: 'no-store' }, init))"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 557,
+        "text": "const response = await fetch(target, { redirect: \"manual\", signal: AbortSignal.timeout(PROBE_TIMEOUT_MS) });"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/runtime.js",
+        "line": 16,
+        "text": "import { existsSync, readFileSync, realpathSync } from \"node:fs\";"
+      },
+      {
+        "file": "lib/runtime.js",
+        "line": 125,
+        "text": "const manifest = JSON.parse(readFileSync(manifestPath, \"utf8\"));"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": false,
+    "evidence": []
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/system-proxy.js",
+        "line": 16,
+        "text": "import { execFile } from \"node:child_process\";"
+      },
+      {
+        "file": "lib/system-proxy.js",
+        "line": 38,
+        "text": "execFile(file, args, { timeout: timeoutMs, windowsHide: true, encoding: \"utf8\" }, (error, stdout) => {"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [],
+  "setupHints": [],
+  "skippedEntries": []
+}

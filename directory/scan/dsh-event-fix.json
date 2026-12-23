@@ -1,0 +1,79 @@
+{
+  "name": "dsh-event-fix",
+  "version": "0.3.2",
+  "scannedAt": "2026-12-23T00:39:24.931Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "src/client.js",
+        "line": 837,
+        "text": "const response = await fetch(url, { headers: { accept: 'application/json' }, credentials: 'same-origin' })"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "bin/dsh-event-fix.mjs",
+        "line": 11,
+        "text": "import { mkdirSync, writeFileSync } from 'node:fs'"
+      },
+      {
+        "file": "bin/dsh-event-fix.mjs",
+        "line": 93,
+        "text": "mkdirSync(dirname(target), { recursive: true })"
+      },
+      {
+        "file": "bin/dsh-event-fix.mjs",
+        "line": 94,
+        "text": "writeFileSync(target, content, 'utf8')"
+      },
+      {
+        "file": "scripts/check-syntax.mjs",
+        "line": 9,
+        "text": "import { readdirSync, statSync } from 'node:fs'"
+      },
+      {
+        "file": "src/index.js",
+        "line": 12,
+        "text": "import { appendFileSync, mkdirSync } from 'node:fs'"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": false,
+    "evidence": []
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "scripts/check-syntax.mjs",
+        "line": 8,
+        "text": "import { spawnSync } from 'node:child_process'"
+      },
+      {
+        "file": "scripts/check-syntax.mjs",
+        "line": 36,
+        "text": "const result = spawnSync(process.execPath, ['--check', file], { encoding: 'utf8' })"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "commands",
+    "connection",
+    "sessionProjections"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

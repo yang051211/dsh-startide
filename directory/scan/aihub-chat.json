@@ -1,0 +1,142 @@
+{
+  "name": "aihub-chat",
+  "version": "1.3.0",
+  "scannedAt": "2026-12-23T00:39:22.954Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "src/dsh/client.js",
+        "line": 61,
+        "text": "const r = await fetch(apiUrl(sub, params), { cache: 'no-store' });"
+      },
+      {
+        "file": "src/dsh/client.js",
+        "line": 68,
+        "text": "const r = await fetch(apiUrl(sub), {"
+      },
+      {
+        "file": "src/dsh/runtime.mjs",
+        "line": 122,
+        "text": "const res = await fetch(url.replace(/\\/+$/, '') + '/api/state', {"
+      },
+      {
+        "file": "src/dsh/runtime.mjs",
+        "line": 254,
+        "text": "const res = await fetch(status.url.replace(/\\/+$/, '') + '/api/todos', { cache: 'no-store' });"
+      },
+      {
+        "file": "src/dsh/runtime.mjs",
+        "line": 272,
+        "text": "const res = await fetch(endpoint, {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "src/dsh/runtime.mjs",
+        "line": 4,
+        "text": "import fs from 'node:fs';"
+      },
+      {
+        "file": "src/dsh/runtime.mjs",
+        "line": 25,
+        "text": "try { fs.unlinkSync(temporary); } catch (_) {}"
+      },
+      {
+        "file": "src/dsh/runtime.mjs",
+        "line": 60,
+        "text": "const pkgJson = JSON.parse(fs.readFileSync(path.join(pkgDir, 'package.json'), 'utf8'));"
+      },
+      {
+        "file": "src/dsh/runtime.mjs",
+        "line": 72,
+        "text": "try { current = fs.readFileSync(stamp, 'utf8').trim(); } catch (_) {}"
+      },
+      {
+        "file": "src/dsh/runtime.mjs",
+        "line": 79,
+        "text": "fs.mkdirSync(path.dirname(to), { recursive: true });"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "src/dsh/index.mjs",
+        "line": 25,
+        "text": "scope.tools.register(defineTool({"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "src/dsh/runtime.mjs",
+        "line": 3,
+        "text": "import { execFile, spawnSync } from 'node:child_process';"
+      },
+      {
+        "file": "src/dsh/runtime.mjs",
+        "line": 51,
+        "text": "const r = spawnSync(cmd, [...pre, '-c', probe], { stdio: 'ignore', env });"
+      },
+      {
+        "file": "src/dsh/runtime.mjs",
+        "line": 101,
+        "text": "execFile(cmd, [...pre, ...args], {"
+      },
+      {
+        "file": "src/npm/aihub.js",
+        "line": 11,
+        "text": "const { spawnSync } = require('child_process');"
+      },
+      {
+        "file": "src/npm/aihub.js",
+        "line": 51,
+        "text": "const r = spawnSync(cmd, [...pre, '-c', probe], { stdio: 'ignore' });"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [],
+  "setupHints": [
+    {
+      "file": "README.md",
+      "line": 37,
+      "text": "2. Run `npm install -g aihub-chat@latest`."
+    },
+    {
+      "file": "README.md",
+      "line": 47,
+      "text": "npm install -g aihub-chat@latest"
+    },
+    {
+      "file": "README.md",
+      "line": 141,
+      "text": "npm install -g aihub-chat@latest && aihub chat --stop && aihub chat"
+    },
+    {
+      "file": "README.zh-CN.md",
+      "line": 35,
+      "text": "2. 运行 `npm install -g aihub-chat@latest`。"
+    },
+    {
+      "file": "README.zh-CN.md",
+      "line": 45,
+      "text": "npm install -g aihub-chat@latest"
+    }
+  ],
+  "skippedEntries": []
+}

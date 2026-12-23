@@ -1,0 +1,102 @@
+{
+  "name": "dsh-snowluma-control",
+  "version": "0.1.1",
+  "scannedAt": "2026-12-23T00:39:24.317Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/client.js",
+        "line": 95,
+        "text": "const res = await fetch(API + path, {"
+      },
+      {
+        "file": "scripts/check-rings.mjs",
+        "line": 36,
+        "text": "const res = await fetch(url, { signal: AbortSignal.timeout(20_000) });"
+      },
+      {
+        "file": "scripts/check-rings.mjs",
+        "line": 125,
+        "text": "console.error(`手动查：curl -s ${args.base}/${ver} && echo && curl -s ${args.base}/latest`);"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/controller.js",
+        "line": 3,
+        "text": "import { existsSync } from 'node:fs';"
+      },
+      {
+        "file": "lib/detect.js",
+        "line": 1,
+        "text": "import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';"
+      },
+      {
+        "file": "lib/detect.js",
+        "line": 22,
+        "text": "pkgName = JSON.parse(readFileSync(join(dir, 'package.json'), 'utf8')).name ?? null;"
+      },
+      {
+        "file": "lib/store.js",
+        "line": 1,
+        "text": "import { existsSync, readFileSync, writeFileSync, renameSync, mkdirSync } from 'node:fs';"
+      },
+      {
+        "file": "lib/store.js",
+        "line": 16,
+        "text": "const raw = JSON.parse(readFileSync(file, 'utf8'));"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": false,
+    "evidence": []
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/controller.js",
+        "line": 1,
+        "text": "import { spawn } from 'node:child_process';"
+      },
+      {
+        "file": "lib/detect.js",
+        "line": 4,
+        "text": "import { execFile } from 'node:child_process';"
+      },
+      {
+        "file": "lib/node-resolve.js",
+        "line": 1,
+        "text": "import { execFile } from 'node:child_process';"
+      },
+      {
+        "file": "lib/procs.js",
+        "line": 1,
+        "text": "import { execFile } from 'node:child_process';"
+      },
+      {
+        "file": "scripts/check-rings.mjs",
+        "line": 14,
+        "text": "import { execFileSync } from 'node:child_process';"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "webServer"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

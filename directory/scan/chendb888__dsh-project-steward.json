@@ -1,0 +1,124 @@
+{
+  "name": "@chendb888/dsh-project-steward",
+  "version": "0.2.5",
+  "scannedAt": "2026-12-23T00:39:16.818Z",
+  "icon": "chendb888__dsh-project-steward.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 88,
+        "text": "try { const r = await fetch(path, { cache: 'no-store' }); if (r.ok) { const j = await r.json(); if (j && (j.ok !== false)) return j } } catch {}"
+      },
+      {
+        "file": "client.js",
+        "line": 93,
+        "text": "tion post(path, body) { const r = await fetch(path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body || {}) }); retu"
+      },
+      {
+        "file": "src/channel-import.js",
+        "line": 8,
+        "text": "const defaultFetch = (...a) => globalThis.fetch(...a)"
+      },
+      {
+        "file": "src/channel-import.js",
+        "line": 27,
+        "text": "const r = await this.fetch(`https://registry.npmjs.org/-/v1/search?text=maintainer:${account}&size=50`)"
+      },
+      {
+        "file": "src/collector-sched.js",
+        "line": 76,
+        "text": "try { result = await adapter.fetch(items, channel.credentialRef, this.io); lastErr = null; break }"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "src/changelog.js",
+        "line": 2,
+        "text": "import { readFileSync } from 'node:fs'"
+      },
+      {
+        "file": "src/changelog.js",
+        "line": 7,
+        "text": "const cl = readFileSync(join(root, 'CHANGELOG.md'), 'utf8')"
+      },
+      {
+        "file": "src/channel-import.js",
+        "line": 2,
+        "text": "import { existsSync, readdirSync } from 'node:fs'"
+      },
+      {
+        "file": "src/checkers/index.js",
+        "line": 3,
+        "text": "import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'"
+      },
+      {
+        "file": "src/checkers/index.js",
+        "line": 12,
+        "text": "readFile: p => { try { return readFileSync(p, 'utf8') } catch { return '' } },"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 9,
+        "text": "export const inject = ['tools', 'webServer']"
+      },
+      {
+        "file": "src/tools.js",
+        "line": 103,
+        "text": "disposers.push(ctx.tools.register({ output: defaultOutput, ...tool }))"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "src/channel-import.js",
+        "line": 4,
+        "text": "import { spawnSync } from 'node:child_process'"
+      },
+      {
+        "file": "src/channel-import.js",
+        "line": 37,
+        "text": "      const r = spawnSync('gh', ['api', `users/${account}/repos`, '--jq', '.[] | {name:.name,full_name:.full_name,url:.html_url,description:.description,pushed_"
+      },
+      {
+        "file": "src/checkers/index.js",
+        "line": 5,
+        "text": "import { spawnSync } from 'node:child_process'"
+      },
+      {
+        "file": "src/checkers/index.js",
+        "line": 14,
+        "text": "    try { const r = spawnSync('git', ['-C', root, ...args], { encoding: 'utf8', timeout: 15000 }); return { code: r.status ?? 1, out: (r.stdout || '') + (r.stde"
+      },
+      {
+        "file": "src/collectors/index.js",
+        "line": 3,
+        "text": "import { spawnSync } from 'node:child_process'"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 2,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "tools",
+    "webServer"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

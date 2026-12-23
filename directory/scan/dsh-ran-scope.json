@@ -1,35 +1,35 @@
 {
   "name": "dsh-ran-scope",
-  "version": "0.2.2",
-  "scannedAt": "2026-12-20T23:06:13.260Z",
+  "version": "0.2.3",
+  "scannedAt": "2026-12-23T00:39:17.678Z",
   "icon": "dsh-ran-scope.png",
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "client.js",
-        "line": 228,
+        "line": 231,
         "text": "const res = await fetch(`/api/dsh-ran-scope/v2/dashboard?${q.toString()}`, { credentials: 'same-origin', headers, signal: ctrl.signal })"
       },
       {
         "file": "client.js",
-        "line": 243,
+        "line": 246,
         "text": "            const res = await fetch('/api/dsh-ran-scope/v2/action', { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' "
       },
       {
         "file": "client.js",
-        "line": 271,
+        "line": 274,
         "text": "const res = await fetch(`/api/dsh-ran-scope/v2/sessions?offset=${Number(offset) || 0}&limit=20`, { credentials: 'same-origin' })"
       },
       {
         "file": "client.js",
-        "line": 281,
+        "line": 284,
         "text": "const res = await fetch('/api/dsh-ran-scope/v2/sessions/residues', { credentials: 'same-origin' })"
       },
       {
         "file": "client.js",
-        "line": 296,
-        "text": "            const res = await fetch('/api/dsh-ran-scope/v2/usage/balance/refresh', { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'app"
+        "line": 297,
+        "text": "const res = await fetch('/api/dsh-ran-scope/v2/settings/backups', { credentials: 'same-origin' })"
       }
     ]
   },
@@ -43,23 +43,23 @@
       },
       {
         "file": "lib/adapters/dsh/host.js",
-        "line": 292,
+        "line": 311,
         "text": "const cmd = readFileSync(`/proc/${name}/cmdline`).toString('utf8').replace(/\\0/g, ' ').trim();"
       },
       {
-        "file": "lib/ledger/ledger.js",
-        "line": 141,
-        "text": "const { readFileSync } = await import('node:fs');"
-      },
-      {
-        "file": "lib/ledger/ledger.js",
-        "line": 143,
-        "text": "const raw = readFileSync(file);"
-      },
-      {
-        "file": "lib/ledger/pricing.js",
+        "file": "lib/core/version.js",
         "line": 1,
-        "text": "import { existsSync } from 'node:fs';"
+        "text": "import { readFileSync } from 'node:fs';"
+      },
+      {
+        "file": "lib/core/version.js",
+        "line": 7,
+        "text": "const pkg = JSON.parse(readFileSync(join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'package.json'), 'utf8'));"
+      },
+      {
+        "file": "lib/ledger/ledger.js",
+        "line": 124,
+        "text": "const { readFileSync } = await import('node:fs');"
       }
     ]
   },
@@ -73,7 +73,7 @@
       },
       {
         "file": "lib/adapters/dsh/tools.js",
-        "line": 187,
+        "line": 189,
         "text": "const dispose = tools.register(def);"
       }
     ]

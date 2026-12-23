@@ -1,0 +1,106 @@
+{
+  "name": "dsh-boss-workbench",
+  "version": "4.2.1",
+  "scannedAt": "2026-12-23T00:39:25.684Z",
+  "icon": "dsh-boss-workbench.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 45,
+        "text": "const response=await fetch('/api/boss-workbench/action',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,input})});"
+      },
+      {
+        "file": "src/domain.js",
+        "line": 205,
+        "text": "      const response=await fetch(this.webhook.url,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+value(v.token,'Token',true,2"
+      },
+      {
+        "file": "src/external.js",
+        "line": 173,
+        "text": "const result=await web?.fetch({url},signal?AbortSignal.any([signal,deadline]):deadline);"
+      },
+      {
+        "file": "src/integrations/webhook.js",
+        "line": 1,
+        "text": "import http from 'node:http';"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "scripts/register-dsh.mjs",
+        "line": 1,
+        "text": "import {realpathSync,existsSync} from 'node:fs';"
+      },
+      {
+        "file": "scripts/register-dsh.mjs",
+        "line": 3,
+        "text": "import fs from 'node:fs/promises';"
+      },
+      {
+        "file": "scripts/register-dsh.mjs",
+        "line": 13,
+        "text": "const original = await fs.readFile(manifest,'utf8');"
+      },
+      {
+        "file": "scripts/register-dsh.mjs",
+        "line": 29,
+        "text": "const manifest = JSON.parse(await fs.readFile(path.join(root,'package.json'),'utf8'));"
+      },
+      {
+        "file": "scripts/register-dsh.mjs",
+        "line": 55,
+        "text": "await fs.writeFile(temp,JSON.stringify(pkg,null,2)+'\\n',{mode:(await fs.stat(filename)).mode});"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 6,
+        "text": "export const inject = ['connection', 'tools'];"
+      },
+      {
+        "file": "index.js",
+        "line": 109,
+        "text": "ctx.effect(() => ctx.tools.register({"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "src/connectors.js",
+        "line": 3,
+        "text": "import { execFile } from 'node:child_process';"
+      },
+      {
+        "file": "src/connectors.js",
+        "line": 20,
+        "text": "execFile(file,args,{ timeout: 20000, maxBuffer: 8*1024*1024, windowsHide: true,"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [
+    "client.js"
+  ],
+  "binaryFiles": [],
+  "requiredServices": [
+    "connection",
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

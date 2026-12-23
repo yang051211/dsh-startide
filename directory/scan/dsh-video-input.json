@@ -1,0 +1,113 @@
+{
+  "name": "dsh-video-input",
+  "version": "0.7.0",
+  "scannedAt": "2026-12-23T00:39:21.456Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 122,
+        "text": "fetch(refresh ? \"api/video-input/models?refresh=1\" : \"api/video-input/models\", {"
+      },
+      {
+        "file": "video-adapter.js",
+        "line": 683,
+        "text": "const response = await fetch(`${origin.baseURL}/models`, {"
+      },
+      {
+        "file": "video-adapter.js",
+        "line": 923,
+        "text": "const response = await fetch(`${target.origin.baseURL}/chat/completions`, {"
+      },
+      {
+        "file": "watch-core.js",
+        "line": 80,
+        "text": "const response = await fetch(url, { signal });"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 19,
+        "text": "import fs from \"node:fs\";"
+      },
+      {
+        "file": "video-adapter.js",
+        "line": 38,
+        "text": "import fs from \"node:fs/promises\";"
+      },
+      {
+        "file": "video-adapter.js",
+        "line": 379,
+        "text": "const bytes = await fs.readFile(hostPath);"
+      },
+      {
+        "file": "video-adapter.js",
+        "line": 406,
+        "text": "bytes = await fs.readFile(path);"
+      },
+      {
+        "file": "watch-core.js",
+        "line": 6,
+        "text": "import { existsSync, statSync, createWriteStream } from \"node:fs\";"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 880,
+        "text": "ctx.tools.register("
+      },
+      {
+        "file": "index.js",
+        "line": 911,
+        "text": "ctx.tools?.register("
+      },
+      {
+        "file": "index.js",
+        "line": 935,
+        "text": "// `ctx.tools` access threw \"cannot get property 'tools' without inject\" — which"
+      },
+      {
+        "file": "index.js",
+        "line": 939,
+        "text": "export const inject = [\"tools\"];"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "watch-core.js",
+        "line": 5,
+        "text": "import { spawn } from \"node:child_process\";"
+      },
+      {
+        "file": "watch-core.js",
+        "line": 112,
+        "text": "const child = spawn(cmd, args, { stdio: [input === undefined ? \"ignore\" : \"pipe\", \"pipe\", \"pipe\"], signal });"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

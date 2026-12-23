@@ -1,11 +1,16 @@
 {
   "name": "@hy-sde-org/dsh-browser",
-  "version": "0.3.0-rc.1",
-  "scannedAt": "2026-12-16T10:02:20.526Z",
+  "version": "0.3.0-rc.4.3",
+  "scannedAt": "2026-12-23T00:39:21.246Z",
   "icon": null,
   "network": {
     "hit": true,
     "evidence": [
+      {
+        "file": "dist/client.js",
+        "line": 15,
+        "text": "return globalThis.__DSH_TRANSPORT__?.fetch ?? ((input, init) => fetch(input, init));"
+      },
       {
         "file": "dist/relay/probe.js",
         "line": 46,
@@ -18,7 +23,7 @@
       },
       {
         "file": "dist/stealth-scripts.js",
-        "line": 9,
+        "line": 17,
         "text": "[window.XMLHttpRequest, \"XMLHttpRequest\"],"
       }
     ]
@@ -58,14 +63,30 @@
     "evidence": []
   },
   "childProcess": {
-    "hit": false,
-    "evidence": []
+    "hit": true,
+    "evidence": [
+      {
+        "file": "dist/patchright-setup.js",
+        "line": 7,
+        "text": "import { spawn } from 'node:child_process';"
+      },
+      {
+        "file": "dist/patchright-setup.js",
+        "line": 120,
+        "text": "const child = spawn(command, argv, {"
+      },
+      {
+        "file": "dist/stealth.js",
+        "line": 12,
+        "text": "import { execFile } from 'node:child_process';"
+      }
+    ]
   },
   "installScripts": {
     "hit": false,
     "evidence": []
   },
-  "dependencies": 3,
+  "dependencies": 5,
   "minifiedFiles": [
     "dist/aria-bundle.js"
   ],

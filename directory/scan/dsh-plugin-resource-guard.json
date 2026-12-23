@@ -1,0 +1,88 @@
+{
+  "name": "dsh-plugin-resource-guard",
+  "version": "0.6.0",
+  "scannedAt": "2026-12-23T00:39:24.767Z",
+  "icon": "dsh-plugin-resource-guard.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 156,
+        "text": "return fetch(API + path, {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 1,
+        "text": "import fs from 'node:fs'"
+      },
+      {
+        "file": "index.js",
+        "line": 163,
+        "text": "fs.mkdirSync(directory, { recursive: true })"
+      },
+      {
+        "file": "index.js",
+        "line": 164,
+        "text": "fs.writeFileSync(file, text, 'utf8')"
+      },
+      {
+        "file": "index.js",
+        "line": 190,
+        "text": "const previous = JSON.parse(fs.readFileSync(marker, 'utf8'))"
+      },
+      {
+        "file": "index.js",
+        "line": 204,
+        "text": "fs.writeFileSync("
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 16,
+        "text": "export const inject = ['tools']"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/probe.js",
+        "line": 2,
+        "text": "import { execFile, spawn } from 'node:child_process'"
+      },
+      {
+        "file": "lib/probe.js",
+        "line": 148,
+        "text": "child = spawn('powershell.exe', powershellArgs(script), {"
+      },
+      {
+        "file": "lib/probe.js",
+        "line": 205,
+        "text": "child = execFile("
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

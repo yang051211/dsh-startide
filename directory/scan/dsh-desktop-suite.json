@@ -1,0 +1,94 @@
+{
+  "name": "dsh-desktop-suite",
+  "version": "1.1.1",
+  "scannedAt": "2026-12-23T00:39:21.287Z",
+  "icon": null,
+  "network": {
+    "hit": false,
+    "evidence": []
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 34,
+        "text": "import { writeFileSync, readFileSync, unlinkSync, existsSync } from 'node:fs'"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 63,
+        "text": "try { writeFileSync(LAMP_FILE, c) } catch {}"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 93,
+        "text": "try { writeFileSync(LAMP_FILE, 'off') } catch {}"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 106,
+        "text": "const VERSION = (() => { try { return JSON.parse(readFileSync(join(__dirname, '..', 'package.json'), 'utf8')).version } catch { return '0.11.3' } })()"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 116,
+        "text": "try { writeFileSync(argFile, JSON.stringify(args), 'utf8') } catch (e) {"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 553,
+        "text": "ctx.tools.register({"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 31,
+        "text": "import { spawn, spawnSync } from 'node:child_process'"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 69,
+        "text": "    sbProc = spawn(SHELL, ['-NoProfile', '-STA', '-ExecutionPolicy', 'Bypass', '-File', STATUSBAR_PS, '-Color', c, '-Ms', '0', '-OwnerPid', String(process.pid),"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 95,
+        "text": "  spawnSync(SHELL, ['-NoProfile', '-Command', \"Get-CimInstance Win32_Process -Filter \\\"Name='powershell.exe'\\\" | Where-Object { $_.CommandLine -like '*statusbar"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 119,
+        "text": "const child = spawn(SHELL, ["
+      },
+      {
+        "file": "lib/index.js",
+        "line": 188,
+        "text": "child = spawn(SHELL, spec.argv, { windowsHide: true, stdio: ['pipe', 'pipe', 'pipe'] })"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [
+    "lib/native/DesktopSuite.dll"
+  ],
+  "requiredServices": [
+    "webServer"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

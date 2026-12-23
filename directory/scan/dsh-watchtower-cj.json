@@ -1,0 +1,95 @@
+{
+  "name": "dsh-watchtower-cj",
+  "version": "0.2.1",
+  "scannedAt": "2026-12-23T00:39:20.809Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/client.js",
+        "line": 43,
+        "text": "return fetch(routeUrl('watchtower/' + path), { cache: 'no-store', credentials: 'same-origin' }).then(readJson)"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 46,
+        "text": "return fetch(routeUrl('watchtower/' + path), {"
+      },
+      {
+        "file": "lib/probe.js",
+        "line": 7,
+        "text": "import http from 'node:http'"
+      },
+      {
+        "file": "lib/probe.js",
+        "line": 8,
+        "text": "import https from 'node:https'"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 23,
+        "text": "import { existsSync, mkdirSync, readFileSync, writeFileSync, renameSync } from 'node:fs'"
+      },
+      {
+        "file": "index.js",
+        "line": 143,
+        "text": "const saved = JSON.parse(readFileSync(stateFile, 'utf8'))"
+      },
+      {
+        "file": "index.js",
+        "line": 165,
+        "text": "mkdirSync(home, { recursive: true })"
+      },
+      {
+        "file": "index.js",
+        "line": 167,
+        "text": "writeFileSync(tmp, JSON.stringify(state, null, 2), 'utf8')"
+      },
+      {
+        "file": "tests/smoke.mjs",
+        "line": 6,
+        "text": "import { mkdtempSync, rmSync } from 'node:fs'"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": false,
+    "evidence": []
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/probe.js",
+        "line": 5,
+        "text": "import { spawn } from 'node:child_process'"
+      },
+      {
+        "file": "lib/probe.js",
+        "line": 28,
+        "text": "child = spawn(exe, args, { cwd, windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'] })"
+      },
+      {
+        "file": "lib/probe.js",
+        "line": 55,
+        "text": "const child = spawn(exe, args, {"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [],
+  "setupHints": [],
+  "skippedEntries": []
+}
