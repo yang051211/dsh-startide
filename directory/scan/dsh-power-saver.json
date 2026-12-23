@@ -1,0 +1,69 @@
+{
+  "name": "dsh-power-saver",
+  "version": "0.1.3",
+  "scannedAt": "2026-12-23T15:23:18.627Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/client.js",
+        "line": 427,
+        "text": "const response = await fetch(CONFIG_ROUTE, { headers: { accept: 'application/json' } })"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 444,
+        "text": "const response = await fetch(route, {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/store.js",
+        "line": 22,
+        "text": "import { mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises'"
+      },
+      {
+        "file": "lib/store.js",
+        "line": 56,
+        "text": "await mkdir(dirname(filePath), { recursive: true })"
+      },
+      {
+        "file": "lib/store.js",
+        "line": 60,
+        "text": "await writeFile(tmpPath, payload, 'utf8')"
+      },
+      {
+        "file": "lib/store.js",
+        "line": 63,
+        "text": "await rm(tmpPath, { force: true }).catch(() => {})"
+      },
+      {
+        "file": "lib/store.js",
+        "line": 89,
+        "text": "raw = await readFile(filePath, 'utf8')"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": false,
+    "evidence": []
+  },
+  "childProcess": {
+    "hit": false,
+    "evidence": []
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [],
+  "setupHints": [],
+  "skippedEntries": []
+}

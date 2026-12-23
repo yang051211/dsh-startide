@@ -1,7 +1,7 @@
 {
   "name": "dsh-perch",
-  "version": "1.1.0",
-  "scannedAt": "2026-12-22T02:01:35.626Z",
+  "version": "1.2.4",
+  "scannedAt": "2026-12-23T15:23:17.250Z",
   "icon": null,
   "network": {
     "hit": true,
@@ -23,13 +23,13 @@
       },
       {
         "file": "plugin/index.js",
-        "line": 1973,
+        "line": 2806,
         "text": "// 渠道先建：全关时这里是纯值 {client:null, accountId:null}，不 new WebSocket、不建文件/定时器、不连网。"
       },
       {
         "file": "src/worlddouyin.js",
-        "line": 152,
-        "text": "return `fetch('${FEED_PATH}${n}&refresh_index=1',{credentials:'include'}).then(function(r){return r.text()})`;"
+        "line": 208,
+        "text": "return `fetch('${FEED_PATH}${n}&refresh_index=${idx}',{credentials:'include'}).then(function(r){return r.text()})`;"
       }
     ]
   },
@@ -43,23 +43,23 @@
       },
       {
         "file": "plugin/index.js",
-        "line": 410,
+        "line": 452,
         "text": "try { const pv = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')); if (typeof pv.version === 'string') PLUGIN_VERSION = pv.version;"
       },
       {
         "file": "plugin/index.js",
-        "line": 474,
+        "line": 615,
+        "text": "const oj = JSON.parse(readFileSync(path.join(root, 'owner.json'), 'utf8'));"
+      },
+      {
+        "file": "plugin/index.js",
+        "line": 636,
         "text": "const raw = fsi && typeof fsi.readFileSync === 'function' ? fsi.readFileSync(settingsFile(root), 'utf8') : readFileSync(settingsFile(root), 'utf8');"
       },
       {
         "file": "plugin/index.js",
-        "line": 981,
-        "text": "const o = JSON.parse(readFileSync(file, 'utf8'));"
-      },
-      {
-        "file": "plugin/index.js",
-        "line": 988,
-        "text": "mkdirSync(path.dirname(file), { recursive: true });"
+        "line": 694,
+        "text": "const raw = fsi && typeof fsi.readFileSync === 'function' ? fsi.readFileSync(settingsFile(root), 'utf8') : readFileSync(settingsFile(root), 'utf8');"
       }
     ]
   },
@@ -68,28 +68,28 @@
     "evidence": [
       {
         "file": "plugin/index.js",
-        "line": 85,
+        "line": 105,
         "text": "export const inject = ['webServer', 'tools', 'systemPrompt', 'workspaceRegistry', 'sessionController'];"
       },
       {
         "file": "plugin/index.js",
-        "line": 389,
+        "line": 409,
         "text": "  try { const t = agent.ctx && agent.ctx.tools; if (t && typeof t.restrict === 'function') t.restrict({ allow: [...allowedHostToolsOf(config), ...PERCH_TOOLS] }"
       },
       {
         "file": "plugin/index.js",
-        "line": 2192,
+        "line": 417,
+        "text": "/** G01：非她的 agent 只从自己的 scoped context 隐藏 11 个 perch_* 工具（host 文档：agent.ctx.tools.restrict 保持 schema/查找/执行一致）；不碰全局、不碰宿主工具面。 */"
+      },
+      {
+        "file": "plugin/index.js",
+        "line": 421,
+        "text": "const t = agent.ctx && agent.ctx.tools;"
+      },
+      {
+        "file": "plugin/index.js",
+        "line": 3270,
         "text": "try { tools = ctx && ctx.tools; } catch { /* no tools surface */ }"
-      },
-      {
-        "file": "plugin/index.js",
-        "line": 2207,
-        "text": "add(tools.register({"
-      },
-      {
-        "file": "plugin/index.js",
-        "line": 2274,
-        "text": "// core-228 per-agent 收窄：只对她的 agent 调 agent.ctx.tools.restrict；禁止任何 profile/全局 scope 调 restrict。"
       }
     ]
   },
@@ -97,24 +97,29 @@
     "hit": true,
     "evidence": [
       {
+        "file": "src/storyboard.js",
+        "line": 9,
+        "text": "import { spawn } from 'node:child_process';"
+      },
+      {
+        "file": "src/storyboard.js",
+        "line": 103,
+        "text": "try { child = spawn(ffmpegPath, args, { windowsHide: true, stdio: ['ignore', 'ignore', 'pipe'] }); }"
+      },
+      {
+        "file": "src/storyboard.js",
+        "line": 125,
+        "text": "try { child = spawn(bin, args, { windowsHide: true, stdio: ['ignore', 'ignore', 'pipe'] }); }"
+      },
+      {
         "file": "src/worlddouyin.js",
         "line": 6,
         "text": "import { spawn } from 'node:child_process';"
       },
       {
         "file": "src/worlddouyin.js",
-        "line": 216,
+        "line": 346,
         "text": "try { child = spawn(exe, args, { stdio: 'ignore', windowsHide: true }); } catch { return { ok: false, why: 'browser-failed' }; }"
-      },
-      {
-        "file": "src/worldmedia.js",
-        "line": 7,
-        "text": "import { spawn } from 'node:child_process';"
-      },
-      {
-        "file": "src/worldmedia.js",
-        "line": 58,
-        "text": "try { child = spawn(bin, args, { windowsHide: true, stdio: ['ignore', 'ignore', 'pipe'] }); }"
       }
     ]
   },

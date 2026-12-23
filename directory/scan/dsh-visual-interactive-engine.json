@@ -1,7 +1,7 @@
 {
   "name": "dsh-visual-interactive-engine",
-  "version": "0.32.0",
-  "scannedAt": "2026-11-06T20:48:56.029Z",
+  "version": "0.33.2",
+  "scannedAt": "2026-12-23T15:23:20.596Z",
   "icon": "dsh-visual-interactive-engine.svg",
   "network": {
     "hit": true,
@@ -23,22 +23,22 @@
     "evidence": [
       {
         "file": "lib/index.js",
-        "line": 8412,
+        "line": 8661,
         "text": "const [fs,path,os,crypto]=await Promise.all([import('node:fs'),import('node:path'),import('node:os'),import('node:crypto')]);"
       },
       {
         "file": "lib/index.js",
-        "line": 8414,
+        "line": 8663,
         "text": "  try{snapshot=JSON.parse(fs.readFileSync(file,'utf8'));}catch(error){if(error.code!=='ENOENT')ctx.logger?.warn('VIE mode preferences could not be read; using c"
       },
       {
         "file": "lib/index.js",
-        "line": 8416,
+        "line": 8665,
         "text": "0000)return [];const data=JSON.parse(fs.readFileSync(p,'utf8'));return data.v===1&&Array.isArray(data.entries)?data.entries.slice(-4):[];},save(id,entries){fs.m"
       },
       {
         "file": "lib/index.js",
-        "line": 8417,
+        "line": 8666,
         "text": "emporary=file+'.'+process.pid+'.tmp';fs.mkdirSync(path.dirname(file),{recursive:true});fs.writeFileSync(temporary,JSON.stringify(value)+'\\n');fs.renameSync(temp"
       },
       {
@@ -53,27 +53,27 @@
     "evidence": [
       {
         "file": "lib/index.js",
-        "line": 8299,
-        "text": "const registryOwnsTools=typeof ctx.tools?.resolve==='function';"
+        "line": 8524,
+        "text": "const rootTools=typeof ctx.tools?.setRoot==='function'&&typeof ctx.tools?.getAll==='function';"
       },
       {
         "file": "lib/index.js",
-        "line": 8310,
-        "text": "||!ctx.tools.definitions(agent).some(tool=>VIE_FAST_TOOLS.has(tool.name))))return;"
+        "line": 8525,
+        "text": "const registryOwnsTools=rootTools||typeof ctx.tools?.resolve==='function';"
       },
       {
         "file": "lib/index.js",
-        "line": 8311,
-        "text": "const filter=workflow.registryFilter(agent,ctx.tools.definitions(),(subject,turn)=>feedback?.mayRepair(subject,turn));"
+        "line": 8527,
+        "text": "if(!rootTools)return ctx.tools.definitions(agent,toolSet);"
       },
       {
         "file": "lib/index.js",
-        "line": 8349,
-        "text": "?ctx.tools.definitions(context.scope??context.agent,context.toolSet):undefined;"
+        "line": 8528,
+        "text": "try{return ctx.tools.getAll(agent);}catch(error){"
       },
       {
         "file": "lib/index.js",
-        "line": 9121,
+        "line": 9425,
         "text": "export const inject=['tools'];"
       }
     ]
