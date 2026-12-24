@@ -1,0 +1,123 @@
+{
+  "name": "@zh0vy4n/dsh-ops-kit",
+  "version": "0.4.0",
+  "scannedAt": "2026-12-24T00:36:11.840Z",
+  "icon": "zh0vy4n__dsh-ops-kit.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "panel/dispatch.js",
+        "line": 25,
+        "text": "const response = await fetch(url, {"
+      },
+      {
+        "file": "panel/serve.mjs",
+        "line": 1,
+        "text": "import { createServer } from 'node:http';"
+      },
+      {
+        "file": "scripts/test-deepseek.mjs",
+        "line": 156,
+        "text": "await fetch('https://platform.deepseek.com/api/v0/users/get_user_summary',{method:'GET',redirect:'error'});"
+      },
+      {
+        "file": "scripts/test-deepseek.mjs",
+        "line": 180,
+        "text": "await fetch(endpoint,{method:'POST',body:JSON.stringify(body),redirect:kind==='redirect'?'follow':'error'});"
+      },
+      {
+        "file": "scripts/test-open.mjs",
+        "line": 58,
+        "text": "const home = await fetch(url);"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "bin/dream.mjs",
+        "line": 13,
+        "text": "import fs from \"node:fs\";"
+      },
+      {
+        "file": "bin/dream.mjs",
+        "line": 40,
+        "text": "CFG = JSON.parse(fs.readFileSync(CFG_PATH, \"utf8\"));"
+      },
+      {
+        "file": "bin/dream.mjs",
+        "line": 102,
+        "text": "function read(p) { try { return fs.readFileSync(p, \"utf8\"); } catch { return null; } }"
+      },
+      {
+        "file": "bin/dream.mjs",
+        "line": 103,
+        "text": "function write(p, s) { fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, s, \"utf8\"); }"
+      },
+      {
+        "file": "bin/dream.mjs",
+        "line": 453,
+        "text": "for (const f of gone) { try { fs.unlinkSync(path.join(P.logDir, f)); n++; } catch {} }"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "dsh/index.js",
+        "line": 16,
+        "text": "export const inject = ['tools']"
+      },
+      {
+        "file": "dsh/index.js",
+        "line": 190,
+        "text": "ctx.tools.register(tool);"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "bin/dream.mjs",
+        "line": 16,
+        "text": "import { execFileSync } from \"node:child_process\";"
+      },
+      {
+        "file": "dsh/index.js",
+        "line": 11,
+        "text": "import { spawn } from 'node:child_process'"
+      },
+      {
+        "file": "dsh/index.js",
+        "line": 40,
+        "text": "child = spawn(cmd, argv, { cwd: PKG, windowsHide: true, env: Object.assign({}, process.env, { PYTHONIOENCODING: 'utf-8' }) })"
+      },
+      {
+        "file": "panel/lib/runtime.mjs",
+        "line": 5,
+        "text": "import { spawn } from 'node:child_process';"
+      },
+      {
+        "file": "panel/lib/runtime.mjs",
+        "line": 73,
+        "text": "child = spawn(exe, args, {"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

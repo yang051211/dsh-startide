@@ -1,41 +1,46 @@
 {
   "name": "dsh-pharos",
-  "version": "0.6.4",
-  "scannedAt": "2026-10-26T10:07:14.424Z",
+  "version": "0.7.0",
+  "scannedAt": "2026-12-24T00:36:11.464Z",
   "icon": "dsh-pharos.svg",
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "lib/client.js",
-        "line": 467,
-        "text": "Promise.resolve(fetch(\"/pharos/api/desktop-focus\", {"
+        "line": 518,
+        "text": "Promise.resolve(fetch(pharosApiUrl(\"desktop-focus\"), {"
       },
       {
         "file": "lib/client.js",
-        "line": 731,
-        "text": "const res = await fetch(\"/pharos/api/native-notifications\", {"
+        "line": 815,
+        "text": "const res = await fetch(pharosApiUrl(\"native-notifications\"), {"
       },
       {
         "file": "lib/client.js",
-        "line": 779,
-        "text": "const response = await fetch(\"/pharos/api/workflow-history\", { method: \"POST\","
+        "line": 873,
+        "text": "const response = await fetch(pharosApiUrl(\"workflow-history\"), { method: \"POST\","
       },
       {
         "file": "lib/client.js",
-        "line": 1156,
-        "text": "fetch(CONFIG_URL, { headers: { accept: \"application/json\" } })"
+        "line": 1393,
+        "text": "fetch(pharosApiUrl(\"config\"), { headers: { accept: \"application/json\" } })"
       },
       {
         "file": "lib/client.js",
-        "line": 1340,
-        "text": "nativeDeliveryChain.then(() => fetch(\"/pharos/api/native-notifications\", {"
+        "line": 1631,
+        "text": "nativeDeliveryChain.then(() => fetch(pharosApiUrl(\"native-notifications\"), {"
       }
     ]
   },
   "fileSystem": {
     "hit": true,
     "evidence": [
+      {
+        "file": "lib/host/host-notify.js",
+        "line": 9,
+        "text": "import { accessSync, constants } from 'node:fs';"
+      },
       {
         "file": "lib/host/notification-activation.js",
         "line": 2,
@@ -54,12 +59,7 @@
       {
         "file": "lib/host/store.js",
         "line": 23,
-        "text": "import { writeFile, rename, mkdir, readFile } from 'node:fs/promises';"
-      },
-      {
-        "file": "lib/host/store.js",
-        "line": 24,
-        "text": "import { readFileSync } from 'node:fs';"
+        "text": "import { writeFile, rename, mkdir } from 'node:fs/promises';"
       }
     ]
   },
@@ -73,6 +73,11 @@
       {
         "file": "lib/host/desktop.js",
         "line": 1,
+        "text": "import { spawn } from 'node:child_process';"
+      },
+      {
+        "file": "lib/host/host-notify.js",
+        "line": 8,
         "text": "import { spawn } from 'node:child_process';"
       },
       {

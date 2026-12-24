@@ -1,0 +1,103 @@
+{
+  "name": "dsh-trip-agent",
+  "version": "1.0.1",
+  "scannedAt": "2026-12-24T00:36:10.407Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "dist/tools/distance.js",
+        "line": 56,
+        "text": "const resp = await fetch(url.toString(), { signal: AbortSignal.timeout(15000) });"
+      },
+      {
+        "file": "dist/tools/train.js",
+        "line": 103,
+        "text": "const resp = await fetch('https://mcp.pianam.cn/train-mcp/mcp', {"
+      },
+      {
+        "file": "dist/utils.js",
+        "line": 10,
+        "text": "return fetch(input, { ...init, signal: AbortSignal.timeout(timeoutMs) });"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "dist/tools/config.js",
+        "line": 2,
+        "text": "import * as fs from 'fs';"
+      },
+      {
+        "file": "dist/tools/config.js",
+        "line": 24,
+        "text": "const data = JSON.parse(fs.readFileSync(KEY_FILE, 'utf-8'));"
+      },
+      {
+        "file": "dist/tools/config.js",
+        "line": 41,
+        "text": "fs.mkdirSync(KEY_DIR, { recursive: true });"
+      },
+      {
+        "file": "dist/tools/config.js",
+        "line": 42,
+        "text": "fs.writeFileSync(KEY_FILE, JSON.stringify(merged, null, 2), 'utf-8');"
+      },
+      {
+        "file": "dist/tools/file.js",
+        "line": 3,
+        "text": "import * as fs from 'fs';"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "dist/index.js",
+        "line": 11,
+        "text": "export const inject = ['tools', 'systemPrompt'];"
+      },
+      {
+        "file": "dist/index.js",
+        "line": 35,
+        "text": "ctx.tools.register(weatherTool);"
+      },
+      {
+        "file": "dist/index.js",
+        "line": 36,
+        "text": "ctx.tools.register(poiTool);"
+      },
+      {
+        "file": "dist/index.js",
+        "line": 37,
+        "text": "ctx.tools.register(reviewTool);"
+      },
+      {
+        "file": "dist/index.js",
+        "line": 38,
+        "text": "ctx.tools.register(tuniuHotelTool);"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": false,
+    "evidence": []
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "systemPrompt",
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

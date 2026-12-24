@@ -1,0 +1,64 @@
+{
+  "name": "dsh-safe-restart",
+  "version": "0.3.1",
+  "scannedAt": "2026-12-24T00:36:10.931Z",
+  "icon": null,
+  "network": {
+    "hit": false,
+    "evidence": []
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 38,
+        "text": "try { return JSON.parse(fs.readFileSync(path.join(PACKAGE_ROOT, 'package.json'), 'utf8')).version || '0.0.0' }"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 56,
+        "text": "try { fs.mkdirSync(DATA_DIR, { recursive: true }); fs.appendFileSync(LOG_FILE, line) } catch {}"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 60,
+        "text": "try { return JSON.parse(fs.readFileSync(file, 'utf8').replace(/^\\uFEFF/, '')) } catch { return null }"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 65,
+        "text": "fs.mkdirSync(path.dirname(file), { recursive: true })"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 66,
+        "text": "fs.writeFileSync(file, JSON.stringify(value, null, 2) + '\\n', 'utf8')"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": false,
+    "evidence": []
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 27,
+        "text": "import { execFileSync } from 'node:child_process'"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [],
+  "setupHints": [],
+  "skippedEntries": []
+}

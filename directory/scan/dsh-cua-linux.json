@@ -1,0 +1,123 @@
+{
+  "name": "dsh-cua-linux",
+  "version": "0.3.0",
+  "scannedAt": "2026-12-24T00:36:14.656Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/cdp.js",
+        "line": 22,
+        "text": "const res = await fetch(`http://127.0.0.1:${port}/json/version`, { signal: ctrl })"
+      },
+      {
+        "file": "lib/cdp.js",
+        "line": 82,
+        "text": "const res = await fetch(`http://127.0.0.1:${this.port}/json/list`)"
+      },
+      {
+        "file": "lib/cdp.js",
+        "line": 103,
+        "text": "const ws = new WebSocket(wsUrl)"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 278,
+        "text": "const fs = await import('node:fs')"
+      },
+      {
+        "file": "index.js",
+        "line": 284,
+        "text": "fs.writeFileSync(out, shot.png, { mode: 0o600 })"
+      },
+      {
+        "file": "index.js",
+        "line": 605,
+        "text": "const fs = await import('node:fs')"
+      },
+      {
+        "file": "index.js",
+        "line": 610,
+        "text": "fs.writeFileSync(out, png)"
+      },
+      {
+        "file": "lib/cdp.js",
+        "line": 37,
+        "text": "const fs = await import('node:fs')"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 8,
+        "text": "export const inject = ['tools']"
+      },
+      {
+        "file": "index.js",
+        "line": 48,
+        "text": "if (!ctx || !ctx.tools || typeof ctx.tools.register !== 'function') {"
+      },
+      {
+        "file": "index.js",
+        "line": 49,
+        "text": "throw new Error('dsh-cua-linux: 需要 ctx.tools.register（宿主未注入 tools 服务）')"
+      },
+      {
+        "file": "index.js",
+        "line": 53,
+        "text": "const register = (definition) => ctx.tools.register(defineTool({"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/atspi.js",
+        "line": 1,
+        "text": "import { execFile } from 'node:child_process'"
+      },
+      {
+        "file": "lib/atspi.js",
+        "line": 8,
+        "text": "const child = execFile('/usr/bin/python3', [helper], {"
+      },
+      {
+        "file": "lib/cdp.js",
+        "line": 31,
+        "text": "* @returns {import('node:child_process').ChildProcess}"
+      },
+      {
+        "file": "lib/cdp.js",
+        "line": 34,
+        "text": "const { spawn } = await import('node:child_process')"
+      },
+      {
+        "file": "lib/cdp.js",
+        "line": 55,
+        "text": "const proc = spawn(exe, args, { detached: true, stdio: 'ignore' })"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 1,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

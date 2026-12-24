@@ -1,7 +1,7 @@
 {
   "name": "dsh-dev-modes",
-  "version": "1.6.4",
-  "scannedAt": "2026-12-13T06:04:36.207Z",
+  "version": "1.18.11",
+  "scannedAt": "2026-12-24T00:36:10.214Z",
   "icon": "dsh-dev-modes.svg",
   "network": {
     "hit": true,
@@ -17,9 +17,9 @@
         "text": "const res = await fetch(url, {"
       },
       {
-        "file": "helpers/window-quiet-watch.ps1",
-        "line": 178,
-        "text": "$state = Invoke-RestMethod -Uri $StateUrl -TimeoutSec 3 -ErrorAction Stop"
+        "file": "client.js",
+        "line": 383,
+        "text": "const res = await fetch(url, {"
       }
     ]
   },
@@ -27,71 +27,39 @@
     "hit": true,
     "evidence": [
       {
-        "file": "index.js",
-        "line": 1,
-        "text": "import { existsSync, readFileSync, readdirSync } from 'node:fs';"
-      },
-      {
-        "file": "index.js",
-        "line": 8,
-        "text": "const text = readFileSync(file, 'utf8');"
-      },
-      {
-        "file": "mcp-gate/index.js",
+        "file": "context-diet/index.js",
         "line": 1,
         "text": "import fs from 'node:fs';"
       },
       {
-        "file": "mcp-gate/index.js",
-        "line": 92,
-        "text": "const parsed = JSON.parse(fs.readFileSync(STORE_FILE, 'utf8'));"
+        "file": "context-diet/index.js",
+        "line": 35,
+        "text": "fs.mkdirSync(dir, { recursive: true });"
       },
       {
-        "file": "mcp-gate/index.js",
-        "line": 98,
-        "text": "const legacy = JSON.parse(fs.readFileSync(LEGACY_FILE, 'utf8'));"
+        "file": "context-diet/index.js",
+        "line": 36,
+        "text": "fs.appendFileSync(path.join(dir, 'debug.log'), `${new Date().toISOString()} ${s.id} ${message}\\n`, 'utf8');"
+      },
+      {
+        "file": "context-diet/index.js",
+        "line": 286,
+        "text": "fs.mkdirSync(s.stateDir, { recursive: true });"
+      },
+      {
+        "file": "context-diet/index.js",
+        "line": 287,
+        "text": "fs.writeFileSync(s.stateFile, JSON.stringify(st, null, 2) + '\\n', 'utf8');"
       }
     ]
   },
   "agentTools": {
-    "hit": true,
-    "evidence": [
-      {
-        "file": "mcp-gate/index.js",
-        "line": 13,
-        "text": "*   `agent.ctx.tools.restrict({ deny: 工具名 })` 只隐藏**那个会话**的工具声明，"
-      },
-      {
-        "file": "mcp-gate/index.js",
-        "line": 288,
-        "text": "if (agent && agent.ctx && agent.ctx.tools) {"
-      }
-    ]
+    "hit": false,
+    "evidence": []
   },
   "childProcess": {
-    "hit": true,
-    "evidence": [
-      {
-        "file": "notify/index.js",
-        "line": 4,
-        "text": "import { execFile } from 'node:child_process';"
-      },
-      {
-        "file": "notify/index.js",
-        "line": 147,
-        "text": "execFile('powershell.exe', args, { windowsHide: true, timeout: 20_000 }, (err, stdout, stderr) => {"
-      },
-      {
-        "file": "quiet-run/index.js",
-        "line": 4,
-        "text": "import { spawn } from 'node:child_process';"
-      },
-      {
-        "file": "quiet-run/index.js",
-        "line": 115,
-        "text": "const child = spawn("
-      }
-    ]
+    "hit": false,
+    "evidence": []
   },
   "installScripts": {
     "hit": false,

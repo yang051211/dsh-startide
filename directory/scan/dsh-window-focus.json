@@ -1,0 +1,102 @@
+{
+  "name": "dsh-window-focus",
+  "version": "1.1.12",
+  "scannedAt": "2026-12-24T00:36:15.174Z",
+  "icon": "dsh-window-focus.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 135,
+        "text": "const pending = fetch(FOCUS_ENDPOINT, {"
+      },
+      {
+        "file": "client.js",
+        "line": 249,
+        "text": "fetch(STATE_ENDPOINT, {"
+      },
+      {
+        "file": "client.js",
+        "line": 260,
+        "text": "fetch(DISMISS_ENDPOINT, {"
+      },
+      {
+        "file": "client.js",
+        "line": 299,
+        "text": "const response = await fetch(DECISIONS_ENDPOINT, { headers: { accept: 'application/json' } })"
+      },
+      {
+        "file": "scripts/toast-action.ps1",
+        "line": 42,
+        "text": "Invoke-RestMethod -Method Post -Uri $endpoint -ContentType 'application/json' -Body '{}' -TimeoutSec 5 | Out-Null"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 3,
+        "text": "import { appendFileSync, existsSync, statSync, writeFileSync } from 'node:fs'"
+      },
+      {
+        "file": "index.js",
+        "line": 51,
+        "text": "if (existsSync(file) && statSync(file).size > 512 * 1024) writeFileSync(file, '')"
+      },
+      {
+        "file": "index.js",
+        "line": 52,
+        "text": "appendFileSync(file, `[${new Date().toISOString()}] ${line}\\n`)"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": false,
+    "evidence": []
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 1,
+        "text": "import { spawn } from 'node:child_process'"
+      },
+      {
+        "file": "index.js",
+        "line": 90,
+        "text": "const child = spawn(executable, [], {"
+      },
+      {
+        "file": "index.js",
+        "line": 105,
+        "text": "const child = spawn('reg.exe', args, { stdio: 'ignore', windowsHide: true })"
+      },
+      {
+        "file": "index.js",
+        "line": 176,
+        "text": "const child = spawn(powershellPath(), ["
+      },
+      {
+        "file": "index.js",
+        "line": 321,
+        "text": "const child = spawn(powershellPath(), args, {"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "webServer"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

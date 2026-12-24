@@ -1,0 +1,95 @@
+{
+  "name": "dsh-cabin-chat",
+  "version": "0.2.0",
+  "scannedAt": "2026-12-24T00:36:15.489Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 144,
+        "text": "const res = await fetch(info.url + '/v1/chat', {"
+      },
+      {
+        "file": "index.js",
+        "line": 161,
+        "text": "const res = await fetch(info.url + '/v1/emotion', {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 6,
+        "text": "import fs from 'node:fs'"
+      },
+      {
+        "file": "index.js",
+        "line": 95,
+        "text": "try { port = JSON.parse(fs.readFileSync(bridgeCfg, 'utf8'))?.http?.port || 0 } catch { /* 读不了就用默认 */ }"
+      },
+      {
+        "file": "index.js",
+        "line": 120,
+        "text": "try { fs.mkdirSync(dir, { recursive: true }) } catch { /* 不能建就返回原路径，后面写失败也只影响去重 */ }"
+      },
+      {
+        "file": "index.js",
+        "line": 126,
+        "text": "const raw = JSON.parse(fs.readFileSync(path.join(dataDir(), 'state.json'), 'utf8'))"
+      },
+      {
+        "file": "index.js",
+        "line": 132,
+        "text": "try { fs.writeFileSync(path.join(dataDir(), 'state.json'), JSON.stringify(state), 'utf8') } catch { /* 忽略 */ }"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": false,
+    "evidence": []
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 7,
+        "text": "import { spawn, spawnSync } from 'node:child_process'"
+      },
+      {
+        "file": "index.js",
+        "line": 375,
+        "text": "hider = spawn('powershell.exe', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-WindowStyle', 'Hidden', '-File', script], {"
+      },
+      {
+        "file": "index.js",
+        "line": 393,
+        "text": "const r = spawnSync(node, [script, '--cabin', found.root], { encoding: 'utf8', timeout: 180000 })"
+      },
+      {
+        "file": "patcher/apply.mjs",
+        "line": 17,
+        "text": "import { spawnSync } from 'node:child_process'"
+      },
+      {
+        "file": "patcher/apply.mjs",
+        "line": 188,
+        "text": "const r = spawnSync(runner, [path.join(cabin, 'tools', 'resource-kit.mjs'), 'apply'], { cwd: cabin, encoding: 'utf8' })"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [],
+  "setupHints": [],
+  "skippedEntries": []
+}

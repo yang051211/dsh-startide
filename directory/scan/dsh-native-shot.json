@@ -1,7 +1,7 @@
 {
   "name": "dsh-native-shot",
-  "version": "1.1.5",
-  "scannedAt": "2026-12-13T06:04:43.713Z",
+  "version": "1.4.1",
+  "scannedAt": "2026-12-24T00:36:12.840Z",
   "icon": null,
   "network": {
     "hit": true,
@@ -15,6 +15,21 @@
         "file": "client.js",
         "line": 79,
         "text": "const res = await fetch(API + '/windows', { cache: 'no-store' });"
+      },
+      {
+        "file": "client.js",
+        "line": 578,
+        "text": "const res = await fetch(url, { cache: 'no-store' });"
+      },
+      {
+        "file": "client.js",
+        "line": 584,
+        "text": "const res = await fetch(url, {"
+      },
+      {
+        "file": "client.js",
+        "line": 1542,
+        "text": "const res = await fetch(API + '?sessionId=' + encodeURIComponent(sessionId), { cache: 'no-store' })"
       }
     ]
   },
@@ -40,12 +55,43 @@
         "file": "index.js",
         "line": 80,
         "text": "await unlink(diagPath).catch(() => {});"
+      },
+      {
+        "file": "mcp-gate/index.js",
+        "line": 1,
+        "text": "import fs from 'node:fs';"
       }
     ]
   },
   "agentTools": {
-    "hit": false,
-    "evidence": []
+    "hit": true,
+    "evidence": [
+      {
+        "file": "cordis.patch.yml",
+        "line": 18,
+        "text": "name: '@deepseek-ai/dsh-mcp-client'"
+      },
+      {
+        "file": "mcp-gate/index.js",
+        "line": 13,
+        "text": "*   `agent.ctx.tools.restrict({ deny: 工具名 })` 只隐藏**那个会话**的工具声明，"
+      },
+      {
+        "file": "mcp-gate/index.js",
+        "line": 114,
+        "text": "bundle: '@deepseek-ai/dsh-mcp-client (streamable-http 127.0.0.1:8000/mcp)',"
+      },
+      {
+        "file": "mcp-gate/index.js",
+        "line": 344,
+        "text": "if (!scopes.has(key) && agent.ctx && agent.ctx.tools) {"
+      },
+      {
+        "file": "mcp-gate/index.js",
+        "line": 366,
+        "text": "if (agent && agent.ctx && agent.ctx.tools) {"
+      }
+    ]
   },
   "childProcess": {
     "hit": true,
@@ -59,6 +105,21 @@
         "file": "index.js",
         "line": 55,
         "text": "execFile("
+      },
+      {
+        "file": "notify/index.js",
+        "line": 4,
+        "text": "import { execFile } from 'node:child_process';"
+      },
+      {
+        "file": "notify/index.js",
+        "line": 339,
+        "text": "execFile('powershell.exe', args, { windowsHide: true, timeout: 20_000 }, (err, stdout, stderr) => {"
+      },
+      {
+        "file": "quiet-run/index.js",
+        "line": 4,
+        "text": "import { spawn } from 'node:child_process';"
       }
     ]
   },
