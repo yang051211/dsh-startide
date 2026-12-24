@@ -1,0 +1,116 @@
+{
+  "name": "dsh-git-push-local",
+  "version": "3.2.4-local.6",
+  "scannedAt": "2026-12-24T20:19:04.230Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/app/handlers/auth.js",
+        "line": 19,
+        "text": "import { request as httpsRequest } from 'node:https';"
+      },
+      {
+        "file": "lib/app/handlers/auth.js",
+        "line": 205,
+        "text": "if (target.hostname !== 'github.com') return globalThis.fetch(url, init);"
+      },
+      {
+        "file": "lib/app/handlers/auth.js",
+        "line": 209,
+        "text": "if (!candidates.length) return globalThis.fetch(url, init);"
+      },
+      {
+        "file": "lib/app/handlers/auth.js",
+        "line": 243,
+        "text": "return globalThis.fetch(url, { ...init, signal: fallbackSignal });"
+      },
+      {
+        "file": "lib/app/inject-text.js",
+        "line": 134,
+        "text": "L.push(`  curl -L '${base}?${qs}'`); // -L：宿主反代一次 302 中转（不带 -L 会显示 302 误判失败）"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/app/apply.js",
+        "line": 132,
+        "text": "//   必须走 ctx.inject(['fs'])：project 内直接 ctx.get('fs') 会抛 \"without inject\"（本文件早前踩过）。"
+      },
+      {
+        "file": "lib/app/apply.js",
+        "line": 135,
+        "text": "ctx.inject(['fs'], (c) => { fsCtx = c; });"
+      },
+      {
+        "file": "lib/app/handlers/npm.js",
+        "line": 7,
+        "text": "import { existsSync, readFileSync } from 'node:fs';"
+      },
+      {
+        "file": "lib/app/handlers/npm.js",
+        "line": 99,
+        "text": "const pkg = existsSync(pkgPath) ? JSON.parse(readFileSync(pkgPath, 'utf8')) : {};"
+      },
+      {
+        "file": "lib/app/handlers/repos.js",
+        "line": 7,
+        "text": "import { existsSync } from 'node:fs';"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/plugin/index.js",
+        "line": 10,
+        "text": "*       tools.register(defineTool({ name, description, parameters, output, execute }));"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/app/tool-call.js",
+        "line": 15,
+        "text": "import { spawnSync } from 'node:child_process';"
+      },
+      {
+        "file": "lib/cli/commands-account.mjs",
+        "line": 17,
+        "text": "import { execFileSync } from 'node:child_process';"
+      },
+      {
+        "file": "lib/cli/commands-preprocess.mjs",
+        "line": 11,
+        "text": "import { spawn } from 'node:child_process';"
+      },
+      {
+        "file": "lib/cli/commands-preprocess.mjs",
+        "line": 63,
+        "text": "const child = spawn(process.execPath, [resolved.path, action, ...forwardArgs], { stdio: 'inherit' });"
+      },
+      {
+        "file": "lib/commit-push/pre-commit-engine.js",
+        "line": 20,
+        "text": "import { spawn } from 'node:child_process';"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 1,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [],
+  "setupHints": [],
+  "skippedEntries": []
+}

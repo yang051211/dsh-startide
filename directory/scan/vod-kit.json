@@ -1,0 +1,93 @@
+{
+  "name": "vod-kit",
+  "version": "0.8.5",
+  "scannedAt": "2026-12-24T20:19:16.257Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "src/update-check.mjs",
+        "line": 76,
+        "text": "const res = await fetch(url, { signal: AbortSignal.timeout(5000) })"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "dsh-plugin.mjs",
+        "line": 11,
+        "text": "import { existsSync, readFileSync, readdirSync } from 'node:fs'"
+      },
+      {
+        "file": "dsh-plugin.mjs",
+        "line": 69,
+        "text": "const raw = readFileSync(path, 'utf8')"
+      },
+      {
+        "file": "src/credentials.mjs",
+        "line": 14,
+        "text": "import { chmodSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'"
+      },
+      {
+        "file": "src/credentials.mjs",
+        "line": 35,
+        "text": "raw = readFileSync(DEFAULT_CONFIG_PATH, 'utf8')"
+      },
+      {
+        "file": "src/credentials.mjs",
+        "line": 108,
+        "text": "raw = readFileSync(file, 'utf8')"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "cordis.patch.yml",
+        "line": 2,
+        "text": "# 入口导出 MCP 工具（复用 dsh-mcp-client）+ 注册 vod-assistant skill"
+      },
+      {
+        "file": "dsh-plugin.mjs",
+        "line": 4,
+        "text": "* - 通过宿主自带的 @deepseek-ai/dsh-mcp-client 挂载 vod-kit MCP server；"
+      },
+      {
+        "file": "dsh-plugin.mjs",
+        "line": 22,
+        "text": "const MCP_CLIENT_PKG = '@deepseek-ai/dsh-mcp-client'"
+      },
+      {
+        "file": "dsh-plugin.mjs",
+        "line": 28,
+        "text": "export const inject = ['tools', 'skills']"
+      },
+      {
+        "file": "dsh-plugin.mjs",
+        "line": 135,
+        "text": "// DSH 的 dsh-mcp-client 会从父进程环境里屏蔽 *TOKEN* / *KEY* 等凭据变量，"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": false,
+    "evidence": []
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 2,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "skills",
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

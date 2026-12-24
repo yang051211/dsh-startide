@@ -1,7 +1,7 @@
 {
   "name": "dsh-junjun-transit",
-  "version": "0.5.1",
-  "scannedAt": "2026-11-24T01:02:54.002Z",
+  "version": "0.6.0",
+  "scannedAt": "2026-12-24T20:19:16.245Z",
   "icon": "dsh-junjun-transit.png",
   "network": {
     "hit": true,
@@ -18,18 +18,18 @@
       },
       {
         "file": "lib/client.js",
-        "line": 309,
+        "line": 348,
         "text": "const response = await fetch('/dsh-junjun-transit-api/auth/status', { headers: { 'X-MPB-Client': '1' } })"
       },
       {
         "file": "lib/client.js",
-        "line": 327,
+        "line": 366,
         "text": "fetch('/dsh-junjun-transit-api/push/config', { headers: { 'X-MPB-Client': '1' } })"
       },
       {
         "file": "lib/client.js",
-        "line": 355,
-        "text": "fetch('/dsh-junjun-transit-api/theme', { headers: { 'X-MPB-Client': '1' } })"
+        "line": 394,
+        "text": "const response = await fetch('/dsh-junjun-transit-api/agent', { headers: { 'X-MPB-Client': '1' } })"
       }
     ]
   },
@@ -52,29 +52,29 @@
     "hit": true,
     "evidence": [
       {
+        "file": "dist/agent-reply-tool.js",
+        "line": 67,
+        "text": "* 返回结构化 `ToolDefinition`，调用方用 `ctx.tools.register(...)` 注册。"
+      },
+      {
         "file": "dist/index.js",
-        "line": 62,
+        "line": 67,
         "text": "export const inject = ['tools'];"
       },
       {
         "file": "dist/index.js",
-        "line": 176,
+        "line": 181,
         "text": "* @param ctx      Cordis 上下文（已声明 inject: ['tools']）"
       },
       {
         "file": "dist/index.js",
-        "line": 205,
+        "line": 219,
         "text": "const tools = ctx.tools;"
       },
       {
         "file": "dist/index.js",
-        "line": 207,
+        "line": 221,
         "text": "log(ctx, 'error', `❌ 插件未启用：tools 服务不可用（请检查 inject: ['tools'] 是否生效）。`);"
-      },
-      {
-        "file": "dist/index.js",
-        "line": 419,
-        "text": "const dispose = tools.register(meowTool);"
       }
     ]
   },
@@ -113,7 +113,9 @@
     "evidence": []
   },
   "dependencies": 0,
-  "minifiedFiles": [],
+  "minifiedFiles": [
+    "lib/client.js"
+  ],
   "binaryFiles": [],
   "requiredServices": [
     "tools"

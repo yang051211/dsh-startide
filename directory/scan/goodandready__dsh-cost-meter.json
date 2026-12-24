@@ -1,0 +1,104 @@
+{
+  "name": "@goodandready/dsh-cost-meter",
+  "version": "0.8.48",
+  "scannedAt": "2026-12-24T20:19:10.145Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "bin/dsh-cost-meter.js",
+        "line": 69,
+        "text": "const res = await fetch(url, { headers: { accept: 'application/json' } })"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 834,
+        "text": "return fetch(url, { ...rest, ...(combined ? { signal: combined } : {}) })"
+      },
+      {
+        "file": "lib/fx.js",
+        "line": 65,
+        "text": "const res = await fetch(CBR_URL, { signal: cbrSignal, headers: { accept: 'application/json' } })"
+      },
+      {
+        "file": "lib/fx.js",
+        "line": 77,
+        "text": "const res = await fetch(OPEN_ER_URL, { signal: fallbackSignal, headers: { accept: 'application/json' } })"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 187,
+        "text": "const response = await fetch(CATALOG_URL, { signal: combinedSignal, headers: { accept: 'application/json' } })"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "bin/dsh-cost-meter.js",
+        "line": 12,
+        "text": "const pkg = JSON.parse(await import('node:fs').then((fs) => fs.promises.readFile(new URL('../package.json', import.meta.url), 'utf8')))"
+      },
+      {
+        "file": "lib/budget.js",
+        "line": 4,
+        "text": "import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'"
+      },
+      {
+        "file": "lib/budget.js",
+        "line": 30,
+        "text": "const raw = readFileSync(filePath, 'utf8')"
+      },
+      {
+        "file": "lib/budget.js",
+        "line": 57,
+        "text": "mkdirSync(dirname(filePath), { recursive: true })"
+      },
+      {
+        "file": "lib/budget.js",
+        "line": 58,
+        "text": "writeFileSync(filePath, JSON.stringify(data, null, 2), 'utf8')"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": false,
+    "evidence": []
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/kit/updater.js",
+        "line": 1,
+        "text": "import { spawn as nodeSpawn } from 'node:child_process'"
+      },
+      {
+        "file": "lib/updater.js",
+        "line": 1,
+        "text": "import { spawn } from 'node:child_process'"
+      },
+      {
+        "file": "lib/updater.js",
+        "line": 187,
+        "text": "const child = spawn(process.execPath, ["
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 1,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "sessionProjections",
+    "settings",
+    "webServer"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

@@ -1,7 +1,7 @@
 {
   "name": "@xiao-hans/dsh-rtk",
-  "version": "0.4.5",
-  "scannedAt": "2026-12-08T20:04:57.715Z",
+  "version": "0.5.0",
+  "scannedAt": "2026-12-24T20:19:16.002Z",
   "icon": null,
   "network": {
     "hit": false,
@@ -17,13 +17,23 @@
       },
       {
         "file": "lib/awareness.js",
-        "line": 55,
+        "line": 65,
         "text": "const raw = readFile(file, 'utf8')"
       },
       {
-        "file": "scripts/live-verify.mjs",
-        "line": 18,
-        "text": "import { readdirSync } from 'node:fs'"
+        "file": "lib/rewrite.js",
+        "line": 1,
+        "text": "import { existsSync, statSync } from 'node:fs'"
+      },
+      {
+        "file": "scripts/compat-bench.mjs",
+        "line": 32,
+        "text": "import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'"
+      },
+      {
+        "file": "scripts/compat-bench.mjs",
+        "line": 186,
+        "text": "mkdirSync(join(ruleDir, '.claude'), { recursive: true })"
       }
     ]
   },
@@ -32,27 +42,27 @@
     "evidence": [
       {
         "file": "lib/foreground-schema.js",
-        "line": 5,
+        "line": 7,
         "text": "* `ctx.tools.register` (see tests/schema.test.mjs)."
       },
       {
         "file": "lib/index.js",
-        "line": 12,
-        "text": "export const inject = ['tools', 'shell', 'systemPrompt', 'shellEnv', 'subprocess']"
+        "line": 17,
+        "text": "export const inject = ['tools', 'shell', 'systemPrompt', 'shellEnv']"
       },
       {
         "file": "lib/pwsh-tool.js",
-        "line": 88,
-        "text": "ctx.tools.register({"
+        "line": 222,
+        "text": "return { definition, dispose: ctx.tools.register(definition) }"
       },
       {
-        "file": "lib/rtk-tool.js",
-        "line": 35,
-        "text": "ctx.tools.register({"
+        "file": "lib/pwsh-tool.js",
+        "line": 309,
+        "text": "return { definition, dispose: ctx.tools.register(definition) }"
       },
       {
-        "file": "lib/stats-tool.js",
-        "line": 61,
+        "file": "lib/recall-tool.js",
+        "line": 120,
         "text": "ctx.tools.register({"
       }
     ]
@@ -62,28 +72,28 @@
     "evidence": [
       {
         "file": "lib/post-execute.js",
-        "line": 83,
+        "line": 239,
         "text": "const handle = subprocess.spawn({"
       },
       {
         "file": "lib/rewrite.js",
-        "line": 296,
-        "text": "handle = subprocess.spawn({"
+        "line": 441,
+        "text": "subprocessHandle = subprocess.spawn({"
       },
       {
-        "file": "scripts/live-verify.mjs",
-        "line": 17,
-        "text": "import { spawn, spawnSync } from 'node:child_process'"
+        "file": "scripts/compat-bench.mjs",
+        "line": 31,
+        "text": "import { spawnSync } from 'node:child_process'"
       },
       {
-        "file": "scripts/live-verify.mjs",
-        "line": 32,
-        "text": "return spawnSync(cmd, args, { stdio: 'ignore' }).status === 0"
+        "file": "scripts/compat-bench.mjs",
+        "line": 63,
+        "text": "const res = spawnSync(argv[0], argv.slice(1), {"
       },
       {
-        "file": "scripts/live-verify.mjs",
-        "line": 61,
-        "text": "const child = spawn(SHELL.cmd, SHELL.argv(spec.command), {"
+        "file": "scripts/git-bash.mjs",
+        "line": 10,
+        "text": "import { spawnSync } from 'node:child_process'"
       }
     ]
   },
@@ -97,7 +107,6 @@
   "requiredServices": [
     "shell",
     "shellEnv",
-    "subprocess",
     "systemPrompt",
     "tools"
   ],

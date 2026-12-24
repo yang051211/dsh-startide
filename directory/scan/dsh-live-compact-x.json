@@ -1,7 +1,7 @@
 {
   "name": "dsh-live-compact-x",
-  "version": "1.7.0",
-  "scannedAt": "2026-12-22T02:01:31.343Z",
+  "version": "1.7.5",
+  "scannedAt": "2026-12-24T20:18:57.040Z",
   "icon": "dsh-live-compact-x.svg",
   "network": {
     "hit": true,
@@ -29,7 +29,7 @@
       {
         "file": "shell.js",
         "line": 14,
-        "text": "import { readFileSync } from \"node:fs\";"
+        "text": "import { appendFileSync, mkdirSync, readFileSync } from \"node:fs\";"
       },
       {
         "file": "shell.js",
@@ -37,9 +37,9 @@
         "text": "try { return String(JSON.parse(readFileSync(join(dir, \"package.json\"), \"utf8\")).version || \"\"); } catch { return \"\"; }"
       },
       {
-        "file": "src/config/bridge.js",
-        "line": 1,
-        "text": "import { existsSync, readFileSync, readdirSync, statSync } from \"node:fs\";"
+        "file": "shell.js",
+        "line": 200,
+        "text": "mkdirSync(dirname(log), { recursive: true });"
       }
     ]
   },
@@ -48,7 +48,7 @@
     "evidence": [
       {
         "file": "src/recall/tool.js",
-        "line": 53,
+        "line": 56,
         "text": "const register = () => tools.register(def);"
       }
     ]
@@ -82,6 +82,7 @@
   "binaryFiles": [],
   "requiredServices": [
     "llm",
+    "sessionProjections",
     "sessions",
     "tokenMeter"
   ],

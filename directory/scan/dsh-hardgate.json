@@ -1,0 +1,110 @@
+{
+  "name": "dsh-hardgate",
+  "version": "0.2.3",
+  "scannedAt": "2026-12-24T20:19:13.387Z",
+  "icon": null,
+  "network": {
+    "hit": false,
+    "evidence": []
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "bin/dsh-hardgate.mjs",
+        "line": 4,
+        "text": "import fs from 'node:fs';"
+      },
+      {
+        "file": "bin/dsh-hardgate.mjs",
+        "line": 76,
+        "text": "fs.writeFileSync(target, JSON.stringify(DEFAULT_CONFIG, null, 2) + '\\n', 'utf8');"
+      },
+      {
+        "file": "bin/dsh-hardgate.mjs",
+        "line": 79,
+        "text": "fs.writeFileSync(target, JSON.stringify(DEFAULT_CONFIG, null, 2) + '\\n', 'utf8');"
+      },
+      {
+        "file": "bin/dsh-hardgate.mjs",
+        "line": 82,
+        "text": "fs.mkdirSync(path.dirname(ciTarget), { recursive: true });"
+      },
+      {
+        "file": "bin/dsh-hardgate.mjs",
+        "line": 83,
+        "text": "fs.writeFileSync(ciTarget, buildCiWorkflowYaml(), 'utf8');"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "cordis.patch.yml",
+        "line": 10,
+        "text": "inject: ['tools']"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 560,
+        "text": "// 3. 通过 ctx.tools.register 注册 6 个机械门禁工具"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 729,
+        "text": "if (ctx && ctx.tools && typeof ctx.tools.register === 'function') {"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 732,
+        "text": "const dispose = ctx.tools.register({"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 753,
+        "text": "// Cordis 4.2 规则：不在模块顶层 export inject（保持 cordis.patch.yml 的 inject: ['tools'] 必选生效），"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/guards/fake-green.js",
+        "line": 7,
+        "text": "import { spawnSync } from 'node:child_process';"
+      },
+      {
+        "file": "lib/guards/fake-green.js",
+        "line": 232,
+        "text": "const res = spawnSync('git', ['-c', 'core.quotepath=off', 'ls-files', '--others', '--exclude-standard'], {"
+      },
+      {
+        "file": "lib/guards/fake-green.js",
+        "line": 310,
+        "text": "const probe = spawnSync('git', ['rev-parse', '--is-inside-work-tree'], {"
+      },
+      {
+        "file": "lib/guards/fake-green.js",
+        "line": 353,
+        "text": "const refCheck = spawnSync('git', ['rev-parse', '--verify', targetRef], {"
+      },
+      {
+        "file": "lib/guards/fake-green.js",
+        "line": 377,
+        "text": "const run = spawnSync('git', ['-c', 'core.quotepath=off', 'diff', '--no-renames', '--unified=0', targetRef], {"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [],
+  "setupHints": [],
+  "skippedEntries": []
+}

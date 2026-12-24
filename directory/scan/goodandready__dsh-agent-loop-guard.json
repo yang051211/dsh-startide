@@ -1,7 +1,7 @@
 {
   "name": "@goodandready/dsh-agent-loop-guard",
-  "version": "0.3.10",
-  "scannedAt": "2026-12-17T14:49:22.918Z",
+  "version": "0.3.13",
+  "scannedAt": "2026-12-24T20:19:00.827Z",
   "icon": null,
   "network": {
     "hit": true,
@@ -22,6 +22,11 @@
     "hit": true,
     "evidence": [
       {
+        "file": "lib/kit/dsh-home.js",
+        "line": 1,
+        "text": "import fs from 'node:fs'"
+      },
+      {
         "file": "lib/plugin-updater.js",
         "line": 2,
         "text": "import { existsSync, readFileSync } from 'node:fs';"
@@ -33,18 +38,13 @@
       },
       {
         "file": "lib/plugin-updater.js",
-        "line": 246,
+        "line": 274,
         "text": "const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));"
       },
       {
         "file": "lib/plugin-updater.js",
-        "line": 349,
+        "line": 377,
         "text": "const raw = await readFile(manifestUrl, 'utf8');"
-      },
-      {
-        "file": "lib/target-quota-guard.js",
-        "line": 2,
-        "text": "import fs from 'node:fs';"
       }
     ]
   },
@@ -67,18 +67,23 @@
     "hit": true,
     "evidence": [
       {
+        "file": "lib/kit/updater.js",
+        "line": 1,
+        "text": "import { spawn as nodeSpawn } from 'node:child_process'"
+      },
+      {
         "file": "lib/plugin-updater.js",
         "line": 1,
         "text": "import { spawn } from 'node:child_process';"
       },
       {
         "file": "lib/plugin-updater.js",
-        "line": 393,
-        "text": "? spawn(target.cliEntry, ["
+        "line": 424,
+        "text": "? spawn(process.env.ComSpec || 'cmd.exe', ["
       },
       {
         "file": "lib/plugin-updater.js",
-        "line": 404,
+        "line": 434,
         "text": ": spawn(process.execPath, ["
       }
     ]

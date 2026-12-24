@@ -1,7 +1,7 @@
 {
   "name": "dsh-fleet-mesh",
-  "version": "0.6.0",
-  "scannedAt": "2026-12-24T07:45:21.407Z",
+  "version": "0.7.0",
+  "scannedAt": "2026-12-24T20:19:09.613Z",
   "icon": null,
   "network": {
     "hit": true,
@@ -22,29 +22,29 @@
     "hit": true,
     "evidence": [
       {
-        "file": "lib/crypto.mjs",
-        "line": 24,
-        "text": "import { readFileSync } from 'node:fs';"
+        "file": "lib/coalesce.mjs",
+        "line": 51,
+        "text": "} from 'node:fs';"
       },
       {
-        "file": "lib/crypto.mjs",
-        "line": 28,
-        "text": "return createPrivateKey(readFileSync(path, 'utf8'));"
+        "file": "lib/coalesce.mjs",
+        "line": 184,
+        "text": "mkdirSync(this.root, { recursive: true });"
       },
       {
-        "file": "lib/inbox-scan.mjs",
-        "line": 21,
-        "text": "import { readdirSync, readFileSync } from 'node:fs';"
+        "file": "lib/coalesce.mjs",
+        "line": 207,
+        "text": "mkdirSync(archDir, { recursive: true });"
       },
       {
-        "file": "lib/inbox-scan.mjs",
-        "line": 168,
-        "text": "buf = readFileSync(file);"
+        "file": "lib/coalesce.mjs",
+        "line": 214,
+        "text": "return readFileSync(file, 'utf8')"
       },
       {
-        "file": "lib/index.js",
-        "line": 37,
-        "text": "import { readFile, mkdir, appendFile } from 'node:fs/promises';"
+        "file": "lib/coalesce.mjs",
+        "line": 225,
+        "text": "const data = readFileSync(file);"
       }
     ]
   },
@@ -53,22 +53,22 @@
     "evidence": [
       {
         "file": "lib/index.js",
-        "line": 56,
+        "line": 58,
         "text": "export const inject = ['tools', 'agents'];"
       },
       {
         "file": "lib/index.js",
-        "line": 1151,
+        "line": 1583,
         "text": "// tried `ctx.get('tools') ?? ctx.tools` to stay loadable without the service — but Cordis's"
       },
       {
         "file": "lib/index.js",
-        "line": 1159,
+        "line": 1591,
         "text": "const tools = ctx.tools;"
       },
       {
         "file": "lib/tools.mjs",
-        "line": 499,
+        "line": 683,
         "text": "disposers.push(tools.register(defineTool(descriptor)));"
       }
     ]

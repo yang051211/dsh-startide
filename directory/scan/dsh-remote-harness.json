@@ -1,7 +1,7 @@
 {
   "name": "dsh-remote-harness",
-  "version": "0.1.19",
-  "scannedAt": "2026-12-24T07:45:25.759Z",
+  "version": "0.1.23",
+  "scannedAt": "2026-12-24T20:19:15.404Z",
   "icon": "dsh-remote-harness.png",
   "network": {
     "hit": true,
@@ -15,6 +15,11 @@
         "file": "src/net/server.mjs",
         "line": 8,
         "text": "import { createServer } from \"node:http\";"
+      },
+      {
+        "file": "src/vpn/manager.mjs",
+        "line": 20,
+        "text": "this.fetchImpl = options.fetchImpl ?? ((input, init) => fetch(input, init));"
       }
     ]
   },
@@ -53,15 +58,28 @@
     "evidence": []
   },
   "childProcess": {
-    "hit": false,
-    "evidence": []
+    "hit": true,
+    "evidence": [
+      {
+        "file": "src/screens/capture.mjs",
+        "line": 2,
+        "text": "import { spawn } from \"node:child_process\";"
+      },
+      {
+        "file": "src/vpn/host-tunnel.mjs",
+        "line": 9,
+        "text": "import { execFile } from \"node:child_process\";"
+      }
+    ]
   },
   "installScripts": {
     "hit": false,
     "evidence": []
   },
   "dependencies": 0,
-  "minifiedFiles": [],
+  "minifiedFiles": [
+    "src/screens/capture.mjs"
+  ],
   "binaryFiles": [],
   "requiredServices": [
     "sessionController"

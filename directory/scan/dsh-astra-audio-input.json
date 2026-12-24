@@ -1,0 +1,119 @@
+{
+  "name": "dsh-astra-audio-input",
+  "version": "0.3.0",
+  "scannedAt": "2026-12-24T20:19:07.714Z",
+  "icon": "dsh-astra-audio-input.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "test/dsh.test.js",
+        "line": 9,
+        "text": "import { createServer } from 'node:http'"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 44,
+        "text": "ctx.inject(['tools', 'fs', 'sandboxPolicy'], scope => {"
+      },
+      {
+        "file": "read-audio.js",
+        "line": 5,
+        "text": "import { mkdtemp, writeFile, rm } from 'node:fs/promises'"
+      },
+      {
+        "file": "read-audio.js",
+        "line": 50,
+        "text": "await writeFile(path, data, { mode: 0o600, flag: 'wx', signal })"
+      },
+      {
+        "file": "read-audio.js",
+        "line": 72,
+        "text": "await rm(temp, { recursive: true, force: true })"
+      },
+      {
+        "file": "snapshots.js",
+        "line": 2,
+        "text": "import { link, lstat, mkdir, realpath, unlink, writeFile } from 'node:fs/promises'"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "read-audio.js",
+        "line": 173,
+        "text": "if (typeof ctx.tools.include === 'function') {"
+      },
+      {
+        "file": "read-audio.js",
+        "line": 175,
+        "text": "return ctx.tools.include({"
+      },
+      {
+        "file": "read-audio.js",
+        "line": 180,
+        "text": "return ctx.tools.register(tool, { when: ({ modelSelection }) => audioEnabled(modelSelection.model, config) })"
+      },
+      {
+        "file": "test/dsh.test.js",
+        "line": 219,
+        "text": "assert.equal(ctx.tools.get('read_audio', agent), undefined)"
+      },
+      {
+        "file": "test/dsh.test.js",
+        "line": 220,
+        "text": "assert.deepEqual(ctx.tools.getAll(agent), [])"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "read-audio.js",
+        "line": 3,
+        "text": "import { execFile } from 'node:child_process'"
+      },
+      {
+        "file": "test/audio.test.js",
+        "line": 3,
+        "text": "import { spawnSync } from 'node:child_process'"
+      },
+      {
+        "file": "test/audio.test.js",
+        "line": 72,
+        "text": "const ffmpeg = spawnSync('ffmpeg', ['-version']).status === 0"
+      },
+      {
+        "file": "test/audio.test.js",
+        "line": 77,
+        "text": "const sample = spawnSync('ffmpeg', [...args, '-f', muxer, 'pipe:1'], { timeout: 5000 })"
+      },
+      {
+        "file": "test/read-audio.test.js",
+        "line": 7,
+        "text": "import { spawnSync } from 'node:child_process'"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 1,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "attachments",
+    "llm"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

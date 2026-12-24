@@ -1,7 +1,7 @@
 {
   "name": "dsh-document-reader",
-  "version": "2.0.2",
-  "scannedAt": "2026-12-10T04:43:12.847Z",
+  "version": "2.5.0",
+  "scannedAt": "2026-12-24T20:19:05.479Z",
   "icon": "dsh-document-reader.svg",
   "network": {
     "hit": true,
@@ -18,18 +18,18 @@
       },
       {
         "file": "client.js",
-        "line": 279,
+        "line": 325,
         "text": "const res = await fetch(FILE_URL(path), { signal });"
       },
       {
         "file": "client.js",
-        "line": 3617,
-        "text": "fetch(SESSIONS_FOR_URL(path), { signal: controller.signal })"
+        "line": 2905,
+        "text": "const res = await fetch(CONFIG_URL);"
       },
       {
         "file": "client.js",
-        "line": 3670,
-        "text": "fetch(BACKLINKS_URL(path), { signal: controller.signal })"
+        "line": 4966,
+        "text": "fetch(SESSIONS_FOR_URL(path), { signal: controller.signal })"
       }
     ]
   },
@@ -59,7 +59,7 @@
       {
         "file": "index.js",
         "line": 13,
-        "text": "import { createReadStream } from 'node:fs';"
+        "text": "import { constants as fsConstants, createReadStream } from 'node:fs';"
       }
     ]
   },
@@ -68,17 +68,17 @@
     "evidence": [
       {
         "file": "index.js",
-        "line": 706,
+        "line": 707,
         "text": "export const inject = ['webServer', 'connection', 'tools', 'systemPrompt', 'commands'];"
       },
       {
         "file": "index.js",
-        "line": 1276,
+        "line": 1278,
         "text": "ctx.effect(() => ctx.tools.register({"
       },
       {
         "file": "index.js",
-        "line": 1318,
+        "line": 1320,
         "text": "if (!noteToolDispose) noteToolDispose = ctx.tools.register(noteToolDefinition(ctx, runtime));"
       }
     ]
@@ -88,23 +88,28 @@
     "evidence": [
       {
         "file": "index.js",
-        "line": 4318,
+        "line": 21,
+        "text": "import { execFile } from 'node:child_process';"
+      },
+      {
+        "file": "index.js",
+        "line": 3328,
+        "text": "  return new Promise(resolve => execFile('/bin/ps', ['-p', String(pid), '-o', 'uid=', '-o', 'lstart='], { timeout: 1000, env: { LC_ALL: 'C' } }, (error, stdout)"
+      },
+      {
+        "file": "index.js",
+        "line": 7750,
         "text": "const { spawn } = await import('node:child_process');"
       },
       {
         "file": "index.js",
-        "line": 4325,
+        "line": 7757,
         "text": "? spawn('explorer', [`/select,${target}`], { stdio: 'ignore' })"
       },
       {
         "file": "index.js",
-        "line": 4327,
+        "line": 7759,
         "text": "? spawn('open', ['-R', target], { stdio: 'ignore' })"
-      },
-      {
-        "file": "index.js",
-        "line": 4328,
-        "text": ": spawn('xdg-open', [dirname(target)], { stdio: 'ignore' });"
       }
     ]
   },
