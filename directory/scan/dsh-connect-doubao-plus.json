@@ -1,7 +1,7 @@
 {
   "name": "dsh-connect-doubao-plus",
-  "version": "1.9.0",
-  "scannedAt": "2026-12-24T00:36:04.863Z",
+  "version": "1.13.0",
+  "scannedAt": "2026-12-24T07:45:13.449Z",
   "icon": null,
   "network": {
     "hit": true,
@@ -18,18 +18,18 @@
       },
       {
         "file": "lib/client.js",
-        "line": 796,
-        "text": "const view = await readJson(await fetch(DOUBAO_ACCOUNTS_PATH));"
+        "line": 751,
+        "text": "const response = await fetch(DOUBAO_IMAGEGEN_PATH, {"
       },
       {
         "file": "lib/client.js",
-        "line": 805,
-        "text": "const body = await readJson(await fetch(`${DOUBAO_ACTIVITY_PATH}?limit=30${errorsOnly ? \"&errors=1\" : \"\"}`));"
+        "line": 1071,
+        "text": "const response = await fetch(DOUBAO_CLI_PATH, { signal: controller.signal });"
       },
       {
         "file": "lib/client.js",
-        "line": 814,
-        "text": "await fetch(DOUBAO_QUOTA_PATH).catch(() => void 0);"
+        "line": 1078,
+        "text": "const r = await fetch(DOUBAO_CLI_PATH);"
       }
     ]
   },
@@ -86,14 +86,14 @@
         "text": "const result = spawnSync(\"powershell.exe\", ["
       },
       {
-        "file": "lib/doubao-status-DEd2ZV4S.js",
+        "file": "lib/doubao-status-CvAf3wTI.js",
         "line": 3,
         "text": "import { spawn } from \"node:child_process\";"
       },
       {
-        "file": "lib/doubao-status-DEd2ZV4S.js",
-        "line": 3798,
-        "text": "child = spawn(executable, ["
+        "file": "lib/doubao-status-CvAf3wTI.js",
+        "line": 3571,
+        "text": "const { execFileSync } = __require(\"node:child_process\");"
       }
     ]
   },
@@ -104,15 +104,15 @@
   "dependencies": 0,
   "minifiedFiles": [
     "lib/client.js",
-    "lib/doubao-store-swPZM09O.js"
+    "lib/doubao-store-PXrcv-eT.js"
   ],
   "binaryFiles": [],
   "requiredServices": [],
   "setupHints": [
     {
       "file": "README.md",
-      "line": 36,
-      "text": "- **安装 CLI（ACP 前置）**：`npm i -g @bytedance/doubao-cli && doubao login`（出二维码用豆包 App 扫）。`doubao --version` 出版本号即可。ACP 与网页 Cookie 是两套独立登录。"
+      "line": 35,
+      "text": "- **面板一键安装 CLI**：设置卡「豆包 CLI」区块检测安装状态与版本；未安装时点「安装 CLI」即后台执行 `npm i -g @bytedance/doubao-cli` 并轮询进度（包体 200 MB+，不阻塞）。也可手动 `npm i -g @bytedance/doubao-cli`。"
     }
   ],
   "skippedEntries": []

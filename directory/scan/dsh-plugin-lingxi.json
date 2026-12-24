@@ -1,20 +1,25 @@
 {
   "name": "dsh-plugin-lingxi",
-  "version": "4.3.2",
-  "scannedAt": "2026-12-15T15:32:01.218Z",
+  "version": "4.4.0",
+  "scannedAt": "2026-12-24T07:45:23.193Z",
   "icon": "dsh-plugin-lingxi.png",
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "lib/client.js",
-        "line": 405,
+        "line": 449,
         "text": "const res = await fetch(`${API_BASE}${path}`, init)"
       },
       {
         "file": "lib/client.js",
-        "line": 4606,
+        "line": 5732,
         "text": "const r = await fetch(`${API_BASE}/sidebar`, { headers: { Accept: 'application/json' } })"
+      },
+      {
+        "file": "lib/growth-plan.js",
+        "line": 110,
+        "text": "const res = await fetch(`${BASE}${path}`, {"
       },
       {
         "file": "lib/index.js",
@@ -23,13 +28,8 @@
       },
       {
         "file": "lib/index.js",
-        "line": 1075,
+        "line": 1163,
         "text": "this.ws = new WebSocket(wsUrl)"
-      },
-      {
-        "file": "lib/index.js",
-        "line": 1118,
-        "text": "const res = await fetch(`http://127.0.0.1:${port}/json/list`)"
       }
     ]
   },
@@ -42,24 +42,24 @@
         "text": "import { existsSync } from 'node:fs'"
       },
       {
-        "file": "lib/credential-store.js",
-        "line": 55,
-        "text": "import { readFileSync, writeFileSync, existsSync, mkdirSync, renameSync, unlinkSync, rmSync } from 'node:fs'"
+        "file": "lib/auto-expert.js",
+        "line": 38,
+        "text": "import { readFileSync, writeFileSync, existsSync, mkdirSync, renameSync } from 'node:fs'"
       },
       {
-        "file": "lib/credential-store.js",
-        "line": 155,
-        "text": "raw = JSON.parse(readFileSync(path, 'utf8'))"
+        "file": "lib/auto-expert.js",
+        "line": 76,
+        "text": "const j = JSON.parse(readFileSync(file, 'utf8'))"
       },
       {
-        "file": "lib/credential-store.js",
-        "line": 180,
-        "text": "mkdirSync(dirname(path), { recursive: true })"
+        "file": "lib/auto-expert.js",
+        "line": 89,
+        "text": "mkdirSync(dirname(file), { recursive: true })"
       },
       {
-        "file": "lib/credential-store.js",
-        "line": 183,
-        "text": "writeFileSync(temp, JSON.stringify(doc, null, 2), { encoding: 'utf8', mode: 0o600 })"
+        "file": "lib/auto-expert.js",
+        "line": 94,
+        "text": "writeFileSync(temp, `${JSON.stringify({ days, lastAttempt: state.lastAttempt ?? null }, null, 2)}\\n`, 'utf8')"
       }
     ]
   },
@@ -87,7 +87,7 @@
       },
       {
         "file": "lib/index.js",
-        "line": 1148,
+        "line": 1236,
         "text": "const child = spawn("
       }
     ]

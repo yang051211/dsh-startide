@@ -1,19 +1,19 @@
 {
   "name": "@starwish-ai/xingyuan-dsh",
-  "version": "0.6.9",
-  "scannedAt": "2026-12-16T10:02:15.513Z",
+  "version": "0.7.1",
+  "scannedAt": "2026-12-24T07:45:20.140Z",
   "icon": "starwish-ai__xingyuan-dsh.svg",
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "lib/client.js",
-        "line": 1012,
+        "line": 1099,
         "text": "return await fetch(path, {"
       },
       {
         "file": "lib/client/api.js",
-        "line": 78,
+        "line": 85,
         "text": "return await fetch(path, { ...init, signal: controller.signal });"
       },
       {
@@ -37,29 +37,29 @@
     "hit": true,
     "evidence": [
       {
-        "file": "lib/session-log-repair.js",
-        "line": 55,
+        "file": "lib/backup.js",
+        "line": 13,
         "text": "import { mkdir, readdir, readFile, rename, stat, unlink, writeFile } from 'node:fs/promises';"
       },
       {
-        "file": "lib/session-log-repair.js",
-        "line": 56,
-        "text": "import { existsSync } from 'node:fs';"
+        "file": "lib/backup.js",
+        "line": 293,
+        "text": "await unlink(join(dir, victim)).catch(() => undefined);"
       },
       {
-        "file": "lib/session-log-repair.js",
-        "line": 450,
-        "text": "const parsed = JSON.parse(await readFile(join(sessionDir, MARKER_NAME), 'utf8'));"
+        "file": "lib/backup.js",
+        "line": 302,
+        "text": "await mkdir(dir, { recursive: true, mode: 0o700 });"
       },
       {
-        "file": "lib/session-log-repair.js",
-        "line": 468,
-        "text": "await writeFile(join(sessionDir, MARKER_NAME), JSON.stringify(marker), 'utf8');"
+        "file": "lib/backup.js",
+        "line": 303,
+        "text": "await writeFile(temp, text, { encoding: 'utf8', mode: 0o600 });"
       },
       {
-        "file": "lib/session-log-repair.js",
-        "line": 476,
-        "text": "const raw = await readFile(artifact.path);"
+        "file": "lib/backup.js",
+        "line": 307,
+        "text": "await unlink(temp).catch(() => undefined);"
       }
     ]
   },

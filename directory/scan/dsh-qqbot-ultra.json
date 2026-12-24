@@ -1,0 +1,138 @@
+{
+  "name": "dsh-qqbot-ultra",
+  "version": "0.7.0",
+  "scannedAt": "2026-12-24T07:45:23.120Z",
+  "icon": "dsh-qqbot-ultra.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/extras/bilibili/index.js",
+        "line": 47,
+        "text": "const res = await fetch('https://www.bilibili.com/', { headers: headers(), redirect: 'follow', signal: AbortSignal.timeout(timeoutMs) })"
+      },
+      {
+        "file": "lib/extras/bilibili/index.js",
+        "line": 56,
+        "text": "const res = await fetch(url, { headers: headers(), redirect: 'follow', signal: AbortSignal.timeout(timeoutMs) })"
+      },
+      {
+        "file": "lib/extras/bilibili/index.js",
+        "line": 66,
+        "text": "const res = await fetch(url, { headers: headers({ accept: 'application/xml,text/xml,*/*' }), redirect: 'follow', signal: AbortSignal.timeout(timeoutMs) })"
+      },
+      {
+        "file": "lib/extras/bilibili/index.js",
+        "line": 99,
+        "text": "const res = await fetch(short, { headers: headers(), redirect: 'follow', signal: AbortSignal.timeout(timeoutMs) })"
+      },
+      {
+        "file": "lib/extras/bilibili/index.js",
+        "line": 225,
+        "text": "const res = await fetch(url, { headers: headers({ accept: 'application/json,*/*' }), redirect: 'follow', signal: AbortSignal.timeout(timeoutMs) })"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/extras/heartbeat/index.js",
+        "line": 14,
+        "text": "import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';"
+      },
+      {
+        "file": "lib/extras/heartbeat/index.js",
+        "line": 38,
+        "text": "const parsed = JSON.parse(readFileSync(file, 'utf8'));"
+      },
+      {
+        "file": "lib/extras/heartbeat/index.js",
+        "line": 48,
+        "text": "mkdirSync(dirname(file), { recursive: true, mode: 0o700 });"
+      },
+      {
+        "file": "lib/extras/heartbeat/index.js",
+        "line": 49,
+        "text": "writeFileSync(file, JSON.stringify(state, null, 2), { mode: 0o600 });"
+      },
+      {
+        "file": "lib/extras/paper/index.js",
+        "line": 12,
+        "text": "import { mkdir, writeFile } from 'node:fs/promises'"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/extras/bilibili/index.js",
+        "line": 11,
+        "text": "export const inject = ['tools']"
+      },
+      {
+        "file": "lib/extras/bilibili/index.js",
+        "line": 464,
+        "text": "tools.register(readTool)"
+      },
+      {
+        "file": "lib/extras/bilibili/index.js",
+        "line": 465,
+        "text": "if (canVision) tools.register(framesTool)"
+      },
+      {
+        "file": "lib/extras/bilibili/index.js",
+        "line": 466,
+        "text": "tools.register(searchTool)"
+      },
+      {
+        "file": "lib/extras/bilibili/index.js",
+        "line": 467,
+        "text": "tools.register(hotTool)"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/extras/paper/index.js",
+        "line": 11,
+        "text": "import { execFile } from 'node:child_process'"
+      },
+      {
+        "file": "lib/extras/paper/index.js",
+        "line": 94,
+        "text": "execFile(cmd, args, { timeout: timeoutMs, maxBuffer: 4 * 1024 * 1024 }, (error, stdout, stderr) => {"
+      },
+      {
+        "file": "lib/extras/tts/index.js",
+        "line": 5,
+        "text": "import { execFile } from 'node:child_process'"
+      },
+      {
+        "file": "lib/extras/tts/index.js",
+        "line": 17,
+        "text": "execFile(cmd, args, { timeout: timeoutMs, maxBuffer: 1024 * 1024 }, (error, stdout, stderr) => {"
+      },
+      {
+        "file": "lib/extras/video/index.js",
+        "line": 8,
+        "text": "import { execFile } from 'node:child_process'"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 5,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "agents"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

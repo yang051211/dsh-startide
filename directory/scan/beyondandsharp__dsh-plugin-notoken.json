@@ -1,26 +1,47 @@
 {
   "name": "@beyondandsharp/dsh-plugin-notoken",
-  "version": "1.0.6",
-  "scannedAt": "2026-10-26T10:11:13.127Z",
+  "version": "1.0.7",
+  "scannedAt": "2026-12-24T07:45:25.121Z",
   "icon": null,
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "notoken.js",
-        "line": 49,
+        "line": 84,
         "text": "import { request as httpRequest } from 'node:http'"
       },
       {
         "file": "notoken.js",
-        "line": 50,
+        "line": 85,
         "text": "import { request as httpsRequest } from 'node:https'"
       }
     ]
   },
   "fileSystem": {
-    "hit": false,
-    "evidence": []
+    "hit": true,
+    "evidence": [
+      {
+        "file": "notoken.js",
+        "line": 86,
+        "text": "import { mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs'"
+      },
+      {
+        "file": "notoken.js",
+        "line": 456,
+        "text": "raw = JSON.parse(readFileSync(path, 'utf8'))"
+      },
+      {
+        "file": "notoken.js",
+        "line": 475,
+        "text": "mkdirSync(dirname(path), { recursive: true, mode: 0o700 })"
+      },
+      {
+        "file": "notoken.js",
+        "line": 477,
+        "text": "writeFileSync(temp, `${JSON.stringify({ version: 1, sessions: Object.fromEntries(sessions) })}\\n`, { mode: 0o600 })"
+      }
+    ]
   },
   "agentTools": {
     "hit": false,
