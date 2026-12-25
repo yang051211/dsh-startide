@@ -1,35 +1,35 @@
 {
   "name": "dsh-qqbot-ultra",
-  "version": "0.7.1",
-  "scannedAt": "2026-12-24T20:19:11.870Z",
+  "version": "0.7.8",
+  "scannedAt": "2026-12-25T20:10:52.576Z",
   "icon": "dsh-qqbot-ultra.svg",
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "lib/extras/bilibili/index.js",
-        "line": 47,
-        "text": "const res = await fetch('https://www.bilibili.com/', { headers: headers(), redirect: 'follow', signal: AbortSignal.timeout(timeoutMs) })"
+        "line": 79,
+        "text": "return fetch(url, { headers, redirect: 'follow', signal: AbortSignal.timeout(timeoutMs) })"
       },
       {
-        "file": "lib/extras/bilibili/index.js",
-        "line": 56,
-        "text": "const res = await fetch(url, { headers: headers(), redirect: 'follow', signal: AbortSignal.timeout(timeoutMs) })"
+        "file": "lib/extras/bing/index.js",
+        "line": 210,
+        "text": "const response = await fetch(url, { headers: PAGE_HEADERS, redirect: 'follow', signal });"
       },
       {
-        "file": "lib/extras/bilibili/index.js",
-        "line": 66,
-        "text": "const res = await fetch(url, { headers: headers({ accept: 'application/xml,text/xml,*/*' }), redirect: 'follow', signal: AbortSignal.timeout(timeoutMs) })"
+        "file": "lib/extras/paper/index.js",
+        "line": 58,
+        "text": "const reply = await fetch(url, options)"
       },
       {
-        "file": "lib/extras/bilibili/index.js",
-        "line": 99,
-        "text": "const res = await fetch(short, { headers: headers(), redirect: 'follow', signal: AbortSignal.timeout(timeoutMs) })"
+        "file": "lib/extras/qqmusic/index.js",
+        "line": 67,
+        "text": "const response = await fetch(endpoint, { headers, signal: AbortSignal.timeout(HTTP_TIMEOUT) })"
       },
       {
-        "file": "lib/extras/bilibili/index.js",
-        "line": 225,
-        "text": "const res = await fetch(url, { headers: headers({ accept: 'application/json,*/*' }), redirect: 'follow', signal: AbortSignal.timeout(timeoutMs) })"
+        "file": "lib/extras/rebang/index.js",
+        "line": 136,
+        "text": "const jsonGet = (url, headers = {}) => fetch(url, {"
       }
     ]
   },
@@ -38,28 +38,28 @@
     "evidence": [
       {
         "file": "lib/extras/heartbeat/index.js",
-        "line": 14,
+        "line": 12,
         "text": "import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';"
       },
       {
         "file": "lib/extras/heartbeat/index.js",
-        "line": 38,
-        "text": "const parsed = JSON.parse(readFileSync(file, 'utf8'));"
+        "line": 46,
+        "text": "const value = JSON.parse(readFileSync(file, 'utf8'));"
       },
       {
         "file": "lib/extras/heartbeat/index.js",
-        "line": 48,
+        "line": 53,
         "text": "mkdirSync(dirname(file), { recursive: true, mode: 0o700 });"
       },
       {
         "file": "lib/extras/heartbeat/index.js",
-        "line": 49,
-        "text": "writeFileSync(file, JSON.stringify(state, null, 2), { mode: 0o600 });"
+        "line": 54,
+        "text": "writeFileSync(file, JSON.stringify(snapshot, null, 2), { mode: 0o600 });"
       },
       {
         "file": "lib/extras/paper/index.js",
-        "line": 12,
-        "text": "import { mkdir, writeFile } from 'node:fs/promises'"
+        "line": 10,
+        "text": "import { promises as fsOps } from 'node:fs'"
       }
     ]
   },
@@ -68,28 +68,28 @@
     "evidence": [
       {
         "file": "lib/extras/bilibili/index.js",
-        "line": 11,
+        "line": 14,
         "text": "export const inject = ['tools']"
       },
       {
         "file": "lib/extras/bilibili/index.js",
-        "line": 464,
-        "text": "tools.register(readTool)"
+        "line": 660,
+        "text": "for (const definition of definitions) tools.register(definition)"
       },
       {
-        "file": "lib/extras/bilibili/index.js",
-        "line": 465,
-        "text": "if (canVision) tools.register(framesTool)"
+        "file": "lib/extras/paper/index.js",
+        "line": 16,
+        "text": "export const inject = ['tools']"
       },
       {
-        "file": "lib/extras/bilibili/index.js",
-        "line": 466,
-        "text": "tools.register(searchTool)"
+        "file": "lib/extras/qqmusic/index.js",
+        "line": 13,
+        "text": "export const inject = ['tools']"
       },
       {
-        "file": "lib/extras/bilibili/index.js",
-        "line": 467,
-        "text": "tools.register(hotTool)"
+        "file": "lib/extras/rebang/index.js",
+        "line": 11,
+        "text": "export const inject = ['tools'];"
       }
     ]
   },
@@ -98,27 +98,27 @@
     "evidence": [
       {
         "file": "lib/extras/paper/index.js",
-        "line": 11,
-        "text": "import { execFile } from 'node:child_process'"
-      },
-      {
-        "file": "lib/extras/paper/index.js",
-        "line": 94,
-        "text": "execFile(cmd, args, { timeout: timeoutMs, maxBuffer: 4 * 1024 * 1024 }, (error, stdout, stderr) => {"
+        "line": 9,
+        "text": "import { execFile as runProcess } from 'node:child_process'"
       },
       {
         "file": "lib/extras/tts/index.js",
-        "line": 5,
+        "line": 7,
         "text": "import { execFile } from 'node:child_process'"
       },
       {
-        "file": "lib/extras/tts/index.js",
-        "line": 17,
-        "text": "execFile(cmd, args, { timeout: timeoutMs, maxBuffer: 1024 * 1024 }, (error, stdout, stderr) => {"
+        "file": "lib/extras/video/ffmpeg-util.mjs",
+        "line": 3,
+        "text": "import { spawn } from 'node:child_process'"
       },
       {
-        "file": "lib/extras/video/index.js",
-        "line": 8,
+        "file": "lib/extras/video/ffmpeg-util.mjs",
+        "line": 32,
+        "text": "const child = spawn(binary, argv, { stdio: ['ignore', 'ignore', 'pipe'], windowsHide: true })"
+      },
+      {
+        "file": "lib/extras/video/library.js",
+        "line": 3,
         "text": "import { execFile } from 'node:child_process'"
       }
     ]

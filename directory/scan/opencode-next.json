@@ -1,35 +1,25 @@
 {
   "name": "opencode-next",
-  "version": "1.1.2",
-  "scannedAt": "2026-12-20T23:06:14.883Z",
+  "version": "2.0.0",
+  "scannedAt": "2026-12-25T20:10:52.014Z",
   "icon": "opencode-next.svg",
   "network": {
     "hit": true,
     "evidence": [
       {
-        "file": "lib/bun-worker.mjs",
-        "line": 46,
-        "text": "const response = await fetch(url, {"
-      },
-      {
-        "file": "lib/catalog.js",
-        "line": 103,
-        "text": "const res = await fetch(OPENCODE_MODELS_URL, { signal: AbortSignal.timeout(15000) });"
-      },
-      {
-        "file": "lib/device-flow.js",
-        "line": 48,
-        "text": "return await fetch(url, { ...init, signal: combined });"
+        "file": "lib/ui.js",
+        "line": 1607,
+        "text": "const res = await fetch(`${API}/status?range=${encodeURIComponent(nextRange)}`, {"
       },
       {
         "file": "lib/ui.js",
-        "line": 1237,
-        "text": "const res = await fetch(`${API}/${pathname}`, {"
+        "line": 1629,
+        "text": "const res = await fetch(`${API}/${path}`, {"
       },
       {
         "file": "lib/ui.js",
-        "line": 4831,
-        "text": "await fetch(`${API}/accounts`, {"
+        "line": 1893,
+        "text": "const res = await fetch(`${API}/go/ledger/export`, { cache: 'no-store' });"
       }
     ]
   },
@@ -37,29 +27,29 @@
     "hit": true,
     "evidence": [
       {
-        "file": "lib/bun-transport.js",
-        "line": 7,
-        "text": "import { existsSync } from 'node:fs';"
+        "file": "lib/brand.js",
+        "line": 16,
+        "text": "import { readFileSync } from 'node:fs';"
       },
       {
-        "file": "lib/catalog.js",
-        "line": 1,
-        "text": "import fs from 'node:fs';"
+        "file": "lib/brand.js",
+        "line": 27,
+        "text": "const text = readFileSync(manifestPath, 'utf8').replace(/^\\uFEFF/, '');"
       },
       {
-        "file": "lib/catalog.js",
-        "line": 144,
-        "text": "const parsed = JSON.parse(fs.readFileSync(cachePath, 'utf8'));"
+        "file": "lib/context-window.js",
+        "line": 8,
+        "text": "} from 'node:fs';"
       },
       {
-        "file": "lib/catalog.js",
-        "line": 157,
-        "text": "fs.mkdirSync(path.dirname(cachePath), { recursive: true });"
+        "file": "lib/context-window.js",
+        "line": 59,
+        "text": "const parsed = JSON.parse(readFileSync(this.#path, 'utf8').replace(/^\\uFEFF/, ''));"
       },
       {
-        "file": "lib/catalog.js",
-        "line": 158,
-        "text": "fs.writeFileSync(cachePath, JSON.stringify(payload, null, 2), 'utf8');"
+        "file": "lib/context-window.js",
+        "line": 69,
+        "text": "mkdirSync(dirname(this.#path), { recursive: true });"
       }
     ]
   },
@@ -71,29 +61,9 @@
     "hit": true,
     "evidence": [
       {
-        "file": "bin/login.mjs",
-        "line": 5,
-        "text": "import { spawn } from 'node:child_process';"
-      },
-      {
-        "file": "bin/login.mjs",
-        "line": 15,
-        "text": "child = spawn('rundll32.exe', ['url.dll,FileProtocolHandler', parsed.href], { detached: true, stdio: 'ignore', windowsHide: true });"
-      },
-      {
-        "file": "bin/login.mjs",
-        "line": 17,
-        "text": "child = spawn('open', [parsed.href], { detached: true, stdio: 'ignore' });"
-      },
-      {
-        "file": "bin/login.mjs",
-        "line": 19,
-        "text": "child = spawn('xdg-open', [parsed.href], { detached: true, stdio: 'ignore' });"
-      },
-      {
-        "file": "lib/bun-transport.js",
-        "line": 6,
-        "text": "import { spawn, spawnSync } from 'node:child_process';"
+        "file": "lib/ui.js",
+        "line": 197,
+        "text": "agentDesc: 'DSH defaults to snapshot-at-spawn (subagents inherit the parent model). Tag models in the Models tab to generate a tiered allowedModels whitelist fo"
       }
     ]
   },

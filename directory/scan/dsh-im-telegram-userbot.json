@@ -1,0 +1,112 @@
+{
+  "name": "dsh-im-telegram-userbot",
+  "version": "0.34.13",
+  "scannedAt": "2026-12-25T20:11:00.127Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/client.js",
+        "line": 314,
+        "text": "const response = await fetch(LOGIN_PATH, init);"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 718,
+        "text": "const request = fetch(OPTIONS_PATH + \"?provider=\" + encodeURIComponent(provider)).then((response) => response.json()).then((body) => {"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 776,
+        "text": "const [stateResponse, optionsResponse] = await Promise.all([fetch(STATE_PATH), fetch(OPTIONS_PATH)]);"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 813,
+        "text": "fetch(SEARCH_PATH + \"?q=\").then((response) => response.json()).then((result) => {"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 866,
+        "text": "const body = await (await fetch(SEARCH_PATH + \"?q=\" + encodeURIComponent(query.trim()))).json();"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/credentials.js",
+        "line": 21,
+        "text": "import { readFileSync } from 'node:fs';"
+      },
+      {
+        "file": "lib/credentials.js",
+        "line": 212,
+        "text": "refs = parseCredentialRefs(readFileSync(join(home, '.credentials.yaml'), 'utf8'));"
+      },
+      {
+        "file": "lib/log.js",
+        "line": 10,
+        "text": "import { appendFileSync, mkdirSync } from 'node:fs';"
+      },
+      {
+        "file": "lib/log.js",
+        "line": 35,
+        "text": "mkdirSync(dirname(path), { recursive: true });"
+      },
+      {
+        "file": "lib/log.js",
+        "line": 53,
+        "text": "appendFileSync(this.path, line, 'utf8');"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/telegram-tools.js",
+        "line": 335,
+        "text": "const disposeRead = tools.register(chatTool(readActions));"
+      },
+      {
+        "file": "lib/telegram-tools.js",
+        "line": 337,
+        "text": "const disposeSend = tools.register(sendTool(buildSendActions(actionContext)));"
+      },
+      {
+        "file": "lib/telegram-tools.js",
+        "line": 339,
+        "text": "const disposeMedia = tools.register(mediaTool(buildMediaActions(actionContext)));"
+      },
+      {
+        "file": "lib/telegram-tools.js",
+        "line": 341,
+        "text": "const disposeModerate = tools.register(moderateTool(buildModerateActions(actionContext)));"
+      },
+      {
+        "file": "lib/tools.js",
+        "line": 9,
+        "text": "* The registration is a plain object on `ctx.tools`, which is the shape the Host's tool registry"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": false,
+    "evidence": []
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 4,
+  "minifiedFiles": [
+    "lib/client.js"
+  ],
+  "binaryFiles": [],
+  "requiredServices": [],
+  "setupHints": [],
+  "skippedEntries": []
+}

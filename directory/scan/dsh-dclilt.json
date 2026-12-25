@@ -1,0 +1,123 @@
+{
+  "name": "dsh-dclilt",
+  "version": "0.2.4",
+  "scannedAt": "2026-12-25T20:10:50.118Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "bin/svs-api.mjs",
+        "line": 93,
+        "text": "const response = await fetch(`${base}/v1/voicebanks`, { signal: AbortSignal.timeout(10_000) })"
+      },
+      {
+        "file": "core/skills.js",
+        "line": 161,
+        "text": "response = await fetch(url, {"
+      },
+      {
+        "file": "core/synth/dcsynth.js",
+        "line": 140,
+        "text": "response = await fetch(endpoint, {"
+      },
+      {
+        "file": "core/synth/dcsynth.js",
+        "line": 298,
+        "text": "response = await fetch(`${base}/v1/usage`, {"
+      },
+      {
+        "file": "core/synth/dcsynth.js",
+        "line": 351,
+        "text": "response = await fetch(endpoint, {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "bin/svs-api.mjs",
+        "line": 18,
+        "text": "import { readFileSync } from 'node:fs'"
+      },
+      {
+        "file": "bin/svs-api.mjs",
+        "line": 70,
+        "text": "return analyze(svs.service, readFileSync(file), name)"
+      },
+      {
+        "file": "core/canvas.js",
+        "line": 21,
+        "text": "import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs'"
+      },
+      {
+        "file": "core/canvas.js",
+        "line": 117,
+        "text": "const parsed = JSON.parse(readFileSync(path, 'utf8'))"
+      },
+      {
+        "file": "core/canvas.js",
+        "line": 145,
+        "text": "mkdirSync(dirname(path), { recursive: true })"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 39,
+        "text": "export const inject = ['tools']"
+      },
+      {
+        "file": "index.js",
+        "line": 94,
+        "text": "ctx.tools.register(defineTool({"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "tools/blocking-check.mjs",
+        "line": 2,
+        "text": "import { spawnSync } from 'node:child_process'"
+      },
+      {
+        "file": "tools/blocking-check.mjs",
+        "line": 11,
+        "text": "const p = spawnSync(process.execPath, [cli, '--data-dir', home, ...args], { input: input ?? '', encoding: 'utf8', timeout: 10000 })"
+      },
+      {
+        "file": "tools/selftest.mjs",
+        "line": 20,
+        "text": "import { spawnSync } from 'node:child_process'"
+      },
+      {
+        "file": "tools/selftest.mjs",
+        "line": 4175,
+        "text": "const runTool = (name, input) => spawnSync("
+      },
+      {
+        "file": "tools/selftest.mjs",
+        "line": 4186,
+        "text": "const show = spawnSync("
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 1,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

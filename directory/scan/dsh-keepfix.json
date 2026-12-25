@@ -1,34 +1,34 @@
 {
   "name": "dsh-keepfix",
-  "version": "0.1.19",
-  "scannedAt": "2026-12-24T07:45:15.253Z",
+  "version": "0.1.21",
+  "scannedAt": "2026-12-25T20:10:43.636Z",
   "icon": null,
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "client.js",
-        "line": 264,
+        "line": 265,
         "text": "var request = (method, body) => fetch(route, {"
       },
       {
         "file": "host.js",
-        "line": 30679,
+        "line": 28677,
         "text": "import { request as httpRequest } from \"node:http\";"
       },
       {
         "file": "host.js",
-        "line": 30680,
+        "line": 28678,
         "text": "import { request as httpsRequest } from \"node:https\";"
       },
       {
         "file": "host.js",
-        "line": 30723,
+        "line": 28721,
         "text": "const response = await fetch(origin + api(\"/billing/v1/connections\"), {"
       },
       {
         "file": "host.js",
-        "line": 30747,
+        "line": 28745,
         "text": "return fetch(origin + url2, {"
       }
     ]
@@ -48,18 +48,18 @@
       },
       {
         "file": "host.js",
-        "line": 28318,
-        "text": "import { chmodSync, existsSync, mkdirSync, readFileSync, writeFileSync } from \"node:fs\";"
+        "line": 28565,
+        "text": "import { mkdir, readFile, rename, rm, writeFile } from \"node:fs/promises\";"
       },
       {
         "file": "host.js",
-        "line": 28405,
-        "text": "const lines = readFileSync(excludeFile, \"utf8\").split(/\\r?\\n/).map((l) => l.trim());"
+        "line": 28609,
+        "text": "const found = sanitize(JSON.parse(await readFile(path, \"utf8\")), now());"
       },
       {
         "file": "host.js",
-        "line": 28410,
-        "text": "mkdirSync(infoDir, { recursive: true });"
+        "line": 28622,
+        "text": "await mkdir(dirname(path), { recursive: true, mode: 448 });"
       }
     ]
   },
@@ -72,28 +72,28 @@
     "evidence": [
       {
         "file": "host.js",
-        "line": 28317,
+        "line": 28380,
         "text": "import { execFileSync } from \"node:child_process\";"
       },
       {
         "file": "host.js",
-        "line": 30382,
+        "line": 32090,
+        "text": "import { spawn } from \"node:child_process\";"
+      },
+      {
+        "file": "host.js",
+        "line": 32099,
+        "text": "spawn(command, args, { stdio: \"ignore\", detached: true }).on(\"error\", () => void 0).unref();"
+      },
+      {
+        "file": "host.js",
+        "line": 32104,
         "text": "import { execFileSync as execFileSync2 } from \"node:child_process\";"
       },
       {
         "file": "host.js",
-        "line": 34198,
-        "text": "import { execFile, spawn } from \"node:child_process\";"
-      },
-      {
-        "file": "host.js",
-        "line": 34204,
-        "text": "const child = spawn(command, args, { stdio: \"ignore\", detached: true });"
-      },
-      {
-        "file": "host.js",
-        "line": 34234,
-        "text": "execFile(command, args, options, (err, _stdout, stderr) => {"
+        "line": 34290,
+        "text": "import { execFile, spawn as spawn2 } from \"node:child_process\";"
       }
     ]
   },

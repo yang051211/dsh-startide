@@ -1,0 +1,96 @@
+{
+  "name": "dsh-taskbar-badge",
+  "version": "1.2.2",
+  "scannedAt": "2026-12-25T20:11:00.263Z",
+  "icon": "dsh-taskbar-badge.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "runtime.js",
+        "line": 234,
+        "text": "async fetch(request) {"
+      },
+      {
+        "file": "runtime.js",
+        "line": 261,
+        "text": "async fetch(request) {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "shell-patch.js",
+        "line": 2,
+        "text": "import * as nodeFs from 'node:fs';"
+      },
+      {
+        "file": "shell-patch.js",
+        "line": 32,
+        "text": "'    try { fs = __dshBadgeRequire(\"original-fs\"); } catch { fs = __dshBadgeRequire(\"node:fs\"); }',"
+      },
+      {
+        "file": "shell-patch.js",
+        "line": 38,
+        "text": "'    try { prefs = JSON.parse(fs.readFileSync(path.join(dir, \"prefs.json\"), \"utf8\")); } catch { }',"
+      },
+      {
+        "file": "shell-patch.js",
+        "line": 41,
+        "text": "'    const state = JSON.parse(fs.readFileSync(stateFile, \"utf8\"));',"
+      },
+      {
+        "file": "shell-patch.js",
+        "line": 47,
+        "text": "'    const header = fs.readFileSync(headerFile);',"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "runtime.js",
+        "line": 9,
+        "text": "export const inject = ['connection', 'tools'];"
+      },
+      {
+        "file": "runtime.js",
+        "line": 306,
+        "text": "ctx.tools.register({"
+      },
+      {
+        "file": "runtime.js",
+        "line": 372,
+        "text": "ctx.tools.register({"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "native-badge.js",
+        "line": 1,
+        "text": "import { spawn } from 'node:child_process';"
+      },
+      {
+        "file": "native-badge.js",
+        "line": 26,
+        "text": "this.child = spawn(powershell, ['-NoLogo', '-NoProfile', '-NonInteractive', '-Sta',"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [],
+  "setupHints": [],
+  "skippedEntries": []
+}

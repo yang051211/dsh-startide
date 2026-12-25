@@ -1,0 +1,138 @@
+{
+  "name": "dsh-ym-mindmap",
+  "version": "1.0.2",
+  "scannedAt": "2026-12-25T20:11:01.670Z",
+  "icon": "dsh-ym-mindmap.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/client.js",
+        "line": 34,
+        "text": "const res = await fetch(`${BASE}/workspace?workspaceId=${encodeURIComponent(workspaceId)}`)"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 38,
+        "text": "const res = await fetch(`${BASE}/new`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ workspaceId }) })"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 43,
+        "text": "const res = await fetch(`${BASE}/save`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(payload) })"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 47,
+        "text": "const res = await fetch(`${BASE}/docraw?workspaceId=${encodeURIComponent(workspaceId)}&path=${encodeURIComponent(path)}`)"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 51,
+        "text": "  const res = await fetch(`${BASE}/docraw/save`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ workspaceId, path, co"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 6,
+        "text": "import { readFileSync } from 'node:fs'"
+      },
+      {
+        "file": "client.js",
+        "line": 14,
+        "text": "const source = readFileSync(bundle, 'utf8')"
+      },
+      {
+        "file": "src/host/docs.js",
+        "line": 4,
+        "text": "import { readFile, writeFile, readdir, stat, mkdir, access, unlink } from 'node:fs/promises'"
+      },
+      {
+        "file": "src/host/docs.js",
+        "line": 24,
+        "text": "const text = await readFile(target, 'utf8')"
+      },
+      {
+        "file": "src/host/docs.js",
+        "line": 35,
+        "text": "await writeFile(target, text, 'utf8')"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "src/host/index.js",
+        "line": 4,
+        "text": "* 注册：路由前缀 /dsh-ym-mindmap（ctx.webServer.register）+ 模型工具（ctx.tools.register）。"
+      },
+      {
+        "file": "src/host/index.js",
+        "line": 12,
+        "text": "export const inject = ['webServer', 'workspaceRegistry', 'tools']"
+      },
+      {
+        "file": "src/host/index.js",
+        "line": 21,
+        "text": "if (ctx.tools && typeof ctx.tools.register === 'function') {"
+      },
+      {
+        "file": "src/host/index.js",
+        "line": 23,
+        "text": "const maybe = ctx.tools.register(t)"
+      },
+      {
+        "file": "src/host/tools.js",
+        "line": 2,
+        "text": "* dsh-ym-mindmap — 模型侧工具（ctx.tools.register(...)）。"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "src/host/officePreview.js",
+        "line": 5,
+        "text": "import { spawnSync } from 'node:child_process'"
+      },
+      {
+        "file": "src/host/officePreview.js",
+        "line": 55,
+        "text": "const r = spawnSync(c, ['-c', 'import openpyxl, docx'], { timeout: 10000 })"
+      },
+      {
+        "file": "src/host/officePreview.js",
+        "line": 66,
+        "text": "const r = spawnSync(pythonCommand(), ['-c', script, file], { encoding: 'utf8', maxBuffer: 32 * 1024 * 1024, timeout: 30000, env })"
+      },
+      {
+        "file": "src/host/officePreview.js",
+        "line": 103,
+        "text": "const r = spawnSync(c, ['-c', 'import openpyxl, docx'], { timeout: 10000 })"
+      },
+      {
+        "file": "src/host/officePreview.js",
+        "line": 117,
+        "text": "const r = spawnSync(pythonCommand(), ['-c', script, absPath], { encoding: 'utf8', maxBuffer: 8 * 1024 * 1024, timeout: 30000 })"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [
+    "lib/client.js"
+  ],
+  "binaryFiles": [],
+  "requiredServices": [],
+  "setupHints": [],
+  "skippedEntries": []
+}

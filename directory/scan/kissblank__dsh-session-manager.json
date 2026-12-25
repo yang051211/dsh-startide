@@ -1,25 +1,20 @@
 {
   "name": "@kissblank/dsh-session-manager",
-  "version": "1.0.10",
-  "scannedAt": "2026-12-14T15:54:04.508Z",
+  "version": "1.1.0",
+  "scannedAt": "2026-12-25T20:10:57.106Z",
   "icon": "kissblank__dsh-session-manager.svg",
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "lib/client.js",
-        "line": 2160,
-        "text": "const response = await fetch(endpoint(PURGE_PATH), {"
+        "line": 1047,
+        "text": "if (typeof AbortController !== 'function') return fetch(url, init)"
       },
       {
         "file": "lib/client.js",
-        "line": 2267,
-        "text": "const response = await fetch(endpoint(INVENTORY_PATH), { method: 'GET', headers: { accept: 'application/json' } })"
-      },
-      {
-        "file": "lib/client.js",
-        "line": 2307,
-        "text": "const response = await fetch(endpoint(path), {"
+        "line": 1063,
+        "text": "return await fetch(url, { ...(init || {}), signal: controller.signal })"
       }
     ]
   },
@@ -29,27 +24,27 @@
       {
         "file": "lib/index.js",
         "line": 25,
-        "text": "import { readdir, readFile as readTextFile, rm, rmdir, stat as statPath, writeFile } from 'node:fs/promises'"
+        "text": "import { lstat, readdir, readFile as readTextFile, rename, rm, rmdir, stat as statPath, writeFile } from 'node:fs/promises'"
       },
       {
         "file": "lib/index.js",
-        "line": 416,
-        "text": "await writeFile(path, next, 'utf8')"
-      },
-      {
-        "file": "lib/index.js",
-        "line": 437,
+        "line": 453,
         "text": "await rm(file, { force: true })"
       },
       {
         "file": "lib/index.js",
-        "line": 524,
+        "line": 545,
         "text": "await rm(file, { force: true })"
       },
       {
         "file": "lib/index.js",
-        "line": 603,
-        "text": "await writeFile(path, `${JSON.stringify(document, null, 2)}\\n`, 'utf8')"
+        "line": 560,
+        "text": "await writeFile(tempPath, text, 'utf8')"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 563,
+        "text": "await rm(tempPath, { force: true }).catch(() => {})"
       }
     ]
   },

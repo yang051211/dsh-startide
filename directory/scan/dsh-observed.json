@@ -1,0 +1,102 @@
+{
+  "name": "dsh-observed",
+  "version": "0.2.2",
+  "scannedAt": "2026-12-25T20:11:01.518Z",
+  "icon": null,
+  "network": {
+    "hit": false,
+    "evidence": []
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "bin/dsh-observed.mjs",
+        "line": 2,
+        "text": "import fs from 'node:fs';"
+      },
+      {
+        "file": "bin/dsh-observed.mjs",
+        "line": 76,
+        "text": "if (opt.out) fs.writeFileSync(opt.out, text);"
+      },
+      {
+        "file": "bin/dsh-observed.mjs",
+        "line": 207,
+        "text": "try { selection = JSON.parse(fs.readFileSync(`${opt.dataDir}/${index.date}/selection.json`, 'utf8')); } catch {}"
+      },
+      {
+        "file": "bin/dsh-observed.mjs",
+        "line": 209,
+        "text": "if (opt.out) fs.writeFileSync(opt.out, sample.map((s) => s.spec).join('\\n') + '\\n');"
+      },
+      {
+        "file": "bin/dsh-observed.mjs",
+        "line": 225,
+        "text": "if (opt.out) fs.writeFileSync(opt.out, JSON.stringify(report, null, 2) + '\\n');"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/plugin.mjs",
+        "line": 6,
+        "text": "export const inject = ['tools'];"
+      },
+      {
+        "file": "lib/plugin.mjs",
+        "line": 42,
+        "text": "ctx.tools.register(make({"
+      },
+      {
+        "file": "lib/plugin.mjs",
+        "line": 61,
+        "text": "ctx.tools.register(make({"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/preload.mjs",
+        "line": 12,
+        "text": "import childProcess from 'node:child_process';"
+      },
+      {
+        "file": "lib/scan.mjs",
+        "line": 4,
+        "text": "import { spawnSync } from 'node:child_process';"
+      },
+      {
+        "file": "lib/scan.mjs",
+        "line": 28,
+        "text": "const r = spawnSync(cmd, args, { encoding: 'utf8', timeout: 10_000 });"
+      },
+      {
+        "file": "lib/scan.mjs",
+        "line": 52,
+        "text": "const r = spawnSync('git', ['-C', repoRoot, ...args], { encoding: 'utf8', timeout: 10_000 });"
+      },
+      {
+        "file": "lib/scan.mjs",
+        "line": 102,
+        "text": "const r = spawnSync(cmd, args, { encoding: 'utf8', timeout: opts.timeout || 120_000, maxBuffer: 32 * 1024 * 1024, ...opts.spawn });"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

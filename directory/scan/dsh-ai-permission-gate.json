@@ -1,0 +1,103 @@
+{
+  "name": "dsh-ai-permission-gate",
+  "version": "0.1.2",
+  "scannedAt": "2026-12-25T20:10:45.878Z",
+  "icon": null,
+  "network": {
+    "hit": false,
+    "evidence": []
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "packages/system-control-panel/lib/index.js",
+        "line": 21,
+        "text": "import { existsSync } from 'node:fs'"
+      },
+      {
+        "file": "packages/system-control-panel/lib/index.js",
+        "line": 613,
+        "text": "const fs = process.getBuiltinModule?.('node:fs')"
+      },
+      {
+        "file": "packages/system-control-panel/lib/index.js",
+        "line": 687,
+        "text": "const fs = process.getBuiltinModule?.('node:fs')"
+      },
+      {
+        "file": "packages/system-control-panel/lib/table.js",
+        "line": 8,
+        "text": "import { readFileSync, writeFileSync, copyFileSync } from 'node:fs'"
+      },
+      {
+        "file": "packages/system-control-panel/lib/table.js",
+        "line": 35,
+        "text": "const text = readFileSync(policyFile(), 'utf8')"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "packages/system-control/lib/index.js",
+        "line": 27,
+        "text": "export const inject = ['tools']"
+      },
+      {
+        "file": "packages/system-control/lib/index.js",
+        "line": 842,
+        "text": "ctx.effect(() => ctx.tools.guard(guard))"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "packages/system-control/lib/setup.js",
+        "line": 13,
+        "text": "import { execFileSync, spawnSync } from 'node:child_process'"
+      },
+      {
+        "file": "packages/system-control/lib/setup.js",
+        "line": 178,
+        "text": "const result = spawnSync(process.execPath, [KEYS, 'init'], { env, stdio: 'inherit' })"
+      },
+      {
+        "file": "packages/system-control/test/test.mjs",
+        "line": 19,
+        "text": "import { execFileSync, spawnSync } from 'node:child_process'"
+      },
+      {
+        "file": "packages/system-control/test/test.mjs",
+        "line": 756,
+        "text": "const cli = spawnSync(process.execPath, [join(HERE, '..', 'lib', 'setup.js')], {"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "tools"
+  ],
+  "setupHints": [
+    {
+      "file": "README.en.md",
+      "line": 111,
+      "text": "node \"$CORE/lib/setup.js\""
+    },
+    {
+      "file": "README.md",
+      "line": 124,
+      "text": "node \"$CORE/lib/setup.js\""
+    }
+  ],
+  "skippedEntries": []
+}

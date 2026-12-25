@@ -1,26 +1,11 @@
 {
   "name": "dsh-cura",
-  "version": "0.9.2",
-  "scannedAt": "2026-11-17T22:16:48.291Z",
+  "version": "0.9.3",
+  "scannedAt": "2026-12-25T20:11:00.599Z",
   "icon": null,
   "network": {
     "hit": true,
     "evidence": [
-      {
-        "file": "lib/chat.js",
-        "line": 88,
-        "text": "const r = await fetch(`${napcat.baseUrl}/get_record`, {"
-      },
-      {
-        "file": "lib/chat.js",
-        "line": 105,
-        "text": "const r = await fetch(`${baseUrl}/${action}`, {"
-      },
-      {
-        "file": "lib/rules-remote.js",
-        "line": 559,
-        "text": "const res = await fetch(`${proxyUrl}/chat/completions`, {"
-      },
       {
         "file": "lib/travel.js",
         "line": 181,
@@ -30,6 +15,21 @@
         "file": "lib/travel.js",
         "line": 279,
         "text": "await fetch(url, { method: 'DELETE', headers: Object.assign({ 'mcp-session-id': session }, extraHeaders || {}) });"
+      },
+      {
+        "file": "lib/travel.js",
+        "line": 427,
+        "text": "await fetch(url, {"
+      },
+      {
+        "file": "say.ps1",
+        "line": 48,
+        "text": "      Invoke-RestMethod -Uri ($v.tts.openai.baseUrl.TrimEnd('/') + '/v1/audio/speech') -Method Post -Headers $headers -ContentType 'application/json' -Body ([Sy"
+      },
+      {
+        "file": "say.ps1",
+        "line": 58,
+        "text": "  $resp = Invoke-RestMethod -Uri 'https://token-plan.cn-beijing.maas.aliyuncs.com/api/v1/services/audio/tts/SpeechSynthesizer' -Method Post -Headers @{ Authoriz"
       }
     ]
   },
@@ -38,28 +38,28 @@
     "evidence": [
       {
         "file": "lib/butler.js",
-        "line": 17,
+        "line": 18,
         "text": "import fs from 'node:fs';"
       },
       {
         "file": "lib/butler.js",
-        "line": 76,
+        "line": 77,
         "text": "const tables = JSON.parse(fs.readFileSync(file, 'utf8'))?.tables ?? {};"
       },
       {
-        "file": "lib/chat.js",
-        "line": 3,
+        "file": "lib/health.js",
+        "line": 6,
         "text": "import fs from 'node:fs';"
       },
       {
-        "file": "lib/chat.js",
-        "line": 14,
-        "text": "try { return JSON.parse(fs.readFileSync(file, 'utf8')); } catch { return fallback; }"
+        "file": "lib/health.js",
+        "line": 37,
+        "text": "const cfg = JSON.parse(fs.readFileSync(file, 'utf8'));"
       },
       {
-        "file": "lib/chat.js",
-        "line": 27,
-        "text": "const raw = fs.readFileSync(full, 'utf8');"
+        "file": "lib/health.js",
+        "line": 54,
+        "text": "if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });"
       }
     ]
   },
@@ -68,27 +68,27 @@
     "evidence": [
       {
         "file": "lib/butler.js",
-        "line": 15,
+        "line": 16,
         "text": "// `@deepseek-ai/dsh-mcp-client`，在 agent scope 上 `scope.plugin(mcpPlugin, config)`。"
       },
       {
         "file": "lib/butler.js",
-        "line": 20,
+        "line": 21,
         "text": "const MCP_CLIENT = '@deepseek-ai/dsh-mcp-client';"
       },
       {
         "file": "lib/index.js",
-        "line": 41,
-        "text": "export const inject = ['agents', 'tools'];"
+        "line": 35,
+        "text": "export const inject = ['tools'];"
       },
       {
         "file": "lib/index.js",
-        "line": 531,
+        "line": 302,
         "text": "ctx.tools.register(defineTool({"
       },
       {
         "file": "lib/index.js",
-        "line": 549,
+        "line": 320,
         "text": "ctx.tools.register(defineTool({"
       }
     ]
@@ -97,28 +97,8 @@
     "hit": true,
     "evidence": [
       {
-        "file": "lib/chat.js",
-        "line": 6,
-        "text": "import { execFile } from 'node:child_process';"
-      },
-      {
         "file": "lib/index.js",
-        "line": 16,
-        "text": "import { spawn } from 'node:child_process';"
-      },
-      {
-        "file": "lib/index.js",
-        "line": 28,
-        "text": "import { execFile } from 'node:child_process';"
-      },
-      {
-        "file": "lib/index.js",
-        "line": 491,
-        "text": "engine = spawn(cfg.enginePython, ['engine.py'], {"
-      },
-      {
-        "file": "lib/rules-remote.js",
-        "line": 21,
+        "line": 22,
         "text": "import { execFile } from 'node:child_process';"
       }
     ]
@@ -131,9 +111,6 @@
   "minifiedFiles": [],
   "binaryFiles": [],
   "requiredServices": [
-    "agents",
-    "configEditor",
-    "llm",
     "tools"
   ],
   "setupHints": [],

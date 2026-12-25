@@ -1,7 +1,7 @@
 {
   "name": "@krtclcdy/tersio",
-  "version": "2.25.30",
-  "scannedAt": "2026-12-11T16:21:50.221Z",
+  "version": "2.25.31",
+  "scannedAt": "2026-12-25T20:10:50.021Z",
   "icon": null,
   "network": {
     "hit": true,
@@ -13,23 +13,23 @@
       },
       {
         "file": "dist/cli/dashboard.js",
-        "line": 891,
+        "line": 950,
         "text": "// Minified: fetch reads `fetch(\\`brand.webp\\`)` or `fetch(\"brand.webp\")`; a mismatch loses the card's mark."
       },
       {
         "file": "dist/cli/dashboard.js",
-        "line": 1267,
+        "line": 1338,
         "text": "const answer = await fetch(remote, { signal: AbortSignal.timeout(5000) });"
       },
       {
         "file": "dist/cli/doctor.js",
-        "line": 543,
-        "text": "const res = await fetch(url, { signal: AbortSignal.timeout(2500), headers: { accept: 'application/json' } });"
+        "line": 106,
+        "text": "res = await fetch(target, {"
       },
       {
-        "file": "dist/cli/install.js",
-        "line": 225,
-        "text": "const RTK_INSTALL_SH = 'curl -fsSL https://raw.githubusercontent.com/rtk-ai/rtk/master/install.sh | sh';"
+        "file": "dist/cli/doctor.js",
+        "line": 640,
+        "text": "const res = await fetch(url, { signal: AbortSignal.timeout(2500), headers: { accept: 'application/json' } });"
       }
     ]
   },
@@ -37,29 +37,29 @@
     "hit": true,
     "evidence": [
       {
-        "file": "dist/cli/activity.js",
-        "line": 2,
-        "text": "import { appendFileSync, existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';"
+        "file": "dist/bench/agentic/run.js",
+        "line": 5,
+        "text": "import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, symlinkSync, writeFileSync, appendFileSync } from 'node:fs';"
       },
       {
-        "file": "dist/cli/activity.js",
-        "line": 22,
-        "text": "const lines = readFileSync(file, 'utf8').split('\\n').filter(Boolean).slice(-MAX_LINES);"
+        "file": "dist/bench/agentic/run.js",
+        "line": 59,
+        "text": "rmSync(fixture, { recursive: true, force: true });"
       },
       {
-        "file": "dist/cli/activity.js",
-        "line": 23,
-        "text": "writeFileSync(file, `${lines.join('\\n')}\\n`, 'utf8');"
+        "file": "dist/bench/agentic/run.js",
+        "line": 69,
+        "text": "const source = readFileSync(file, 'utf8');"
       },
       {
-        "file": "dist/cli/activity.js",
-        "line": 38,
-        "text": "mkdirSync(path.dirname(file), { recursive: true });"
+        "file": "dist/bench/agentic/run.js",
+        "line": 73,
+        "text": "writeFileSync(file, bugged);"
       },
       {
-        "file": "dist/cli/activity.js",
-        "line": 39,
-        "text": "appendFileSync(file, `${JSON.stringify(entry)}\\n`, 'utf8');"
+        "file": "dist/bench/agentic/run.js",
+        "line": 94,
+        "text": "const config = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : {};"
       }
     ]
   },
@@ -68,12 +68,17 @@
     "evidence": [
       {
         "file": "dist/extensions/dsh/index.js",
-        "line": 188,
+        "line": 208,
+        "text": "ctx.tools.register({"
+      },
+      {
+        "file": "dist/extensions/dsh/index.js",
+        "line": 276,
         "text": "export const inject = ['tools', 'systemPrompt', 'commands'];"
       },
       {
         "file": "dist/extensions/dsh/index.js",
-        "line": 486,
+        "line": 598,
         "text": "ctx.tools.register({"
       },
       {
@@ -83,12 +88,7 @@
       },
       {
         "file": "extensions/dsh/index.ts",
-        "line": 277,
-        "text": "export const inject = ['tools', 'systemPrompt', 'commands'];"
-      },
-      {
-        "file": "extensions/dsh/index.ts",
-        "line": 579,
+        "line": 291,
         "text": "ctx.tools.register({"
       }
     ]
@@ -97,6 +97,16 @@
     "hit": true,
     "evidence": [
       {
+        "file": "dist/bench/agentic/run.js",
+        "line": 3,
+        "text": "import { spawnSync } from 'node:child_process';"
+      },
+      {
+        "file": "dist/bench/agentic/run.js",
+        "line": 26,
+        "text": "return spawnSync(cmd, args, { cwd, env, encoding: 'utf8', timeout: timeoutMs || undefined });"
+      },
+      {
         "file": "dist/cli/codex-hook.js",
         "line": 2,
         "text": "import { spawn } from 'node:child_process';"
@@ -104,22 +114,12 @@
       {
         "file": "dist/cli/codex-hook.js",
         "line": 39,
-        "text": "spawn(shim.cmd, shim.args, { cwd, detached: true, stdio: 'ignore', windowsHide: true }).unref();"
+        "text": "const child = spawn(shim.cmd, shim.args, { cwd, detached: true, stdio: 'ignore', windowsHide: true });"
       },
       {
         "file": "dist/cli/common.js",
         "line": 3,
         "text": "import { execFile } from 'node:child_process';"
-      },
-      {
-        "file": "dist/cli/dashboard-update.js",
-        "line": 2,
-        "text": "import { spawn } from 'node:child_process';"
-      },
-      {
-        "file": "dist/cli/dashboard-update.js",
-        "line": 130,
-        "text": "const child = spawn(cmd, args, { stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true });"
       }
     ]
   },
@@ -127,7 +127,7 @@
     "hit": false,
     "evidence": []
   },
-  "dependencies": 2,
+  "dependencies": 1,
   "minifiedFiles": [],
   "binaryFiles": [],
   "requiredServices": [],

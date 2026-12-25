@@ -1,0 +1,95 @@
+{
+  "name": "dsh-pr-tower",
+  "version": "0.3.2",
+  "scannedAt": "2026-12-25T20:10:48.039Z",
+  "icon": "dsh-pr-tower.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "src/host/git.js",
+        "line": 97,
+        "text": "async fetch(root, remote = 'origin') {"
+      },
+      {
+        "file": "src/host/git.js",
+        "line": 181,
+        "text": "await this.fetch(root, remote)"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "scripts/check.mjs",
+        "line": 4,
+        "text": "import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'"
+      },
+      {
+        "file": "scripts/check.mjs",
+        "line": 23,
+        "text": "const packageJson = JSON.parse(readFileSync(path.join(root, 'package.json'), 'utf8'))"
+      },
+      {
+        "file": "scripts/check.mjs",
+        "line": 38,
+        "text": "const data = JSON.parse(readFileSync(path.join(root, 'locale', `${locale}.json`), 'utf8'))"
+      },
+      {
+        "file": "scripts/check.mjs",
+        "line": 61,
+        "text": "const source = readFileSync(path.join(root, 'client.js'), 'utf8')"
+      },
+      {
+        "file": "src/host/git.js",
+        "line": 4,
+        "text": "import { promises as fs } from 'node:fs'"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": false,
+    "evidence": []
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "scripts/check.mjs",
+        "line": 3,
+        "text": "import { execFileSync } from 'node:child_process'"
+      },
+      {
+        "file": "src/host/git.js",
+        "line": 3,
+        "text": "import { execFile } from 'node:child_process'"
+      },
+      {
+        "file": "src/host/git.js",
+        "line": 41,
+        "text": "execFile(command, args, {"
+      },
+      {
+        "file": "src/host/github.js",
+        "line": 3,
+        "text": "import { execFile } from 'node:child_process'"
+      },
+      {
+        "file": "src/host/github.js",
+        "line": 57,
+        "text": "execFile(command, args, execOptions, (error, stdout, stderr) => {"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [],
+  "setupHints": [],
+  "skippedEntries": []
+}

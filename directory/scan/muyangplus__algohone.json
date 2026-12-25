@@ -1,0 +1,129 @@
+{
+  "name": "@muyangplus/algohone",
+  "version": "0.7.0",
+  "scannedAt": "2026-12-25T20:11:01.732Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/api/service.js",
+        "line": 937,
+        "text": "const response = await fetch(url, {"
+      },
+      {
+        "file": "lib/api/update-source.js",
+        "line": 16,
+        "text": "import { createServer } from 'node:http';"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 362,
+        "text": "const response = await fetch(API_PREFIX + path, {"
+      },
+      {
+        "file": "lib/panel.js",
+        "line": 49,
+        "text": "imeout(()=>r.abort(),n);try{let n=await fetch(d+e,{cache:`no-store`,headers:{accept:`application/json`},...t,...r===void 0?{}:{signal:r.signal}}),i=await n.text"
+      },
+      {
+        "file": "lib/server.js",
+        "line": 11,
+        "text": "import { createServer } from 'node:http';"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/api/command.js",
+        "line": 7,
+        "text": "import { closeSync, openSync } from 'node:fs';"
+      },
+      {
+        "file": "lib/api/command.js",
+        "line": 8,
+        "text": "import { readFile, unlink } from 'node:fs/promises';"
+      },
+      {
+        "file": "lib/api/command.js",
+        "line": 112,
+        "text": "const stdoutText = await readFile(stdoutFile, 'utf8').catch(() => '');"
+      },
+      {
+        "file": "lib/api/command.js",
+        "line": 113,
+        "text": "const stderrText = await readFile(stderrFile, 'utf8').catch(() => '');"
+      },
+      {
+        "file": "lib/api/command.js",
+        "line": 114,
+        "text": "await unlink(stdoutFile).catch(() => undefined);"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 12,
+        "text": "export const inject = ['webServer', 'tools', 'skills'];"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 69,
+        "text": "ctx.effect(() => ctx.tools.register(defineTool({"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/api/command.js",
+        "line": 6,
+        "text": "import { execFile, spawn, spawnSync } from 'node:child_process';"
+      },
+      {
+        "file": "lib/api/command.js",
+        "line": 120,
+        "text": "child = spawn(command, [...args], {"
+      },
+      {
+        "file": "lib/api/command.js",
+        "line": 192,
+        "text": "const child = execFile(command, [...args], {"
+      },
+      {
+        "file": "lib/api/command.js",
+        "line": 228,
+        "text": "return candidates.find((name) => spawnSync(name, ['--version'], { stdio: 'ignore', windowsHide: true }).status === 0) ?? candidates[0];"
+      },
+      {
+        "file": "lib/api/desktop.js",
+        "line": 6,
+        "text": "import { execFile, spawn } from 'node:child_process';"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [
+    "lib/panel.js",
+    "lib/vendor/markdown.js",
+    "lib/vendor/mcp-sdk.js"
+  ],
+  "binaryFiles": [],
+  "requiredServices": [
+    "skills",
+    "tools",
+    "webServer"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

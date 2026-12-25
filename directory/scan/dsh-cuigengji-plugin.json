@@ -1,11 +1,16 @@
 {
   "name": "dsh-cuigengji-plugin",
-  "version": "0.7.3",
-  "scannedAt": "2026-12-15T15:32:00.527Z",
+  "version": "0.8.0",
+  "scannedAt": "2026-12-25T20:10:47.630Z",
   "icon": "dsh-cuigengji-plugin.png",
   "network": {
     "hit": true,
     "evidence": [
+      {
+        "file": "lib/standalone.js",
+        "line": 2551,
+        "text": ",o3=n3(async(e,t,n,r)=>{try{let i=await fetch(\"/dispatch\",{method:\"POST\",signal:r,headers:{...l3,\"Content-Type\":\"application/json\",\"X-Cuigengji-Standalone\":\"1\"}"
+      },
       {
         "file": "runtime/modules/access/mcp/client.js",
         "line": 1,
@@ -25,17 +30,27 @@
         "file": "runtime/modules/access/mcp/server.js",
         "line": 44,
         "text": "const response = await fetch(address, {"
-      },
-      {
-        "file": "src/modules/access/mcp/client.ts",
-        "line": 5,
-        "text": "import http from 'node:http';"
       }
     ]
   },
   "fileSystem": {
     "hit": true,
     "evidence": [
+      {
+        "file": "lib/client.js",
+        "line": 39831,
+        "text": "dom = rm(dom);"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 39846,
+        "text": "dom = rm(dom);"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 39946,
+        "text": "function rm(dom) {"
+      },
       {
         "file": "runtime/modules/access/dsh/rename-installation.js",
         "line": 2,
@@ -45,21 +60,6 @@
         "file": "runtime/modules/access/dsh/rename-installation.js",
         "line": 3,
         "text": "import { lstat, mkdir, readFile, realpath, writeFile } from \"node:fs/promises\";"
-      },
-      {
-        "file": "runtime/modules/access/dsh/rename-installation.js",
-        "line": 28,
-        "text": "return readFile(path, \"utf8\");"
-      },
-      {
-        "file": "runtime/modules/access/dsh/rename-installation.js",
-        "line": 82,
-        "text": "await mkdir(backup, { recursive: true, mode: 448 });"
-      },
-      {
-        "file": "runtime/modules/access/dsh/rename-installation.js",
-        "line": 84,
-        "text": "await writeFile(join(backup, `${index}.original`), files[index].before, { flag: \"wx\", mode: 384 });"
       }
     ]
   },
@@ -68,12 +68,17 @@
     "evidence": [
       {
         "file": "lib/client.js",
-        "line": 4796,
-        "text": "\"@deepseek-ai/dsh-mcp-client\": \"0.3.0-rc.2\","
+        "line": 2720,
+        "text": "\"@deepseek-ai/dsh-mcp-client\": \"0.3.0-rc.4\","
+      },
+      {
+        "file": "lib/standalone.js",
+        "line": 8,
+        "text": "debar-right\":\"0.3.0-rc.4\",\"@deepseek-ai/dsh-mcp-client\":\"0.3.0-rc.4\",\"@deepseek-ai/dsh-session-store\":\"0.3.0-rc.4\",\"@deepseek-ai/dsh-skill\":\"0.3.0-rc.4\",\"@deeps"
       },
       {
         "file": "runtime/index.js",
-        "line": 22,
+        "line": 23,
         "text": "const inject = [\"tools\", \"systemPrompt\", \"skills\", \"connection\"];"
       },
       {
@@ -84,11 +89,6 @@
       {
         "file": "runtime/modules/access/dsh/tools.js",
         "line": 40,
-        "text": "ctx.tools.register(defineTool({"
-      },
-      {
-        "file": "runtime/modules/access/dsh/tools.js",
-        "line": 55,
         "text": "ctx.tools.register(defineTool({"
       }
     ]
@@ -117,9 +117,9 @@
         "text": "this.launch = options.launch || (() => spawn(join(process.env.SystemRoot || \"C:\\\\Windows\", \"System32\", \"WindowsPowerShell\", \"v1.0\", \"powershell.exe\"), ["
       },
       {
-        "file": "src/modules/access/dsh/desktop-processes.ts",
+        "file": "runtime/modules/author-ui/desktop/standalone-window.js",
         "line": 1,
-        "text": "import {spawnSync} from 'node:child_process';"
+        "text": "import { spawn } from \"node:child_process\";"
       }
     ]
   },
@@ -127,9 +127,10 @@
     "hit": false,
     "evidence": []
   },
-  "dependencies": 4,
+  "dependencies": 5,
   "minifiedFiles": [
-    "lib/client.js"
+    "lib/client.js",
+    "lib/standalone.js"
   ],
   "binaryFiles": [],
   "requiredServices": [],

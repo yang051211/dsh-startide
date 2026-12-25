@@ -1,39 +1,50 @@
 {
   "name": "dsh-scidata-plugin",
-  "version": "0.3.3",
-  "scannedAt": "2026-12-24T20:19:00.916Z",
+  "version": "0.3.5",
+  "scannedAt": "2026-12-25T20:10:46.547Z",
   "icon": "dsh-scidata-plugin.svg",
   "network": {
-    "hit": false,
-    "evidence": []
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/floating-app.js",
+        "line": 203,
+        "text": " ne(t={}){if(!we){we=!0;try{let e=await fetch(\"/api/snapshot\",{cache:\"no-store\"});if(!e.ok)return;let i=Xe(await e.json());i&&Tt(i,t)}catch{a.sse!==\"paused\"&&(a"
+      },
+      {
+        "file": "lib/floating-server.js",
+        "line": 5,
+        "text": "import { createServer } from \"node:http\";"
+      }
+    ]
   },
   "fileSystem": {
     "hit": true,
     "evidence": [
       {
-        "file": "lib/index.js",
-        "line": 188,
-        "text": "import { mkdir, writeFile } from \"node:fs/promises\";"
+        "file": "lib/floating-server.js",
+        "line": 6,
+        "text": "import { createReadStream } from \"node:fs\";"
       },
       {
-        "file": "lib/index.js",
-        "line": 457,
-        "text": "await mkdir(config.directory, { recursive: true, mode: 448 });"
+        "file": "lib/floating-server.js",
+        "line": 7,
+        "text": "import { mkdir, readFile, rename, stat, unlink, writeFile } from \"node:fs/promises\";"
       },
       {
-        "file": "lib/index.js",
-        "line": 458,
-        "text": "await writeFile(path, `${JSON.stringify(submission, null, 2)}"
+        "file": "lib/floating-server.js",
+        "line": 222,
+        "text": "const { readFile: readFile2 } = await import(\"node:fs/promises\");"
       },
       {
-        "file": "lib/index.js",
-        "line": 1472,
-        "text": "import { readFile as readFile3, realpath as realpath3, stat as stat4 } from \"node:fs/promises\";"
+        "file": "lib/floating-server.js",
+        "line": 233,
+        "text": "const { readFile: readFile2 } = await import(\"node:fs/promises\");"
       },
       {
-        "file": "lib/index.js",
-        "line": 1683,
-        "text": "const { readFile: readFile4 } = await import(\"node:fs/promises\");"
+        "file": "lib/floating-server.js",
+        "line": 349,
+        "text": "const parsed = JSON.parse(await readFile(path, \"utf8\"));"
       }
     ]
   },
@@ -42,12 +53,12 @@
     "evidence": [
       {
         "file": "lib/index.js",
-        "line": 2574,
+        "line": 3335,
         "text": "var inject = [\"tools\"];"
       },
       {
         "file": "lib/index.js",
-        "line": 2595,
+        "line": 3356,
         "text": "ctx.effect(() => ctx.tools.register(tool));"
       }
     ]
@@ -57,28 +68,28 @@
     "evidence": [
       {
         "file": "lib/index.js",
-        "line": 1053,
+        "line": 431,
+        "text": "const { spawn: spawn2 } = await import(\"node:child_process\");"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 435,
+        "text": "const { execFile } = await import(\"node:child_process\");"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 2042,
         "text": "import { spawn } from \"node:child_process\";"
       },
       {
         "file": "lib/index.js",
-        "line": 1133,
+        "line": 2122,
         "text": "const killer = spawn(\"taskkill\", [\"/pid\", String(pid), \"/t\", \"/f\"], {"
       },
       {
         "file": "lib/index.js",
-        "line": 1927,
+        "line": 2684,
         "text": "spawn(args, cwd, signal) {"
-      },
-      {
-        "file": "lib/index.js",
-        "line": 1986,
-        "text": "return await this.spawn([script, \"--config\", configPath], paths.workdir, signal);"
-      },
-      {
-        "file": "lib/index.js",
-        "line": 2008,
-        "text": "const native = await this.spawn([\"-m\", \"scidata_pipeline\", \"demo\"], paths.workdir, signal);"
       }
     ]
   },
@@ -87,13 +98,21 @@
     "evidence": []
   },
   "dependencies": 1,
-  "minifiedFiles": [],
-  "binaryFiles": [],
+  "minifiedFiles": [
+    "lib/floating-app.js",
+    "lib/floating-server.js",
+    "lib/index.js"
+  ],
+  "binaryFiles": [
+    "floating/sdk/Microsoft.Web.WebView2.Core.dll",
+    "floating/sdk/Microsoft.Web.WebView2.WinForms.dll",
+    "floating/sdk/WebView2Loader.dll"
+  ],
   "requiredServices": [],
   "setupHints": [
     {
       "file": "README.md",
-      "line": 338,
+      "line": 368,
       "text": "python -m pip install -e ."
     }
   ],

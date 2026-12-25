@@ -1,7 +1,7 @@
 {
   "name": "dsh-novel-kit",
-  "version": "0.7.7",
-  "scannedAt": "2026-12-20T06:40:01.259Z",
+  "version": "0.7.11",
+  "scannedAt": "2026-12-25T20:10:51.848Z",
   "icon": "dsh-novel-kit.svg",
   "network": {
     "hit": true,
@@ -33,22 +33,22 @@
       },
       {
         "file": "lib/engine/chapter.js",
-        "line": 200,
+        "line": 257,
         "text": "await mkdir(path.dirname(file), { recursive: true })"
       },
       {
         "file": "lib/engine/chapter.js",
-        "line": 201,
+        "line": 258,
         "text": "await writeFile(file, text, 'utf8')"
       },
       {
         "file": "lib/engine/chapter.js",
-        "line": 395,
+        "line": 455,
         "text": "const original = await readFile(await draftFile(root, initial), 'utf8')"
       },
       {
         "file": "lib/engine/chapter.js",
-        "line": 406,
+        "line": 466,
         "text": "const text = await readFile(file, 'utf8')"
       }
     ]
@@ -58,12 +58,17 @@
     "evidence": [
       {
         "file": "index.js",
-        "line": 10,
-        "text": "export const inject = ['tools', 'commands', 'workingDirectory']"
+        "line": 11,
+        "text": "export const inject = ['tools', 'commands', 'workingDirectory', 'agents']"
       },
       {
         "file": "index.js",
-        "line": 28,
+        "line": 30,
+        "text": "agents.set(agent, agent.ctx.tools.restrict({ deny: names }))"
+      },
+      {
+        "file": "index.js",
+        "line": 68,
         "text": "ctx.effect(() => ctx.tools.register(guarded, { when: (context) => gate.isOn(context) }))"
       }
     ]

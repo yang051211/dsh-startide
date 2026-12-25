@@ -1,7 +1,7 @@
 {
   "name": "dsh-hardgate",
-  "version": "0.2.3",
-  "scannedAt": "2026-12-24T20:19:13.387Z",
+  "version": "0.3.0",
+  "scannedAt": "2026-12-25T20:10:57.245Z",
   "icon": null,
   "network": {
     "hit": false,
@@ -47,23 +47,23 @@
       },
       {
         "file": "lib/index.js",
-        "line": 560,
+        "line": 170,
+        "text": "let runtimeGuardSupported = Boolean(ctx && ctx.tools && typeof ctx.tools.guard === 'function');"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 859,
         "text": "// 3. 通过 ctx.tools.register 注册 6 个机械门禁工具"
       },
       {
         "file": "lib/index.js",
-        "line": 729,
-        "text": "if (ctx && ctx.tools && typeof ctx.tools.register === 'function') {"
+        "line": 875,
+        "text": "if (agent.ctx && agent.ctx.tools) services.push(agent.ctx.tools);"
       },
       {
         "file": "lib/index.js",
-        "line": 732,
-        "text": "const dispose = ctx.tools.register({"
-      },
-      {
-        "file": "lib/index.js",
-        "line": 753,
-        "text": "// Cordis 4.2 规则：不在模块顶层 export inject（保持 cordis.patch.yml 的 inject: ['tools'] 必选生效），"
+        "line": 876,
+        "text": "if (ctx && ctx.tools && !services.includes(ctx.tools)) services.push(ctx.tools);"
       }
     ]
   },

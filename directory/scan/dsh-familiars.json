@@ -1,35 +1,35 @@
 {
   "name": "dsh-familiars",
-  "version": "1.2.0",
-  "scannedAt": "2026-12-24T20:18:56.257Z",
+  "version": "1.3.0",
+  "scannedAt": "2026-12-25T20:10:40.710Z",
   "icon": null,
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "client.js",
-        "line": 2840,
-        "text": "const response = await fetch(DSML_GUARD_API, {"
+        "line": 3216,
+        "text": "return fetch(`${PET_WINDOW_API}/${action}`, {"
       },
       {
         "file": "client.js",
-        "line": 2876,
-        "text": "fetch('/dsh-familiars/pet/builtin', { headers: { 'x-dsh-workbuddy': 'dsh' }, cache: 'no-store' })"
+        "line": 3235,
+        "text": "  return fetch(`${PET_WINDOW_API}/state`, { headers: { \"x-dsh-workbuddy\": \"dsh\" }, cache: \"no-store\" }).then((response) => response.ok ? response.json() : null)"
       },
       {
         "file": "client.js",
-        "line": 2902,
-        "text": "fetch('/dsh-familiars/pet/builtin/download', {"
+        "line": 3383,
+        "text": "fetch(`${PET_WINDOW_API}/scale`, {"
       },
       {
         "file": "client.js",
-        "line": 3027,
-        "text": "fetch('/dsh-familiars/pet/open-dir', { method: 'POST', headers: { 'x-dsh-workbuddy': 'dsh' } })"
+        "line": 3401,
+        "text": "      fetch(ACTIVITY_PENDING_API + \"?visible=1\", { headers: { \"x-dsh-workbuddy\": \"dsh\" }, cache: \"no-store\" }).then((response) => response.ok ? response.json() "
       },
       {
         "file": "client.js",
-        "line": 3042,
-        "text": "const response = await fetch(`${RESTART_ENTRY_API}/${action}`, {"
+        "line": 3674,
+        "text": "fetch(ENHANCE_API + \"/run\", {"
       }
     ]
   },
@@ -37,29 +37,29 @@
     "hit": true,
     "evidence": [
       {
-        "file": "index.js",
-        "line": 6,
-        "text": "import { appendFile, mkdir, readdir, readFile, rename, rm, stat, unlink, writeFile, open as fsOpen } from 'node:fs/promises'"
+        "file": "balance.js",
+        "line": 1,
+        "text": "import { readFile, writeFile, mkdir } from \"node:fs/promises\";"
       },
       {
-        "file": "index.js",
-        "line": 7,
-        "text": "import { existsSync } from 'node:fs'"
+        "file": "balance.js",
+        "line": 218,
+        "text": "state = object(JSON.parse(await readFile(options.stateFile, \"utf8\")));"
       },
       {
-        "file": "index.js",
-        "line": 53,
-        "text": "const raw = await readFile(dsmlGuardStatePath(), 'utf8')"
+        "file": "balance.js",
+        "line": 221,
+        "text": "await mkdir(dirname(options.stateFile), { recursive: true });"
       },
       {
-        "file": "index.js",
-        "line": 61,
-        "text": "await mkdir(restartStateDir(), { recursive: true })"
+        "file": "balance.js",
+        "line": 222,
+        "text": "await writeFile(options.stateFile, JSON.stringify({ ...state, balanceAuto: next }), \"utf8\");"
       },
       {
-        "file": "index.js",
-        "line": 62,
-        "text": "await writeFile(dsmlGuardStatePath(), JSON.stringify({ enabled, at: new Date().toISOString() }))"
+        "file": "balance.js",
+        "line": 240,
+        "text": "void readFile(options.stateFile, \"utf8\").then((raw) => {"
       }
     ]
   },
@@ -72,28 +72,28 @@
     "evidence": [
       {
         "file": "index.js",
-        "line": 11,
-        "text": "import { spawn } from 'node:child_process'"
+        "line": 6,
+        "text": "import { spawn } from \"node:child_process\";"
       },
       {
         "file": "index.js",
-        "line": 101,
+        "line": 111,
         "text": "const child = spawn(command, args, {"
       },
       {
         "file": "index.js",
-        "line": 138,
-        "text": "const child = spawn(runtime, [script, '--probe'], {"
+        "line": 177,
+        "text": "const child = spawn(runtime, [script, \"--probe\"], {"
       },
       {
         "file": "index.js",
-        "line": 250,
-        "text": "const child = spawn('powershell', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-EncodedCommand', encoded], {"
+        "line": 303,
+        "text": "const child = spawn(\"powershell\", [\"-NoProfile\", \"-ExecutionPolicy\", \"Bypass\", \"-EncodedCommand\", encoded], {"
       },
       {
         "file": "index.js",
-        "line": 391,
-        "text": "    const child = spawn('powershell', ['-NoProfile', '-NonInteractive', '-Command', '(Get-AppxPackage OpenAI.Codex).InstallLocation'], { stdio: ['ignore', 'pipe"
+        "line": 428,
+        "text": "    const child = spawn(\"powershell\", [\"-NoProfile\", \"-NonInteractive\", \"-Command\", \"(Get-AppxPackage OpenAI.Codex).InstallLocation\"], { stdio: [\"ignore\", \"pipe"
       }
     ]
   },
@@ -104,9 +104,7 @@
   "dependencies": 0,
   "minifiedFiles": [],
   "binaryFiles": [],
-  "requiredServices": [
-    "webServer"
-  ],
+  "requiredServices": [],
   "setupHints": [],
   "skippedEntries": []
 }

@@ -1,7 +1,7 @@
 {
   "name": "oss-prompt-optimizer",
-  "version": "1.13.4",
-  "scannedAt": "2026-11-24T11:24:37.714Z",
+  "version": "1.14.4",
+  "scannedAt": "2026-12-25T20:10:52.036Z",
   "icon": null,
   "network": {
     "hit": false,
@@ -13,22 +13,27 @@
       {
         "file": "lib/persistence.js",
         "line": 18,
-        "text": "import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';"
+        "text": "import { chmodSync, existsSync, mkdirSync, readFileSync, renameSync, statSync, writeFileSync } from 'node:fs';"
       },
       {
         "file": "lib/persistence.js",
-        "line": 101,
+        "line": 120,
         "text": "const text = readFileSync(this.filePath, 'utf8');"
       },
       {
         "file": "lib/persistence.js",
-        "line": 111,
-        "text": "mkdirSync(dirname(this.filePath), { recursive: true });"
+        "line": 130,
+        "text": "const createdDir = mkdirSync(dirname(this.filePath), { recursive: true, mode: 0o700 });"
       },
       {
         "file": "lib/persistence.js",
-        "line": 113,
-        "text": "writeFileSync(tmp, serializeState(data), 'utf8');"
+        "line": 140,
+        "text": "writeFileSync(tmp, serializeState(data), { encoding: 'utf8', mode: 0o600 });"
+      },
+      {
+        "file": "lib/references.js",
+        "line": 14,
+        "text": "import { readFileSync, realpathSync, statSync } from 'node:fs';"
       }
     ]
   },
@@ -37,7 +42,7 @@
     "evidence": [
       {
         "file": "lib/tool.js",
-        "line": 50,
+        "line": 57,
         "text": "ctx.tools.register(defineTool({"
       }
     ]

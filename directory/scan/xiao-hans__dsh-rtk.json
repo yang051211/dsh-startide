@@ -1,8 +1,8 @@
 {
   "name": "@xiao-hans/dsh-rtk",
-  "version": "0.5.0",
-  "scannedAt": "2026-12-24T20:19:16.002Z",
-  "icon": null,
+  "version": "0.6.0",
+  "scannedAt": "2026-12-25T20:11:00.372Z",
+  "icon": "xiao-hans__dsh-rtk.svg",
   "network": {
     "hit": false,
     "evidence": []
@@ -21,19 +21,19 @@
         "text": "const raw = readFile(file, 'utf8')"
       },
       {
-        "file": "lib/rewrite.js",
+        "file": "lib/commands.js",
         "line": 1,
-        "text": "import { existsSync, statSync } from 'node:fs'"
+        "text": "import { existsSync, mkdirSync, openSync, closeSync, unlinkSync, writeFileSync } from 'node:fs'"
       },
       {
-        "file": "scripts/compat-bench.mjs",
-        "line": 32,
-        "text": "import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'"
+        "file": "lib/commands.js",
+        "line": 75,
+        "text": "if (!existsSync(dir)) mkdirSync(dir, { recursive: true })"
       },
       {
-        "file": "scripts/compat-bench.mjs",
-        "line": 186,
-        "text": "mkdirSync(join(ruleDir, '.claude'), { recursive: true })"
+        "file": "lib/commands.js",
+        "line": 79,
+        "text": "writeFileSync(probe, '')"
       }
     ]
   },
@@ -47,22 +47,22 @@
       },
       {
         "file": "lib/index.js",
-        "line": 17,
+        "line": 18,
         "text": "export const inject = ['tools', 'shell', 'systemPrompt', 'shellEnv']"
       },
       {
         "file": "lib/pwsh-tool.js",
-        "line": 222,
+        "line": 234,
         "text": "return { definition, dispose: ctx.tools.register(definition) }"
       },
       {
         "file": "lib/pwsh-tool.js",
-        "line": 309,
+        "line": 325,
         "text": "return { definition, dispose: ctx.tools.register(definition) }"
       },
       {
         "file": "lib/recall-tool.js",
-        "line": 120,
+        "line": 126,
         "text": "ctx.tools.register({"
       }
     ]
@@ -71,13 +71,18 @@
     "hit": true,
     "evidence": [
       {
+        "file": "lib/commands.js",
+        "line": 131,
+        "text": "const handle = subprocess.spawn({"
+      },
+      {
         "file": "lib/post-execute.js",
-        "line": 239,
+        "line": 308,
         "text": "const handle = subprocess.spawn({"
       },
       {
         "file": "lib/rewrite.js",
-        "line": 441,
+        "line": 534,
         "text": "subprocessHandle = subprocess.spawn({"
       },
       {
@@ -89,11 +94,6 @@
         "file": "scripts/compat-bench.mjs",
         "line": 63,
         "text": "const res = spawnSync(argv[0], argv.slice(1), {"
-      },
-      {
-        "file": "scripts/git-bash.mjs",
-        "line": 10,
-        "text": "import { spawnSync } from 'node:child_process'"
       }
     ]
   },
