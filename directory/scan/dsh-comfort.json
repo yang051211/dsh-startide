@@ -1,35 +1,35 @@
 {
   "name": "dsh-comfort",
-  "version": "0.23.2",
-  "scannedAt": "2026-12-20T23:06:15.141Z",
+  "version": "0.29.1",
+  "scannedAt": "2026-12-25T07:51:49.606Z",
   "icon": "dsh-comfort.svg",
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "client.js",
-        "line": 490,
+        "line": 574,
         "text": "const r = await fetch(API + '/state', { headers: { accept: 'application/json' } })"
       },
       {
         "file": "client.js",
-        "line": 519,
+        "line": 604,
         "text": "const r = await fetch(API + '/set', {"
       },
       {
         "file": "client.js",
-        "line": 654,
+        "line": 740,
         "text": "void fetch(`${API}/workspace/hold`, {"
       },
       {
         "file": "client.js",
-        "line": 708,
+        "line": 794,
         "text": "const r = await fetch(API + '/workspace/pin', {"
       },
       {
-        "file": "client.rewind.js",
-        "line": 237,
-        "text": "const res = await fetch(`${API}/rewind/candidates?sessionId=${encodeURIComponent(sessionId)}`, {"
+        "file": "client.llm-assist.js",
+        "line": 214,
+        "text": "const response = await fetch(API + path, init)"
       }
     ]
   },
@@ -43,29 +43,50 @@
       },
       {
         "file": "src/archive.js",
-        "line": 139,
+        "line": 65,
         "text": "await mkdir(blobDir, { recursive: true })"
       },
       {
         "file": "src/archive.js",
-        "line": 145,
+        "line": 71,
         "text": "raw = await readFile(indexPath, 'utf8')"
       },
       {
         "file": "src/archive.js",
-        "line": 157,
+        "line": 83,
         "text": "await mkdir(directory, { recursive: true })"
       },
       {
         "file": "src/archive.js",
-        "line": 159,
+        "line": 85,
         "text": "await writeFile(temp, JSON.stringify(state), 'utf8')"
       }
     ]
   },
   "agentTools": {
-    "hit": false,
-    "evidence": []
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 41,
+        "text": "export const inject = ['tools', 'systemPrompt']"
+      },
+      {
+        "file": "plan-auto-enter.js",
+        "line": 24,
+        "text": "export const inject = ['tools', 'planMode', 'agents', 'sessionProjections', 'systemPrompt']"
+      },
+      {
+        "file": "plan-auto-enter.js",
+        "line": 67,
+        "text": "const dispose = ctx.tools.register(definition)"
+      },
+      {
+        "file": "src/llm/host.js",
+        "line": 88,
+        "text": "const dispose = tools.register(definition)"
+      }
+    ]
   },
   "childProcess": {
     "hit": false,
@@ -78,7 +99,10 @@
   "dependencies": 0,
   "minifiedFiles": [],
   "binaryFiles": [],
-  "requiredServices": [],
+  "requiredServices": [
+    "systemPrompt",
+    "tools"
+  ],
   "setupHints": [],
   "skippedEntries": []
 }

@@ -1,34 +1,34 @@
 {
   "name": "@550w/dsh-moss-team",
-  "version": "0.3.0-rc.11",
-  "scannedAt": "2026-12-22T15:42:35.979Z",
+  "version": "0.3.0-rc.12",
+  "scannedAt": "2026-12-25T07:51:52.141Z",
   "icon": null,
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "ui/lib/client.js",
-        "line": 1781,
+        "line": 1955,
         "text": "const response = await fetch(ENDPOINT + query(), { credentials: \"same-origin\", cache: \"no-store\" });"
       },
       {
         "file": "ui/lib/client.js",
-        "line": 1796,
+        "line": 1970,
         "text": "const listResponse = await fetch(LIST_ENDPOINT + query({ reason: true }), { credentials: \"same-origin\", cache: \"no-store\" });"
       },
       {
         "file": "ui/lib/client.js",
-        "line": 1975,
+        "line": 2196,
         "text": "const response = await fetch(url, {"
       },
       {
         "file": "ui/lib/client.js",
-        "line": 2450,
+        "line": 2772,
         "text": "const response = await fetch(`${DETAIL_ENDPOINT}?${query}`, { credentials: \"same-origin\", cache: \"no-store\" });"
       },
       {
         "file": "ui/lib/client.js",
-        "line": 2519,
+        "line": 2888,
         "text": "const response = await fetch(url, { credentials: \"same-origin\", cache: \"no-store\" });"
       }
     ]
@@ -37,29 +37,29 @@
     "hit": true,
     "evidence": [
       {
-        "file": "src/agent-registry.js",
+        "file": "src/agent-archive-queue.js",
         "line": 1,
-        "text": "import { mkdirSync, readdirSync, readFileSync, statSync } from \"node:fs\";"
+        "text": "import { closeSync, existsSync, fsyncSync, mkdirSync, openSync, readFileSync, renameSync, unlinkSync, writeSync } from \"node:fs\";"
       },
       {
-        "file": "src/agent-registry.js",
-        "line": 76,
-        "text": "const parsed = JSON.parse(readFileSync(file, \"utf8\"));"
-      },
-      {
-        "file": "src/agent-registry.js",
-        "line": 121,
-        "text": "mkdirSync(path.dirname(file), { recursive: true });"
-      },
-      {
-        "file": "src/agent-registry.js",
-        "line": 213,
+        "file": "src/agent-archive-queue.js",
+        "line": 113,
         "text": "text = readFileSync(file, \"utf8\");"
       },
       {
-        "file": "src/archive.js",
+        "file": "src/agent-archive-queue.js",
+        "line": 147,
+        "text": "mkdirSync(path.dirname(file), { recursive: true });"
+      },
+      {
+        "file": "src/agent-archive-queue.js",
+        "line": 160,
+        "text": "try { unlinkSync(tmp); } catch { /* tmp 可能已随 rename 消失 */ }"
+      },
+      {
+        "file": "src/agent-registry.js",
         "line": 1,
-        "text": "import { copyFileSync, existsSync, mkdirSync, readdirSync, renameSync, rmSync, rmdirSync } from \"node:fs\";"
+        "text": "import { mkdirSync, readdirSync, readFileSync, statSync } from \"node:fs\";"
       }
     ]
   },
@@ -67,29 +67,29 @@
     "hit": true,
     "evidence": [
       {
+        "file": "src/commander-mode.js",
+        "line": 692,
+        "text": "degraded = true; applyError = \"agent.ctx.tools.restrict unavailable\";"
+      },
+      {
         "file": "src/host.js",
-        "line": 1157,
+        "line": 1182,
         "text": "const view = (ctx.tools?.visible?.(target.agent) ?? ctx.tools?.view?.(target.agent));"
       },
       {
         "file": "src/index.js",
-        "line": 71,
+        "line": 77,
         "text": "export const inject = [\"webServer\", \"sessions\", \"systemPrompt\", \"agents\", \"tools\"];"
       },
       {
         "file": "src/index.js",
-        "line": 89,
+        "line": 95,
         "text": "/** 把 26 个 tasks_* 工具注册进 ctx.tools。"
       },
       {
         "file": "src/index.js",
-        "line": 132,
+        "line": 138,
         "text": "ctx.tools.register(tool);"
-      },
-      {
-        "file": "src/leader-tool-guard.js",
-        "line": 160,
-        "text": "*  再兜底 `exec.input`：早期宿主/直调 `ctx.tools.execute()` 的路径用这个键。 */"
       }
     ]
   },

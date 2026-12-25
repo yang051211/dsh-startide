@@ -1,0 +1,97 @@
+{
+  "name": "dsh-arcgis-services-viewer",
+  "version": "0.20.2",
+  "scannedAt": "2026-12-25T07:51:43.170Z",
+  "icon": "dsh-arcgis-services-viewer.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 1158,
+        "text": "const res = await fetch(`${API_PREFIX}${path}`, init);"
+      },
+      {
+        "file": "runtime-template/runtime/core.js",
+        "line": 141,
+        "text": ": await fetch('scene.json')"
+      },
+      {
+        "file": "runtime-template/runtime/core.js",
+        "line": 149,
+        "text": ": await fetch('/viewer-config.json')"
+      },
+      {
+        "file": "runtime-template/runtime/core.js",
+        "line": 166,
+        "text": "const res = await fetch('/portal.json', { cache: 'no-store' });"
+      },
+      {
+        "file": "runtime-template/runtime/core.js",
+        "line": 177,
+        "text": ": await fetch('/portal.json', { cache: 'no-store' })"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 1,
+        "text": "import fs from 'node:fs';"
+      },
+      {
+        "file": "index.js",
+        "line": 202,
+        "text": "return JSON.parse(fs.readFileSync(require.resolve(`${name}/package.json`), 'utf8'))"
+      },
+      {
+        "file": "index.js",
+        "line": 206,
+        "text": "return JSON.parse(fs.readFileSync(path.join(PLUGIN_DIR, 'node_modules', ...name.split('/'), 'package.json'), 'utf8')).version;"
+      },
+      {
+        "file": "server/api.js",
+        "line": 2,
+        "text": "import fs from 'node:fs';"
+      },
+      {
+        "file": "server/api.js",
+        "line": 36,
+        "text": "const pkg = JSON.parse(fs.readFileSync(new URL('../package.json', import.meta.url), 'utf8'));"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 42,
+        "text": "export const inject = ['tools'];"
+      },
+      {
+        "file": "index.js",
+        "line": 694,
+        "text": "ctx.effect(() => ctx.tools.register(registered), label);"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": false,
+    "evidence": []
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 2,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

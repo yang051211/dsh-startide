@@ -1,35 +1,35 @@
 {
   "name": "dsh-roost",
-  "version": "1.4.13",
-  "scannedAt": "2026-12-11T00:31:24.919Z",
-  "icon": null,
+  "version": "1.5.0",
+  "scannedAt": "2026-12-25T07:51:45.526Z",
+  "icon": "dsh-roost.svg",
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "client/client.js",
-        "line": 192,
+        "line": 222,
         "text": "const r = await fetch(API + p, { cache: 'no-store', ...init });"
       },
       {
         "file": "client/client.js",
-        "line": 6680,
+        "line": 7967,
         "text": "const res = await fetch(API + '/backup/export');"
       },
       {
         "file": "client/client.js",
-        "line": 8266,
+        "line": 9181,
+        "text": "const res = await fetch(API + '/affinity/export');"
+      },
+      {
+        "file": "client/client.js",
+        "line": 10391,
+        "text": "const res = await fetch(API + '/db/export?' + qsOf(filters, 0, db, table));"
+      },
+      {
+        "file": "client/client.js",
+        "line": 10714,
         "text": "const res = await fetch(API + path, init);"
-      },
-      {
-        "file": "client/client.js",
-        "line": 18142,
-        "text": "const res = await fetch(API + '/stickers/thumb?name=' + encodeURIComponent(it.name));"
-      },
-      {
-        "file": "client/client.js",
-        "line": 20496,
-        "text": "let res = await fetch(API + '/gallery/file?seq=' + encodeURIComponent(it.seq));"
       }
     ]
   },
@@ -38,12 +38,12 @@
     "evidence": [
       {
         "file": "scripts/backup.mjs",
-        "line": 19,
+        "line": 26,
         "text": "import { readFileSync } from 'node:fs';"
       },
       {
         "file": "scripts/backup.mjs",
-        "line": 38,
+        "line": 46,
         "text": "return JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')).version || '';"
       },
       {
@@ -57,9 +57,9 @@
         "text": "try { return JSON.parse(fs.readFileSync(join(ROOT, 'package.json'), 'utf8')).version ?? ''; }"
       },
       {
-        "file": "src/agent-v1.js",
-        "line": 16,
-        "text": "import fs from 'node:fs';"
+        "file": "src/affinity.js",
+        "line": 28,
+        "text": "import { readFileSync } from 'node:fs';"
       }
     ]
   },
@@ -73,22 +73,22 @@
       },
       {
         "file": "src/ext-market.js",
-        "line": 485,
+        "line": 712,
         "text": "* 需要一点时间 dispose 连接。超时不硬杀进程（官方 dsh-mcp-client 默认"
       },
       {
         "file": "src/ext-panel.js",
-        "line": 855,
+        "line": 912,
         "text": "`mountToolGuard() 的 ctx.tools.guard 执行期兜底（只对 Roost 会话生效，无窗口时 fail-closed）`,"
       },
       {
         "file": "src/ext-patch.js",
-        "line": 32,
+        "line": 33,
         "text": "export const MCP_CLIENT_PKG = '@deepseek-ai/dsh-mcp-client';"
       },
       {
         "file": "src/host.js",
-        "line": 1418,
+        "line": 2267,
         "text": "* 优先问活着的 agent（`agent.ctx.tools.schemas()`），问不到才退回 `seen` 快照。"
       }
     ]
@@ -118,7 +118,7 @@
       },
       {
         "file": "src/config.js",
-        "line": 1921,
+        "line": 2524,
         "text": "* 用 `Atomics.wait` 而不是 `execSync('sleep')`：不建子进程、不会被沙箱拦。"
       }
     ]

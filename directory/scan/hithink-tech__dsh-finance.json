@@ -1,39 +1,65 @@
 {
   "name": "@hithink-tech/dsh-finance",
-  "version": "0.1.4",
-  "scannedAt": "2026-12-14T15:53:57.862Z",
+  "version": "0.1.5",
+  "scannedAt": "2026-12-25T07:51:45.422Z",
   "icon": "hithink-tech__dsh-finance.png",
   "network": {
-    "hit": false,
-    "evidence": []
+    "hit": true,
+    "evidence": [
+      {
+        "file": "dist/cli/dist/infrastructure/credentials/loopback-callback.js",
+        "line": 1,
+        "text": "import { createServer } from 'node:http';"
+      },
+      {
+        "file": "dist/cli/dist/infrastructure/credentials/oauth-client.js",
+        "line": 49,
+        "text": "async fetch(input, init) {"
+      },
+      {
+        "file": "dist/cli/dist/infrastructure/credentials/oauth-client.js",
+        "line": 86,
+        "text": "const response = await this.fetch(this.product.discovery, { method: 'GET' });"
+      },
+      {
+        "file": "dist/cli/dist/infrastructure/credentials/oauth-client.js",
+        "line": 95,
+        "text": "config[oidc.customFetch] = (url, init) => this.fetch(url, {"
+      },
+      {
+        "file": "dist/cli/dist/infrastructure/credentials/oauth-client.js",
+        "line": 153,
+        "text": "config[oidc.customFetch] = (url, init) => this.fetch(url, {"
+      }
+    ]
   },
   "fileSystem": {
     "hit": true,
     "evidence": [
       {
-        "file": "dist/client.js",
-        "line": 4,
-        "text": "0,0],Mi=(function(){function r(t,e,i,n){rm(this,t,e,i,n)}return r.set=function(t,e,i,n,a){return n<0&&(e=e+n,n=-n),a<0&&(i=i+a,a=-a),t.x=e,t.y=i,t.width=n,t.hei"
+        "file": "dist/cli/dist/application/config.js",
+        "line": 1,
+        "text": "import { readFile } from 'node:fs/promises';"
       },
       {
-        "file": "dist/client.js",
-        "line": 22,
-        "text": "urn this.vn!==this.sm()||this.Xv!==this.rm()}rm(){return this.Qv.Qt().Xi().J(this.Qv.N().layout.textColor)>160?\"dark\":\"light\"}sm(){return this.Qv.N().layout.att"
+        "file": "dist/cli/dist/application/config.js",
+        "line": 49,
+        "text": "content = await readFile(configPath, 'utf8');"
       },
       {
-        "file": "src/host/cli.js",
-        "line": 2,
-        "text": "import { readFileSync, realpathSync, statSync } from 'node:fs';"
+        "file": "dist/cli/dist/application/use-cases/data-clean.js",
+        "line": 1,
+        "text": "import { rm } from 'node:fs/promises';"
       },
       {
-        "file": "src/host/cli.js",
-        "line": 88,
-        "text": "const metadata = JSON.parse(readFileSync(manifest, 'utf8'));"
+        "file": "dist/cli/dist/application/use-cases/data-clean.js",
+        "line": 16,
+        "text": "await rm(target, { recursive: true, force: true });"
       },
       {
-        "file": "src/host/data-management.js",
-        "line": 2,
-        "text": "import { realpath, stat } from 'node:fs/promises';"
+        "file": "dist/cli/dist/application/use-cases/data-remove.js",
+        "line": 1,
+        "text": "import { rm } from 'node:fs/promises';"
       }
     ]
   },
@@ -61,14 +87,29 @@
     "hit": true,
     "evidence": [
       {
-        "file": "src/host/cli.js",
+        "file": "dist/cli/dist/cli/worker/client.js",
         "line": 1,
         "text": "import { spawn } from 'node:child_process';"
       },
       {
-        "file": "src/host/workbench-lock.js",
+        "file": "dist/cli/dist/cli/worker/client.js",
+        "line": 81,
+        "text": "const child = spawn(process.execPath, [...process.execArgv, fileURLToPath(new URL('./entry.js', import.meta.url)), paths.id], {"
+      },
+      {
+        "file": "dist/cli/dist/infrastructure/credentials/auth-files.js",
         "line": 1,
         "text": "import { execFile } from 'node:child_process';"
+      },
+      {
+        "file": "dist/cli/dist/infrastructure/credentials/oauth-login.js",
+        "line": 1,
+        "text": "import { spawn, execFile } from 'node:child_process';"
+      },
+      {
+        "file": "dist/cli/dist/infrastructure/credentials/oauth-login.js",
+        "line": 17,
+        "text": "execFile(command, args, { windowsHide: true }, () => undefined);"
       }
     ]
   },
@@ -76,7 +117,7 @@
     "hit": false,
     "evidence": []
   },
-  "dependencies": 1,
+  "dependencies": 5,
   "minifiedFiles": [
     "dist/client.js"
   ],

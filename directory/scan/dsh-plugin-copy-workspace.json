@@ -1,0 +1,81 @@
+{
+  "name": "dsh-plugin-copy-workspace",
+  "version": "0.3.0",
+  "scannedAt": "2026-12-25T07:51:48.242Z",
+  "icon": "dsh-plugin-copy-workspace.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client/client.js",
+        "line": 164,
+        "text": "const response = await fetch(url, {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 5,
+        "text": "import fs from 'node:fs'"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 187,
+        "text": "const parsed = JSON.parse(fs.readFileSync(pendingFile(), 'utf8'))"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 201,
+        "text": "fs.mkdirSync(path.dirname(target), { recursive: true })"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 202,
+        "text": "fs.writeFileSync(temporary, JSON.stringify({ ids }, null, 2), 'utf8')"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 245,
+        "text": "fs.readFileSync(path.join(dshHome(), 'storages', 'session_projcache', 'sessions', `${id}.json`), 'utf8'),"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 532,
+        "text": "export const inject = ['tools', 'agents', 'sessionQuery', 'workspaceRegistry', 'agentDefaultModel']"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 651,
+        "text": "const disposeTool = ctx.tools.register({"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": false,
+    "evidence": []
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "agentDefaultModel",
+    "agents",
+    "sessionQuery",
+    "tools",
+    "workspaceRegistry"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}
