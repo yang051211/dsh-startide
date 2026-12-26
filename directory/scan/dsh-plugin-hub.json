@@ -1,7 +1,7 @@
 {
   "name": "dsh-plugin-hub",
-  "version": "0.2.6",
-  "scannedAt": "2026-10-27T02:45:01.499Z",
+  "version": "0.3.0",
+  "scannedAt": "2026-12-26T14:49:16.204Z",
   "icon": null,
   "network": {
     "hit": true,
@@ -28,7 +28,7 @@
       },
       {
         "file": "lib/hub/src/host/index.js",
-        "line": 635,
+        "line": 612,
         "text": "const res = await fetch(`https://registry.npmjs.org/${encodeURIComponent(packageName)}`, { signal: AbortSignal.timeout(10000) });"
       }
     ]
@@ -64,8 +64,34 @@
     ]
   },
   "agentTools": {
-    "hit": false,
-    "evidence": []
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/hub/src/extensions/quota.js",
+        "line": 8,
+        "text": "*   1. `ctx.tools.register(quota_status)` —— 模型查当前会话的额度、已花、剩余；"
+      },
+      {
+        "file": "lib/hub/src/extensions/quota.js",
+        "line": 30,
+        "text": "export const inject = ['tools', 'systemPrompt'];"
+      },
+      {
+        "file": "lib/hub/src/extensions/quota.js",
+        "line": 35,
+        "text": "ctx.tools.register({"
+      },
+      {
+        "file": "lib/hub/src/extensions/quota.js",
+        "line": 41,
+        "text": "// ⚠️ `ctx.tools.register()` 路径：`parameters` 必须是**完整 JSON Schema**"
+      },
+      {
+        "file": "lib/hub/src/extensions/usage.js",
+        "line": 7,
+        "text": "*   1. `ctx.tools.register(usage_report)` —— 模型可以主动查当前会话（或本次运行）"
+      }
+    ]
   },
   "childProcess": {
     "hit": true,
@@ -77,7 +103,7 @@
       },
       {
         "file": "lib/hub/src/host/index.js",
-        "line": 1193,
+        "line": 1100,
         "text": "                const child = spawn(process.execPath, [bin, ...args], { cwd: benchPkg, env: { ...process.env, DSH_HOME: resolveDshHome() }, stdio: 'ignore', win"
       },
       {
@@ -107,7 +133,10 @@
   ],
   "binaryFiles": [],
   "requiredServices": [
-    "loader"
+    "loader",
+    "sessionProjections",
+    "systemPrompt",
+    "tools"
   ],
   "setupHints": [],
   "skippedEntries": []

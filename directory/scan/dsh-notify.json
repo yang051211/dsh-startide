@@ -1,39 +1,45 @@
 {
   "name": "dsh-notify",
-  "version": "0.2.1",
-  "scannedAt": "2026-11-29T08:59:38.874Z",
+  "version": "0.3.0",
+  "scannedAt": "2026-12-26T14:49:15.357Z",
   "icon": null,
   "network": {
-    "hit": false,
-    "evidence": []
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/client.js",
+        "line": 36,
+        "text": "request = fetch(CLICK_ROUTE, { cache: 'no-store' })"
+      }
+    ]
   },
   "fileSystem": {
     "hit": true,
     "evidence": [
       {
+        "file": "lib/click.js",
+        "line": 7,
+        "text": "import { readFileSync, unlinkSync } from 'node:fs'"
+      },
+      {
+        "file": "lib/click.js",
+        "line": 82,
+        "text": "raw = readFileSync(file, 'utf8')"
+      },
+      {
+        "file": "lib/click.js",
+        "line": 87,
+        "text": "unlinkSync(file)"
+      },
+      {
         "file": "lib/index.js",
-        "line": 29,
+        "line": 32,
         "text": "import { existsSync } from 'node:fs'"
       },
       {
         "file": "scripts/inspect-session.mjs",
         "line": 2,
         "text": "import { readFileSync } from 'node:fs'"
-      },
-      {
-        "file": "scripts/inspect-session.mjs",
-        "line": 5,
-        "text": "const buf = readFileSync(file)"
-      },
-      {
-        "file": "scripts/selfcheck.mjs",
-        "line": 2,
-        "text": "import { readFileSync, existsSync } from \"node:fs\";"
-      },
-      {
-        "file": "scripts/selfcheck.mjs",
-        "line": 13,
-        "text": "try { pkg = JSON.parse(readFileSync(pkgPath, \"utf8\")); }"
       }
     ]
   },
@@ -46,12 +52,12 @@
     "evidence": [
       {
         "file": "lib/index.js",
-        "line": 28,
-        "text": "import { spawn } from 'node:child_process'"
+        "line": 31,
+        "text": "import { execFileSync, spawn } from 'node:child_process'"
       },
       {
         "file": "lib/index.js",
-        "line": 134,
+        "line": 178,
         "text": "child = spawn("
       }
     ]

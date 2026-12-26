@@ -1,11 +1,16 @@
 {
   "name": "@polunzh/dsh-todo",
-  "version": "0.37.0",
-  "scannedAt": "2026-12-24T20:18:55.399Z",
+  "version": "0.38.1",
+  "scannedAt": "2026-12-26T14:49:06.268Z",
   "icon": "polunzh__dsh-todo.svg",
   "network": {
     "hit": true,
     "evidence": [
+      {
+        "file": "cloud/src/llm.js",
+        "line": 52,
+        "text": "response = await fetch(`${config.baseUrl}/chat/completions`, {"
+      },
       {
         "file": "lib/client.js",
         "line": 3706,
@@ -17,29 +22,29 @@
     "hit": true,
     "evidence": [
       {
-        "file": "lib/index.js",
-        "line": 12,
-        "text": "import { existsSync, readFileSync } from \"node:fs\";"
+        "file": "chatgpt/local/index.js",
+        "line": 1,
+        "text": "import { chmodSync, unlinkSync } from 'node:fs';"
       },
       {
-        "file": "lib/index.js",
-        "line": 269,
-        "text": "const buf = readFileSync(assetPath);"
+        "file": "chatgpt/local/index.js",
+        "line": 75,
+        "text": "unlinkSync(path);"
       },
       {
-        "file": "lib/store.js",
-        "line": 5,
-        "text": "import { chmodSync, existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from \"node:fs\";"
+        "file": "chatgpt/local/provider.js",
+        "line": 2,
+        "text": "import { mkdirSync, readFileSync, renameSync, unlinkSync, writeFileSync } from 'node:fs';"
       },
       {
-        "file": "lib/store.js",
-        "line": 48,
-        "text": "text = readFileSync(file, \"utf8\");"
+        "file": "chatgpt/local/provider.js",
+        "line": 18,
+        "text": "try { return JSON.parse(readFileSync(path,'utf8')); }"
       },
       {
-        "file": "lib/store.js",
-        "line": 67,
-        "text": "mkdirSync(dir, { recursive: true, mode: 0o700 });"
+        "file": "chatgpt/local/provider.js",
+        "line": 27,
+        "text": "mkdirSync(directory,{recursive:true,mode:0o700});"
       }
     ]
   },
@@ -48,12 +53,12 @@
     "evidence": [
       {
         "file": "lib/index.js",
-        "line": 1185,
+        "line": 1183,
         "text": "export const inject = [\"webServer\", \"connection\", \"tools\"];"
       },
       {
         "file": "lib/index.js",
-        "line": 1233,
+        "line": 1245,
         "text": "ctx.effect(() => tools.register(tool), `${NS}: ${TOOL_NAME} tool`);"
       }
     ]
@@ -83,12 +88,12 @@
   "setupHints": [
     {
       "file": "README.md",
-      "line": 444,
+      "line": 456,
       "text": "npm i -g @polunzh/dsh-todo   # or point the plugin manager at the folder"
     },
     {
       "file": "README.zh-CN.md",
-      "line": 447,
+      "line": 459,
       "text": "npm i -g @polunzh/dsh-todo"
     }
   ],

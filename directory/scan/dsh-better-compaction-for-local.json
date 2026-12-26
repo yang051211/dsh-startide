@@ -1,0 +1,90 @@
+{
+  "name": "dsh-better-compaction-for-local",
+  "version": "0.4.20",
+  "scannedAt": "2026-12-26T14:49:13.589Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/client.js",
+        "line": 631,
+        "text": "fetch(url)"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 667,
+        "text": "fetch('/refuse-compaction/' + path + '?sessionId=' + encodeURIComponent(String(sessionId)) + (extra ? '&' + extra : ''), { method: 'POST' })"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 712,
+        "text": "fetch('/refuse-compaction/guide/cancel?sessionId=' + encodeURIComponent(String(sessionId)), { method: 'POST' })"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 745,
+        "text": "fetch('/refuse-compaction/guide/begin?sessionId=' + encodeURIComponent(String(sessionId)) + '&turn=' + encodeURIComponent(String(turn)), { method: 'POST' })"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 932,
+        "text": "fetch('/refuse-compaction/guide/commit?sessionId=' + encodeURIComponent(sid), {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 49,
+        "text": "import { appendFileSync, renameSync, statSync } from 'node:fs'"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 63,
+        "text": "appendFileSync(TRACE_FILE, `${JSON.stringify({ time: new Date().toISOString(), ...event })}\\n`)"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 2571,
+        "text": "dispose = tools.register(buildContextTool())"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 2988,
+        "text": "* （agent.ctx.tools）——工具只在该 agent 可见，子代理看不到（它们的作用域是另一个）。"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 3011,
+        "text": "dispose = tools.register(buildSubagentCompactTool())"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": false,
+    "evidence": []
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "agentPresets",
+    "llm",
+    "loader",
+    "tokenMeter"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

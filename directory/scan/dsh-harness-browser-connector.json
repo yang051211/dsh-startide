@@ -1,0 +1,128 @@
+{
+  "name": "dsh-harness-browser-connector",
+  "version": "1.0.7",
+  "scannedAt": "2026-12-26T14:49:17.815Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/client.js",
+        "line": 209,
+        "text": "return fetch(url, init).then(parseBody, (reason) => {"
+      },
+      {
+        "file": "server/src/cli/remote.js",
+        "line": 8,
+        "text": "const http = require('http');"
+      },
+      {
+        "file": "server/src/cli/remote.js",
+        "line": 21,
+        "text": "const req = http.request({"
+      },
+      {
+        "file": "server/src/core/bridge.js",
+        "line": 10,
+        "text": "const http = require('http');"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "bin/native-host.cjs",
+        "line": 6,
+        "text": "const fs = require('fs');"
+      },
+      {
+        "file": "bin/native-host.cjs",
+        "line": 69,
+        "text": "const state = JSON.parse(fs.readFileSync(STATE_PATH, 'utf8'));"
+      },
+      {
+        "file": "lib/bridge-host.js",
+        "line": 12,
+        "text": "import fs from 'node:fs';"
+      },
+      {
+        "file": "lib/native-messaging.js",
+        "line": 6,
+        "text": "import fs from 'node:fs';"
+      },
+      {
+        "file": "lib/native-messaging.js",
+        "line": 77,
+        "text": "return { existed: true, content: fs.readFileSync(filePath), mode: fs.statSync(filePath).mode & 0o777 };"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "cordis.patch.yml",
+        "line": 6,
+        "text": "#                               ctx.tools 注册 browser_* 模型工具，并提供"
+      },
+      {
+        "file": "lib/host-tools.js",
+        "line": 58,
+        "text": "if (typeof ctx.tools?.register !== 'function' || typeof ctx.systemPrompt?.section !== 'function' ||"
+      },
+      {
+        "file": "lib/host-tools.js",
+        "line": 62,
+        "text": "if (hostToolRuntimeSchedulerKey && !ctx.tools[hostToolRuntimeSchedulerKey]) {"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 24,
+        "text": "export const inject = ['credentials', 'tools', 'systemPrompt', 'webServer'];"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 184,
+        "text": "ctx.tools.register(definition);"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/bridge-host.js",
+        "line": 14,
+        "text": "import { spawn } from 'node:child_process';"
+      },
+      {
+        "file": "lib/bridge-host.js",
+        "line": 66,
+        "text": "const child = spawn(executable, args, { detached: true, stdio: 'ignore', windowsHide: true });"
+      },
+      {
+        "file": "lib/native-messaging.js",
+        "line": 5,
+        "text": "import { spawnSync } from 'node:child_process';"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 2,
+  "minifiedFiles": [
+    "lib/client.js"
+  ],
+  "binaryFiles": [],
+  "requiredServices": [
+    "credentials",
+    "systemPrompt",
+    "tools",
+    "webServer"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}
