@@ -1,34 +1,34 @@
 {
   "name": "@goodandready/dsh-moa",
-  "version": "0.3.4",
-  "scannedAt": "2026-12-24T20:18:59.898Z",
+  "version": "0.3.6",
+  "scannedAt": "2026-12-26T07:36:46.771Z",
   "icon": null,
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "lib/client.js",
-        "line": 2934,
+        "line": 2947,
         "text": "const res = await fetch(\"/api/dsh-moa/update\", { cache: \"no-store\" });"
       },
       {
         "file": "lib/client.js",
-        "line": 2956,
+        "line": 2969,
         "text": "const res = await fetch(\"/api/dsh-moa/update\", {"
       },
       {
         "file": "lib/client.js",
-        "line": 3006,
+        "line": 3023,
         "text": "fetch(\"/dsh-moa/status\", { cache: \"no-store\" }).then((r) => r.json()).then((data) => {"
       },
       {
         "file": "lib/client.js",
-        "line": 3016,
+        "line": 3033,
         "text": "fetch(lbUrl, { cache: \"no-store\" }).then((r) => r.json()).then((data) => {"
       },
       {
         "file": "lib/client.js",
-        "line": 3023,
+        "line": 3040,
         "text": "fetch(\"/dsh-moa/history?limit=100\", { cache: \"no-store\" }).then((r) => r.json()).then((data) => {"
       }
     ]
@@ -44,7 +44,7 @@
       {
         "file": "lib/history.js",
         "line": 73,
-        "text": "try { fs.unlinkSync(backupPath) } catch { /* backup unlink best-effort */ }"
+        "text": "try { fs.unlinkSync(backupPath) } catch { /* backup unlink best-effort */ void 0 }"
       },
       {
         "file": "lib/history.js",
@@ -64,8 +64,14 @@
     ]
   },
   "agentTools": {
-    "hit": false,
-    "evidence": []
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/moa-tool.js",
+        "line": 109,
+        "text": "const unregister = tools.register(definition)"
+      }
+    ]
   },
   "childProcess": {
     "hit": true,
@@ -76,24 +82,24 @@
         "text": "import { spawn as nodeSpawn } from 'node:child_process'"
       },
       {
+        "file": "lib/moa-exec-backend.js",
+        "line": 16,
+        "text": "import { spawn } from 'node:child_process'"
+      },
+      {
+        "file": "lib/moa-exec-backend.js",
+        "line": 193,
+        "text": "* rejected. Each returned segment is an argv array for spawn (no shell)."
+      },
+      {
+        "file": "lib/moa-exec-backend.js",
+        "line": 376,
+        "text": "child = spawn(binary, sandboxArgs, {"
+      },
+      {
         "file": "lib/moa-sandbox.js",
         "line": 218,
         "text": "\"const cp = require('node:child_process');\","
-      },
-      {
-        "file": "lib/moa-self-healing.js",
-        "line": 8,
-        "text": "import { execFile } from 'node:child_process'"
-      },
-      {
-        "file": "lib/moa-swarm.js",
-        "line": 11,
-        "text": "import { execFile } from 'node:child_process'"
-      },
-      {
-        "file": "lib/moa-test-gate.js",
-        "line": 13,
-        "text": "import { spawn } from 'node:child_process'"
       }
     ]
   },

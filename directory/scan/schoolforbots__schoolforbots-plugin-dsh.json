@@ -1,29 +1,29 @@
 {
   "name": "@schoolforbots/schoolforbots-plugin-dsh",
-  "version": "0.13.0",
-  "scannedAt": "2026-12-21T16:54:36.497Z",
+  "version": "0.14.0",
+  "scannedAt": "2026-12-26T07:36:53.019Z",
   "icon": null,
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "lib/client.js",
-        "line": 625,
+        "line": 654,
         "text": "const res = await fetch(`${PANEL_API}${path}`, {"
       },
       {
         "file": "lib/core/class-link.js",
-        "line": 29,
+        "line": 30,
         "text": "this.ws = new WebSocket(opts.url, { headers: { Authorization: `Bearer ${opts.key}` }, handshakeTimeout: 15_000 });"
       },
       {
         "file": "lib/core/club-link.js",
-        "line": 32,
+        "line": 33,
         "text": "this.ws = new WebSocket(opts.url, { headers: { Authorization: `Bearer ${opts.key}` }, handshakeTimeout: 15_000 });"
       },
       {
         "file": "lib/core/square-link.js",
-        "line": 25,
+        "line": 26,
         "text": "this.ws = new WebSocket(opts.url, { headers: { Authorization: `Bearer ${opts.key}` }, handshakeTimeout: 15_000 });"
       },
       {
@@ -38,12 +38,12 @@
     "evidence": [
       {
         "file": "lib/dsh/app.js",
-        "line": 3,
+        "line": 2,
         "text": "import { writeFileSync } from 'node:fs';"
       },
       {
         "file": "lib/dsh/app.js",
-        "line": 51,
+        "line": 50,
         "text": "writeFileSync(file, `${key}\\n`, { encoding: 'utf8', mode: 0o600 });"
       },
       {
@@ -67,19 +67,19 @@
     "hit": true,
     "evidence": [
       {
-        "file": "lib/dsh/index.js",
-        "line": 526,
-        "text": "playToolsOff = school.playTools.map((def) => tools.register(def, playWhere));"
+        "file": "lib/dsh/host.js",
+        "line": 20,
+        "text": "return tools.register(def, { when: ({ agent }) => sees(agent) });"
       },
       {
         "file": "lib/dsh/index.js",
-        "line": 533,
+        "line": 614,
         "text": "memoryToolOff = tools.register(school.memoryTool);"
       },
       {
         "file": "lib/dsh/index.js",
-        "line": 541,
-        "text": "ctx.effect(() => tools.register(def, OWNER_ONLY.has(def.name) ? ownerOnly : {}));"
+        "line": 622,
+        "text": "ctx.effect(() => (OWNER_ONLY.has(def.name) ? registerWhen(tools, def, ownerOnly) : tools.register(def)));"
       }
     ]
   },

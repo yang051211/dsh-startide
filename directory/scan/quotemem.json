@@ -1,7 +1,7 @@
 {
   "name": "quotemem",
-  "version": "0.6.5",
-  "scannedAt": "2026-12-21T16:54:20.462Z",
+  "version": "0.6.7",
+  "scannedAt": "2026-12-26T07:36:43.767Z",
   "icon": null,
   "network": {
     "hit": true,
@@ -18,17 +18,17 @@
       },
       {
         "file": "integrations/claude-code/core/record-proof.mjs",
-        "line": 3,
+        "line": 4,
         "text": "import http from 'node:http';"
       },
       {
         "file": "integrations/claude-code/core/record-proof.mjs",
-        "line": 10,
+        "line": 16,
         "text": "const request = http.get(url + '/agent/listener', {"
       },
       {
         "file": "integrations/claude-code/server.mjs",
-        "line": 452,
+        "line": 504,
         "text": "response = connection ? await requestChecked(connection, `${base}${path}`, init) : await fetch(`${base}${path}`, init);"
       }
     ]
@@ -38,28 +38,28 @@
     "evidence": [
       {
         "file": "integrations/claude-code/core/autostart.mjs",
-        "line": 53,
+        "line": 55,
         "text": "import fs from 'node:fs';"
       },
       {
         "file": "integrations/claude-code/core/autostart.mjs",
-        "line": 210,
-        "text": "return parseServiceEnv(fs.readFileSync(file, 'utf8'));"
+        "line": 220,
+        "text": "if (stat.isFile() && stat.size <= MAX_ENV_BYTES) bytes = fs.readFileSync(file);"
       },
       {
         "file": "integrations/claude-code/core/autostart.mjs",
-        "line": 337,
-        "text": "record = JSON.parse(fs.readFileSync(file, 'utf8'));"
+        "line": 261,
+        "text": "return readFile(file)?.values ?? null;"
       },
       {
         "file": "integrations/claude-code/core/autostart.mjs",
-        "line": 527,
-        "text": "record = JSON.parse(fs.readFileSync(file, 'utf8'));"
+        "line": 264,
+        "text": "function readFile(file) {"
       },
       {
         "file": "integrations/claude-code/core/autostart.mjs",
-        "line": 545,
-        "text": "if (fs.readFileSync(file, 'utf8') === text) return file;"
+        "line": 282,
+        "text": "const read = readFile(file);"
       }
     ]
   },
@@ -83,7 +83,7 @@
     "evidence": [
       {
         "file": "integrations/claude-code/core/autostart.mjs",
-        "line": 52,
+        "line": 54,
         "text": "import { execFileSync } from 'node:child_process';"
       },
       {
@@ -124,12 +124,12 @@
     },
     {
       "file": "README.md",
-      "line": 180,
+      "line": 182,
       "text": "npm install -g quotemem"
     },
     {
       "file": "README.md",
-      "line": 206,
+      "line": 208,
       "text": "For the HTTP service alone, use Python 3.12 or later: `pip install quotemem`,"
     }
   ],
