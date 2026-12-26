@@ -1,14 +1,14 @@
 {
   "name": "dsh-refkeeper",
-  "version": "0.2.2",
-  "scannedAt": "2026-12-20T06:39:53.962Z",
+  "version": "0.2.3",
+  "scannedAt": "2026-12-26T23:25:41.705Z",
   "icon": "dsh-refkeeper.png",
   "network": {
     "hit": true,
     "evidence": [
       {
-        "file": "lib/lookup-DPZ9EioP.js",
-        "line": 3481,
+        "file": "lib/lookup-Cz6Ge21i.js",
+        "line": 3664,
         "text": "const response = await fetch(url, init.signal === void 0 ? {} : { signal: init.signal });"
       },
       {
@@ -27,29 +27,29 @@
     "hit": true,
     "evidence": [
       {
-        "file": "lib/index.js",
-        "line": 6,
-        "text": "import { mkdir, writeFile } from \"node:fs/promises\";"
+        "file": "docs/examples/generate.mjs",
+        "line": 1,
+        "text": "import { mkdir, readFile, writeFile } from 'node:fs/promises'"
       },
       {
-        "file": "lib/index.js",
-        "line": 1250,
-        "text": "await mkdir(dir, { recursive: true });"
+        "file": "docs/examples/generate.mjs",
+        "line": 20,
+        "text": "const references = JSON.parse(await readFile(new URL('references.json', directory), 'utf8'))"
       },
       {
-        "file": "lib/index.js",
-        "line": 1251,
-        "text": "await writeFile(path, `${JSON.stringify({ at: (/* @__PURE__ */ new Date()).toISOString() })}\\n`, \"utf8\");"
+        "file": "docs/examples/generate.mjs",
+        "line": 21,
+        "text": "const manuscript = await readFile(new URL('manuscript.md', directory), 'utf8')"
       },
       {
-        "file": "lib/index.js",
-        "line": 1523,
-        "text": "const fs = optionalService(\"fs\", hostFs, (value) => {"
+        "file": "docs/examples/generate.mjs",
+        "line": 23,
+        "text": "await mkdir(outputDirectory, { recursive: true })"
       },
       {
-        "file": "lib/index.js",
-        "line": 2039,
-        "text": "hostFs = getOptionalService?.call(ctx, \"fs\");"
+        "file": "docs/examples/generate.mjs",
+        "line": 27,
+        "text": "await writeFile(new URL(filename, outputDirectory), output, 'utf8')"
       }
     ]
   },
@@ -58,27 +58,27 @@
     "evidence": [
       {
         "file": "lib/index.js",
-        "line": 2044,
+        "line": 2073,
         "text": "ctx.effect(() => ctx.tools.register(refPingTool), \"dsh-refkeeper: ref_ping tool\");"
       },
       {
         "file": "lib/index.js",
-        "line": 2045,
+        "line": 2074,
         "text": "ctx.effect(() => ctx.tools.register(refCaptureTool), \"dsh-refkeeper: ref_capture tool\");"
       },
       {
         "file": "lib/index.js",
-        "line": 2046,
+        "line": 2075,
         "text": "ctx.effect(() => ctx.tools.register(refVerifyTool), \"dsh-refkeeper: ref_verify tool\");"
       },
       {
         "file": "lib/index.js",
-        "line": 2047,
+        "line": 2076,
         "text": "ctx.effect(() => ctx.tools.register(refSaveTool), \"dsh-refkeeper: ref_save tool\");"
       },
       {
         "file": "lib/index.js",
-        "line": 2048,
+        "line": 2077,
         "text": "ctx.effect(() => ctx.tools.register(refExportTool), \"dsh-refkeeper: ref_export tool\");"
       }
     ]

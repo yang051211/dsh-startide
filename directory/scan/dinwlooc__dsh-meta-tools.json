@@ -1,0 +1,136 @@
+{
+  "name": "@dinwlooc/dsh-meta-tools",
+  "version": "1.2.0",
+  "scannedAt": "2026-12-26T23:25:46.201Z",
+  "icon": "dinwlooc__dsh-meta-tools.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/client.js",
+        "line": 291,
+        "text": "const response = await fetch(API, { headers: { accept: \"application/json\" } });"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 319,
+        "text": "const response = await fetch(API, {"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 347,
+        "text": "fetch(\"/api/meta-tools/knobs\", { headers: { accept: \"application/json\" } })"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 354,
+        "text": "fetch(\"/api/meta-tools/knobs\", { method: \"POST\", headers: { \"content-type\": \"application/json\" }, body: JSON.stringify({ [key]: value }) })"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 382,
+        "text": "fetch(\"/api/meta-tools/tool-search\", { headers: { accept: \"application/json\" } })"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/alias.js",
+        "line": 14,
+        "text": "import { readFile, writeFile, mkdir } from \"node:fs/promises\";"
+      },
+      {
+        "file": "lib/alias.js",
+        "line": 55,
+        "text": "const parsed = JSON.parse(await readFile(file, \"utf8\"));"
+      },
+      {
+        "file": "lib/alias.js",
+        "line": 96,
+        "text": "await mkdir(join(base, \"meta\"), { recursive: true });"
+      },
+      {
+        "file": "lib/alias.js",
+        "line": 99,
+        "text": "await writeFile(file, JSON.stringify(next, null, 2) + \"\\n\", \"utf8\");"
+      },
+      {
+        "file": "lib/bootstrap.js",
+        "line": 18,
+        "text": "import { readdirSync, readFileSync, statSync } from \"node:fs\";"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/attention.js",
+        "line": 2,
+        "text": "// 用法：ctx.tools.register(createMetaAttentionTool(ctx, cfg))，由 lib/index.js 注册。"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 50,
+        "text": "export const inject = [\"tools\", \"systemPrompt\", \"sessionProjections\", \"webServer\"];"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 163,
+        "text": "ctx.effect(() => ctx.tools.register(createMetaRouteTool(ctx, cfg)), \"dsh-meta-tools: meta_route\");"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 171,
+        "text": "ctx.effect(() => ctx.tools.register(createMetaConfigTool(ctx, cfg)), \"dsh-meta-tools: meta_config\");"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 172,
+        "text": "ctx.effect(() => ctx.tools.register(createMetaSeatTool(ctx, cfg)), \"dsh-meta-tools: meta_seat\");"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/tool-lib.js",
+        "line": 15,
+        "text": "import { spawn } from 'node:child_process';"
+      },
+      {
+        "file": "lib/tool-lib.js",
+        "line": 326,
+        "text": "child = spawn(exe, [file, ...argv], { cwd, shell: false, windowsHide: true });"
+      },
+      {
+        "file": "lib/tool-lib.js",
+        "line": 478,
+        "text": "child = spawn(exe, [file, ...argv], { cwd, shell: false, windowsHide: true });"
+      },
+      {
+        "file": "lib/tool-lib.js",
+        "line": 594,
+        "text": "const child = spawn(exe, [file, ...argv], { cwd, shell: false, windowsHide: true, detached: true, stdio: ['ignore', fd, fd] });"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 2,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "sessionProjections",
+    "systemPrompt",
+    "tools",
+    "webServer"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

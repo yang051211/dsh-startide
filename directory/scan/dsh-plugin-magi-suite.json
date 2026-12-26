@@ -1,0 +1,136 @@
+{
+  "name": "dsh-plugin-magi-suite",
+  "version": "1.1.0",
+  "scannedAt": "2026-12-26T23:25:48.139Z",
+  "icon": "dsh-plugin-magi-suite.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "tools/browser-smoke.mjs",
+        "line": 9,
+        "text": "const targets = await (await fetch(debug + '/json/list')).json()"
+      },
+      {
+        "file": "tools/browser-smoke.mjs",
+        "line": 10,
+        "text": "const ws = new WebSocket(targets.find(t => t.type === 'page').webSocketDebuggerUrl)"
+      },
+      {
+        "file": "tools/browser-smoke.mjs",
+        "line": 40,
+        "text": "await check(`(await (await fetch('/magi/api/config')).json()).config.llmMode === 'stub'`, '隔离 stub 环境，无真实模型调用')"
+      },
+      {
+        "file": "tools/browser-smoke.mjs",
+        "line": 51,
+        "text": "await check(`(await (await fetch('/magi/api/personas')).json()).units[0].prompt === ${JSON.stringify(prompt)}`, '浏览器人格保存成功')"
+      },
+      {
+        "file": "tools/browser-smoke.mjs",
+        "line": 54,
+        "text": "await check(`(await (await fetch('/magi/api/personas')).json()).units[0].source === 'builtin'`, '恢复默认人格')"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "tools/audit-ui-scope.mjs",
+        "line": 3,
+        "text": "import {readFile,writeFile} from 'node:fs/promises'"
+      },
+      {
+        "file": "tools/audit-ui-scope.mjs",
+        "line": 8,
+        "text": "const baseline=resolve(baselineArg),updated=resolve(updatedArg),readBuild=async p=>JSON.parse(await readFile(join(p,'BUILD.json'),'utf8'))"
+      },
+      {
+        "file": "tools/audit-ui-scope.mjs",
+        "line": 22,
+        "text": "if(output)await writeFile(output,JSON.stringify(result,null,2)+'\\n')"
+      },
+      {
+        "file": "tools/backup-stable.mjs",
+        "line": 3,
+        "text": "import {cp,mkdir,readFile,writeFile,readlink,rm,mkdtemp} from 'node:fs/promises'"
+      },
+      {
+        "file": "tools/backup-stable.mjs",
+        "line": 10,
+        "text": "const profile=await import('node:fs/promises').then(fs=>fs.realpath(profileArg)),ledger=resolve(ledgerArg),archives=resolve(archivesArg),output=resolve(outputAr"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "tools/bridge-host-fixture.mjs",
+        "line": 8,
+        "text": "export const inject=['llm','tools','agents','webServer','connection','permissionPresets','agentTeams']"
+      },
+      {
+        "file": "tools/bridge-host-fixture.mjs",
+        "line": 14,
+        "text": " ctx.tools.register(defineTool({name:'bridge_read',description:'Synthetic read-only state observation',parameters:{},output:{schema:{type:'json'},render:(_a,v)="
+      },
+      {
+        "file": "tools/bridge-host-fixture.mjs",
+        "line": 15,
+        "text": " ctx.tools.register(defineTool({name:'bridge_sentinel',description:'Synthetic protected operation',parameters:{},output:{schema:{type:'json'},render:(_a,v)=>[{t"
+      },
+      {
+        "file": "tools/component-host-fixture.mjs",
+        "line": 7,
+        "text": "export const inject=['magiCore','webServer','connection','tools','agents','loader']"
+      },
+      {
+        "file": "tools/component-host-fixture.mjs",
+        "line": 10,
+        "text": " ctx.tools.register(defineTool({name:'component_unrelated',description:'Synthetic unrelated plugin tool',parameters:{},output:{schema:{type:'json'},render:(_a,v"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "tools/audit-ui-scope.mjs",
+        "line": 5,
+        "text": "import {execFileSync} from 'node:child_process'"
+      },
+      {
+        "file": "tools/build-components.mjs",
+        "line": 5,
+        "text": "import {execFileSync} from 'node:child_process'"
+      },
+      {
+        "file": "tools/build-offline.mjs",
+        "line": 4,
+        "text": "import {execFileSync} from 'node:child_process'"
+      },
+      {
+        "file": "tools/build-verified.mjs",
+        "line": 5,
+        "text": "import { execFileSync } from 'node:child_process'"
+      },
+      {
+        "file": "tools/check-components.mjs",
+        "line": 5,
+        "text": "import {execFileSync} from 'node:child_process'"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 5,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [],
+  "setupHints": [],
+  "skippedEntries": []
+}
