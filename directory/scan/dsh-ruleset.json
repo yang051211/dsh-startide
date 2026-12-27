@@ -1,7 +1,7 @@
 {
   "name": "dsh-ruleset",
-  "version": "0.3.4",
-  "scannedAt": "2026-12-07T09:55:29.495Z",
+  "version": "0.3.5",
+  "scannedAt": "2026-12-27T14:59:42.045Z",
   "icon": null,
   "network": {
     "hit": true,
@@ -27,29 +27,29 @@
     "hit": true,
     "evidence": [
       {
-        "file": "lib/backups.js",
-        "line": 2,
+        "file": "lib/agents.js",
+        "line": 5,
         "text": "import fs from 'node:fs'"
       },
       {
-        "file": "lib/backups.js",
-        "line": 10,
-        "text": "try { return JSON.parse(fs.readFileSync(indexFile(), 'utf8')) } catch { return [] }"
+        "file": "lib/agents.js",
+        "line": 73,
+        "text": "try { text = fs.readFileSync(file, 'utf8'); exists = true } catch { /* no file */ }"
       },
       {
-        "file": "lib/backups.js",
-        "line": 14,
-        "text": "fs.mkdirSync(root(), { recursive: true })"
+        "file": "lib/agents.js",
+        "line": 90,
+        "text": "try { text = fs.readFileSync(file, 'utf8') } catch { /* new file */ }"
       },
       {
-        "file": "lib/backups.js",
-        "line": 15,
-        "text": "fs.writeFileSync(indexFile(), JSON.stringify(list.slice(-50), null, 2))"
+        "file": "lib/agents.js",
+        "line": 98,
+        "text": "fs.mkdirSync(dir, { recursive: true })"
       },
       {
-        "file": "lib/backups.js",
-        "line": 28,
-        "text": "fs.mkdirSync(root(), { recursive: true })"
+        "file": "lib/agents.js",
+        "line": 104,
+        "text": "fs.mkdirSync(path.dirname(file), { recursive: true })"
       }
     ]
   },
@@ -57,29 +57,14 @@
     "hit": true,
     "evidence": [
       {
+        "file": "lib/compat.js",
+        "line": 10,
+        "text": "return ctx.tools.register(spec)"
+      },
+      {
         "file": "lib/index.js",
-        "line": 20,
+        "line": 21,
         "text": "export const inject = ['systemPrompt', 'tools']"
-      },
-      {
-        "file": "lib/observe.js",
-        "line": 15,
-        "text": "const initTool = ctx.tools.register({"
-      },
-      {
-        "file": "lib/observe.js",
-        "line": 40,
-        "text": "const reportTool = ctx.tools.register({"
-      },
-      {
-        "file": "lib/observe.js",
-        "line": 61,
-        "text": "const parseTool = ctx.tools.register({"
-      },
-      {
-        "file": "lib/observe.js",
-        "line": 85,
-        "text": "const introspectTool = ctx.tools.register({"
       }
     ]
   },

@@ -1,0 +1,110 @@
+{
+  "name": "context-loom",
+  "version": "0.1.8",
+  "scannedAt": "2026-12-27T14:59:33.672Z",
+  "icon": "context-loom.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "dist/src/local-fetch.js",
+        "line": 1,
+        "text": "import { Agent, request as httpRequest } from 'node:http';"
+      },
+      {
+        "file": "dist/src/local-fetch.js",
+        "line": 309,
+        "text": "return localTransport.fetch(input, init);"
+      },
+      {
+        "file": "dist/src/server-listen.js",
+        "line": 3,
+        "text": "import { createServer } from 'node:http';"
+      },
+      {
+        "file": "dist/src/server-proxy.js",
+        "line": 2,
+        "text": "import { Agent as HttpAgent, request as httpRequest, } from 'node:http';"
+      },
+      {
+        "file": "dist/src/server-proxy.js",
+        "line": 3,
+        "text": "import { Agent as HttpsAgent, request as httpsRequest } from 'node:https';"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "bin/loom.js",
+        "line": 4,
+        "text": "import { existsSync } from 'node:fs';"
+      },
+      {
+        "file": "dist/src/adapters/codex-adapter.js",
+        "line": 3,
+        "text": "import { realpath } from 'node:fs/promises';"
+      },
+      {
+        "file": "dist/src/adapters/hermes-adapter.js",
+        "line": 3,
+        "text": "import { realpath } from 'node:fs/promises';"
+      },
+      {
+        "file": "dist/src/adapters/opencode-adapter.js",
+        "line": 3,
+        "text": "import { realpath } from 'node:fs/promises';"
+      },
+      {
+        "file": "dist/src/agent-integrations.js",
+        "line": 2,
+        "text": " existsSync, fstatSync, ftruncateSync, lstatSync, mkdirSync, openSync, readdirSync, readFileSync, rmSync, statSync, unlinkSync, writeFileSync, } from 'node:fs';"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": false,
+    "evidence": []
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "bin/loom.js",
+        "line": 3,
+        "text": "import { spawn } from 'node:child_process';"
+      },
+      {
+        "file": "bin/loom.js",
+        "line": 19,
+        "text": "const child = spawn(process.execPath, [cli, ...process.argv.slice(2)], { stdio: 'inherit' });"
+      },
+      {
+        "file": "dist/extensions/shared/open-url.js",
+        "line": 1,
+        "text": "import { spawn } from 'node:child_process';"
+      },
+      {
+        "file": "dist/extensions/shared/open-url.js",
+        "line": 13,
+        "text": "const child = spawn(cmd, args, { detached: true, stdio: 'ignore' });"
+      },
+      {
+        "file": "dist/src/adapters/codex-adapter.js",
+        "line": 1,
+        "text": "import { execFile } from 'node:child_process';"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 2,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [],
+  "setupHints": [],
+  "skippedEntries": []
+}

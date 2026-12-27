@@ -1,0 +1,92 @@
+{
+  "name": "etere-cli",
+  "version": "3.0.7",
+  "scannedAt": "2026-12-27T14:59:34.694Z",
+  "icon": "etere-cli.png",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "src/bench.js",
+        "line": 3,
+        "text": "import http from 'node:http';"
+      },
+      {
+        "file": "src/bench.js",
+        "line": 33,
+        "text": "const request = http.request({ socketPath: socketPath(), path: target, headers: { 'X-Etere': '1' }, timeout }, (response) => {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "src/bench.js",
+        "line": 6,
+        "text": "import { readFileSync } from 'node:fs';"
+      },
+      {
+        "file": "src/bench.js",
+        "line": 11,
+        "text": "const shipped = JSON.parse(readFileSync(new URL('../etere-tools.json', import.meta.url), 'utf8')).tools;"
+      },
+      {
+        "file": "src/doctor.js",
+        "line": 4,
+        "text": "import { existsSync } from 'node:fs';"
+      },
+      {
+        "file": "src/install.js",
+        "line": 4,
+        "text": "import { chmodSync, copyFileSync, existsSync, mkdirSync, readFileSync, realpathSync, renameSync, statSync, writeFileSync } from 'node:fs';"
+      },
+      {
+        "file": "src/install.js",
+        "line": 88,
+        "text": "mkdirSync(path.dirname(real), { recursive: true });"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "cordis.patch.yml",
+        "line": 6,
+        "text": "name: '@deepseek-ai/dsh-mcp-client'"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "src/doctor.js",
+        "line": 1,
+        "text": "import { execFileSync } from 'node:child_process';"
+      },
+      {
+        "file": "src/install.js",
+        "line": 3,
+        "text": "import { execFileSync } from 'node:child_process';"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [],
+  "setupHints": [
+    {
+      "file": "README.md",
+      "line": 116,
+      "text": "npm install -g etere-cli"
+    }
+  ],
+  "skippedEntries": []
+}

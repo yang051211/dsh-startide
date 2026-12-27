@@ -1,7 +1,7 @@
 {
   "name": "dsh-lingyu-bot",
-  "version": "0.3.3",
-  "scannedAt": "2026-12-25T07:51:43.651Z",
+  "version": "0.4.1",
+  "scannedAt": "2026-12-27T14:59:32.753Z",
   "icon": "dsh-lingyu-bot.svg",
   "network": {
     "hit": true,
@@ -10,6 +10,11 @@
         "file": "lib/host/napcat-login.js",
         "line": 36,
         "text": "response = await fetch(url, {"
+      },
+      {
+        "file": "lib/host/settings-remote.js",
+        "line": 669,
+        "text": "const response = await fetch(url, { headers: { accept: 'application/json' }, signal: AbortSignal.timeout(6000) });"
       },
       {
         "file": "lib/media/transfer.js",
@@ -79,22 +84,22 @@
       {
         "file": "lib/host/settings-remote.js",
         "line": 1,
-        "text": "import { spawn } from 'node:child_process';"
+        "text": "import { spawn, spawnSync } from 'node:child_process';"
       },
       {
         "file": "lib/host/settings-remote.js",
-        "line": 433,
+        "line": 437,
+        "text": "const probe = spawnSync('tasklist', ['/FI', 'IMAGENAME eq QQ.exe', '/NH'], { windowsHide: true, encoding: 'utf8' });"
+      },
+      {
+        "file": "lib/host/settings-remote.js",
+        "line": 451,
+        "text": "const child = spawn(command, args, { detached: true, stdio: 'ignore', windowsHide: true });"
+      },
+      {
+        "file": "lib/host/settings-remote.js",
+        "line": 479,
         "text": "const child = spawn('su', ['-c', 'am start -S -n ' + pkg + '/.MainActivity'], { detached: true, stdio: 'ignore' });"
-      },
-      {
-        "file": "lib/media/audio.js",
-        "line": 2,
-        "text": "import { spawn } from 'node:child_process';"
-      },
-      {
-        "file": "lib/media/audio.js",
-        "line": 81,
-        "text": "const child = spawn(program, args, { stdio: ['ignore', 'ignore', 'pipe'] });"
       }
     ]
   },

@@ -1,0 +1,90 @@
+{
+  "name": "@untser-123/dsh-smart-restart",
+  "version": "0.4.3",
+  "scannedAt": "2026-12-27T14:59:43.020Z",
+  "icon": "untser-123__dsh-smart-restart.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "dist/client.js",
+        "line": 339,
+        "text": "return fetch(url, requestOptions).then("
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "src/host/helper-source.js",
+        "line": 25,
+        "text": "const fs = require('node:fs')"
+      },
+      {
+        "file": "src/host/helper-source.js",
+        "line": 36,
+        "text": "fs.appendFileSync(plan.logPath, '[' + stamp() + '] refresh-restart: ' + message + '\\\\n')"
+      },
+      {
+        "file": "src/host/helper-source.js",
+        "line": 47,
+        "text": "fs.writeFileSync("
+      },
+      {
+        "file": "src/host/platform.js",
+        "line": 17,
+        "text": "import { readFileSync } from 'node:fs'"
+      },
+      {
+        "file": "src/host/platform.js",
+        "line": 62,
+        "text": "const text = readFileSync(plistPath, 'utf8')"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": false,
+    "evidence": []
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "src/host/helper-source.js",
+        "line": 24,
+        "text": "const { spawn, spawnSync } = require('node:child_process')"
+      },
+      {
+        "file": "src/host/helper-source.js",
+        "line": 79,
+        "text": "return spawnSync(command, args, { encoding: 'utf8', timeout: 20000, windowsHide: true, env: childEnv })"
+      },
+      {
+        "file": "src/host/helper-source.js",
+        "line": 320,
+        "text": "const child = spawn(plan.launch.path, [], {"
+      },
+      {
+        "file": "src/host/platform.js",
+        "line": 16,
+        "text": "import { spawnSync } from 'node:child_process'"
+      },
+      {
+        "file": "src/host/platform.js",
+        "line": 29,
+        "text": "return spawnSync(command, args, { encoding: 'utf8', timeout: 5000, windowsHide: true })"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 1,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [],
+  "setupHints": [],
+  "skippedEntries": []
+}

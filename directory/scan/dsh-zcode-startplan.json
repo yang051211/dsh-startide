@@ -1,34 +1,34 @@
 {
   "name": "dsh-zcode-startplan",
-  "version": "1.0.14",
-  "scannedAt": "2026-12-26T23:25:43.969Z",
+  "version": "1.1.0",
+  "scannedAt": "2026-12-27T14:59:34.983Z",
   "icon": "dsh-zcode-startplan.svg",
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "client.js",
-        "line": 226,
+        "line": 237,
         "text": "const response = await fetch(API + path, init)"
       },
       {
         "file": "client.js",
-        "line": 576,
+        "line": 587,
         "text": "const response = await fetch(`${API}/distribution-keys?op=create`, {"
       },
       {
         "file": "client.js",
-        "line": 612,
+        "line": 623,
         "text": "const response = await fetch(`${API}/distribution-keys?op=${opName}`, {"
       },
       {
         "file": "client.js",
-        "line": 833,
+        "line": 844,
         "text": "const response = await fetch(`${API}/claimable?id=${encodeURIComponent(id)}`)"
       },
       {
         "file": "client.js",
-        "line": 1834,
+        "line": 1845,
         "text": "const response = await fetch(`${API}/routing${query}`, {"
       }
     ]
@@ -48,17 +48,17 @@
       },
       {
         "file": "lib/assemble.js",
-        "line": 10,
+        "line": 11,
         "text": "import { copyFileSync, readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs'"
       },
       {
         "file": "lib/assemble.js",
-        "line": 104,
+        "line": 106,
         "text": "const raw = readFileSync(settingsFile, 'utf8')"
       },
       {
         "file": "lib/assemble.js",
-        "line": 120,
+        "line": 123,
         "text": "mkdirSync(dataDir, { recursive: true })"
       }
     ]
@@ -68,22 +68,22 @@
     "evidence": [
       {
         "file": "index.js",
-        "line": 58,
-        "text": "export const inject = ['llm', 'tools', 'timer']"
+        "line": 66,
+        "text": "export const inject = ['llm', 'tools']"
       },
       {
         "file": "lib/assemble.js",
-        "line": 569,
+        "line": 576,
         "text": "if (config.statusTool === true && ctx.tools !== undefined) {"
       },
       {
         "file": "lib/assemble.js",
-        "line": 938,
+        "line": 1009,
         "text": "return ctx.effect(() => ctx.tools.register(tool))"
       },
       {
         "file": "lib/assemble.js",
-        "line": 940,
+        "line": 1011,
         "text": "return ctx.tools.register(tool)"
       }
     ]
@@ -100,6 +100,21 @@
         "file": "lib/distribution-keys.js",
         "line": 147,
         "text": "const child = spawn('icacls', args, { stdio: 'ignore', windowsHide: true })"
+      },
+      {
+        "file": "scripts/check-syntax.mjs",
+        "line": 1,
+        "text": "import { execFileSync, spawnSync } from 'node:child_process'"
+      },
+      {
+        "file": "scripts/check-syntax.mjs",
+        "line": 8,
+        "text": "const result = spawnSync(process.execPath, ['--check', file], { stdio: 'inherit' })"
+      },
+      {
+        "file": "scripts/verify-release-package.mjs",
+        "line": 1,
+        "text": "import { execFileSync } from 'node:child_process'"
       }
     ]
   },
@@ -107,12 +122,11 @@
     "hit": false,
     "evidence": []
   },
-  "dependencies": 0,
+  "dependencies": 1,
   "minifiedFiles": [],
   "binaryFiles": [],
   "requiredServices": [
     "llm",
-    "timer",
     "tools"
   ],
   "setupHints": [

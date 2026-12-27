@@ -1,0 +1,111 @@
+{
+  "name": "dsh-live-task-progress",
+  "version": "0.3.5",
+  "scannedAt": "2026-12-27T14:59:34.320Z",
+  "icon": "dsh-live-task-progress.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/proxy.js",
+        "line": 114,
+        "text": "const { ProxyAgent, fetch: undiciFetch } = await import('undici')"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/downloader.js",
+        "line": 6,
+        "text": "import { open, rename, unlink } from 'node:fs/promises'"
+      },
+      {
+        "file": "lib/downloader.js",
+        "line": 160,
+        "text": "await unlink(path)"
+      },
+      {
+        "file": "lib/host.js",
+        "line": 5,
+        "text": "import { promises as fs } from 'node:fs'"
+      },
+      {
+        "file": "lib/host.js",
+        "line": 284,
+        "text": "await fs.mkdir(dirname(finalPath), { recursive: true })"
+      },
+      {
+        "file": "lib/taskbar.js",
+        "line": 2,
+        "text": "import { existsSync } from 'node:fs'"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/host.js",
+        "line": 17,
+        "text": "export const inject = ['tools', 'jobs', 'systemPrompt', 'commands']"
+      },
+      {
+        "file": "lib/host.js",
+        "line": 111,
+        "text": "if (ctx.tools && config.enableDownload !== false) registerDownload(ctx, config, transfers)"
+      },
+      {
+        "file": "lib/host.js",
+        "line": 133,
+        "text": "ctx.effect(() => ctx.tools.guard(execution => estimateGuard(execution, appearAfterMs())), 'task-progress: long-command estimate guard')"
+      },
+      {
+        "file": "lib/host.js",
+        "line": 389,
+        "text": "ctx.effect(() => ctx.tools.register(downloadTool), 'task-progress: download_file tool')"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/proxy.js",
+        "line": 11,
+        "text": "import { execFile } from 'node:child_process'"
+      },
+      {
+        "file": "lib/proxy.js",
+        "line": 95,
+        "text": "execFile("
+      },
+      {
+        "file": "lib/taskbar.js",
+        "line": 1,
+        "text": "import { spawn } from 'node:child_process'"
+      },
+      {
+        "file": "lib/taskbar.js",
+        "line": 34,
+        "text": "helper = spawn(executable, ['-NoProfile', '-NonInteractive', '-File',"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 1,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "commands",
+    "jobs",
+    "systemPrompt",
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

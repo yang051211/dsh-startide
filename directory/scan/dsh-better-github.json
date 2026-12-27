@@ -1,0 +1,95 @@
+{
+  "name": "dsh-better-github",
+  "version": "0.4.1",
+  "scannedAt": "2026-12-27T14:59:33.553Z",
+  "icon": "dsh-better-github.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "dist/routes.js",
+        "line": 193,
+        "text": "async function fetch(request) {"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 627,
+        "text": "const response = await fetch(\"/api/dsh-better-github\", {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "dist/git.js",
+        "line": 3,
+        "text": "import { mkdtemp, rm } from 'node:fs/promises';"
+      },
+      {
+        "file": "dist/git.js",
+        "line": 241,
+        "text": "await rm(bare, { recursive: true, force: true, maxRetries: 2 });"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "dist/index.js",
+        "line": 12,
+        "text": "export const inject = ['tools'];"
+      },
+      {
+        "file": "dist/index.js",
+        "line": 30,
+        "text": "ctx.tools.register(tool);"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "dist/gh.js",
+        "line": 7,
+        "text": "import { spawn } from 'node:child_process';"
+      },
+      {
+        "file": "dist/gh.js",
+        "line": 201,
+        "text": "child = spawn('gh', args, {"
+      },
+      {
+        "file": "dist/git.js",
+        "line": 2,
+        "text": "import { execFile, spawn } from 'node:child_process';"
+      },
+      {
+        "file": "dist/git.js",
+        "line": 69,
+        "text": "const killer = execFile(join(root, 'System32', 'taskkill.exe'), args, {"
+      },
+      {
+        "file": "dist/git.js",
+        "line": 92,
+        "text": "const child = spawn('git', ['-C', cwd, ...args], {"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [
+    "lib/client.js"
+  ],
+  "binaryFiles": [],
+  "requiredServices": [
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

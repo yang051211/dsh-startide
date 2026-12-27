@@ -1,7 +1,7 @@
 {
   "name": "dsh-companion-memory",
-  "version": "0.6.0",
-  "scannedAt": "2026-12-27T07:22:36.952Z",
+  "version": "0.7.0",
+  "scannedAt": "2026-12-27T14:59:35.812Z",
   "icon": "dsh-companion-memory.svg",
   "network": {
     "hit": true,
@@ -22,24 +22,24 @@
         "text": "import { stat } from 'node:fs/promises'"
       },
       {
-        "file": "lib/memory-center.js",
-        "line": 15,
+        "file": "lib/archive-maintenance.js",
+        "line": 9,
         "text": "import fs from 'node:fs/promises'"
       },
       {
-        "file": "lib/memory-center.js",
-        "line": 123,
-        "text": "await fs.mkdir(metaDir(this.rootDir), { recursive: true })"
+        "file": "lib/archive-maintenance.js",
+        "line": 42,
+        "text": "await handle.writeFile(bytes)"
       },
       {
-        "file": "lib/memory-center.js",
-        "line": 124,
-        "text": "await fs.appendFile(path.join(metaDir(this.rootDir), 'audit.jsonl'), `${JSON.stringify(entry)}\\n`, 'utf8')"
+        "file": "lib/archive-maintenance.js",
+        "line": 46,
+        "text": "await fs.rm(backupPath, { force: true }).catch(() => {})"
       },
       {
-        "file": "lib/memory-center.js",
-        "line": 132,
-        "text": "text = await fs.readFile(path.join(metaDir(this.rootDir), 'audit.jsonl'), 'utf8')"
+        "file": "lib/archive-maintenance.js",
+        "line": 50,
+        "text": "if (sha256(await fs.readFile(backupPath)) !== sha256(bytes)) {"
       }
     ]
   },
@@ -48,12 +48,12 @@
     "evidence": [
       {
         "file": "index.js",
-        "line": 18,
+        "line": 19,
         "text": "export const inject = ['tools']"
       },
       {
         "file": "lib/tools.js",
-        "line": 1101,
+        "line": 1130,
         "text": "ctx.effect(() => ctx.tools.register(definition), `companion-memory: ${definition.name}`)"
       }
     ]
@@ -86,7 +86,7 @@
   "setupHints": [
     {
       "file": "README.md",
-      "line": 137,
+      "line": 172,
       "text": "- 本地提供方：`pip install fastembed onnxruntime`，插件会常驻拉起 `scripts/embed_worker.py`；"
     }
   ],

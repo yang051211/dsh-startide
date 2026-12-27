@@ -1,7 +1,7 @@
 {
   "name": "dsh-qa",
-  "version": "0.8.2",
-  "scannedAt": "2026-12-22T15:42:34.273Z",
+  "version": "0.8.3",
+  "scannedAt": "2026-12-27T14:59:36.270Z",
   "icon": "dsh-qa.svg",
   "network": {
     "hit": true,
@@ -13,7 +13,7 @@
       },
       {
         "file": "lib/index.js",
-        "line": 147,
+        "line": 177,
         "text": "const upstream = http.request({ host: '127.0.0.1', port: state.port, path: targetPath + url.search, method: req.method, headers }, (uRes) => {"
       },
       {
@@ -37,29 +37,29 @@
     "hit": true,
     "evidence": [
       {
-        "file": "scripts/run-unit-tests.js",
-        "line": 1,
-        "text": "import fs from 'node:fs';"
-      },
-      {
-        "file": "server/app-info.js",
-        "line": 1,
-        "text": "import fs from 'node:fs/promises';"
-      },
-      {
-        "file": "server/app-info.js",
-        "line": 119,
-        "text": "const changelog = await fs.readFile(CHANGELOG_PATH, 'utf8');"
-      },
-      {
-        "file": "server/app-info.js",
-        "line": 150,
-        "text": "const packageJson = JSON.parse(await fs.readFile(PACKAGE_PATH, 'utf8'));"
-      },
-      {
-        "file": "server/config.js",
+        "file": "scripts/check-docs.js",
         "line": 2,
         "text": "import fs from 'node:fs';"
+      },
+      {
+        "file": "scripts/check-docs.js",
+        "line": 95,
+        "text": "return end <= fs.readFileSync(file, 'utf8').split(/\\r?\\n/).length;"
+      },
+      {
+        "file": "scripts/check-docs.js",
+        "line": 127,
+        "text": "if (!anchorCache.get(resolved)) anchorCache.set(resolved, headingAnchors(fs.readFileSync(resolved, 'utf8')));"
+      },
+      {
+        "file": "scripts/check-docs.js",
+        "line": 151,
+        "text": "const anchorCache = new Map(files.map((file) => [file, headingAnchors(fs.readFileSync(file, 'utf8'))]));"
+      },
+      {
+        "file": "scripts/check-docs.js",
+        "line": 156,
+        "text": "for (const link of extractLinks(fs.readFileSync(file, 'utf8'))) {"
       }
     ]
   },
@@ -82,6 +82,21 @@
     "hit": true,
     "evidence": [
       {
+        "file": "scripts/check-docs.js",
+        "line": 5,
+        "text": "import { execFileSync } from 'node:child_process';"
+      },
+      {
+        "file": "scripts/check-syntax.js",
+        "line": 4,
+        "text": "import { spawnSync } from 'node:child_process';"
+      },
+      {
+        "file": "scripts/check-syntax.js",
+        "line": 58,
+        "text": "const result = spawnSync(process.execPath, ['--check', file], { encoding: 'utf8' });"
+      },
+      {
         "file": "scripts/run-unit-tests.js",
         "line": 3,
         "text": "import { spawnSync } from 'node:child_process';"
@@ -90,21 +105,6 @@
         "file": "scripts/run-unit-tests.js",
         "line": 13,
         "text": "const result = spawnSync(process.execPath, ['--test', '--test-concurrency=1', ...files], { stdio: 'inherit' });"
-      },
-      {
-        "file": "server/app-info.js",
-        "line": 3,
-        "text": "import { execFile } from 'node:child_process';"
-      },
-      {
-        "file": "server/index.js",
-        "line": 61,
-        "text": "try { import('node:child_process').then(({ execFile }) => execFile('open', [`http://127.0.0.1:${port}`])); } catch { /* ignore */ }"
-      },
-      {
-        "file": "server/quality/source.js",
-        "line": 4,
-        "text": "import { execFile } from 'node:child_process';"
       }
     ]
   },

@@ -1,7 +1,7 @@
 {
   "name": "@zifeng1023/dsh-bot",
-  "version": "0.4.2",
-  "scannedAt": "2026-12-25T07:51:44.889Z",
+  "version": "0.4.3",
+  "scannedAt": "2026-12-27T14:59:33.205Z",
   "icon": "zifeng1023__dsh-bot.png",
   "network": {
     "hit": true,
@@ -39,27 +39,27 @@
       {
         "file": "lib/index.js",
         "line": 2,
-        "text": "import * as nodeFs from \"node:fs\";"
+        "text": "import fs, * as nodeFs from \"node:fs\";"
       },
       {
         "file": "lib/index.js",
-        "line": 3,
-        "text": "import fs from \"node:fs\";"
-      },
-      {
-        "file": "lib/index.js",
-        "line": 7,
+        "line": 6,
         "text": "import fsp from \"node:fs/promises\";"
       },
       {
         "file": "lib/index.js",
-        "line": 361,
+        "line": 380,
         "text": "if (!fs.existsSync(ws)) await fsp.mkdir(ws, { recursive: true });"
       },
       {
         "file": "lib/index.js",
-        "line": 364,
+        "line": 383,
         "text": "await fsp.mkdir(destFiles, { recursive: true });"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 412,
+        "text": "await fsp.mkdir(path.dirname(dstAbs), { recursive: true });"
       }
     ]
   },
@@ -68,28 +68,28 @@
     "evidence": [
       {
         "file": "lib/index.js",
-        "line": 1283,
+        "line": 1302,
         "text": "* 基于 ctx.tools 的工具调用器。"
       },
       {
         "file": "lib/index.js",
-        "line": 1289,
-        "text": "if (typeof ctx?.tools?.get === \"function\") return Boolean(ctx.tools.get(name$1));"
+        "line": 1308,
+        "text": "if (typeof ctx?.tools?.get === \"function\") return Boolean(ctx.tools.get(name));"
       },
       {
         "file": "lib/index.js",
-        "line": 1291,
+        "line": 1310,
         "text": "const list = ctx.tools.getAll();"
       },
       {
         "file": "lib/index.js",
-        "line": 1295,
+        "line": 1314,
         "text": "const list = ctx.tools.schemas();"
       },
       {
         "file": "lib/index.js",
-        "line": 1313,
-        "text": "const raw = fn.call(ctx.tools);"
+        "line": 1330,
+        "text": "* ⚠️ 0.2.3-alpha.2 起工具执行器改为根注册表，`ctx.tools.schemas()` 被删除，"
       }
     ]
   },
