@@ -1,0 +1,96 @@
+{
+  "name": "agent-lavatory",
+  "version": "0.4.1",
+  "scannedAt": "2026-12-27T23:47:40.098Z",
+  "icon": null,
+  "network": {
+    "hit": false,
+    "evidence": []
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "plugin/dsh-bundle.patch.yml",
+        "line": 7,
+        "text": "y { const fs = process.getBuiltinModule('node:fs'); const path = process.getBuiltinModule('node:path'); const launcher = process.getBuiltinModule('node:module')"
+      },
+      {
+        "file": "plugin/dsh-bundle.patch.yml",
+        "line": 14,
+        "text": "y { const fs = process.getBuiltinModule('node:fs'); const launcher = process.getBuiltinModule('node:module').createRequire(baseUrl).resolve('agent-lavatory/laun"
+      },
+      {
+        "file": "plugin/dsh-bundle.patch.yml",
+        "line": 15,
+        "text": "y { const fs = process.getBuiltinModule('node:fs'); const path = process.getBuiltinModule('node:path'); const launcher = process.getBuiltinModule('node:module')"
+      },
+      {
+        "file": "plugin/hooks/md-nudge.mjs",
+        "line": 2,
+        "text": "import fs from 'node:fs';"
+      },
+      {
+        "file": "plugin/hooks/md-nudge.mjs",
+        "line": 40,
+        "text": "const raw = fs.readFileSync(0, 'utf8').trim();"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "plugin/dsh-bundle.patch.yml",
+        "line": 6,
+        "text": "name: '@deepseek-ai/dsh-mcp-client'"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "src/core/lav-engine.mjs",
+        "line": 20,
+        "text": "import { spawnSync } from 'node:child_process';"
+      },
+      {
+        "file": "src/core/lav-engine.mjs",
+        "line": 1184,
+        "text": "const res = spawnSync('git', args, {"
+      },
+      {
+        "file": "src/core/lav-engine.mjs",
+        "line": 4360,
+        "text": "const filesRes = spawnSync('git', ['log', '-n', '100', '--name-only', '--pretty=format:'], {"
+      },
+      {
+        "file": "src/core/lav-engine.mjs",
+        "line": 4384,
+        "text": "const fixesRes = spawnSync('git', ['log', '-n', '100', '--oneline', '--grep=fix\\\\|revert', '-i'], {"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 2,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [],
+  "setupHints": [
+    {
+      "file": "README.en.md",
+      "line": 37,
+      "text": "npm install -g agent-lavatory@0.4.1"
+    },
+    {
+      "file": "README.md",
+      "line": 37,
+      "text": "npm install -g agent-lavatory@0.4.1"
+    }
+  ],
+  "skippedEntries": []
+}

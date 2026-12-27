@@ -1,35 +1,35 @@
 {
   "name": "@flyer103/dsh-kian",
-  "version": "0.1.5",
-  "scannedAt": "2026-12-15T15:32:19.992Z",
+  "version": "0.3.0",
+  "scannedAt": "2026-12-27T23:47:48.601Z",
   "icon": null,
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "lib/client.js",
-        "line": 541,
+        "line": 946,
         "text": "const response = await fetch(apiPath(API_PREFIX + 'stream', { since_seq: seqRef.current }), { headers: { 'x-dsh-kian': '1' }, cache: 'no-store', signal })"
       },
       {
         "file": "lib/client.js",
-        "line": 563,
+        "line": 968,
         "text": "const response = await fetch(apiPath(API_PREFIX + 'workers'), { headers: { 'x-dsh-kian': '1' }, cache: 'no-store', signal })"
       },
       {
         "file": "lib/client.js",
-        "line": 572,
+        "line": 977,
         "text": "const response = await fetch(apiPath(API_PREFIX + 'stats'), { headers: { 'x-dsh-kian': '1' }, cache: 'no-store', signal })"
       },
       {
         "file": "lib/client.js",
-        "line": 581,
-        "text": "const response = await fetch(apiPath(API_PREFIX + 'health'), { headers: { 'x-dsh-kian': '1' }, cache: 'no-store', signal })"
+        "line": 986,
+        "text": "const response = await fetch(apiPath(API_PREFIX + 'runs', { limit: 50 }), { headers: { 'x-dsh-kian': '1' }, cache: 'no-store', signal })"
       },
       {
         "file": "lib/client.js",
-        "line": 592,
-        "text": "const response = await fetch(apiPath(API_PREFIX + 'history', { since_seq: 0, limit: 200 }), { headers: { 'x-dsh-kian': '1' }, cache: 'no-store', signal })"
+        "line": 1005,
+        "text": "const response = await fetch(apiPath(API_PREFIX + 'threads'), { headers: { 'x-dsh-kian': '1' }, cache: 'no-store', signal })"
       }
     ]
   },
@@ -38,18 +38,28 @@
     "evidence": [
       {
         "file": "lib/index.js",
-        "line": 11,
-        "text": "import { readFileSync, statSync } from 'node:fs'"
+        "line": 12,
+        "text": "import { mkdirSync, readFileSync, renameSync, statSync, writeFileSync } from 'node:fs'"
       },
       {
         "file": "lib/index.js",
-        "line": 106,
+        "line": 111,
         "text": "const token = readFileSync(tokenFile, 'utf8').trim()"
       },
       {
         "file": "lib/index.js",
-        "line": 114,
+        "line": 119,
         "text": "parsed = parseConfigText(readFileSync(configPath, 'utf8'))"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 302,
+        "text": "const raw = readFileSync(this.runHistoryPath, 'utf8')"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 331,
+        "text": "mkdirSync(dirname(this.runHistoryPath), { recursive: true })"
       }
     ]
   },

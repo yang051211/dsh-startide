@@ -1,34 +1,34 @@
 {
   "name": "@qzsy/dsh-usage-board",
-  "version": "0.10.0",
-  "scannedAt": "2026-12-27T07:22:39.584Z",
+  "version": "0.11.0",
+  "scannedAt": "2026-12-27T23:47:48.231Z",
   "icon": "qzsy__dsh-usage-board.svg",
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "client.js",
-        "line": 978,
-        "text": "return fetch(`${API}?force=1`, { headers: { [TOKEN_HEADER]: token }, cache: 'no-store' })"
+        "line": 972,
+        "text": "return fetch(`${API}?force=1`, { cache: 'no-store', credentials: 'same-origin' })"
       },
       {
         "file": "client.js",
-        "line": 1032,
+        "line": 1011,
         "text": "const response = await fetch(STREAM, {"
       },
       {
         "file": "client.js",
-        "line": 1165,
+        "line": 1137,
         "text": "fetch(`${MODEL_CARDS}?model=${encodeURIComponent(model)}`, {"
       },
       {
         "file": "client.js",
-        "line": 1212,
-        "text": "return fetch(SOURCE, { headers: { [TOKEN_HEADER]: token }, cache: 'no-store' })"
+        "line": 1182,
+        "text": "return fetch(SOURCE, { cache: 'no-store', credentials: 'same-origin' })"
       },
       {
         "file": "client.js",
-        "line": 1249,
+        "line": 1220,
         "text": "return fetch(SOURCE, {"
       }
     ]
@@ -37,29 +37,29 @@
     "hit": true,
     "evidence": [
       {
-        "file": "index.js",
-        "line": 13,
-        "text": "import { mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs'"
-      },
-      {
-        "file": "index.js",
-        "line": 161,
-        "text": "const existing = readFileSync(file, 'utf8').trim()"
-      },
-      {
-        "file": "index.js",
-        "line": 167,
-        "text": "mkdirSync(dataDir, { recursive: true })"
-      },
-      {
-        "file": "index.js",
-        "line": 169,
-        "text": "writeFileSync(tmp, token, { encoding: 'utf8', mode: 0o600 })"
-      },
-      {
         "file": "lib/magpie-env.js",
         "line": 9,
         "text": "import { accessSync, constants } from 'node:fs'"
+      },
+      {
+        "file": "lib/model-cards.js",
+        "line": 6,
+        "text": "import { readFileSync } from 'node:fs'"
+      },
+      {
+        "file": "lib/model-cards.js",
+        "line": 46,
+        "text": "parsed = JSON.parse(readFileSync(join(dir, 'models', `${REMOTE_PROVIDER}.json`), 'utf8'))"
+      },
+      {
+        "file": "lib/source.js",
+        "line": 8,
+        "text": "import { mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs'"
+      },
+      {
+        "file": "lib/source.js",
+        "line": 31,
+        "text": "const parsed = JSON.parse(readFileSync(file, 'utf8'))"
       }
     ]
   },

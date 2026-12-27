@@ -1,7 +1,7 @@
 {
   "name": "@leafzephyr/dsh-youhui",
-  "version": "0.8.1",
-  "scannedAt": "2026-12-26T23:25:43.726Z",
+  "version": "0.9.0",
+  "scannedAt": "2026-12-27T23:47:40.408Z",
   "icon": "leafzephyr__dsh-youhui.svg",
   "network": {
     "hit": true,
@@ -13,7 +13,7 @@
       },
       {
         "file": "client.js",
-        "line": 8275,
+        "line": 8725,
         "text": "const resp = await fetch(url)"
       }
     ]
@@ -23,28 +23,28 @@
     "evidence": [
       {
         "file": "index.js",
-        "line": 16,
+        "line": 17,
         "text": "} from 'node:fs'"
       },
       {
         "file": "index.js",
-        "line": 117,
+        "line": 118,
         "text": "try { mkdirSync(join(dir, ...d.split('/')), { recursive: true }) } catch { /* 只读环境就算了 */ }"
       },
       {
         "file": "index.js",
-        "line": 307,
+        "line": 308,
         "text": "const { appendFile } = await import('node:fs/promises')"
       },
       {
         "file": "index.js",
-        "line": 308,
+        "line": 309,
         "text": "await appendFile(LOG, `${new Date().toISOString()} ${msg}\\n`)"
       },
       {
         "file": "index.js",
-        "line": 385,
-        "text": "mkdirSync(dir, { recursive: true })"
+        "line": 335,
+        "text": "try { content = readFileSync(md, 'utf8') } catch { continue }"
       }
     ]
   },
@@ -53,18 +53,18 @@
     "evidence": [
       {
         "file": "index.js",
-        "line": 25,
+        "line": 26,
         "text": "export const inject = ['tools']"
       },
       {
         "file": "index.js",
-        "line": 664,
+        "line": 973,
         "text": "const d = ctx.tools.register(tool)"
       },
       {
         "file": "test-render.mjs",
-        "line": 238,
-        "text": "// 直接 ctx.tools.register(...) 或走 bindMount 里的 reg(...) 包装都算注册"
+        "line": 243,
+        "text": "// 直接 ctx.tools.register(...) / 走 bindMount 里的 reg(...) 包装 / toolMakers 表里成对登记都算注册"
       }
     ]
   },
@@ -73,12 +73,12 @@
     "evidence": [
       {
         "file": "index.js",
-        "line": 17,
+        "line": 18,
         "text": "import { spawn } from 'node:child_process'"
       },
       {
         "file": "index.js",
-        "line": 419,
+        "line": 728,
         "text": "const ch = spawn(cmd, [dir], { detached: true, stdio: 'ignore' })"
       },
       {
@@ -93,8 +93,8 @@
       },
       {
         "file": "lib/bridge.js",
-        "line": 164,
-        "text": "const child = spawn(py(), [join(dir, 'generate_once.py')], {"
+        "line": 165,
+        "text": "const child = spawn(py(), [join(dir, opts.script || 'generate_once.py')], {"
       }
     ]
   },

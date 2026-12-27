@@ -1,7 +1,7 @@
 {
   "name": "dsh-cnb2api",
-  "version": "0.9.22",
-  "scannedAt": "2026-12-12T11:07:37.114Z",
+  "version": "0.9.24",
+  "scannedAt": "2026-12-27T23:47:39.768Z",
   "icon": "dsh-cnb2api.svg",
   "network": {
     "hit": true,
@@ -23,19 +23,34 @@
       },
       {
         "file": "lib/gateway.mjs",
-        "line": 487,
+        "line": 664,
         "text": "upstream = await fetch(`${monitor.url}${path}`, {"
       },
       {
         "file": "lib/index.mjs",
-        "line": 1367,
-        "text": "const upstream = await fetch(`${probe.url}/v1/models`, {"
+        "line": 1196,
+        "text": "const listRes = await fetch(`${url}/v1/models`, {"
       }
     ]
   },
   "fileSystem": {
     "hit": true,
     "evidence": [
+      {
+        "file": "lib/index.mjs",
+        "line": 1329,
+        "text": "const [{ writeFile, mkdir }, path, os] = await Promise.all([import('node:fs/promises'), import('node:path'), import('node:os')]);"
+      },
+      {
+        "file": "lib/index.mjs",
+        "line": 1336,
+        "text": "await mkdir(dir, { recursive: true });"
+      },
+      {
+        "file": "lib/index.mjs",
+        "line": 1338,
+        "text": "await writeFile(file, String(content || ''), 'utf8');"
+      },
       {
         "file": "scripts/market-index.mjs",
         "line": 19,
@@ -45,16 +60,6 @@
         "file": "scripts/market-index.mjs",
         "line": 55,
         "text": "return JSON.parse(readFileSync(full, 'utf8')).meta ?? {};"
-      },
-      {
-        "file": "scripts/market-index.mjs",
-        "line": 62,
-        "text": "const pkg = JSON.parse(readFileSync(path.join(root, 'package.json'), 'utf8'));"
-      },
-      {
-        "file": "scripts/market-index.mjs",
-        "line": 116,
-        "text": "writeFileSync(outFile, `${JSON.stringify(index, null, 2)}\\n`);"
       }
     ]
   },
@@ -68,17 +73,17 @@
       },
       {
         "file": "lib/index.mjs",
-        "line": 410,
+        "line": 424,
         "text": "ctx.tools.register(defineTool({"
       },
       {
         "file": "lib/index.mjs",
-        "line": 470,
+        "line": 484,
         "text": "ctx.tools.register(defineTool({"
       },
       {
         "file": "lib/index.mjs",
-        "line": 538,
+        "line": 552,
         "text": "ctx.tools.register(defineTool({"
       }
     ]

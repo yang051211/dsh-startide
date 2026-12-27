@@ -1,7 +1,7 @@
 {
   "name": "dsh-shiori",
-  "version": "0.6.0",
-  "scannedAt": "2026-12-17T23:36:17.148Z",
+  "version": "0.7.0",
+  "scannedAt": "2026-12-27T23:47:47.581Z",
   "icon": "dsh-shiori.png",
   "network": {
     "hit": true,
@@ -37,29 +37,29 @@
     "hit": true,
     "evidence": [
       {
-        "file": "bin/admin.mjs",
-        "line": 21,
-        "text": "import { realpathSync } from \"node:fs\";"
+        "file": "antigravity/app-backend.mjs",
+        "line": 11,
+        "text": "import { existsSync } from \"node:fs\";"
       },
       {
-        "file": "scripts/eval-recall.mjs",
-        "line": 20,
-        "text": "import { readFileSync } from \"node:fs\";"
+        "file": "antigravity/app-backend.mjs",
+        "line": 12,
+        "text": "import { promises as fsp } from \"node:fs\";"
       },
       {
-        "file": "scripts/eval-recall.mjs",
-        "line": 51,
-        "text": "const fixtures = JSON.parse(readFileSync(new URL(\"../test/semantic/eval-fixtures.json\", import.meta.url), \"utf8\"));"
+        "file": "antigravity/app-backend.mjs",
+        "line": 206,
+        "text": "await handle.writeFile(data);"
       },
       {
-        "file": "scripts/run-tests.mjs",
-        "line": 20,
-        "text": "import { readdirSync } from \"node:fs\";"
+        "file": "antigravity/app-backend.mjs",
+        "line": 221,
+        "text": "if (createdTmp) { try { await fsp.unlink(tmpPath); } catch { /* ignore */ } }"
       },
       {
-        "file": "scripts/verify-package.mjs",
-        "line": 4,
-        "text": "import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync } from \"node:fs\";"
+        "file": "antigravity/app-backend.mjs",
+        "line": 228,
+        "text": "await directHandle.writeFile(data);"
       }
     ]
   },
@@ -83,12 +83,12 @@
       },
       {
         "file": "src/host/dsh-adapter.mjs",
-        "line": 242,
+        "line": 246,
         "text": "const registered = pluginCtx.tools.register(defineTool({"
       },
       {
         "file": "src/plugin/bindings.mjs",
-        "line": 211,
+        "line": 251,
         "text": "* 经真实 defineTool + ctx.tools.register 注册一个工具。"
       }
     ]
@@ -98,12 +98,12 @@
     "evidence": [
       {
         "file": "scripts/run-tests.mjs",
-        "line": 21,
+        "line": 22,
         "text": "import { spawnSync } from \"node:child_process\";"
       },
       {
         "file": "scripts/run-tests.mjs",
-        "line": 178,
+        "line": 186,
         "text": "const r = spawnSync(process.execPath, [...extraArgs, ...rels.map((rel) => join(TEST_ROOT, rel))], {"
       },
       {
@@ -113,12 +113,12 @@
       },
       {
         "file": "scripts/verify-package.mjs",
-        "line": 299,
+        "line": 317,
         "text": "const syntax = spawnSync(process.execPath, [\"--check\", \"scripts/run-tests.mjs\"], { cwd: pkgDir, encoding: \"utf8\", windowsHide: true });"
       },
       {
         "file": "scripts/verify-package.mjs",
-        "line": 303,
+        "line": 321,
         "text": "const res = spawnSync(process.execPath, [\"scripts/run-tests.mjs\", \"dev\", \"--collect-only\"], {"
       }
     ]

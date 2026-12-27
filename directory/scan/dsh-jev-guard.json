@@ -1,7 +1,7 @@
 {
   "name": "dsh-jev-guard",
-  "version": "0.7.0",
-  "scannedAt": "2026-12-18T06:58:38.843Z",
+  "version": "0.7.1",
+  "scannedAt": "2026-12-27T23:47:46.930Z",
   "icon": null,
   "network": {
     "hit": true,
@@ -68,23 +68,23 @@
       },
       {
         "file": "tools/smoke-dsh-pipeline.mjs",
-        "line": 6,
-        "text": "* ToolRuntime,然后走 `ctx.tools.execute()` 的完整五阶段管线"
+        "line": 7,
+        "text": "* 作为 root,然后走 `ctx.tools.execute()` 的完整管线"
       },
       {
         "file": "tools/smoke-dsh-pipeline.mjs",
-        "line": 75,
-        "text": "ctx.tools.register(defineContentToolFixture({"
+        "line": 13,
+        "text": "*     `ctx.tools.setRoot(...)`(这里挂 `@deepseek-ai/dsh-tool-registry-native`),否则"
       },
       {
         "file": "tools/smoke-dsh-pipeline.mjs",
-        "line": 82,
-        "text": "await ctx.plugin({ name: mod.name, inject: ['tools'], apply: mod.apply }, config)"
+        "line": 18,
+        "text": "*   - `ctx.tools.execute(input)` 接收一个批次 `{ calls: [{ id, name, arguments:"
       },
       {
         "file": "tools/smoke-dsh-pipeline.mjs",
-        "line": 93,
-        "text": "const result = await ctx.tools.execute({"
+        "line": 73,
+        "text": "* 安装 native root(`ctx.tools.setRoot()`),注册一个假 bash 工具,再挂上阀门。"
       }
     ]
   },
