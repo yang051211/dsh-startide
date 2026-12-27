@@ -1,11 +1,17 @@
 {
   "name": "dsh-companion-memory",
-  "version": "0.3.1",
-  "scannedAt": "2026-11-04T20:38:57.254Z",
+  "version": "0.6.0",
+  "scannedAt": "2026-12-27T07:22:36.952Z",
   "icon": "dsh-companion-memory.svg",
   "network": {
-    "hit": false,
-    "evidence": []
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/embedder.js",
+        "line": 198,
+        "text": "const res = await fetch(endpoint, { method: 'POST', headers, body })"
+      }
+    ]
   },
   "fileSystem": {
     "hit": true,
@@ -16,24 +22,24 @@
         "text": "import { stat } from 'node:fs/promises'"
       },
       {
-        "file": "lib/store.js",
-        "line": 1,
+        "file": "lib/memory-center.js",
+        "line": 15,
         "text": "import fs from 'node:fs/promises'"
       },
       {
-        "file": "lib/store.js",
-        "line": 29,
-        "text": "return JSON.parse(await fs.readFile(file, 'utf8'))"
+        "file": "lib/memory-center.js",
+        "line": 123,
+        "text": "await fs.mkdir(metaDir(this.rootDir), { recursive: true })"
       },
       {
-        "file": "lib/store.js",
-        "line": 66,
-        "text": "await fs.writeFile(tmp, text, 'utf8')"
+        "file": "lib/memory-center.js",
+        "line": 124,
+        "text": "await fs.appendFile(path.join(metaDir(this.rootDir), 'audit.jsonl'), `${JSON.stringify(entry)}\\n`, 'utf8')"
       },
       {
-        "file": "lib/store.js",
-        "line": 79,
-        "text": "await fs.rm(tmp, { force: true }).catch(() => {})"
+        "file": "lib/memory-center.js",
+        "line": 132,
+        "text": "text = await fs.readFile(path.join(metaDir(this.rootDir), 'audit.jsonl'), 'utf8')"
       }
     ]
   },
@@ -42,19 +48,30 @@
     "evidence": [
       {
         "file": "index.js",
-        "line": 15,
+        "line": 18,
         "text": "export const inject = ['tools']"
       },
       {
         "file": "lib/tools.js",
-        "line": 635,
+        "line": 1101,
         "text": "ctx.effect(() => ctx.tools.register(definition), `companion-memory: ${definition.name}`)"
       }
     ]
   },
   "childProcess": {
-    "hit": false,
-    "evidence": []
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/embedder.js",
+        "line": 10,
+        "text": "import { spawn } from 'node:child_process'"
+      },
+      {
+        "file": "lib/embedder.js",
+        "line": 47,
+        "text": "const child = spawn(python, args, { stdio: ['pipe', 'pipe', 'pipe'], env, windowsHide: true })"
+      }
+    ]
   },
   "installScripts": {
     "hit": false,
@@ -66,6 +83,12 @@
   "requiredServices": [
     "tools"
   ],
-  "setupHints": [],
+  "setupHints": [
+    {
+      "file": "README.md",
+      "line": 137,
+      "text": "- 本地提供方：`pip install fastembed onnxruntime`，插件会常驻拉起 `scripts/embed_worker.py`；"
+    }
+  ],
   "skippedEntries": []
 }

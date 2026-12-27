@@ -1,35 +1,35 @@
 {
   "name": "dsh-comfyui-panel",
-  "version": "0.21.0",
-  "scannedAt": "2026-12-26T14:49:09.884Z",
+  "version": "0.22.0",
+  "scannedAt": "2026-12-27T07:22:34.560Z",
   "icon": "dsh-comfyui-panel.svg",
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "client.js",
-        "line": 3259,
-        "text": "const response = await fetch(`/api/comfyui/library${query}`, {"
+        "line": 3188,
+        "text": "const response = await fetch(url, serverId ? {"
       },
       {
-        "file": "client.js",
-        "line": 8149,
-        "text": "const response = await fetch(`${STATE_URL}?${params}`, { cache: \"no-store\", signal });"
+        "file": "index.js",
+        "line": 272,
+        "text": "async fetch(request) {"
       },
       {
-        "file": "client.js",
-        "line": 8338,
-        "text": "const response = await fetch(`${STATE_URL}?sessionId=${encodeURIComponent(id)}`, {"
+        "file": "index.js",
+        "line": 277,
+        "text": "const response = await route.fetch(request)"
       },
       {
-        "file": "client.js",
-        "line": 8381,
-        "text": "const response = await fetch(SERVICE_URL, { signal, cache: \"no-store\" });"
+        "file": "index.js",
+        "line": 401,
+        "text": "async fetch(request) {"
       },
       {
-        "file": "client.js",
-        "line": 8408,
-        "text": "const response = await fetch(SERVICE_URL, {"
+        "file": "index.js",
+        "line": 1419,
+        "text": "const response = await fetch(target, { ...init, signal })"
       }
     ]
   },
@@ -39,7 +39,17 @@
       {
         "file": "index.js",
         "line": 18,
-        "text": "import { existsSync } from 'node:fs'"
+        "text": "import { existsSync, readFileSync, realpathSync } from 'node:fs'"
+      },
+      {
+        "file": "index.js",
+        "line": 57,
+        "text": "const pluginVersion = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8')).version"
+      },
+      {
+        "file": "index.js",
+        "line": 62,
+        "text": "const manifest = JSON.parse(readFileSync(join(dirname(entry), '..', 'package.json'), 'utf8'))"
       },
       {
         "file": "server/execution.js",
@@ -48,18 +58,8 @@
       },
       {
         "file": "server/execution.js",
-        "line": 1756,
+        "line": 1785,
         "text": "await writeFile(path, result.bytes, { flag: 'wx' })"
-      },
-      {
-        "file": "server/file-delete.js",
-        "line": 1,
-        "text": "import { lstatSync, realpathSync, statSync, unlinkSync } from 'node:fs'"
-      },
-      {
-        "file": "server/file-delete.js",
-        "line": 299,
-        "text": "unlink(file)"
       }
     ]
   },
@@ -68,27 +68,27 @@
     "evidence": [
       {
         "file": "index.js",
-        "line": 54,
+        "line": 55,
         "text": "export const inject = ['webServer', 'connection', 'tools']"
       },
       {
         "file": "index.js",
-        "line": 1116,
+        "line": 1172,
         "text": "add(() => sessionCtx.tools.register(statusTool(sessionId)))"
       },
       {
         "file": "index.js",
-        "line": 1117,
+        "line": 1173,
         "text": "add(() => sessionCtx.tools.register(graphReadTool(sessionId)))"
       },
       {
         "file": "index.js",
-        "line": 1118,
+        "line": 1174,
         "text": "add(() => sessionCtx.tools.register(runTool(sessionId)))"
       },
       {
         "file": "index.js",
-        "line": 1119,
+        "line": 1175,
         "text": "add(() => sessionCtx.tools.register(cancelTool(sessionId)))"
       }
     ]
@@ -99,7 +99,12 @@
       {
         "file": "server/service.js",
         "line": 14,
-        "text": "import { execFileSync } from 'node:child_process'"
+        "text": "import { execFile } from 'node:child_process'"
+      },
+      {
+        "file": "server/service.js",
+        "line": 400,
+        "text": "execFile(command, args, { encoding: 'utf8', timeout: 2000 }, (error, stdout) => {"
       },
       {
         "file": "server/supervisor.js",

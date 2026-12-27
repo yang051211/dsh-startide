@@ -1,14 +1,14 @@
 {
   "name": "dsh-local-plugins",
-  "version": "0.3.0",
-  "scannedAt": "2026-10-26T10:06:31.765Z",
+  "version": "0.4.2",
+  "scannedAt": "2026-12-27T07:22:37.360Z",
   "icon": null,
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "client/client.js",
-        "line": 41,
+        "line": 210,
         "text": "const res = await fetch(`${API}/${action}`, {"
       }
     ]
@@ -23,23 +23,23 @@
       },
       {
         "file": "lib/actions.js",
-        "line": 189,
+        "line": 4,
+        "text": "import { mkdtemp, rm } from 'node:fs/promises';"
+      },
+      {
+        "file": "lib/actions.js",
+        "line": 229,
+        "text": "await rm(tmp, { recursive: true, force: true });"
+      },
+      {
+        "file": "lib/actions.js",
+        "line": 294,
         "text": "rmSync(dir, { recursive: true, force: true });"
       },
       {
         "file": "lib/actions.js",
-        "line": 206,
+        "line": 318,
         "text": "mkdirSync(env.root, { recursive: true });"
-      },
-      {
-        "file": "lib/actions.js",
-        "line": 220,
-        "text": "rmSync(tmp, { recursive: true, force: true });"
-      },
-      {
-        "file": "lib/actions.js",
-        "line": 233,
-        "text": "rmSync(env.repoDir(name), { recursive: true, force: true }); // nothing half-added"
       }
     ]
   },
@@ -51,29 +51,29 @@
     "hit": true,
     "evidence": [
       {
-        "file": "lib/registry.js",
-        "line": 25,
+        "file": "lib/actions.js",
+        "line": 7,
         "text": "import { execFileSync } from 'node:child_process';"
       },
       {
-        "file": "lib/restart.js",
-        "line": 7,
+        "file": "lib/features.js",
+        "line": 2,
         "text": "import { spawn } from 'node:child_process';"
       },
       {
-        "file": "lib/restart.js",
-        "line": 22,
-        "text": "const { spawn } = require('node:child_process');"
+        "file": "lib/features.js",
+        "line": 183,
+        "text": "const child = spawn('git', ['-C', repo, ...args], {"
       },
       {
-        "file": "lib/restart.js",
-        "line": 31,
-        "text": "spawn(${JSON.stringify(file)}, ${JSON.stringify(args)}, { cwd: ${JSON.stringify(cwd)}, detached: true, stdio: ['ignore', fd, fd], env: process.env }).unref();"
+        "file": "lib/features.js",
+        "line": 254,
+        "text": "const child = spawn('git', ['-C', repo, ...args], {"
       },
       {
-        "file": "lib/restart.js",
-        "line": 54,
-        "text": "const helper = spawn(process.execPath, ['-e', helperCode({ file: process.execPath, args, cwd: process.cwd(), logFile, port })], {"
+        "file": "lib/link.js",
+        "line": 9,
+        "text": "import { execFileSync } from 'node:child_process';"
       }
     ]
   },
@@ -85,7 +85,6 @@
   "minifiedFiles": [],
   "binaryFiles": [],
   "requiredServices": [
-    "connection",
     "webServer"
   ],
   "setupHints": [],
