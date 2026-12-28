@@ -1,7 +1,7 @@
 {
   "name": "dsh-plugin-mobile-gateway",
-  "version": "0.13.1",
-  "scannedAt": "2026-12-21T07:15:25.351Z",
+  "version": "0.13.3",
+  "scannedAt": "2026-12-28T08:18:42.983Z",
   "icon": null,
   "network": {
     "hit": true,
@@ -28,7 +28,7 @@
       },
       {
         "file": "lib/client.js",
-        "line": 942,
+        "line": 946,
         "text": "const response = await fetch(target, { credentials: 'same-origin', ...fetchOptions })"
       }
     ]
@@ -73,8 +73,18 @@
       },
       {
         "file": "lib/phone-tools.mjs",
-        "line": 138,
-        "text": "const registerTool = definition => ctx.tools.register(definition, {"
+        "line": 145,
+        "text": "if (typeof ctx.tools.include === 'function') definitions.set(definition.name, definition)"
+      },
+      {
+        "file": "lib/phone-tools.mjs",
+        "line": 146,
+        "text": "else ctx.tools.register(definition, { when: ({ agent }) => enabledFor(agent) })"
+      },
+      {
+        "file": "lib/phone-tools.mjs",
+        "line": 265,
+        "text": "if (definitions.size) ctx.tools.include({"
       }
     ]
   },

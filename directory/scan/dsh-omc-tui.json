@@ -1,7 +1,7 @@
 {
   "name": "dsh-omc-tui",
-  "version": "0.2.19",
-  "scannedAt": "2026-12-20T06:39:56.604Z",
+  "version": "0.2.21",
+  "scannedAt": "2026-12-28T08:18:49.400Z",
   "icon": null,
   "network": {
     "hit": true,
@@ -13,7 +13,12 @@
       },
       {
         "file": "src/index.js",
-        "line": 4804,
+        "line": 5353,
+        "text": "const res = await fetch(url, {"
+      },
+      {
+        "file": "src/index.js",
+        "line": 5459,
         "text": "const res = await fetch(endpoint, {"
       }
     ]
@@ -23,12 +28,12 @@
     "evidence": [
       {
         "file": "cordis.patch.yml",
-        "line": 78,
+        "line": 72,
         "text": ".createRequire(process.getBuiltinModule('node:fs').realpathSync(process.argv[1])).resolve('@deepseek-ai/dsh-tool-cordis/host'); return false } catch { return tr"
       },
       {
         "file": "cordis.patch.yml",
-        "line": 87,
+        "line": 81,
         "text": ".createRequire(process.getBuiltinModule('node:fs').realpathSync(process.argv[1]))('@deepseek-ai/dsh-base/package.json').dependencies?.['@deepseek-ai/dsh-agent-p"
       },
       {
@@ -37,14 +42,14 @@
         "text": ".createRequire(process.getBuiltinModule('node:fs').realpathSync(process.argv[1])).resolve('@deepseek-ai/dsh-tool-subagent-control/list-agents'); return false } "
       },
       {
-        "file": "presets/ptc.patch.yml",
-        "line": 89,
-        "text": ".createRequire(process.getBuiltinModule('node:fs').realpathSync(process.argv[1])).resolve('@deepseek-ai/dsh-tool-subagent-control/list-agents'); return false } "
+        "file": "presets/cordis.patch.yml",
+        "line": 106,
+        "text": "const require = process.getBuiltinModule('node:module').createRequire(process.getBuiltinModule('node:fs').realpathSync(process.argv[1]))"
       },
       {
         "file": "presets/ptc.patch.yml",
-        "line": 125,
-        "text": ".createRequire(process.getBuiltinModule('node:fs').realpathSync(process.argv[1]))('@deepseek-ai/dsh-base/package.json').dependencies?.['@deepseek-ai/dsh-tool-re"
+        "line": 91,
+        "text": ".createRequire(process.getBuiltinModule('node:fs').realpathSync(process.argv[1])).resolve('@deepseek-ai/dsh-tool-subagent-control/list-agents'); return false } "
       }
     ]
   },
@@ -53,7 +58,7 @@
     "evidence": [
       {
         "file": "cordis.patch.yml",
-        "line": 93,
+        "line": 87,
         "text": "name: '@deepseek-ai/dsh-mcp-client'"
       },
       {
@@ -73,7 +78,7 @@
       },
       {
         "file": "src/index.js",
-        "line": 58,
+        "line": 60,
         "text": "export const inject = ['agentDefaultModel', 'agentPresets', 'agents', 'permissionPresets', 'commands', 'sessionQuery', 'settings', 'systemPrompt', 'tools']"
       }
     ]
@@ -83,12 +88,12 @@
     "evidence": [
       {
         "file": "cordis.patch.yml",
-        "line": 104,
+        "line": 98,
         "text": "const { spawn } = require('node:child_process');"
       },
       {
         "file": "cordis.patch.yml",
-        "line": 106,
+        "line": 100,
         "text": "            const child = spawn(process.execPath, [process.argv[1], '--browser-url=http://127.0.0.1:9222', '--no-performance-crux', '--no-usage-statistics'], { "
       },
       {

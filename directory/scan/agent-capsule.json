@@ -1,35 +1,35 @@
 {
   "name": "agent-capsule",
-  "version": "1.3.0",
-  "scannedAt": "2026-12-24T07:45:17.446Z",
+  "version": "1.3.1",
+  "scannedAt": "2026-12-28T08:18:43.494Z",
   "icon": null,
   "network": {
     "hit": true,
     "evidence": [
       {
+        "file": "integrations/browser/batch.js",
+        "line": 91,
+        "text": "const pair = await fetch(base + \"/pair\", {...options, signal: AbortSignal.timeout(5000)});"
+      },
+      {
+        "file": "integrations/browser/batch.js",
+        "line": 96,
+        "text": "const response = await fetch(base + \"/import\", {"
+      },
+      {
         "file": "lib/cli.js",
-        "line": 10556,
+        "line": 14955,
         "text": "let response = await fetch(new URL(\".well-known/capsule-capabilities\", base), {"
       },
       {
         "file": "lib/cli.js",
-        "line": 10563,
+        "line": 14962,
         "text": "response = await fetch(new URL(\".well-known/agent-go-capabilities\", base), {"
       },
       {
         "file": "lib/cli.js",
-        "line": 19755,
-        "text": "const res = await fetch(url, { redirect: \"error\" });"
-      },
-      {
-        "file": "lib/cli.js",
-        "line": 21836,
-        "text": "curl -q -fsSL --proto '=https' -o \"$archive\" \"$url\" || exit 1"
-      },
-      {
-        "file": "lib/cli.js",
-        "line": 21837,
-        "text": "elif command -v wget >/dev/null 2>&1; then"
+        "line": 17841,
+        "text": "import { request } from \"node:http\";"
       }
     ]
   },
@@ -57,9 +57,9 @@
         "text": "const put = (file:string, data:string) => writeFileSync(file,data,{flag:'wx',mode:0o600});"
       },
       {
-        "file": "lib/capture-worker.js",
-        "line": 2,
-        "text": "import { appendFileSync, truncateSync } from \"node:fs\";"
+        "file": "integrations/pi-roam/actions.ts",
+        "line": 3,
+        "text": "import {lstatSync,mkdirSync} from 'node:fs';"
       }
     ]
   },
@@ -68,27 +68,27 @@
     "evidence": [
       {
         "file": "lib/dsh.js",
-        "line": 13015,
+        "line": 15257,
         "text": "var inject = [\"commands\", \"sessions\", \"sessionPersistence\", \"agents\", \"tools\", \"systemPrompt\", \"llm\"];"
       },
       {
         "file": "lib/dsh.js",
-        "line": 13142,
+        "line": 15384,
         "text": "const toolSet = await ctx.tools.resolve?.({ agent, modelSelection: selection, signal });"
       },
       {
         "file": "lib/dsh.js",
-        "line": 13271,
+        "line": 15513,
         "text": "if (!ctx.tools.resolve && \"getAll\" in ctx.tools && typeof ctx.tools.getAll === \"function\")"
       },
       {
         "file": "lib/dsh.js",
-        "line": 13272,
+        "line": 15514,
         "text": "return ctx.tools.getAll(agent).map((tool) => tool.name);"
       },
       {
         "file": "lib/dsh.js",
-        "line": 13275,
+        "line": 15517,
         "text": "return ctx.tools.schemas(agent).filter((tool) => ctx.tools.executable(tool.name, agent)).map((tool) => tool.name);"
       }
     ]
@@ -97,29 +97,29 @@
     "hit": true,
     "evidence": [
       {
+        "file": "integrations/pi-roam/actions.ts",
+        "line": 1,
+        "text": "import {execFile} from 'node:child_process';"
+      },
+      {
         "file": "lib/bin.cjs",
         "line": 18,
         "text": "var run = require('child_process').spawnSync;"
       },
       {
         "file": "lib/cli.js",
-        "line": 310,
+        "line": 573,
         "text": "import { spawnSync } from \"node:child_process\";"
       },
       {
         "file": "lib/cli.js",
-        "line": 346,
+        "line": 609,
         "text": "const git = spawnSync(\"git\", [\"-C\", path, \"rev-parse\", \"--git-common-dir\"], { encoding: \"utf8\" });"
       },
       {
         "file": "lib/cli.js",
-        "line": 349,
+        "line": 612,
         "text": "const list = (args) => spawnSync(\"git\", [\"-C\", workspace, \"worktree\", \"list\", \"--porcelain\", ...args], { encoding: \"utf8\" });"
-      },
-      {
-        "file": "lib/cli.js",
-        "line": 3297,
-        "text": "import { execFileSync } from \"node:child_process\";"
       }
     ]
   },
@@ -138,9 +138,10 @@
       }
     ]
   },
-  "dependencies": 8,
+  "dependencies": 9,
   "minifiedFiles": [
-    "lib/history-reader.js"
+    "lib/history-reader.js",
+    "lib/ssh-bootstrap.cjs"
   ],
   "binaryFiles": [
     "lib/workspace-stat-darwin"
@@ -149,13 +150,23 @@
   "setupHints": [
     {
       "file": "README.md",
-      "line": 97,
+      "line": 43,
+      "text": "npm install -g agent-capsule && cap setup && cap doctor"
+    },
+    {
+      "file": "README.md",
+      "line": 46,
+      "text": "If the npm registry times out, try `npm install -g agent-capsule --registry=https://registry.npmmirror.com`, then run `cap setup && cap doctor`. On native Windo"
+    },
+    {
+      "file": "README.zh-CN.md",
+      "line": 43,
       "text": "npm install -g agent-capsule && cap setup && cap doctor"
     },
     {
       "file": "README.zh-CN.md",
-      "line": 97,
-      "text": "npm install -g agent-capsule && cap setup && cap doctor"
+      "line": 46,
+      "text": "若 npm 官方源访问超时，可改用 `npm install -g agent-capsule --registry=https://registry.npmmirror.com`，再执行 `cap setup && cap doctor`。原生 Windows 在 PowerShell 运行 `npm.cmd ins"
     }
   ],
   "skippedEntries": []

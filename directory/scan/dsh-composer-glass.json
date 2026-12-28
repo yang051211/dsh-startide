@@ -1,19 +1,19 @@
 {
   "name": "dsh-composer-glass",
-  "version": "1.1.3",
-  "scannedAt": "2026-12-13T23:18:45.626Z",
+  "version": "1.1.4",
+  "scannedAt": "2026-12-28T08:18:52.445Z",
   "icon": "dsh-composer-glass.svg",
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "lib/client.js",
-        "line": 1652,
+        "line": 1691,
         "text": ".then(() => fetch(WALLPAPER_STATUS_URL))"
       },
       {
         "file": "lib/client.js",
-        "line": 1907,
+        "line": 1943,
         "text": "fetch(WALLPAPER_UPLOAD_URL, {"
       },
       {
@@ -29,12 +29,12 @@
       {
         "file": "lib/index.js",
         "line": 24,
-        "text": "import { createReadStream, existsSync, readdirSync, realpathSync, statSync } from 'node:fs'"
+        "text": "import { createReadStream, createWriteStream, existsSync, readdirSync, realpathSync, statSync } from 'node:fs'"
       },
       {
         "file": "lib/index.js",
         "line": 25,
-        "text": "import { mkdir, readdir, readFile, stat, unlink, writeFile } from 'node:fs/promises'"
+        "text": "import { mkdir, readdir, readFile, rename, stat, unlink } from 'node:fs/promises'"
       },
       {
         "file": "lib/index.js",
@@ -43,13 +43,13 @@
       },
       {
         "file": "lib/index.js",
-        "line": 567,
-        "text": "await mkdir(dir, { recursive: true })"
+        "line": 570,
+        "text": "// caller's next fs operation concurrently with the unlink (a test's"
       },
       {
         "file": "lib/index.js",
-        "line": 568,
-        "text": "await writeFile(target, Buffer.concat(chunks))"
+        "line": 575,
+        "text": "unlink(partPath).catch(() => {}).then(resolve, resolve)"
       }
     ]
   },

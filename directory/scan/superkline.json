@@ -1,7 +1,7 @@
 {
   "name": "superkline",
-  "version": "0.9.0",
-  "scannedAt": "2026-12-25T20:10:55.002Z",
+  "version": "0.10.1",
+  "scannedAt": "2026-12-28T08:18:47.684Z",
   "icon": "superkline.png",
   "network": {
     "hit": true,
@@ -67,6 +67,16 @@
     "hit": true,
     "evidence": [
       {
+        "file": "plugins/ftai/lib/index.js",
+        "line": 88,
+        "text": "static inject = ['tools', 'ftshare'];"
+      },
+      {
+        "file": "plugins/ftai/lib/index.js",
+        "line": 98,
+        "text": "ctx.effect(() => ctx.tools.register(defineTool({"
+      },
+      {
         "file": "scripts/dsh-mcp-plugin.mjs",
         "line": 25,
         "text": "const client = await ctx.loader.import('@deepseek-ai/dsh-mcp-client')"
@@ -77,6 +87,21 @@
     "hit": true,
     "evidence": [
       {
+        "file": "plugins/ftai/lib/python-runtime.js",
+        "line": 1,
+        "text": "import { execFile } from 'node:child_process';"
+      },
+      {
+        "file": "plugins/ftai/lib/worker.js",
+        "line": 1,
+        "text": "import { spawn } from 'node:child_process';"
+      },
+      {
+        "file": "plugins/ftai/lib/worker.js",
+        "line": 37,
+        "text": "const child = spawn(python, ['-I', '-B', '-u', 'bridge.py'], {"
+      },
+      {
         "file": "scripts/dsh-bootstrap.mjs",
         "line": 3,
         "text": "import { spawn } from 'node:child_process'"
@@ -85,21 +110,6 @@
         "file": "scripts/dsh-bootstrap.mjs",
         "line": 67,
         "text": "const killer = spawn('taskkill', ['/pid', String(generation.pid), '/T', '/F'], {stdio:'ignore', windowsHide:true})"
-      },
-      {
-        "file": "scripts/dsh-bootstrap.mjs",
-        "line": 70,
-        "text": "// spawn(detached) below gives this generation its own process group."
-      },
-      {
-        "file": "scripts/run-dsh-kline.mjs",
-        "line": 4,
-        "text": "import { spawn, spawnSync } from 'node:child_process'"
-      },
-      {
-        "file": "scripts/run-dsh-kline.mjs",
-        "line": 237,
-        "text": "const result = spawnSync(command, [...args, '-c', code], {"
       }
     ]
   },
@@ -111,6 +121,7 @@
   "minifiedFiles": [
     "lib/client.js",
     "lib/client/generated-view.js",
+    "plugins/ftai/lib/client.js",
     "view/vendor/klinecharts.min.js"
   ],
   "binaryFiles": [],

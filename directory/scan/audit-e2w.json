@@ -1,0 +1,79 @@
+{
+  "name": "audit-e2w",
+  "version": "1.12.5",
+  "scannedAt": "2026-12-28T08:18:53.742Z",
+  "icon": null,
+  "network": {
+    "hit": false,
+    "evidence": []
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "dsh_plugins/audit-e2w/lib/engine.mjs",
+        "line": 2,
+        "text": "import { existsSync } from \"node:fs\""
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "dsh_plugins/audit-e2w/lib/index.js",
+        "line": 7,
+        "text": "export const inject = [\"tools\", \"approval\"]"
+      },
+      {
+        "file": "dsh_plugins/audit-e2w/lib/index.js",
+        "line": 114,
+        "text": "disposers.push(ctx.effect(() => ctx.tools.register(tool), `dsh-audit-e2w:${tool.name}`))"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "dsh_plugins/audit-e2w/lib/engine.mjs",
+        "line": 1,
+        "text": "import { spawn } from \"node:child_process\""
+      },
+      {
+        "file": "dsh_plugins/audit-e2w/lib/engine.mjs",
+        "line": 33,
+        "text": "const child = spawn(command, args, {"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "approval",
+    "tools"
+  ],
+  "setupHints": [
+    {
+      "file": "README.md",
+      "line": 43,
+      "text": ".\\.venv\\Scripts\\python.exe -m pip install -r requirements.txt"
+    },
+    {
+      "file": "README.md",
+      "line": 82,
+      "text": ".\\.venv\\Scripts\\python.exe -m pip install python-docx==1.2.0 openpyxl==3.1.5 lxml==6.1.1"
+    },
+    {
+      "file": "README.md",
+      "line": 92,
+      "text": ".\\.venv\\Scripts\\python.exe -m pip install python-docx==1.2.0 openpyxl==3.1.5 lxml==6.1.1"
+    }
+  ],
+  "skippedEntries": []
+}
