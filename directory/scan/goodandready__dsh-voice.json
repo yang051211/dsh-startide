@@ -1,41 +1,56 @@
 {
   "name": "@goodandready/dsh-voice",
-  "version": "0.10.11",
-  "scannedAt": "2026-12-27T23:47:37.403Z",
+  "version": "0.10.16",
+  "scannedAt": "2026-12-29T00:03:18.302Z",
   "icon": null,
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "lib/client.js",
-        "line": 536,
-        "text": "if (init.signal) return fetch(url, init)"
-      },
-      {
-        "file": "lib/client.js",
-        "line": 540,
-        "text": "return fetch(url, { ...init, signal: controller ? controller.signal : undefined }).finally(() => {"
-      },
-      {
-        "file": "lib/client.js",
-        "line": 694,
-        "text": "return protocols && protocols.length ? new WebSocket(url, protocols) : new WebSocket(url)"
+        "line": 1,
+        "text": "{timeoutMs:a,...n}=t;if(n.signal)return fetch(e,n);const i=\"undefined\"!=typeof AbortController?new AbortController:null,o=this._timeoutOverrideMs||(Number(a)>0?"
       },
       {
         "file": "lib/host-routes.js",
-        "line": 268,
+        "line": 265,
         "text": "const r = await fetch(url, { method: 'POST', body: form, signal: AbortSignal.timeout(10000) })"
       },
       {
         "file": "lib/local-daemon.js",
         "line": 212,
         "text": "const res = await fetch(base + '/', { signal: AbortSignal.timeout(2000) })"
+      },
+      {
+        "file": "lib/local-daemon.js",
+        "line": 278,
+        "text": "const res = await fetch(base + '/', { signal: AbortSignal.timeout(2000) })"
+      },
+      {
+        "file": "lib/server-tools.js",
+        "line": 30,
+        "text": "export function createServerPipeline({ ctx, live, statsTracker, fetchImpl = (...args) => fetch(...args) }) {"
       }
     ]
   },
   "fileSystem": {
     "hit": true,
     "evidence": [
+      {
+        "file": "lib/audio-chunker.js",
+        "line": 3,
+        "text": "import { mkdtemp, writeFile, rm } from 'node:fs/promises'"
+      },
+      {
+        "file": "lib/audio-chunker.js",
+        "line": 131,
+        "text": "await writeFile(inputPath, Buffer.from(bytes), { mode: 0o600 })"
+      },
+      {
+        "file": "lib/audio-chunker.js",
+        "line": 170,
+        "text": "await rm(tempDir, { recursive: true, force: true })"
+      },
       {
         "file": "lib/audio-guard.js",
         "line": 3,
@@ -45,21 +60,6 @@
         "file": "lib/correction-learner.js",
         "line": 4,
         "text": "import fs from 'node:fs'"
-      },
-      {
-        "file": "lib/correction-learner.js",
-        "line": 116,
-        "text": "const parsed = JSON.parse(fs.readFileSync(target, 'utf8'))"
-      },
-      {
-        "file": "lib/correction-learner.js",
-        "line": 142,
-        "text": "if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true, mode: 0o700 })"
-      },
-      {
-        "file": "lib/correction-learner.js",
-        "line": 144,
-        "text": "fs.writeFileSync(tmp, JSON.stringify(state), { encoding: 'utf8', mode: 0o600 })"
       }
     ]
   },
@@ -73,7 +73,12 @@
       },
       {
         "file": "lib/tool.js",
-        "line": 7,
+        "line": 11,
+        "text": "return ctx.tools.register("
+      },
+      {
+        "file": "lib/tool.js",
+        "line": 95,
         "text": "return ctx.tools.register("
       }
     ]
@@ -82,29 +87,29 @@
     "hit": true,
     "evidence": [
       {
+        "file": "lib/audio-chunker.js",
+        "line": 2,
+        "text": "import { spawn } from 'node:child_process'"
+      },
+      {
+        "file": "lib/audio-chunker.js",
+        "line": 84,
+        "text": "const proc = spawn(bin, args, { windowsHide: true })"
+      },
+      {
         "file": "lib/kit/updater.js",
         "line": 1,
         "text": "import { spawn as nodeSpawn } from 'node:child_process'"
       },
       {
-        "file": "lib/sensevoice-installer.js",
-        "line": 10,
+        "file": "lib/local-diarization.js",
+        "line": 2,
         "text": "import { spawn } from 'node:child_process'"
       },
       {
-        "file": "lib/sensevoice-installer.js",
-        "line": 174,
-        "text": "const child = spawn('tar', ['--no-same-owner', '-xjf', archivePath, '-C', targetDir], { windowsHide: true })"
-      },
-      {
-        "file": "lib/updater.js",
-        "line": 4,
-        "text": "import { spawn } from 'node:child_process';"
-      },
-      {
-        "file": "lib/updater.js",
-        "line": 331,
-        "text": "const child = spawn(process.execPath, ["
+        "file": "lib/local-diarization.js",
+        "line": 109,
+        "text": "const proc = spawn(binary, args, { windowsHide: true })"
       }
     ]
   },

@@ -1,0 +1,94 @@
+{
+  "name": "dsh-blindspot",
+  "version": "1.21.0",
+  "scannedAt": "2026-12-29T00:03:20.646Z",
+  "icon": "dsh-blindspot.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "src/host/dsh.mjs",
+        "line": 477,
+        "text": "async fetch(request){"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "src/file-read.mjs",
+        "line": 1,
+        "text": "import {closeSync,constants,fstatSync,openSync,readSync} from 'node:fs'"
+      },
+      {
+        "file": "src/file-read.mjs",
+        "line": 6,
+        "text": "* @param {import('node:fs').Stats} stat"
+      },
+      {
+        "file": "src/host/locale.mjs",
+        "line": 1,
+        "text": "import {readFileSync} from 'node:fs'"
+      },
+      {
+        "file": "src/host/locale.mjs",
+        "line": 41,
+        "text": "try {return preference(readFileSync(file,'utf8'))} catch {return undefined}"
+      },
+      {
+        "file": "src/journal-store.mjs",
+        "line": 2,
+        "text": "import {closeSync,fsyncSync,openSync,renameSync,unlinkSync,writeFileSync} from 'node:fs'"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "src/index.mjs",
+        "line": 8,
+        "text": "export const inject = ['systemPrompt','commands','workingDirectory','tools']"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": false,
+    "evidence": []
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 2,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "commands",
+    "systemPrompt",
+    "tools",
+    "workingDirectory"
+  ],
+  "setupHints": [],
+  "skippedEntries": [
+    "node_modules/acorn/bin/acorn (outside the package)",
+    "node_modules/acorn-walk/LICENSE (outside the package)",
+    "node_modules/acorn/LICENSE (outside the package)",
+    "node_modules/acorn/dist/acorn.js (outside the package)",
+    "node_modules/acorn/dist/bin.js (outside the package)",
+    "node_modules/acorn-walk/dist/walk.js (outside the package)",
+    "node_modules/acorn-walk/package.json (outside the package)",
+    "node_modules/acorn/package.json (outside the package)",
+    "node_modules/acorn-walk/CHANGELOG.md (outside the package)",
+    "node_modules/acorn/CHANGELOG.md (outside the package)",
+    "node_modules/acorn-walk/README.md (outside the package)",
+    "node_modules/acorn/README.md (outside the package)",
+    "node_modules/acorn/dist/acorn.mjs (outside the package)",
+    "node_modules/acorn-walk/dist/walk.mjs (outside the package)",
+    "node_modules/acorn/dist/acorn.d.mts (outside the package)",
+    "node_modules/acorn-walk/dist/walk.d.mts (outside the package)",
+    "node_modules/acorn/dist/acorn.d.ts (outside the package)",
+    "node_modules/acorn-walk/dist/walk.d.ts (outside the package)"
+  ]
+}

@@ -1,0 +1,126 @@
+{
+  "name": "dsh-acp-client",
+  "version": "0.5.3",
+  "scannedAt": "2026-12-29T00:03:24.894Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "src/client.js",
+        "line": 56,
+        "text": "void fetch(PREWARM_PATH, {"
+      },
+      {
+        "file": "src/client.js",
+        "line": 91,
+        "text": "return fetch(url, next);"
+      },
+      {
+        "file": "src/quota/http.js",
+        "line": 5,
+        "text": "return proxy === undefined ? fetch(url, init) : proxiedFetch(url, init, proxy);"
+      },
+      {
+        "file": "src/quota/http.js",
+        "line": 9,
+        "text": "return fetch(url, init);"
+      },
+      {
+        "file": "src/quota/providers/codebuddy.js",
+        "line": 439,
+        "text": "\"X-Requested-With\": \"XMLHttpRequest\","
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "src/dsh/agents.js",
+        "line": 5,
+        "text": "import { accessSync, constants, existsSync, readFileSync, realpathSync, statSync } from \"node:fs\";"
+      },
+      {
+        "file": "src/dsh/agents.js",
+        "line": 229,
+        "text": "const json = JSON.parse(readFileSync(pkg, \"utf8\"));"
+      },
+      {
+        "file": "src/dsh/background-jobs.js",
+        "line": 19,
+        "text": "import { closeSync, constants, fstatSync, openSync, readSync, realpathSync } from \"node:fs\";"
+      },
+      {
+        "file": "src/dsh/background-jobs.js",
+        "line": 20,
+        "text": "import { open as openFile, realpath as realpathAsync } from \"node:fs/promises\";"
+      },
+      {
+        "file": "src/dsh/updater.js",
+        "line": 6,
+        "text": "import { existsSync, readFileSync, realpathSync } from \"node:fs\";"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "src/dsh/tool-executor.js",
+        "line": 356,
+        "text": "rror(\"No fallback tool executor available for non-ACP preset (DSH 0.3 removed ctx.tools.selectExecutor(); use createAcpToolRegistry with ctx.tools.setRoot())\");"
+      },
+      {
+        "file": "src/dsh/tool-executor.js",
+        "line": 379,
+        "text": "* Installed via `agent.ctx.tools.setRoot(registry)` (per-agent scope, so it"
+      },
+      {
+        "file": "src/dsh/tool-executor.js",
+        "line": 384,
+        "text": "* transparently delegate to the registrations `ctx.tools.setRoot()` included."
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "src/dsh/agents.js",
+        "line": 6,
+        "text": "import { spawnSync } from \"node:child_process\";"
+      },
+      {
+        "file": "src/dsh/agents.js",
+        "line": 270,
+        "text": "res = spawnSync(comspec, [\"/d\", \"/s\", \"/c\", `\"${rawBin}\" --version`], {"
+      },
+      {
+        "file": "src/dsh/agents.js",
+        "line": 278,
+        "text": "res = spawnSync(rawBin, [\"--version\"], {"
+      },
+      {
+        "file": "src/dsh/updater.js",
+        "line": 5,
+        "text": "import { spawn } from \"node:child_process\";"
+      },
+      {
+        "file": "src/dsh/updater.js",
+        "line": 239,
+        "text": "child = spawn(process.env.ComSpec || \"cmd.exe\", [\"/d\", \"/s\", \"/c\", `\"${line}\"`], {"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 1,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [],
+  "setupHints": [],
+  "skippedEntries": []
+}

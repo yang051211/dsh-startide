@@ -1,0 +1,94 @@
+{
+  "name": "dsh-im-bubble",
+  "version": "0.2.1",
+  "scannedAt": "2026-12-29T00:03:34.015Z",
+  "icon": null,
+  "network": {
+    "hit": false,
+    "evidence": []
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 14,
+        "text": "import { mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs'"
+      },
+      {
+        "file": "index.js",
+        "line": 221,
+        "text": "const parsed = JSON.parse(readFileSync(path, 'utf8'))"
+      },
+      {
+        "file": "index.js",
+        "line": 283,
+        "text": "parsed = JSON.parse(readFileSync(join(root, `dsh-${ch}`, 'workspaces.json'), 'utf8'))"
+      },
+      {
+        "file": "index.js",
+        "line": 627,
+        "text": "const parsed = JSON.parse(readFileSync(scopeStorePath(), 'utf8'))"
+      },
+      {
+        "file": "index.js",
+        "line": 643,
+        "text": "mkdirSync(dirname(scopeStorePath()), { recursive: true })"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 19,
+        "text": "export const inject = ['tools', 'dshIm']"
+      },
+      {
+        "file": "index.js",
+        "line": 1004,
+        "text": "ctx.tools.register(defineTool({"
+      },
+      {
+        "file": "index.js",
+        "line": 1032,
+        "text": "ctx.tools.register(defineTool({"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "patches/auto-apply.cjs",
+        "line": 15,
+        "text": "const { spawnSync } = require('node:child_process')"
+      },
+      {
+        "file": "patches/auto-apply.cjs",
+        "line": 79,
+        "text": "const r = spawnSync('powershell.exe',"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "package.json",
+        "line": 0,
+        "text": "scripts.postinstall: node patches/auto-apply.cjs"
+      }
+    ]
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "dshIm",
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

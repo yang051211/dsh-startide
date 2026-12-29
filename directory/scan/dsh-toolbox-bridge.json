@@ -1,0 +1,66 @@
+{
+  "name": "dsh-toolbox-bridge",
+  "version": "1.5.5",
+  "scannedAt": "2026-12-29T00:03:28.591Z",
+  "icon": "dsh-toolbox-bridge.png",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 20,
+        "text": "import http from 'node:http';"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 23,
+        "text": "import { mkdirSync, writeFileSync, rmSync, existsSync, readFileSync, appendFileSync } from 'node:fs';"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 38,
+        "text": "mkdirSync(dir, { recursive: true });"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 39,
+        "text": "appendFileSync(join(dir, 'bridge.log'), new Date().toISOString() + ' ' + line + '\\n');"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 462,
+        "text": "const current = JSON.parse(readFileSync(stateFile, 'utf8'));"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 463,
+        "text": "if (current?.token === token) rmSync(stateFile, { force: true });"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": false,
+    "evidence": []
+  },
+  "childProcess": {
+    "hit": false,
+    "evidence": []
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "sessionController"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

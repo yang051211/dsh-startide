@@ -1,0 +1,132 @@
+{
+  "name": "agent-plugin-inventory",
+  "version": "0.5.0",
+  "scannedAt": "2026-12-29T00:03:36.045Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "dist/ui/server.js",
+        "line": 3,
+        "text": "import http from 'node:http';"
+      },
+      {
+        "file": "dist/ui/template.js",
+        "line": 1026,
+        "text": "const res = await fetch('/api/rescan?mode=' + encodeURIComponent(duplicateMode), {"
+      },
+      {
+        "file": "dist/ui/template.js",
+        "line": 1042,
+        "text": "res = await fetch('/api/apply', {"
+      },
+      {
+        "file": "dist/ui/template.js",
+        "line": 1050,
+        "text": "res = await fetch('/api/sync-skill', {"
+      },
+      {
+        "file": "dist/ui/template.js",
+        "line": 1056,
+        "text": "res = await fetch('/api/restore', {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "dist/cli.js",
+        "line": 2,
+        "text": "import fs from 'node:fs';"
+      },
+      {
+        "file": "dist/cli.js",
+        "line": 200,
+        "text": "fs.mkdirSync(path.dirname(outPath), { recursive: true });"
+      },
+      {
+        "file": "dist/cli.js",
+        "line": 201,
+        "text": "fs.writeFileSync(outPath, content, 'utf8');"
+      },
+      {
+        "file": "dist/cli.js",
+        "line": 214,
+        "text": "plan = JSON.parse(fs.readFileSync(planPath, 'utf8'));"
+      },
+      {
+        "file": "dist/cli.js",
+        "line": 229,
+        "text": "fs.mkdirSync(saveDir, { recursive: true });"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "dist/dsh-plugin.js",
+        "line": 31,
+        "text": "export const inject = ['tools', 'skills'];"
+      },
+      {
+        "file": "dist/dsh-plugin.js",
+        "line": 597,
+        "text": "if (ctx.tools && typeof ctx.tools.register === 'function') {"
+      },
+      {
+        "file": "dist/dsh-plugin.js",
+        "line": 600,
+        "text": "disposers.push(ctx.tools.register(definition));"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "dist/ui/server.js",
+        "line": 1,
+        "text": "import { spawn } from 'node:child_process';"
+      },
+      {
+        "file": "dist/ui/server.js",
+        "line": 272,
+        "text": "const child = spawn('cmd', ['/c', 'start', '', url], {"
+      },
+      {
+        "file": "dist/ui/server.js",
+        "line": 279,
+        "text": "const child = spawn('open', [url], { detached: true, stdio: 'ignore' });"
+      },
+      {
+        "file": "dist/ui/server.js",
+        "line": 283,
+        "text": "const child = spawn('xdg-open', [url], { detached: true, stdio: 'ignore' });"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 2,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [],
+  "setupHints": [
+    {
+      "file": "README.md",
+      "line": 73,
+      "text": "npm install -g agent-plugin-inventory"
+    },
+    {
+      "file": "README.zh-CN.md",
+      "line": 87,
+      "text": "npm install -g agent-plugin-inventory"
+    }
+  ],
+  "skippedEntries": []
+}

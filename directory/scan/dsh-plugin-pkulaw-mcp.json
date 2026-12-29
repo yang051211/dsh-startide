@@ -1,0 +1,90 @@
+{
+  "name": "dsh-plugin-pkulaw-mcp",
+  "version": "0.2.0",
+  "scannedAt": "2026-12-29T00:03:20.774Z",
+  "icon": "dsh-plugin-pkulaw-mcp.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "ui/app.js",
+        "line": 68,
+        "text": "const res = await fetch(API_URL, {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/host/auth/tokenStore.js",
+        "line": 11,
+        "text": "import { chmod, mkdir, readFile, rename, writeFile } from 'node:fs/promises';"
+      },
+      {
+        "file": "lib/host/auth/tokenStore.js",
+        "line": 45,
+        "text": "const raw = await readFile(this.stateFilePath, 'utf8');"
+      },
+      {
+        "file": "lib/host/auth/tokenStore.js",
+        "line": 113,
+        "text": "const raw = await readFile(this.cliConfigPath, 'utf8');"
+      },
+      {
+        "file": "lib/host/auth/tokenStore.js",
+        "line": 133,
+        "text": "await mkdir(dir, { recursive: true, mode: 0o700 });"
+      },
+      {
+        "file": "lib/host/auth/tokenStore.js",
+        "line": 135,
+        "text": "await writeFile(tmpPath, `${JSON.stringify(state, null, 2)}\\n`, {"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/host/index.js",
+        "line": 6,
+        "text": "* - 通过可选注入自动识别 `mcpManager`（DSH >= 0.2）或 `loader`（DSH 0.1.x 动态挂载 `dsh-mcp-client`）；"
+      },
+      {
+        "file": "lib/host/index.js",
+        "line": 89,
+        "text": "// 2b. DSH 0.1.x（Desktop）通过 ctx.loader 动态挂载 @deepseek-ai/dsh-mcp-client"
+      },
+      {
+        "file": "lib/host/mcp/mcpBridge.js",
+        "line": 9,
+        "text": "*    `ctx.loader` 动态创建/更新/移除 `@deepseek-ai/dsh-mcp-client` 条目（幂等 entryId）。"
+      },
+      {
+        "file": "lib/host/mcp/mcpBridge.js",
+        "line": 16,
+        "text": "const MCP_CLIENT_PACKAGE = '@deepseek-ai/dsh-mcp-client';"
+      },
+      {
+        "file": "lib/host/mcp/mcpBridge.js",
+        "line": 44,
+        "text": "/** 绑定 DSH 0.1.x 的 `ctx.loader`（用于动态挂载 `@deepseek-ai/dsh-mcp-client`）。 */"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": false,
+    "evidence": []
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 1,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [],
+  "setupHints": [],
+  "skippedEntries": []
+}

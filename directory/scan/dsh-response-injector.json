@@ -1,14 +1,14 @@
 {
   "name": "dsh-response-injector",
-  "version": "0.1.2",
-  "scannedAt": "2026-12-22T02:01:38.986Z",
+  "version": "0.1.3",
+  "scannedAt": "2026-12-29T00:03:37.515Z",
   "icon": null,
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "client/client.js",
-        "line": 329,
+        "line": 331,
         "text": "const response = await fetch(`${BASE}${path}`, {"
       }
     ]
@@ -19,22 +19,27 @@
       {
         "file": "index.js",
         "line": 23,
-        "text": "import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';"
+        "text": "import { mkdirSync, readFileSync, renameSync, unlinkSync, writeFileSync } from 'node:fs';"
       },
       {
         "file": "index.js",
-        "line": 159,
+        "line": 163,
         "text": "const raw = JSON.parse(readFileSync(configFile(), 'utf8'));"
       },
       {
         "file": "index.js",
-        "line": 178,
+        "line": 183,
         "text": "mkdirSync(dirname(file), { recursive: true });"
       },
       {
         "file": "index.js",
-        "line": 179,
-        "text": "writeFileSync(file, `${JSON.stringify(config, null, 2)}\\n`, 'utf8');"
+        "line": 187,
+        "text": "writeFileSync(temporaryFile, `${JSON.stringify(config, null, 2)}\\n`, { encoding: 'utf8', flag: 'wx' });"
+      },
+      {
+        "file": "index.js",
+        "line": 192,
+        "text": "try { unlinkSync(temporaryFile); } catch { /* best-effort cleanup */ }"
       }
     ]
   },

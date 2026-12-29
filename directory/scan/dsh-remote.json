@@ -1,7 +1,7 @@
 {
   "name": "dsh-remote",
-  "version": "2.2.1",
-  "scannedAt": "2026-12-28T08:18:37.941Z",
+  "version": "2.4.0",
+  "scannedAt": "2026-12-29T00:03:09.412Z",
   "icon": null,
   "network": {
     "hit": true,
@@ -37,29 +37,29 @@
     "hit": true,
     "evidence": [
       {
-        "file": "lib/audit.js",
-        "line": 19,
-        "text": "import fs from 'node:fs'"
+        "file": "lib/adapters/dsh/bundle-export.js",
+        "line": 11,
+        "text": "import { existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'"
       },
       {
-        "file": "lib/audit.js",
-        "line": 20,
-        "text": "import { appendFileSync, chmodSync } from 'node:fs'"
+        "file": "lib/adapters/dsh/bundle-export.js",
+        "line": 36,
+        "text": "return readFileSync(filePath, 'utf8')"
       },
       {
-        "file": "lib/audit.js",
-        "line": 93,
-        "text": "return splitAuditLines(readFile(file, 'utf8')).slice(-auditLineLimit(limit))"
-      },
-      {
-        "file": "lib/audit.js",
+        "file": "lib/adapters/dsh/bundle-export.js",
         "line": 205,
-        "text": "appendFileSync(file, line, { encoding: 'utf8', mode: 0o600 })"
+        "text": "mkdirSync(scratch, { recursive: true, mode: 0o700 })"
       },
       {
-        "file": "lib/binding.js",
-        "line": 14,
-        "text": "import { closeSync, existsSync, lstatSync, openSync, readFileSync, readSync, readdirSync, realpathSync, statSync } from 'node:fs'"
+        "file": "lib/adapters/dsh/bundle-export.js",
+        "line": 207,
+        "text": "writeFileSync(path.join(scratch, 'unidock.yaml'), serializeBundleYaml(spec))"
+      },
+      {
+        "file": "lib/adapters/dsh/bundle-export.js",
+        "line": 210,
+        "text": "mkdirSync(p, { recursive: true })"
       }
     ]
   },
@@ -68,12 +68,12 @@
     "evidence": [
       {
         "file": "lib/main.js",
-        "line": 182,
+        "line": 185,
         "text": "export const inject = ['tools', 'systemPrompt']"
       },
       {
         "file": "lib/main.js",
-        "line": 4299,
+        "line": 4344,
         "text": "ctx.tools.register(t)"
       }
     ]
@@ -102,8 +102,8 @@
         "text": "child = spawn(bin, args, { stdio: [hasInput ? 'pipe' : 'ignore', 'pipe', 'pipe'] })"
       },
       {
-        "file": "lib/local-workspace.js",
-        "line": 6,
+        "file": "lib/engine/collab/dispatch.js",
+        "line": 14,
         "text": "import { spawn } from 'node:child_process'"
       }
     ]
@@ -121,8 +121,18 @@
   "setupHints": [
     {
       "file": "README.md",
-      "line": 124,
+      "line": 44,
+      "text": "npm install -g unidock"
+    },
+    {
+      "file": "README.md",
+      "line": 136,
       "text": "- Manual tools can invoke language servers and LLDB or GDB installed on the remote host. The plugin does not host extensions. Only connect to trusted hosts. The"
+    },
+    {
+      "file": "README.zh.md",
+      "line": 44,
+      "text": "npm install -g unidock"
     }
   ],
   "skippedEntries": [

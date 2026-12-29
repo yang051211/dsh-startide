@@ -1,15 +1,20 @@
 {
   "name": "dsh-user-memory",
-  "version": "0.9.1",
-  "scannedAt": "2026-12-18T14:22:47.786Z",
+  "version": "1.0.0",
+  "scannedAt": "2026-12-29T00:03:34.599Z",
   "icon": null,
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "client.js",
-        "line": 405,
+        "line": 596,
         "text": "const response = await fetch(ROUTE, {"
+      },
+      {
+        "file": "test/context-test.mjs",
+        "line": 30,
+        "text": "const api=async(action,args={},agent=a)=>(await box.route.fetch({json:async()=>({action,...args,sessionId:agent.session.id})})).json()"
       },
       {
         "file": "test/modes-test.mjs",
@@ -25,11 +30,6 @@
         "file": "test/selftest.mjs",
         "line": 120,
         "text": "const droppedSave = await (await b.box.route.fetch(request({ action: 'save', file: 'rules-should.md', content: '# 可选遵守\\n\\n- 这一条更进不去。\\n' }))).json()"
-      },
-      {
-        "file": "test/selftest.mjs",
-        "line": 199,
-        "text": "const loaded = await (await route.fetch(request({ action: 'load' }))).json()"
       }
     ]
   },
@@ -37,29 +37,29 @@
     "hit": true,
     "evidence": [
       {
-        "file": "index.js",
-        "line": 43,
-        "text": "import { mkdir, readFile, writeFile } from 'node:fs/promises'"
+        "file": "client.js",
+        "line": 1064,
+        "text": "if (index >= 0) unlink(index);"
       },
       {
-        "file": "index.js",
-        "line": 930,
-        "text": "await mkdir(dir, { recursive: true })"
+        "file": "client.js",
+        "line": 1124,
+        "text": "button('断开',()=>unlink(i)));"
       },
       {
-        "file": "index.js",
-        "line": 933,
-        "text": "const existing = await readFile(target, 'utf8').then("
+        "file": "context.js",
+        "line": 3,
+        "text": "import {mkdir, readdir, readFile, rename, stat, writeFile, lstat, unlink, realpath, open, opendir} from 'node:fs/promises'"
       },
       {
-        "file": "index.js",
-        "line": 938,
-        "text": "await writeFile(target, content, 'utf8')"
+        "file": "context.js",
+        "line": 17,
+        "text": "return readFile(file,'utf8')"
       },
       {
-        "file": "index.js",
-        "line": 1074,
-        "text": "const raw = await readFile(switchPath, 'utf8').catch(() => '')"
+        "file": "context.js",
+        "line": 21,
+        "text": "await mkdir(dirname(file),{recursive:true})"
       }
     ]
   },
@@ -68,22 +68,22 @@
     "evidence": [
       {
         "file": "index.js",
-        "line": 51,
+        "line": 48,
         "text": "export const inject = ['systemPrompt', 'tools', 'agents']"
       },
       {
         "file": "index.js",
-        "line": 1436,
+        "line": 1445,
         "text": "* `ctx.tools.register()` takes a finished JSON Schema, not the `defineTool`"
       },
       {
         "file": "index.js",
-        "line": 2014,
+        "line": 2090,
         "text": "// `ctx.tools.register` is the same seat `@nanmicoder/dsh-agent-teams` uses"
       },
       {
         "file": "index.js",
-        "line": 2025,
+        "line": 2101,
         "text": "ctx.effect(() => ctx.tools.register(definition))"
       },
       {

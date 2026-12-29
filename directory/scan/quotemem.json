@@ -1,7 +1,7 @@
 {
   "name": "quotemem",
-  "version": "0.6.9",
-  "scannedAt": "2026-12-27T07:22:30.831Z",
+  "version": "0.7.1",
+  "scannedAt": "2026-12-29T00:03:20.297Z",
   "icon": null,
   "network": {
     "hit": true,
@@ -27,9 +27,9 @@
         "text": "const request = http.get(url + '/agent/listener', {"
       },
       {
-        "file": "integrations/claude-code/server.mjs",
-        "line": 494,
-        "text": "response = connection ? await requestChecked(connection, `${base}${path}`, init) : await fetch(`${base}${path}`, init);"
+        "file": "integrations/claude-code/core/registry.mjs",
+        "line": 164,
+        "text": "const reply = await fetch(url, { redirect: 'manual', signal });"
       }
     ]
   },
@@ -38,28 +38,28 @@
     "evidence": [
       {
         "file": "integrations/claude-code/core/autostart.mjs",
-        "line": 55,
+        "line": 54,
         "text": "import fs from 'node:fs';"
       },
       {
         "file": "integrations/claude-code/core/autostart.mjs",
-        "line": 221,
-        "text": "if (stat.isFile() && stat.size <= MAX_ENV_BYTES) bytes = fs.readFileSync(file);"
-      },
-      {
-        "file": "integrations/claude-code/core/autostart.mjs",
-        "line": 262,
+        "line": 268,
         "text": "return readFile(file)?.values ?? null;"
       },
       {
         "file": "integrations/claude-code/core/autostart.mjs",
-        "line": 265,
+        "line": 271,
         "text": "function readFile(file) {"
       },
       {
         "file": "integrations/claude-code/core/autostart.mjs",
-        "line": 283,
+        "line": 289,
         "text": "const read = readFile(file);"
+      },
+      {
+        "file": "integrations/claude-code/core/autostart.mjs",
+        "line": 775,
+        "text": "return fs.readFileSync(`/proc/${pid}/cmdline`, 'utf8').split('\\0').join(' ').trim() || null;"
       }
     ]
   },
@@ -83,8 +83,13 @@
     "evidence": [
       {
         "file": "integrations/claude-code/core/autostart.mjs",
-        "line": 54,
+        "line": 53,
         "text": "import { execFileSync } from 'node:child_process';"
+      },
+      {
+        "file": "integrations/claude-code/core/desktop-update.mjs",
+        "line": 2,
+        "text": "import { execFile } from 'node:child_process';"
       },
       {
         "file": "integrations/claude-code/core/lifecycle.mjs",
@@ -92,19 +97,14 @@
         "text": "import { execFileSync } from 'node:child_process';"
       },
       {
-        "file": "integrations/claude-code/core/proc.mjs",
-        "line": 5,
-        "text": "import { spawn, spawnSync } from 'node:child_process';"
+        "file": "integrations/claude-code/core/prepare.mjs",
+        "line": 2,
+        "text": "import { execFile } from 'node:child_process';"
       },
       {
-        "file": "integrations/claude-code/core/proc.mjs",
-        "line": 311,
-        "text": "const child = spawn(command, args, { cwd, env, detached: true, windowsHide: true, stdio: fd === null ? 'ignore' : ['ignore', fd, fd] });"
-      },
-      {
-        "file": "integrations/claude-code/core/proc.mjs",
-        "line": 369,
-        "text": "? spawnSync(viaCmd.file, viaCmd.argv, { ...viaCmd.options, timeout: LAUNCH_TIMEOUT_MS })"
+        "file": "integrations/claude-code/core/prepare.mjs",
+        "line": 117,
+        "text": "execFile(launcher.command, [...launcher.args, ...args], {"
       }
     ]
   },
@@ -119,18 +119,18 @@
   "setupHints": [
     {
       "file": "README.md",
-      "line": 29,
+      "line": 30,
       "text": "npm install -g quotemem"
     },
     {
       "file": "README.md",
-      "line": 232,
+      "line": 219,
       "text": "npm install -g quotemem"
     },
     {
       "file": "README.md",
-      "line": 258,
-      "text": "For the HTTP service alone, use Python 3.12 or later: `pip install quotemem`,"
+      "line": 248,
+      "text": "`pip install quotemem`, configure the models and start `quotemem serve`."
     }
   ],
   "skippedEntries": []

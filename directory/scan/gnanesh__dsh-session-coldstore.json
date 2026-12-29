@@ -1,14 +1,14 @@
 {
   "name": "@gnanesh/dsh-session-coldstore",
-  "version": "0.2.0",
-  "scannedAt": "2026-12-17T07:17:26.712Z",
+  "version": "0.3.1",
+  "scannedAt": "2026-12-29T00:03:36.514Z",
   "icon": "gnanesh__dsh-session-coldstore.svg",
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "lib/client.js",
-        "line": 441,
+        "line": 446,
         "text": "return fetch(API_BASE + path, init).then(async (response) => {"
       }
     ]
@@ -44,8 +44,19 @@
     ]
   },
   "agentTools": {
-    "hit": false,
-    "evidence": []
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/agent-tools.js",
+        "line": 44,
+        "text": "* @returns {object[]} tool definitions for `ctx.tools.register`"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 305,
+        "text": "for (const tool of createAgentTools(store)) disposers.push(child.tools.register(tool))"
+      }
+    ]
   },
   "childProcess": {
     "hit": true,
@@ -57,7 +68,7 @@
       },
       {
         "file": "lib/index.js",
-        "line": 106,
+        "line": 131,
         "text": "execFile('osascript', ['-e', script], { timeout: 5_000 }, (error) => {"
       }
     ]

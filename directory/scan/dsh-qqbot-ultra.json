@@ -1,11 +1,21 @@
 {
   "name": "dsh-qqbot-ultra",
-  "version": "0.7.8",
-  "scannedAt": "2026-12-25T20:10:52.576Z",
+  "version": "0.20.1",
+  "scannedAt": "2026-12-29T00:03:21.739Z",
   "icon": "dsh-qqbot-ultra.svg",
   "network": {
     "hit": true,
     "evidence": [
+      {
+        "file": "lib/extras/asr/index.js",
+        "line": 75,
+        "text": "const resp = await fetch(url, { signal: AbortSignal.timeout(timeoutMs) });"
+      },
+      {
+        "file": "lib/extras/asr/index.js",
+        "line": 159,
+        "text": "const resp = await fetch(`${cfg.baseUrl}/audio/transcriptions`, {"
+      },
       {
         "file": "lib/extras/bilibili/index.js",
         "line": 79,
@@ -17,19 +27,9 @@
         "text": "const response = await fetch(url, { headers: PAGE_HEADERS, redirect: 'follow', signal });"
       },
       {
-        "file": "lib/extras/paper/index.js",
-        "line": 58,
-        "text": "const reply = await fetch(url, options)"
-      },
-      {
-        "file": "lib/extras/qqmusic/index.js",
-        "line": 67,
-        "text": "const response = await fetch(endpoint, { headers, signal: AbortSignal.timeout(HTTP_TIMEOUT) })"
-      },
-      {
-        "file": "lib/extras/rebang/index.js",
-        "line": 136,
-        "text": "const jsonGet = (url, headers = {}) => fetch(url, {"
+        "file": "lib/extras/briefing/index.js",
+        "line": 43,
+        "text": "    const resp = await fetch(`https://wttr.in/${encodeURIComponent(city)}?format=j1&lang=zh`, { signal: AbortSignal.timeout(timeoutMs), headers: { 'user-agent':"
       }
     ]
   },
@@ -37,35 +37,45 @@
     "hit": true,
     "evidence": [
       {
-        "file": "lib/extras/heartbeat/index.js",
-        "line": 12,
-        "text": "import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';"
+        "file": "lib/extras/asr/index.js",
+        "line": 18,
+        "text": "import { existsSync, mkdirSync, rm, statSync } from 'node:fs';"
       },
       {
-        "file": "lib/extras/heartbeat/index.js",
-        "line": 46,
-        "text": "const value = JSON.parse(readFileSync(file, 'utf8'));"
+        "file": "lib/extras/asr/index.js",
+        "line": 19,
+        "text": "import { readFile, writeFile } from 'node:fs/promises';"
       },
       {
-        "file": "lib/extras/heartbeat/index.js",
-        "line": 53,
-        "text": "mkdirSync(dirname(file), { recursive: true, mode: 0o700 });"
+        "file": "lib/extras/asr/index.js",
+        "line": 70,
+        "text": "async function ensureDir(dir) { mkdirSync(dir, { recursive: true }); }"
       },
       {
-        "file": "lib/extras/heartbeat/index.js",
-        "line": 54,
-        "text": "writeFileSync(file, JSON.stringify(snapshot, null, 2), { mode: 0o600 });"
+        "file": "lib/extras/asr/index.js",
+        "line": 81,
+        "text": "await writeFile(dest, buf);"
       },
       {
-        "file": "lib/extras/paper/index.js",
-        "line": 10,
-        "text": "import { promises as fsOps } from 'node:fs'"
+        "file": "lib/extras/asr/index.js",
+        "line": 109,
+        "text": "const bytes = await readFile(src);"
       }
     ]
   },
   "agentTools": {
     "hit": true,
     "evidence": [
+      {
+        "file": "lib/extras/ai-jobs/index.js",
+        "line": 11,
+        "text": "export const inject = ['tools', 'llm'];"
+      },
+      {
+        "file": "lib/extras/asr/index.js",
+        "line": 25,
+        "text": "export const inject = ['tools'];"
+      },
       {
         "file": "lib/extras/bilibili/index.js",
         "line": 14,
@@ -77,19 +87,9 @@
         "text": "for (const definition of definitions) tools.register(definition)"
       },
       {
-        "file": "lib/extras/paper/index.js",
-        "line": 16,
-        "text": "export const inject = ['tools']"
-      },
-      {
-        "file": "lib/extras/qqmusic/index.js",
-        "line": 13,
-        "text": "export const inject = ['tools']"
-      },
-      {
-        "file": "lib/extras/rebang/index.js",
+        "file": "lib/extras/briefing/index.js",
         "line": 11,
-        "text": "export const inject = ['tools'];"
+        "text": "export const inject = ['tools', 'llm'];"
       }
     ]
   },
@@ -97,29 +97,29 @@
     "hit": true,
     "evidence": [
       {
-        "file": "lib/extras/paper/index.js",
-        "line": 9,
-        "text": "import { execFile as runProcess } from 'node:child_process'"
+        "file": "lib/extras/asr/index.js",
+        "line": 17,
+        "text": "import { execFile } from 'node:child_process';"
       },
       {
-        "file": "lib/extras/tts/index.js",
-        "line": 7,
-        "text": "import { execFile } from 'node:child_process'"
+        "file": "lib/extras/imagegen/index.js",
+        "line": 25,
+        "text": "import { execFile } from 'node:child_process';"
       },
       {
-        "file": "lib/extras/video/ffmpeg-util.mjs",
-        "line": 3,
-        "text": "import { spawn } from 'node:child_process'"
+        "file": "lib/extras/knowledge/cloud.js",
+        "line": 8,
+        "text": "import { spawnSync } from 'node:child_process';"
       },
       {
-        "file": "lib/extras/video/ffmpeg-util.mjs",
-        "line": 32,
-        "text": "const child = spawn(binary, argv, { stdio: ['ignore', 'ignore', 'pipe'], windowsHide: true })"
+        "file": "lib/extras/knowledge/cloud.js",
+        "line": 104,
+        "text": "const res = spawnSync('rclone', ['version'], { encoding: 'utf8', timeout: 5000, windowsHide: true });"
       },
       {
-        "file": "lib/extras/video/library.js",
-        "line": 3,
-        "text": "import { execFile } from 'node:child_process'"
+        "file": "lib/extras/knowledge/cloud.js",
+        "line": 266,
+        "text": "const res = spawnSync('rclone', args, { encoding: 'utf8', timeout, windowsHide: true, maxBuffer: 32 * 1024 * 1024 });"
       }
     ]
   },

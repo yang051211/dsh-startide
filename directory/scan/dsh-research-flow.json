@@ -1,0 +1,85 @@
+{
+  "name": "dsh-research-flow",
+  "version": "0.1.8",
+  "scannedAt": "2026-12-29T00:03:22.947Z",
+  "icon": "dsh-research-flow.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "scripts/dr.mjs",
+        "line": 107,
+        "text": "const r = await fetch(cleanUrl(u), { method: 'GET', redirect: 'follow', signal: AbortSignal.timeout(15000) });"
+      },
+      {
+        "file": "scripts/dr.mjs",
+        "line": 198,
+        "text": "const r = await fetch(u, { signal: AbortSignal.timeout(30000) });"
+      },
+      {
+        "file": "scripts/dr.mjs",
+        "line": 220,
+        "text": "const r = await fetch(`${url}/search?format=json&engines=${engine}&q=${encodeURIComponent('open source database')}`, { signal: AbortSignal.timeout(20000) });"
+      },
+      {
+        "file": "scripts/dr.mjs",
+        "line": 246,
+        "text": "    const r = await fetch(url, { redirect: 'follow', signal: AbortSignal.timeout(25000), headers: { 'user-agent': 'Mozilla/5.0 (compatible; dsh-research-flow)' "
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 8,
+        "text": "import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 32,
+        "text": "const readState = () => { try { return JSON.parse(readFileSync(STATE_FILE, 'utf8')) } catch { return {} } }"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 33,
+        "text": "const writeState = (s) => { mkdirSync(dirname(STATE_FILE), { recursive: true }); writeFileSync(STATE_FILE, JSON.stringify(s, null, 2)) }"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 39,
+        "text": "const version = JSON.parse(readFileSync(fileURLToPath(new URL('../package.json', import.meta.url)), 'utf8')).version"
+      },
+      {
+        "file": "lib/limits.js",
+        "line": 2,
+        "text": "import { copyFileSync, existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs'"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 98,
+        "text": "if (ctx.agents.roots().includes(agent)) ctx.effect(() => agent.ctx.effect(() => agent.ctx.tools.register(tool)))"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": false,
+    "evidence": []
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [],
+  "setupHints": [],
+  "skippedEntries": []
+}

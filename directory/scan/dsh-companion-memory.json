@@ -1,21 +1,36 @@
 {
   "name": "dsh-companion-memory",
-  "version": "0.7.0",
-  "scannedAt": "2026-12-27T14:59:35.812Z",
+  "version": "0.10.0",
+  "scannedAt": "2026-12-29T00:03:25.438Z",
   "icon": "dsh-companion-memory.svg",
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "lib/embedder.js",
-        "line": 198,
-        "text": "const res = await fetch(endpoint, { method: 'POST', headers, body })"
+        "line": 218,
+        "text": "res = await fetch(endpoint, { method: 'POST', headers, body, signal: controller.signal })"
       }
     ]
   },
   "fileSystem": {
     "hit": true,
     "evidence": [
+      {
+        "file": "lib/archive-index-sqlite.js",
+        "line": 13,
+        "text": "import { mkdirSync } from 'node:fs'"
+      },
+      {
+        "file": "lib/archive-index-sqlite.js",
+        "line": 14,
+        "text": "import { stat } from 'node:fs/promises'"
+      },
+      {
+        "file": "lib/archive-index-sqlite.js",
+        "line": 46,
+        "text": "mkdirSync(path.dirname(this.dbPath), { recursive: true })"
+      },
       {
         "file": "lib/archive-index.js",
         "line": 10,
@@ -25,21 +40,6 @@
         "file": "lib/archive-maintenance.js",
         "line": 9,
         "text": "import fs from 'node:fs/promises'"
-      },
-      {
-        "file": "lib/archive-maintenance.js",
-        "line": 42,
-        "text": "await handle.writeFile(bytes)"
-      },
-      {
-        "file": "lib/archive-maintenance.js",
-        "line": 46,
-        "text": "await fs.rm(backupPath, { force: true }).catch(() => {})"
-      },
-      {
-        "file": "lib/archive-maintenance.js",
-        "line": 50,
-        "text": "if (sha256(await fs.readFile(backupPath)) !== sha256(bytes)) {"
       }
     ]
   },
@@ -48,12 +48,12 @@
     "evidence": [
       {
         "file": "index.js",
-        "line": 19,
+        "line": 22,
         "text": "export const inject = ['tools']"
       },
       {
         "file": "lib/tools.js",
-        "line": 1130,
+        "line": 1371,
         "text": "ctx.effect(() => ctx.tools.register(definition), `companion-memory: ${definition.name}`)"
       }
     ]
@@ -86,7 +86,7 @@
   "setupHints": [
     {
       "file": "README.md",
-      "line": 172,
+      "line": 232,
       "text": "- 本地提供方：`pip install fastembed onnxruntime`，插件会常驻拉起 `scripts/embed_worker.py`；"
     }
   ],

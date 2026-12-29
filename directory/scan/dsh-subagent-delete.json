@@ -1,0 +1,82 @@
+{
+  "name": "dsh-subagent-delete",
+  "version": "0.2.0",
+  "scannedAt": "2026-12-29T00:03:26.931Z",
+  "icon": "dsh-subagent-delete.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 153,
+        "text": "var response = await fetch(apiPath(suffix), {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 18,
+        "text": "import { mkdir, readFile, readdir, rename, rm, stat, writeFile } from 'node:fs/promises'"
+      },
+      {
+        "file": "index.js",
+        "line": 232,
+        "text": "raw = await readFile(join(entryDirOf(settings, entryId), MANIFEST_NAME), 'utf8')"
+      },
+      {
+        "file": "index.js",
+        "line": 366,
+        "text": "raw = await readFile(settings.ledgerPath, 'utf8')"
+      },
+      {
+        "file": "index.js",
+        "line": 383,
+        "text": "await mkdir(dirname(settings.ledgerPath), { recursive: true })"
+      },
+      {
+        "file": "index.js",
+        "line": 397,
+        "text": "await writeFile(temporary, JSON.stringify({ version: LEDGER_VERSION, tombstones }, null, 2) + String.fromCharCode(10), 'utf8')"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 26,
+        "text": "export const inject = ['connection', 'sessionPersistence', 'sessions', 'agents', 'subagents', 'tools']"
+      },
+      {
+        "file": "index.js",
+        "line": 1345,
+        "text": "tools.register({"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": false,
+    "evidence": []
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "agents",
+    "connection",
+    "sessionPersistence",
+    "sessions",
+    "subagents",
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

@@ -1,0 +1,60 @@
+{
+  "name": "dsh-terminal-sync",
+  "version": "0.1.4",
+  "scannedAt": "2026-12-29T00:03:36.722Z",
+  "icon": "dsh-terminal-sync.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "dist/client.js",
+        "line": 59,
+        "text": "const response = await fetch(route, { signal: controller.signal });"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "src/windows-terminal.js",
+        "line": 2,
+        "text": "import { readFile, access } from 'node:fs/promises'"
+      },
+      {
+        "file": "src/windows-terminal.js",
+        "line": 124,
+        "text": "const settings = parseSettings(await readFile(filename, 'utf8'))"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": false,
+    "evidence": []
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "src/windows-terminal.js",
+        "line": 1,
+        "text": "import { execFile } from 'node:child_process'"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 2,
+  "minifiedFiles": [
+    "dist/bridge/lib/client.js",
+    "dist/bridge/lib/client.terminal.js"
+  ],
+  "binaryFiles": [],
+  "requiredServices": [
+    "webServer"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

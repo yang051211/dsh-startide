@@ -1,0 +1,80 @@
+{
+  "name": "@dc165015/dsh-group-chat",
+  "version": "2.8.1",
+  "scannedAt": "2026-12-29T00:03:24.597Z",
+  "icon": "dc165015__dsh-group-chat.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/client.js",
+        "line": 1233,
+        "text": "const response = await fetch(`/api/group-talk-l?${params.toString()}`, init)"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "bin/mcp-server.mjs",
+        "line": 18,
+        "text": "import { readFileSync } from 'node:fs'"
+      },
+      {
+        "file": "bin/mcp-server.mjs",
+        "line": 29,
+        "text": "const VERSION = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')).version"
+      },
+      {
+        "file": "lib/adapters.js",
+        "line": 16,
+        "text": "import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises'"
+      },
+      {
+        "file": "lib/adapters.js",
+        "line": 155,
+        "text": "await mkdir(inbox, { recursive: true, mode: 0o700 })"
+      },
+      {
+        "file": "lib/adapters.js",
+        "line": 157,
+        "text": "await writeFile(file, `${JSON.stringify({ sessionId, requestId, at: Date.now(), text }, null, 2)}\\n`, { encoding: 'utf8', mode: 0o600 })"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 34,
+        "text": "export const inject = ['agents', 'tools', 'systemPrompt', 'commands']"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 1200,
+        "text": "disposers.push(scoped.tools.register(definition))"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": false,
+    "evidence": []
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "agents",
+    "commands",
+    "systemPrompt",
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

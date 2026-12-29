@@ -1,0 +1,101 @@
+{
+  "name": "dsh-rsi-memory",
+  "version": "0.4.0",
+  "scannedAt": "2026-12-29T00:03:30.855Z",
+  "icon": null,
+  "network": {
+    "hit": false,
+    "evidence": []
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/analysis/cli.js",
+        "line": 7,
+        "text": "import * as fs from 'node:fs';"
+      },
+      {
+        "file": "lib/analysis/cli.js",
+        "line": 28,
+        "text": "fs.mkdirSync(corpusDir, { recursive: true });"
+      },
+      {
+        "file": "lib/analysis/cli.js",
+        "line": 30,
+        "text": "fs.writeFileSync(reportPath, markdown, 'utf8');"
+      },
+      {
+        "file": "lib/analysis/cli.js",
+        "line": 31,
+        "text": "fs.writeFileSync(path.join(corpusDir, 'dev-sessions.json'), JSON.stringify(corpus.devSessions, null, 2), 'utf8');"
+      },
+      {
+        "file": "lib/analysis/cli.js",
+        "line": 32,
+        "text": "fs.writeFileSync(path.join(corpusDir, 'test-sessions.json'), JSON.stringify(corpus.testSessions, null, 2), 'utf8');"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/loader/global.js",
+        "line": 174,
+        "text": "const disposeGuards = mountGlobalGuards(ctx.tools, options);"
+      },
+      {
+        "file": "lib/loader/session-scope.js",
+        "line": 9,
+        "text": "* - `4_reflex_guards.json` (`agent.ctx.tools.guard(...)`, `scope: 'domain'`, `approvedByHuman: true`)"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/evolution/propose-cli.js",
+        "line": 26,
+        "text": "import { execFileSync, spawn } from 'node:child_process';"
+      },
+      {
+        "file": "lib/evolution/propose-cli.js",
+        "line": 578,
+        "text": "const child = spawn(process.execPath, [bin, 'web', '--patch', patchPath], { stdio: 'inherit' });"
+      },
+      {
+        "file": "lib/evolution/sync.js",
+        "line": 19,
+        "text": "import { execFileSync } from 'node:child_process';"
+      },
+      {
+        "file": "lib/loader/project-key.js",
+        "line": 9,
+        "text": "import { execFileSync } from 'node:child_process';"
+      },
+      {
+        "file": "lib/loader/rsi-repo.js",
+        "line": 12,
+        "text": "import { execFileSync } from 'node:child_process';"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "package.json",
+        "line": 0,
+        "text": "scripts.prepare: npm run build"
+      }
+    ]
+  },
+  "dependencies": 1,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [],
+  "setupHints": [],
+  "skippedEntries": []
+}
