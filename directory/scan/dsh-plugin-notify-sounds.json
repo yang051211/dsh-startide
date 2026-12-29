@@ -1,34 +1,34 @@
 {
   "name": "dsh-plugin-notify-sounds",
-  "version": "1.9.8",
-  "scannedAt": "2026-12-14T15:53:51.568Z",
-  "icon": null,
+  "version": "1.9.9",
+  "scannedAt": "2026-12-29T21:29:39.596Z",
+  "icon": "dsh-plugin-notify-sounds.svg",
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "lib/client.js",
-        "line": 699,
+        "line": 1351,
         "text": "const response = await fetch(`${SOUND_ROUTE}?file=${encodeURIComponent(file)}`, { method: \"GET\" });"
       },
       {
         "file": "lib/client.js",
-        "line": 1398,
+        "line": 2129,
         "text": "fetch(`${FOCUS_PATH}?vis=${vis}`, { method: \"POST\" }).catch(() => {});"
       },
       {
         "file": "lib/client.js",
-        "line": 2114,
-        "text": "fetch(`${SOUND_ROUTE}?file=${encodeURIComponent(file)}`, { method: \"HEAD\" }).then((response) => {"
+        "line": 3058,
+        "text": "fetch(`${SOUND_ROUTE}?file=${encodeURIComponent(file)}`, { method: \"HEAD\", cache: \"no-store\" }).then((response) => {"
       },
       {
         "file": "lib/client.js",
-        "line": 2391,
+        "line": 3475,
         "text": "const response = await fetch(UPDATE_CHECK_PATH + (force ? \"?force=1\" : \"\"), { method: \"GET\" });"
       },
       {
         "file": "lib/client.js",
-        "line": 2867,
+        "line": 3858,
         "text": "const response = await fetch(SOUND_ROUTE, { method: \"POST\", body: bytes });"
       }
     ]
@@ -38,28 +38,28 @@
     "evidence": [
       {
         "file": "lib/index.js",
-        "line": 41,
-        "text": "import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync } from \"node:fs\";"
+        "line": 42,
+        "text": "import { existsSync, readFileSync } from \"node:fs\";"
       },
       {
         "file": "lib/index.js",
-        "line": 781,
+        "line": 43,
+        "text": "import { lstat, mkdir, open, rename, rm, stat, writeFile } from \"node:fs/promises\";"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 884,
         "text": "const parsed = JSON.parse(readFileSync(manifest, \"utf8\"));"
       },
       {
         "file": "lib/index.js",
-        "line": 909,
-        "text": "mkdirSync(directory, { recursive: true });"
+        "line": 1107,
+        "text": "await fs.mkdir(directory, { recursive: true });"
       },
       {
         "file": "lib/index.js",
-        "line": 911,
-        "text": "writeFileSync(temporary, buffer);"
-      },
-      {
-        "file": "lib/index.js",
-        "line": 920,
-        "text": "rmSync(temporary, { force: true });"
+        "line": 1110,
+        "text": "await fs.writeFile(temporary, buffer);"
       }
     ]
   },
@@ -72,17 +72,17 @@
     "evidence": [
       {
         "file": "lib/index.js",
-        "line": 38,
+        "line": 39,
         "text": "import { spawn } from \"node:child_process\";"
       },
       {
         "file": "lib/index.js",
-        "line": 511,
+        "line": 570,
         "text": "const child = spawn(\"explorer.exe\", [FOCUS_DEEP_LINK], { windowsHide: true, stdio: \"ignore\" });"
       },
       {
         "file": "lib/index.js",
-        "line": 534,
+        "line": 593,
         "text": "const child = spawn(command, args, { windowsHide: true, stdio: \"ignore\" });"
       }
     ]

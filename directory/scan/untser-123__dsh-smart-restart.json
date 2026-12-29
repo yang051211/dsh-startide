@@ -1,7 +1,7 @@
 {
   "name": "@untser-123/dsh-smart-restart",
-  "version": "0.4.3",
-  "scannedAt": "2026-12-27T14:59:43.020Z",
+  "version": "0.4.4",
+  "scannedAt": "2026-12-29T21:29:39.837Z",
   "icon": "untser-123__dsh-smart-restart.svg",
   "network": {
     "hit": true,
@@ -17,29 +17,29 @@
     "hit": true,
     "evidence": [
       {
-        "file": "src/host/helper-source.js",
+        "file": "src/host/restart/helper-source.js",
         "line": 25,
         "text": "const fs = require('node:fs')"
       },
       {
-        "file": "src/host/helper-source.js",
+        "file": "src/host/restart/helper-source.js",
         "line": 36,
         "text": "fs.appendFileSync(plan.logPath, '[' + stamp() + '] refresh-restart: ' + message + '\\\\n')"
       },
       {
-        "file": "src/host/helper-source.js",
+        "file": "src/host/restart/helper-source.js",
         "line": 47,
         "text": "fs.writeFileSync("
       },
       {
-        "file": "src/host/platform.js",
-        "line": 17,
-        "text": "import { readFileSync } from 'node:fs'"
+        "file": "src/host/restart/paths.js",
+        "line": 7,
+        "text": "import { readdirSync, statSync, unlinkSync } from 'node:fs'"
       },
       {
-        "file": "src/host/platform.js",
-        "line": 62,
-        "text": "const text = readFileSync(plistPath, 'utf8')"
+        "file": "src/host/restart/paths.js",
+        "line": 61,
+        "text": "try { unlink(path); removed += 1 } catch { /* best-effort */ }"
       }
     ]
   },
@@ -51,27 +51,27 @@
     "hit": true,
     "evidence": [
       {
-        "file": "src/host/helper-source.js",
+        "file": "src/host/restart/helper-source.js",
         "line": 24,
         "text": "const { spawn, spawnSync } = require('node:child_process')"
       },
       {
-        "file": "src/host/helper-source.js",
+        "file": "src/host/restart/helper-source.js",
         "line": 79,
         "text": "return spawnSync(command, args, { encoding: 'utf8', timeout: 20000, windowsHide: true, env: childEnv })"
       },
       {
-        "file": "src/host/helper-source.js",
-        "line": 320,
-        "text": "const child = spawn(plan.launch.path, [], {"
+        "file": "src/host/restart/helper-source.js",
+        "line": 314,
+        "text": "const child = spawn(plan.launch.path, launchArgs, {"
       },
       {
-        "file": "src/host/platform.js",
+        "file": "src/host/restart/platform.js",
         "line": 16,
         "text": "import { spawnSync } from 'node:child_process'"
       },
       {
-        "file": "src/host/platform.js",
+        "file": "src/host/restart/platform.js",
         "line": 29,
         "text": "return spawnSync(command, args, { encoding: 'utf8', timeout: 5000, windowsHide: true })"
       }

@@ -1,11 +1,21 @@
 {
   "name": "@changfenhuang/dsh-genui",
-  "version": "0.22.0",
-  "scannedAt": "2026-12-24T20:18:51.947Z",
+  "version": "0.23.0",
+  "scannedAt": "2026-12-29T21:29:20.211Z",
   "icon": "changfenhuang__dsh-genui.svg",
   "network": {
     "hit": true,
     "evidence": [
+      {
+        "file": "lib/assets/katex.js",
+        "line": 252,
+        "text": "ndGroup(),t.gullet.beginGroup();var r=t.fetch().text;if(r===`&`||r===`\\\\\\\\`)t.consume();else if(r===`\\\\end`){n[n.length-1].length===0&&n.pop();break}else throw "
+      },
+      {
+        "file": "lib/assets/katex.js",
+        "line": 256,
+        "text": "}expect(t,n){if(n===void 0&&(n=!0),this.fetch().text!==t)throw new e(`Expected '`+t+`', got '`+this.fetch().text+`'`,this.fetch());n&&this.consume()}consume(){t"
+      },
       {
         "file": "lib/assets/maplibre.js",
         "line": 6,
@@ -20,16 +30,6 @@
         "file": "lib/assets/mermaid.js",
         "line": 7,
         "text": "ndGroup(),e.gullet.beginGroup();var n=e.fetch().text;if(n===`&`||n===`\\\\\\\\`)e.consume();else if(n===`\\\\end`){t[t.length-1].length===0&&t.pop();break}else throw "
-      },
-      {
-        "file": "lib/assets/mermaid.js",
-        "line": 258,
-        "text": "funcName:n}=e;t.consumeSpaces();var r=t.fetch();if(ta[r.text])return(n===`\\\\global`||n===`\\\\\\\\globallong`)&&(r.text=ta[r.text]),pn(t.parseFunction(),`internal`)"
-      },
-      {
-        "file": "lib/assets/mermaid.js",
-        "line": 262,
-        "text": "}expect(e,t){if(t===void 0&&(t=!0),this.fetch().text!==e)throw new xn(`Expected '`+e+`', got '`+this.fetch().text+`'`,this.fetch());t&&this.consume()}consume(){"
       }
     ]
   },
@@ -68,22 +68,27 @@
     "evidence": [
       {
         "file": "lib/index.js",
-        "line": 88,
-        "text": "n*(){let t=n();t.renderUiTool&&(yield e.tools.register(js(i.count))),yield e.tools.register(Is(t.fenceSection!==!1,i.count))},r=[],a=()=>{for(let e of r.splice("
+        "line": 92,
+        "text": "n*(){let r=n();r.renderUiTool&&(yield t.tools.register(Rc(a.count))),(r.fenceSection!==!1||r.renderUiTool)&&(yield t.tools.register(Uc(r.fenceSection!==!1,a.cou"
       },
       {
         "file": "src/plugin/index.ts",
-        "line": 572,
+        "line": 719,
         "text": "if (cfg.renderUiTool) yield toolsCtx.tools.register(createRenderUiTool(usage.count))"
       },
       {
         "file": "src/plugin/index.ts",
-        "line": 573,
-        "text": "yield toolsCtx.tools.register(createValidateDshUiTool(cfg.fenceSection !== false, usage.count))"
+        "line": 721,
+        "text": "yield toolsCtx.tools.register(createValidateDshUiTool(cfg.fenceSection !== false, usage.count, { nativeProjection }))"
+      },
+      {
+        "file": "src/plugin/index.ts",
+        "line": 723,
+        "text": "yield toolsCtx.tools.register(createWriteVisualFileTool(() => live().visualDir))"
       },
       {
         "file": "src/plugin/tool.ts",
-        "line": 216,
+        "line": 321,
         "text": "* `ctx.tools.register` consumes it exactly like a `defineTool` result."
       }
     ]
@@ -117,6 +122,8 @@
     "lib/assets/echarts-core.js",
     "lib/assets/echarts-full.js",
     "lib/assets/icons.js",
+    "lib/assets/katex-style.js",
+    "lib/assets/katex.js",
     "lib/assets/maplibre.js",
     "lib/assets/mermaid.js",
     "lib/assets/standalone-runtime.js",

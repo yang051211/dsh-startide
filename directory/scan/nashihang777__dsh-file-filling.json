@@ -1,0 +1,103 @@
+{
+  "name": "@nashihang777/dsh-file-filling",
+  "version": "0.11.6",
+  "scannedAt": "2026-12-29T21:29:47.906Z",
+  "icon": "nashihang777__dsh-file-filling.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 1580,
+        "text": "const response = await fetch(url, { cache: 'no-store', ...options })"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 9,
+        "text": "import { createReadStream, existsSync, statSync } from 'node:fs'"
+      },
+      {
+        "file": "lib/convert.js",
+        "line": 11,
+        "text": "import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs'"
+      },
+      {
+        "file": "lib/convert.js",
+        "line": 130,
+        "text": "mkdirSync(workDir, { recursive: true })"
+      },
+      {
+        "file": "lib/convert.js",
+        "line": 160,
+        "text": "try { rmSync(workDir, { recursive: true, force: true }) } catch { /* temp cleanup */ }"
+      },
+      {
+        "file": "lib/convert.js",
+        "line": 177,
+        "text": "mkdirSync(dirname(outputPath), { recursive: true })"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 15,
+        "text": "export const inject = ['tools']"
+      },
+      {
+        "file": "index.js",
+        "line": 424,
+        "text": "ctx.effect(() => ctx.tools.register(toolDefinition(service)), 'file filling: file_filling tool')"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/convert.js",
+        "line": 10,
+        "text": "import { spawnSync } from 'node:child_process'"
+      },
+      {
+        "file": "lib/convert.js",
+        "line": 64,
+        "text": "const result = spawnSync('powershell.exe', ["
+      },
+      {
+        "file": "lib/convert.js",
+        "line": 133,
+        "text": "const result = spawnSync(soffice, ["
+      },
+      {
+        "file": "lib/dialog.js",
+        "line": 11,
+        "text": "import { spawn } from 'node:child_process'"
+      },
+      {
+        "file": "lib/dialog.js",
+        "line": 136,
+        "text": "const child = spawn('powershell.exe', ["
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

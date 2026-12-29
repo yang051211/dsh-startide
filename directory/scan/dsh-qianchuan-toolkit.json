@@ -1,7 +1,7 @@
 {
   "name": "dsh-qianchuan-toolkit",
-  "version": "1.1.72",
-  "scannedAt": "2026-12-22T15:42:30.952Z",
+  "version": "1.2.0-ops",
+  "scannedAt": "2026-12-29T21:29:42.887Z",
   "icon": "dsh-qianchuan-toolkit.svg",
   "network": {
     "hit": true,
@@ -71,28 +71,28 @@
     "hit": true,
     "evidence": [
       {
-        "file": "assets/cf-product/scripts/align-add.mjs",
-        "line": 17,
-        "text": "import { spawnSync } from 'node:child_process'"
-      },
-      {
-        "file": "assets/cf-product/scripts/align-add.mjs",
-        "line": 502,
-        "text": "const r = spawnSync(process.execPath, args, { cwd: W, encoding: 'utf8', timeout: 6 * 60 * 1000, maxBuffer: 32 * 1024 * 1024 })"
-      },
-      {
-        "file": "assets/cf-product/scripts/batch-copy.mjs",
-        "line": 16,
-        "text": "import { spawnSync } from \"node:child_process\""
-      },
-      {
-        "file": "assets/cf-product/scripts/batch-copy.mjs",
-        "line": 50,
-        "text": "const r = spawnSync(NODE, [path.join(S, script), ...args], { cwd: W, encoding: \"utf8\", env: Object.assign({}, process.env, env || {}) })"
+        "file": "assets/live-control/scripts/daily-supervisor.mjs",
+        "line": 12,
+        "text": "import { spawn } from 'node:child_process'"
       },
       {
         "file": "assets/live-control/scripts/daily-supervisor.mjs",
-        "line": 12,
+        "line": 92,
+        "text": "    const c = spawn(process.execPath, [WATCHDOG, '--start', START, '--end', END], { stdio: ['ignore', out, out], env: { ...process.env, QC_HOME: HOME }, detache"
+      },
+      {
+        "file": "assets/live-control/scripts/daily-supervisor.mjs",
+        "line": 121,
+        "text": "const c = spawn(process.execPath, [MATERIAL], { stdio: ['ignore', out, out], env: { ...process.env, QC_HOME: HOME }, detached: true, windowsHide: true })"
+      },
+      {
+        "file": "assets/live-control/scripts/daily-supervisor.mjs",
+        "line": 156,
+        "text": "  const child = spawn(process.execPath, [HOURLY, ...args], { stdio: ['ignore', out, out], env: { ...process.env, QC_HOME: HOME }, detached: true, windowsHide: t"
+      },
+      {
+        "file": "assets/live-control/scripts/watchdog.mjs",
+        "line": 20,
         "text": "import { spawn } from 'node:child_process'"
       }
     ]

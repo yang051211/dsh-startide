@@ -1,0 +1,73 @@
+{
+  "name": "dsh-plugin-insight",
+  "version": "0.4.0",
+  "scannedAt": "2026-12-29T21:29:47.717Z",
+  "icon": "dsh-plugin-insight.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 382,
+        "text": "PRICE_BOOK_PROMISE = fetch('/api/dsh-insight/pricing', {"
+      },
+      {
+        "file": "client.js",
+        "line": 1241,
+        "text": "fetch('/api/dsh-insight/summary?' + query.toString(), {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 10,
+        "text": "import fs from 'node:fs/promises'"
+      },
+      {
+        "file": "index.js",
+        "line": 11,
+        "text": "import { readFileSync } from 'node:fs'"
+      },
+      {
+        "file": "index.js",
+        "line": 33,
+        "text": "const priceBook = createPricing(JSON.parse(readFileSync(new URL('./pricing.json', import.meta.url), 'utf8')))"
+      },
+      {
+        "file": "index.js",
+        "line": 67,
+        "text": "const raw = await fs.readFile(CACHE_FILE, 'utf8')"
+      },
+      {
+        "file": "index.js",
+        "line": 116,
+        "text": "fs.mkdir(dir, { recursive: true })"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": false,
+    "evidence": []
+  },
+  "childProcess": {
+    "hit": false,
+    "evidence": []
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "sessionPersistence",
+    "webServer",
+    "workspaceRegistry"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

@@ -1,7 +1,7 @@
 {
   "name": "dsh-design-studio",
-  "version": "2.12.3",
-  "scannedAt": "2026-12-24T20:18:52.760Z",
+  "version": "3.0.0",
+  "scannedAt": "2026-12-29T21:29:24.345Z",
   "icon": "dsh-design-studio.svg",
   "network": {
     "hit": true,
@@ -13,22 +13,22 @@
       },
       {
         "file": "lib/client.js",
-        "line": 9973,
+        "line": 10356,
         "text": "            const r = await fetch(`${API}state?session=${encodeURIComponent(sid)}&panel=${panelOpen(p) ? '1' : '0'}&cid=${CLIENT_ID}${anSig ? `&an=${encodeURICo"
       },
       {
         "file": "lib/client.js",
-        "line": 10264,
+        "line": 11000,
         "text": "const r = await fetch(API + path, {"
       },
       {
         "file": "lib/client.js",
-        "line": 13507,
+        "line": 14244,
         "text": "          try { p = Promise.resolve(fetch(url, { credentials: 'same-origin', cache: 'no-cache', ...(ctl ? { signal: ctl.signal } : {}) })) } catch (e) { p = Pro"
       },
       {
         "file": "lib/client.js",
-        "line": 17118,
+        "line": 19216,
         "text": "const r = await fetch(API + path, { credentials: 'same-origin' })"
       }
     ]
@@ -38,7 +38,7 @@
     "evidence": [
       {
         "file": "cordis.patch.yml",
-        "line": 76,
+        "line": 75,
         "text": "solve('@deepseek-ai/dsh-agent-preset/package.json')), 'skills'); return process.getBuiltinModule('node:fs').existsSync(d) ? [d] : [] } catch { return [] } })()\""
       },
       {
@@ -48,18 +48,18 @@
       },
       {
         "file": "lib/annotations.js",
-        "line": 123,
-        "text": "r = st.size > MAX_FILE ? { list: [], errors: ['annotations.json 太大了（最多 512 KB）'] } : parseAnnotations(fs.readFileSync(file, 'utf8'))"
+        "line": 141,
+        "text": "text = fs.readFileSync(file, 'utf8')"
       },
       {
-        "file": "lib/before.js",
-        "line": 6,
-        "text": "import fs from 'node:fs'"
+        "file": "lib/annotations.js",
+        "line": 223,
+        "text": "try { if (fs.readFileSync(file, 'utf8') === text) return { ok: true, files: [] } } catch { /* 重写一遍 */ }"
       },
       {
-        "file": "lib/browser.js",
-        "line": 9,
-        "text": "import fs from 'node:fs'"
+        "file": "lib/annotations.js",
+        "line": 233,
+        "text": "fs.writeFileSync(tmp, text)"
       }
     ]
   },

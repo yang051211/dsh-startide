@@ -1,0 +1,101 @@
+{
+  "name": "dsh-cnb",
+  "version": "0.31.2",
+  "scannedAt": "2026-12-29T21:29:40.038Z",
+  "icon": "dsh-cnb.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 432,
+        "text": "return fetch(apiUrl(url, op, asExact), opts)"
+      },
+      {
+        "file": "lib/assistant.js",
+        "line": 19,
+        "text": "const workspaceService = `import http from 'node:http'"
+      },
+      {
+        "file": "lib/assistant.js",
+        "line": 75,
+        "text": "if curl -fsS http://127.0.0.1:${port}/health; then exit 0; fi"
+      },
+      {
+        "file": "lib/assistant.js",
+        "line": 181,
+        "text": "const response = await fetch(url, { redirect: 'error', signal: AbortSignal.timeout(12000) })"
+      },
+      {
+        "file": "lib/autokeep.js",
+        "line": 136,
+        "text": "'  body=$(curl -sS -m 25 -H \"Authorization: Bearer $CNB_TOKEN\" \\\\',"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/assistant.js",
+        "line": 2,
+        "text": "import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs'"
+      },
+      {
+        "file": "lib/assistant.js",
+        "line": 103,
+        "text": "const data = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : { spaces: [], selected: null }"
+      },
+      {
+        "file": "lib/assistant.js",
+        "line": 105,
+        "text": "mkdirSync(root, { recursive: true, mode: 0o700 })"
+      },
+      {
+        "file": "lib/assistant.js",
+        "line": 107,
+        "text": "writeFileSync(tmp, JSON.stringify(data), { mode: 0o600, flag: 'wx' })"
+      },
+      {
+        "file": "lib/cloud/serve.mjs",
+        "line": 26,
+        "text": "import { readFileSync } from 'node:fs'"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 10028,
+        "text": "// 必须走 host.tools：`ctx.tools` 在 inject 回调里拿不到（它会报"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/assistant.js",
+        "line": 20,
+        "text": "import { execFile } from 'node:child_process'"
+      },
+      {
+        "file": "lib/market-gateway.js",
+        "line": 91,
+        "text": "import { execFileSync } from \"node:child_process\""
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [],
+  "setupHints": [],
+  "skippedEntries": []
+}

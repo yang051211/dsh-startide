@@ -1,14 +1,14 @@
 {
   "name": "@dc165015/dsh-group-chat",
-  "version": "2.9.1",
-  "scannedAt": "2026-12-29T08:42:34.574Z",
+  "version": "2.11.1",
+  "scannedAt": "2026-12-29T21:29:34.681Z",
   "icon": "dc165015__dsh-group-chat.svg",
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "lib/client.js",
-        "line": 1233,
+        "line": 1280,
         "text": "const response = await fetch(`/api/group-talk-l?${params.toString()}`, init)"
       }
     ]
@@ -48,13 +48,23 @@
     "evidence": [
       {
         "file": "lib/index.js",
-        "line": 34,
+        "line": 35,
         "text": "export const inject = ['agents', 'tools', 'systemPrompt', 'commands']"
       },
       {
         "file": "lib/index.js",
-        "line": 1320,
+        "line": 1488,
         "text": "disposers.push(scoped.tools.register(definition))"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 1518,
+        "text": "if (typeof ctx.tools?.register === 'function') {"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 1520,
+        "text": "ctx.effect(() => ctx.tools.register(definition), `group-talk-l: ${definition.name}`)"
       }
     ]
   },

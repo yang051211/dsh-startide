@@ -1,0 +1,84 @@
+{
+  "name": "dsh-application-blueprint-library",
+  "version": "0.3.9",
+  "scannedAt": "2026-12-29T21:29:38.601Z",
+  "icon": "dsh-application-blueprint-library.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 210,
+        "text": "const read=url=>fetch(url,opts).then(r=>{"
+      },
+      {
+        "file": "client.js",
+        "line": 368,
+        "text": "          const result=await fetch(MIRROR+'/catalogue-v1.json',{credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',redirect:'error',signal:AbortSi"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "context.js",
+        "line": 4,
+        "text": "import { mkdir, readFile, readdir, writeFile, lstat, realpath, link, unlink, rmdir } from 'node:fs/promises'"
+      },
+      {
+        "file": "context.js",
+        "line": 162,
+        "text": "const v=JSON.parse(await readFile(active,'utf8'))"
+      },
+      {
+        "file": "context.js",
+        "line": 179,
+        "text": "if(!st)await mkdir(board)"
+      },
+      {
+        "file": "context.js",
+        "line": 183,
+        "text": "await mkdir(dir)"
+      },
+      {
+        "file": "context.js",
+        "line": 186,
+        "text": "async function add(name,text){const file=join(dir,name);await writeFile(file,text,{encoding:'utf8',flag:'wx'});added.push(file);return file}"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 3,
+        "text": "export const inject = ['tools']"
+      },
+      {
+        "file": "index.js",
+        "line": 5,
+        "text": "for (const tool of createLibraryTools()) ctx.tools.register(tool)"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": false,
+    "evidence": []
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [
+    "client.js"
+  ],
+  "binaryFiles": [],
+  "requiredServices": [
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

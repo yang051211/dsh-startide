@@ -1,0 +1,90 @@
+{
+  "name": "dsh-logcat-plugin",
+  "version": "0.9.8",
+  "scannedAt": "2026-12-29T21:29:40.927Z",
+  "icon": "dsh-logcat-plugin.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/client.js",
+        "line": 1119,
+        "text": "const response = await fetch(url, {"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 2101,
+        "text": "socket = new WebSocket(shared.url)"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 26,
+        "text": "import { readFileSync } from 'node:fs'"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 27,
+        "text": "import { readFile, stat } from 'node:fs/promises'"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 89,
+        "text": "const raw = readFileSync(new URL('../package.json', import.meta.url), 'utf8')"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": false,
+    "evidence": []
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 25,
+        "text": "import { spawn } from 'node:child_process'"
+      },
+      {
+        "file": "src/features/logcat/adb-server.js",
+        "line": 21,
+        "text": "import { spawn as nodeSpawn } from 'node:child_process'"
+      },
+      {
+        "file": "src/features/logcat/adb-server.js",
+        "line": 77,
+        "text": "* @param {typeof import('node:child_process').spawn} spawnImpl"
+      },
+      {
+        "file": "src/features/logcat/adb-server.js",
+        "line": 111,
+        "text": "* @param {typeof import('node:child_process').spawn} spawnImpl"
+      },
+      {
+        "file": "src/features/logcat/adb-server.js",
+        "line": 135,
+        "text": "* @param {typeof import('node:child_process').spawn} spawnImpl"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 1,
+  "minifiedFiles": [],
+  "binaryFiles": [
+    "crates/logcat-core/target/release/logcat-core"
+  ],
+  "requiredServices": [
+    "connection",
+    "webServer"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

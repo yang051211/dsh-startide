@@ -1,7 +1,7 @@
 {
   "name": "@goodandready/dsh-voice",
-  "version": "0.10.16",
-  "scannedAt": "2026-12-29T00:03:18.302Z",
+  "version": "0.10.20",
+  "scannedAt": "2026-12-29T21:29:28.701Z",
   "icon": null,
   "network": {
     "hit": true,
@@ -12,24 +12,24 @@
         "text": "{timeoutMs:a,...n}=t;if(n.signal)return fetch(e,n);const i=\"undefined\"!=typeof AbortController?new AbortController:null,o=this._timeoutOverrideMs||(Number(a)>0?"
       },
       {
+        "file": "lib/companion-page.js",
+        "line": 23,
+        "text": "const sock = new WebSocket(wsUrl(), ['dsh-voice', 'dsh-voice-token.' + token]);"
+      },
+      {
+        "file": "lib/companion-page.js",
+        "line": 34,
+        "text": "    const res = await fetch('/dsh-voice/companion/exchange', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ pairing: "
+      },
+      {
         "file": "lib/host-routes.js",
-        "line": 265,
+        "line": 289,
         "text": "const r = await fetch(url, { method: 'POST', body: form, signal: AbortSignal.timeout(10000) })"
       },
       {
         "file": "lib/local-daemon.js",
-        "line": 212,
+        "line": 266,
         "text": "const res = await fetch(base + '/', { signal: AbortSignal.timeout(2000) })"
-      },
-      {
-        "file": "lib/local-daemon.js",
-        "line": 278,
-        "text": "const res = await fetch(base + '/', { signal: AbortSignal.timeout(2000) })"
-      },
-      {
-        "file": "lib/server-tools.js",
-        "line": 30,
-        "text": "export function createServerPipeline({ ctx, live, statsTracker, fetchImpl = (...args) => fetch(...args) }) {"
       }
     ]
   },
@@ -57,9 +57,9 @@
         "text": "import { realpath } from 'node:fs/promises'"
       },
       {
-        "file": "lib/correction-learner.js",
-        "line": 4,
-        "text": "import fs from 'node:fs'"
+        "file": "lib/config-routes.js",
+        "line": 6,
+        "text": "import { readFileSync } from 'node:fs'"
       }
     ]
   },
@@ -78,7 +78,7 @@
       },
       {
         "file": "lib/tool.js",
-        "line": 95,
+        "line": 117,
         "text": "return ctx.tools.register("
       }
     ]
@@ -97,6 +97,11 @@
         "text": "const proc = spawn(bin, args, { windowsHide: true })"
       },
       {
+        "file": "lib/hardware-advisor.js",
+        "line": 3,
+        "text": "import { execFile as execFileCb } from 'node:child_process'"
+      },
+      {
         "file": "lib/kit/updater.js",
         "line": 1,
         "text": "import { spawn as nodeSpawn } from 'node:child_process'"
@@ -105,11 +110,6 @@
         "file": "lib/local-diarization.js",
         "line": 2,
         "text": "import { spawn } from 'node:child_process'"
-      },
-      {
-        "file": "lib/local-diarization.js",
-        "line": 109,
-        "text": "const proc = spawn(binary, args, { windowsHide: true })"
       }
     ]
   },

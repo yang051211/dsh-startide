@@ -1,7 +1,7 @@
 {
   "name": "dsh-benchmark",
-  "version": "0.4.0",
-  "scannedAt": "2026-12-22T15:42:39.428Z",
+  "version": "0.5.0",
+  "scannedAt": "2026-12-29T21:29:47.621Z",
   "icon": null,
   "network": {
     "hit": false,
@@ -72,18 +72,18 @@
       },
       {
         "file": "scripts/validate-suite.mjs",
-        "line": 15,
-        "text": "import { spawn } from 'node:child_process'"
-      },
-      {
-        "file": "scripts/validate-suite.mjs",
-        "line": 283,
-        "text": "const child = spawn(process.execPath, ['--test'], {"
+        "line": 7,
+        "text": "import { execFile } from 'node:child_process'"
       },
       {
         "file": "src/runner.mjs",
-        "line": 259,
-        "text": "child = spawn(command, args, {"
+        "line": 28,
+        "text": "return spawn(js ? process.execPath : command, js ? [command, ...args] : args, {"
+      },
+      {
+        "file": "src/runner.mjs",
+        "line": 364,
+        "text": "spawn('taskkill', ['/pid', String(target.pid), '/T', '/F'], { stdio: 'ignore', windowsHide: true })"
       }
     ]
   },
@@ -91,7 +91,7 @@
     "hit": false,
     "evidence": []
   },
-  "dependencies": 1,
+  "dependencies": 3,
   "minifiedFiles": [],
   "binaryFiles": [],
   "requiredServices": [
@@ -100,13 +100,13 @@
   "setupHints": [
     {
       "file": "README.en.md",
-      "line": 78,
-      "text": "npm install -g dsh-benchmark"
+      "line": 108,
+      "text": "npm install -g ."
     },
     {
       "file": "README.md",
-      "line": 77,
-      "text": "npm install -g dsh-benchmark"
+      "line": 109,
+      "text": "npm install -g ."
     }
   ],
   "skippedEntries": []

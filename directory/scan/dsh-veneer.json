@@ -1,0 +1,79 @@
+{
+  "name": "dsh-veneer",
+  "version": "0.4.12",
+  "scannedAt": "2026-12-29T21:29:47.128Z",
+  "icon": null,
+  "network": {
+    "hit": false,
+    "evidence": []
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "adapter/desktop.js",
+        "line": 11,
+        "text": "import { existsSync } from 'node:fs';"
+      },
+      {
+        "file": "adapter/fs.js",
+        "line": 4,
+        "text": "//   · core/ 不 import 'node:fs'（边界检查会看）；"
+      },
+      {
+        "file": "adapter/fs.js",
+        "line": 7,
+        "text": "import { readFileSync, writeFileSync, existsSync, mkdirSync, renameSync, rmSync, readdirSync, watch } from 'node:fs';"
+      },
+      {
+        "file": "adapter/fs.js",
+        "line": 14,
+        "text": "readText: (path) => readFileSync(path, 'utf8'),"
+      },
+      {
+        "file": "adapter/fs.js",
+        "line": 18,
+        "text": "mkdirp: (path) => mkdirSync(path, { recursive: true }),"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": false,
+    "evidence": []
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "adapter/acl.js",
+        "line": 26,
+        "text": "import { execFile } from 'node:child_process';"
+      },
+      {
+        "file": "adapter/desktop.js",
+        "line": 10,
+        "text": "import { spawn } from 'node:child_process';"
+      },
+      {
+        "file": "adapter/desktop.js",
+        "line": 33,
+        "text": "const child = spawn('explorer.exe', ['/select,', target], { detached: true, stdio: 'ignore', windowsHide: true });"
+      },
+      {
+        "file": "adapter/dsh.js",
+        "line": 14,
+        "text": "import { execFile } from 'node:child_process';"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 1,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [],
+  "setupHints": [],
+  "skippedEntries": []
+}

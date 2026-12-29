@@ -1,0 +1,103 @@
+{
+  "name": "dsh-cua-turbo",
+  "version": "0.3.0",
+  "scannedAt": "2026-12-29T21:29:43.495Z",
+  "icon": "dsh-cua-turbo.svg",
+  "network": {
+    "hit": false,
+    "evidence": []
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "src/plugin.js",
+        "line": 2,
+        "text": "import { readFileSync } from 'node:fs'"
+      },
+      {
+        "file": "src/plugin.js",
+        "line": 159,
+        "text": "content: readFileSync(new URL('../SKILL.md', import.meta.url), 'utf8') })"
+      },
+      {
+        "file": "src/voice/build.js",
+        "line": 3,
+        "text": "import { access, mkdir, mkdtemp, readFile, rename, rm, writeFile } from 'node:fs/promises'"
+      },
+      {
+        "file": "src/voice/build.js",
+        "line": 14,
+        "text": "const source = await readFile(new URL('./Panel.swift', import.meta.url))"
+      },
+      {
+        "file": "src/voice/build.js",
+        "line": 15,
+        "text": "const transcriber = await readFile(new URL('./Transcriber.swift', import.meta.url))"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "src/approval.js",
+        "line": 100,
+        "text": "if (!exec.parent?.token || !ctx.tools.get('run_code', exec.agent)) throw Error('Only available inside a DSH program')"
+      },
+      {
+        "file": "src/dsh.js",
+        "line": 58,
+        "text": "const entry = ctx.tools.get(name, agent)"
+      },
+      {
+        "file": "src/dsh.js",
+        "line": 69,
+        "text": "const batch = await ctx.tools.execute({"
+      },
+      {
+        "file": "src/plugin.js",
+        "line": 14,
+        "text": "export const inject = ['tools', 'agents']"
+      },
+      {
+        "file": "src/plugin.js",
+        "line": 161,
+        "text": "ctx.tools.register({"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "src/voice/build.js",
+        "line": 2,
+        "text": "import { execFile } from 'node:child_process'"
+      },
+      {
+        "file": "src/voice/session.js",
+        "line": 1,
+        "text": "import { spawn } from 'node:child_process'"
+      },
+      {
+        "file": "src/voice/session.js",
+        "line": 20,
+        "text": "return spawn(binary, [], { stdio: ['pipe', 'pipe', 'ignore'] })"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "agents",
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

@@ -1,7 +1,7 @@
 {
   "name": "@chendb888/dsh-project-board",
-  "version": "0.6.17",
-  "scannedAt": "2026-12-23T07:36:58.177Z",
+  "version": "0.6.22",
+  "scannedAt": "2026-12-29T21:29:41.445Z",
   "icon": "chendb888__dsh-project-board.svg",
   "network": {
     "hit": true,
@@ -13,22 +13,22 @@
       },
       {
         "file": "client.js",
-        "line": 321,
+        "line": 336,
         "text": "      const act = (id, action) => fetch('/project-board/api/proposals', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify("
       },
       {
         "file": "client.js",
-        "line": 438,
+        "line": 477,
         "text": "        fetch('/project-board/api/focus', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ root: view.cwd, node: { kind"
       },
       {
         "file": "client.js",
-        "line": 446,
+        "line": 485,
         "text": "        fetch('/project-board/api/ask', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ root: view.cwd, paths, questio"
       },
       {
         "file": "client.js",
-        "line": 476,
+        "line": 515,
         "text": "        fetch('/project-board/api/focus', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ root: view.cwd, node: { kind"
       }
     ]
@@ -53,12 +53,12 @@
       },
       {
         "file": "project-2-board/lib/auto.js",
-        "line": 98,
+        "line": 101,
         "text": "try { still = readFileSync(join(root, file), 'utf8').includes((t.title || '').replace(/^待办 /, '')) } catch { still = false }"
       },
       {
         "file": "project-2-board/lib/auto.js",
-        "line": 129,
+        "line": 132,
         "text": "mkdirSync(join(root, '.dsh-project'), { recursive: true })"
       }
     ]
@@ -73,29 +73,40 @@
       },
       {
         "file": "index.js",
-        "line": 14,
+        "line": 17,
         "text": "ctx.tools.register(createClaimTool(ctx))"
       },
       {
         "file": "index.js",
-        "line": 15,
+        "line": 18,
         "text": "ctx.tools.register(createDoneTool(ctx))"
       },
       {
-        "file": "project-2-board/lib/tools.js",
-        "line": 49,
-        "text": "try { ctx.tools.register(createInitTool(ctx)) } catch {}"
+        "file": "index.js",
+        "line": 23,
+        "text": "ctx.tools.register(createDocSyncTool(ctx))"
       },
       {
-        "file": "project-2-board/lib/tools.js",
-        "line": 50,
-        "text": "try { ctx.tools.register(createBootstrapTool(ctx)) } catch {}"
+        "file": "index.js",
+        "line": 25,
+        "text": "ctx.tools.register(createContextTool(ctx))"
       }
     ]
   },
   "childProcess": {
-    "hit": false,
-    "evidence": []
+    "hit": true,
+    "evidence": [
+      {
+        "file": "project-2-board/lib/graph.js",
+        "line": 17,
+        "text": "import { spawn } from 'node:child_process'"
+      },
+      {
+        "file": "project-2-board/lib/graph.js",
+        "line": 461,
+        "text": "child = spawn(findGraphifyBin(), ['extract', '.', '--code-only'], {"
+      }
+    ]
   },
   "installScripts": {
     "hit": false,

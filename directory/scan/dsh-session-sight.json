@@ -1,7 +1,7 @@
 {
   "name": "dsh-session-sight",
-  "version": "0.2.10",
-  "scannedAt": "2026-10-26T10:09:12.132Z",
+  "version": "0.3.0",
+  "scannedAt": "2026-12-29T21:29:44.703Z",
   "icon": null,
   "network": {
     "hit": true,
@@ -38,24 +38,35 @@
       },
       {
         "file": "lib/index.js",
-        "line": 193,
+        "line": 194,
         "text": "const doc = JSON.parse(readFileSync(join(dir, file), \"utf8\"));"
       },
       {
         "file": "lib/index.js",
-        "line": 206,
+        "line": 207,
         "text": "const j = JSON.parse(readFileSync(projcachePath(), \"utf8\"));"
       },
       {
         "file": "lib/index.js",
-        "line": 493,
+        "line": 494,
         "text": "await mkdir(dirname(dest), { recursive: true });"
       }
     ]
   },
   "agentTools": {
-    "hit": false,
-    "evidence": []
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 36,
+        "text": "const inject = [\"commands\", \"tools\", \"workspaceRegistry\", \"sessionPersistence\"];"
+      },
+      {
+        "file": "lib/reclaim.js",
+        "line": 321,
+        "text": "ctx.effect(() => tools.register(tool), 'session-tools: reclaim tool');"
+      }
+    ]
   },
   "childProcess": {
     "hit": true,

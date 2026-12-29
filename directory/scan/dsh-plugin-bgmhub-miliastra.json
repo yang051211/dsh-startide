@@ -1,0 +1,86 @@
+{
+  "name": "dsh-plugin-bgmhub-miliastra",
+  "version": "1.4.0",
+  "scannedAt": "2026-12-29T21:29:34.807Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "integrations/miliastra.js",
+        "line": 78,
+        "text": "const response=await fetch(origin+catalog,{redirect:'error',signal:AbortSignal.timeout(13000)});"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "integrations/cli.js",
+        "line": 2,
+        "text": "const fs=require('node:fs');"
+      },
+      {
+        "file": "integrations/cli.js",
+        "line": 22,
+        "text": "try{text=fs.readFileSync(file==='-'?0:file,'utf8')}"
+      },
+      {
+        "file": "integrations/cli.js",
+        "line": 46,
+        "text": "fs.writeFileSync(args[1],JSON.stringify(plan,null,2)+'\\n',{flag:'wx'});"
+      },
+      {
+        "file": "integrations/miliastra.js",
+        "line": 3,
+        "text": "const {readFile}=require('node:fs/promises');"
+      },
+      {
+        "file": "integrations/miliastra.js",
+        "line": 90,
+        "text": "const data=await readFile(process.env.BGMHUB_INDEX).catch(()=>{throw Error('无法读取本地索引，请检查 BGMHUB_INDEX 路径与权限')});"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "integrations/dsh.mjs",
+        "line": 5,
+        "text": "export const inject=['tools'];"
+      },
+      {
+        "file": "integrations/dsh.mjs",
+        "line": 15,
+        "text": "ctx.tools.register(defineTool({name,description,parameters,timeoutMs:35000,"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "integrations/render.js",
+        "line": 5,
+        "text": "const {spawnSync}=require('node:child_process');"
+      },
+      {
+        "file": "integrations/render.js",
+        "line": 52,
+        "text": "const r=spawnSync('ffmpeg',args,{maxBuffer:size+65536,timeout:120000,windowsHide:true});"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [],
+  "setupHints": [],
+  "skippedEntries": []
+}

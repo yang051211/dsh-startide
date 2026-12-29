@@ -1,0 +1,78 @@
+{
+  "name": "dsh-pending-matters",
+  "version": "0.5.1",
+  "scannedAt": "2026-12-29T21:29:48.833Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/client.js",
+        "line": 133,
+        "text": "const response = await fetch(apiUrl(`${API_BASE}${path}`), {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 14,
+        "text": "import { mkdir, readFile, rename, unlink, writeFile } from 'node:fs/promises'"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 135,
+        "text": "raw = await readFile(file, 'utf8')"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 154,
+        "text": "await mkdir(dirname(file), { recursive: true })"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 157,
+        "text": "await writeFile(tmp, JSON.stringify(value, null, 2), 'utf8')"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 160,
+        "text": "await unlink(tmp).catch(() => {})"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 19,
+        "text": "export const inject = ['tools', 'commands']"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 678,
+        "text": "ctx.effect(() => ctx.tools.register(todoTool), 'dsh-pending-matters: todo tool')"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": false,
+    "evidence": []
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "commands",
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

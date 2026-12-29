@@ -1,0 +1,89 @@
+{
+  "name": "dsh-context-selfedit",
+  "version": "0.20.0",
+  "scannedAt": "2026-12-29T21:29:44.100Z",
+  "icon": "dsh-context-selfedit.svg",
+  "network": {
+    "hit": false,
+    "evidence": []
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/check-tool.js",
+        "line": 11,
+        "text": "import { readFileSync, readdirSync } from 'node:fs'"
+      },
+      {
+        "file": "lib/check-tool.js",
+        "line": 167,
+        "text": "raw = readFileSync(path.join(dir, name), 'utf8')"
+      },
+      {
+        "file": "lib/replace-tool.js",
+        "line": 12,
+        "text": "import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'"
+      },
+      {
+        "file": "lib/replace-tool.js",
+        "line": 255,
+        "text": "raw = readFileSync(filePath, 'utf8')"
+      },
+      {
+        "file": "lib/replace-tool.js",
+        "line": 370,
+        "text": "mkdirSync(dir, { recursive: true })"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 41,
+        "text": "export const inject = ['llm', 'sessions', 'tools', 'systemPrompt']"
+      },
+      {
+        "file": "index.js",
+        "line": 282,
+        "text": "ctx.tools.register(createReadOriginalTool(snapshots, protectedCallIds, resolveWindowTokens))"
+      },
+      {
+        "file": "index.js",
+        "line": 283,
+        "text": "ctx.tools.register(createReplaceTool({ resolveWorkspace, protectedCallIds, snapshots, resolveWindowTokens }))"
+      },
+      {
+        "file": "index.js",
+        "line": 284,
+        "text": "ctx.tools.register(createDeleteRuleTool({ resolveWorkspace, protectedCallIds, resolveWindowTokens }))"
+      },
+      {
+        "file": "index.js",
+        "line": 285,
+        "text": "ctx.tools.register(createCheckTool({ resolveWorkspace, protectedCallIds, snapshots, resolveWindowTokens }))"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": false,
+    "evidence": []
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "llm",
+    "sessions",
+    "systemPrompt",
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

@@ -1,0 +1,64 @@
+{
+  "name": "dsh-safe-check",
+  "version": "0.2.1",
+  "scannedAt": "2026-12-29T21:29:44.302Z",
+  "icon": "dsh-safe-check.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 673,
+        "text": "return fetch(url, { method: 'GET', headers: { accept: 'application/json' }, credentials: 'same-origin' })"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/host.js",
+        "line": 6,
+        "text": "import { lstat, readFile, readdir, realpath, stat } from 'node:fs/promises'"
+      },
+      {
+        "file": "lib/host.js",
+        "line": 7,
+        "text": "import { readFileSync, statSync } from 'node:fs'"
+      },
+      {
+        "file": "lib/host.js",
+        "line": 181,
+        "text": "return readFileSync(file, 'utf8')"
+      },
+      {
+        "file": "lib/host.js",
+        "line": 313,
+        "text": "return await readFile(file, 'utf8')"
+      },
+      {
+        "file": "lib/host.js",
+        "line": 323,
+        "text": "const parsed = JSON.parse(await readFile(file, 'utf8'))"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": false,
+    "evidence": []
+  },
+  "childProcess": {
+    "hit": false,
+    "evidence": []
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 1,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [],
+  "setupHints": [],
+  "skippedEntries": []
+}

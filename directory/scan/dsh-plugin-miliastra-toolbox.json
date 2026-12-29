@@ -1,20 +1,20 @@
 {
   "name": "dsh-plugin-miliastra-toolbox",
-  "version": "0.2.0",
-  "scannedAt": "2026-12-13T23:18:49.491Z",
+  "version": "0.3.0",
+  "scannedAt": "2026-12-29T21:29:46.175Z",
   "icon": null,
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "lib/index.js",
-        "line": 58,
-        "text": "const response = await fetch(`${client.baseUrl}/api/v1/skills/miliastra-knowledge/tools/${tool}`, {"
+        "line": 75,
+        "text": "const response = await fetch(url, {"
       },
       {
         "file": "src/http.ts",
-        "line": 49,
-        "text": "const response = await fetch(`${client.baseUrl}/api/v1/skills/miliastra-knowledge/tools/${tool}`, {"
+        "line": 56,
+        "text": "const response = await fetch(url, { ...init, signal })"
       }
     ]
   },
@@ -28,12 +28,12 @@
       },
       {
         "file": "lib/index.js",
-        "line": 13,
+        "line": 14,
         "text": "const knowledgeContent = readFileSync(new URL(\"../skill.md\", import.meta.url), \"utf8\");"
       },
       {
         "file": "lib/index.js",
-        "line": 20,
+        "line": 21,
         "text": "const luaContent = readFileSync(new URL(\"../skill-lua.md\", import.meta.url), \"utf8\");"
       },
       {
@@ -53,28 +53,23 @@
     "evidence": [
       {
         "file": "lib/index.js",
-        "line": 103,
-        "text": "ctx.tools.register(hostIndependent(defineTool({"
+        "line": 144,
+        "text": "ctx.tools.register(Object.assign(tool, { host: \"independent\" }));"
       },
       {
         "file": "lib/index.js",
-        "line": 126,
-        "text": "ctx.tools.register(hostIndependent(defineTool({"
+        "line": 219,
+        "text": "const inject = [\"tools\", \"skills\"];"
       },
       {
-        "file": "lib/index.js",
-        "line": 148,
-        "text": "ctx.tools.register(hostIndependent(defineTool({"
+        "file": "src/index.ts",
+        "line": 7,
+        "text": "export const inject = ['tools', 'skills']"
       },
       {
-        "file": "lib/index.js",
-        "line": 171,
-        "text": "ctx.tools.register(hostIndependent(defineTool({"
-      },
-      {
-        "file": "lib/index.js",
-        "line": 205,
-        "text": "ctx.tools.register(hostIndependent(defineTool({"
+        "file": "src/tools.ts",
+        "line": 33,
+        "text": "ctx.tools.register(Object.assign(tool, { host: 'independent' as const }))"
       }
     ]
   },

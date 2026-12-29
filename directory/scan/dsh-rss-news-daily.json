@@ -1,25 +1,20 @@
 {
   "name": "dsh-rss-news-daily",
-  "version": "1.4.2",
-  "scannedAt": "2026-12-20T23:06:13.074Z",
+  "version": "1.5.0",
+  "scannedAt": "2026-12-29T21:29:42.075Z",
   "icon": null,
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "lib/client.js",
-        "line": 26,
-        "text": "// dsh-app:// 自定义协议下 iframe 内 fetch() 会被挂起；用 webServer 的"
-      },
-      {
-        "file": "lib/client.js",
-        "line": 116,
+        "line": 120,
         "text": "const xhr = new XMLHttpRequest()"
       },
       {
         "file": "lib/client.js",
-        "line": 206,
-        "text": "                    try { fetch('/api/rss-news-daily/prefs', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ showNavEn"
+        "line": 208,
+        "text": "                  try { fetch('/api/rss-news-daily/prefs', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ showNavEntr"
       },
       {
         "file": "lib/core/fetcher.js",
@@ -28,8 +23,13 @@
       },
       {
         "file": "lib/service.js",
-        "line": 183,
+        "line": 189,
         "text": "const doc = await opts.fetch(src.url, opts.signal, { proxy: src.proxy });"
+      },
+      {
+        "file": "lib/service.js",
+        "line": 258,
+        "text": "let doc = await fetch(url); // SSRF/超时/大小在 fetcher 内兜底"
       }
     ]
   },
@@ -48,17 +48,17 @@
       },
       {
         "file": "lib/api.js",
-        "line": 162,
+        "line": 187,
         "text": "const { readdir, stat } = await import('node:fs/promises');"
       },
       {
         "file": "lib/api.js",
-        "line": 256,
+        "line": 281,
         "text": "const { readFile: rf } = await import('node:fs/promises');"
       },
       {
         "file": "lib/api.js",
-        "line": 345,
+        "line": 370,
         "text": "const md = await readFile(briefFileFor(deps.digestsDir, type, day), 'utf8');"
       }
     ]
@@ -68,8 +68,13 @@
     "evidence": [
       {
         "file": "lib/index.js",
-        "line": 55,
-        "text": "export const inject = ['timer', 'tools'];"
+        "line": 57,
+        "text": "export const inject = ['tools'];"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 1711,
+        "text": "// 异步窗口内服务层仍可能被抽换（2026-12-21 启动抖动：ctx.tools 中途变 undefined"
       },
       {
         "file": "lib/tools.js",
@@ -85,11 +90,6 @@
         "file": "lib/tools.js",
         "line": 268,
         "text": "ctx.tools.register(newsRemove(svc)),"
-      },
-      {
-        "file": "lib/tools.js",
-        "line": 269,
-        "text": "ctx.tools.register(newsFetch(svc)),"
       }
     ]
   },
@@ -103,7 +103,7 @@
       },
       {
         "file": "lib/conn-api.js",
-        "line": 409,
+        "line": 424,
         "text": "const child = spawn(cmd, args, { detached: true, stdio: 'ignore' });"
       },
       {
@@ -113,7 +113,7 @@
       },
       {
         "file": "lib/index.js",
-        "line": 1636,
+        "line": 1649,
         "text": "execFile('osascript', ['-e',"
       },
       {
@@ -133,7 +133,6 @@
     "native/RndNotify.app/Contents/MacOS/RndNotify"
   ],
   "requiredServices": [
-    "timer",
     "tools"
   ],
   "setupHints": [],

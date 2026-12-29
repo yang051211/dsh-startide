@@ -1,20 +1,30 @@
 {
   "name": "dsh-vm-control",
-  "version": "1.1.1",
-  "scannedAt": "2026-12-08T20:04:56.396Z",
+  "version": "1.7.0",
+  "scannedAt": "2026-12-29T21:29:37.128Z",
   "icon": "dsh-vm-control.svg",
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "client.js",
-        "line": 529,
+        "line": 1301,
         "text": "response = await fetch(`vm-control/${action}`, {"
       },
       {
         "file": "client.js",
-        "line": 582,
-        "text": "const response = await fetch(`ssh-vault/${action}`, {"
+        "line": 1334,
+        "text": "const response = await fetch('ssh-vault/vmLinks', {"
+      },
+      {
+        "file": "lib/vmrest.js",
+        "line": 1,
+        "text": "import { request } from 'node:http'"
+      },
+      {
+        "file": "lib/vmrest.js",
+        "line": 2,
+        "text": "import { request as secureRequest } from 'node:https'"
       }
     ]
   },
@@ -23,12 +33,12 @@
     "evidence": [
       {
         "file": "index.js",
-        "line": 19,
+        "line": 17,
         "text": "import { readFile } from 'node:fs/promises'"
       },
       {
         "file": "index.js",
-        "line": 655,
+        "line": 732,
         "text": "return JSON.parse(await readFile(new URL('./package.json', import.meta.url), 'utf8')).version ?? 'unknown'"
       },
       {
@@ -53,27 +63,27 @@
     "evidence": [
       {
         "file": "index.js",
-        "line": 51,
+        "line": 56,
         "text": "export const inject = ['tools']"
       },
       {
         "file": "index.js",
-        "line": 204,
+        "line": 248,
         "text": "* @returns 可直接交给 `ctx.tools.register` 的定义。"
       },
       {
         "file": "index.js",
-        "line": 250,
+        "line": 300,
         "text": "ctx.effect(() => ctx.tools.register(registerTool({"
       },
       {
         "file": "index.js",
-        "line": 312,
+        "line": 362,
         "text": "ctx.effect(() => ctx.tools.register(registerTool({"
       },
       {
         "file": "index.js",
-        "line": 373,
+        "line": 432,
         "text": "ctx.effect(() => ctx.tools.register(registerTool({"
       }
     ]
@@ -82,29 +92,29 @@
     "hit": true,
     "evidence": [
       {
+        "file": "lib/maintenance.js",
+        "line": 2,
+        "text": "import { spawn } from 'node:child_process'"
+      },
+      {
+        "file": "lib/maintenance.js",
+        "line": 67,
+        "text": "const child = spawn(executable, [], { detached: true, stdio: 'ignore', shell: false })"
+      },
+      {
         "file": "lib/vm-api.js",
-        "line": 20,
+        "line": 19,
         "text": "import { spawn } from 'node:child_process'"
       },
       {
         "file": "lib/vm-api.js",
-        "line": 109,
+        "line": 114,
         "text": "const child = spawn(command, args, { detached: true, stdio: 'ignore' })"
       },
       {
         "file": "lib/vmrun.js",
         "line": 19,
         "text": "import { execFile, spawn } from 'node:child_process'"
-      },
-      {
-        "file": "lib/vmrun.js",
-        "line": 291,
-        "text": "child = spawn(executable, args, {"
-      },
-      {
-        "file": "lib/vmrun.js",
-        "line": 380,
-        "text": "execFile('reg', ['query', key, '/v', name], { windowsHide: true, timeout: 4000 }, (error, stdout) => {"
       }
     ]
   },
