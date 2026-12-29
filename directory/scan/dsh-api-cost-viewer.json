@@ -1,0 +1,100 @@
+{
+  "name": "dsh-api-cost-viewer",
+  "version": "1.0.2",
+  "scannedAt": "2026-12-29T08:42:41.537Z",
+  "icon": "dsh-api-cost-viewer.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 64,
+        "text": "const r = await fetch('http://127.0.0.1:' + port + path, Object.assign({ cache: 'no-store' }, opts || {}))"
+      },
+      {
+        "file": "client.js",
+        "line": 423,
+        "text": "const r = await fetch('http://127.0.0.1:' + port + url, { cache: 'no-store' })"
+      },
+      {
+        "file": "index.js",
+        "line": 6,
+        "text": "import http from 'node:http'"
+      },
+      {
+        "file": "index.js",
+        "line": 161,
+        "text": "const req = http.get({ host: '127.0.0.1', port, path: '/data.json', timeout: 2500 }, res => {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 7,
+        "text": "import fs from 'node:fs'"
+      },
+      {
+        "file": "index.js",
+        "line": 30,
+        "text": "function readJson(f, def) { try { return JSON.parse(fs.readFileSync(f, 'utf8')) } catch { return def } }"
+      },
+      {
+        "file": "index.js",
+        "line": 31,
+        "text": "function writeJson(f, obj) { try { fs.writeFileSync(f, JSON.stringify(obj, null, 2), 'utf8'); return true } catch { return false } }"
+      },
+      {
+        "file": "index.js",
+        "line": 83,
+        "text": "const lines = fs.readFileSync(patchPath(), 'utf8').split('\\n')"
+      },
+      {
+        "file": "index.js",
+        "line": 303,
+        "text": "return fs.readFileSync(path.join(dir, target), 'utf8').split('\\n').slice(-500)"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": false,
+    "evidence": []
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 10,
+        "text": "import { execFile, execFileSync } from 'node:child_process'"
+      },
+      {
+        "file": "index.js",
+        "line": 151,
+        "text": "execFile('nvidia-smi', ['--query-gpu=power.draw,utilization.gpu', '--format=csv,noheader'], { timeout: 2500 }, (err, out) => {"
+      },
+      {
+        "file": "index.js",
+        "line": 224,
+        "text": "execFile('powershell.exe', ['-NoProfile', '-Command', ps], { timeout: 3500 }, (err, out) => {"
+      },
+      {
+        "file": "index.js",
+        "line": 281,
+        "text": "  execFile('powershell.exe', ['-NoProfile', '-Command', '(Get-CimInstance Win32_Processor | Measure-Object LoadPercentage -Average).Average'], { timeout: 3000 }"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [],
+  "setupHints": [],
+  "skippedEntries": []
+}

@@ -1,0 +1,88 @@
+{
+  "name": "dsh-review-panel",
+  "version": "0.2.2",
+  "scannedAt": "2026-12-29T08:42:42.518Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/client.js",
+        "line": 188,
+        "text": "      function loadCatStatus() { return fetch(\"/plugins/dsh-review/categories/status\", { cache: \"no-store\" }).then(function (r) { return r.json(); }).then(funct"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 198,
+        "text": "      function loadState() { return fetch(STATE_URL, { cache: \"no-store\" }).then(function (r) { return r.json(); }).then(function (j) { if (j && j.ok) setData(j"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 200,
+        "text": "        try { var j = await fetch(\"/plugins/dsh-review/distill/history\", { cache: \"no-store\" }).then(function (r) { return r.json(); }); if (j && j.ok) setDistH"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 249,
+        "text": "        loadState(); fetch(\"/plugins/dsh-review/config\", { cache: \"no-store\" }).then(function (r) { return r.json(); }).then(function (j) { if (j && j.ok && ali"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 250,
+        "text": "        fetch(\"/plugins/dsh-review/models\", { cache: \"no-store\" }).then(function (r) { return r.json(); }).then(function (j) { if (j && j.ok) setModelInfo(j); }"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/categories.js",
+        "line": 1,
+        "text": "import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';"
+      },
+      {
+        "file": "lib/categories.js",
+        "line": 21,
+        "text": "try { return JSON.parse(readFileSync(CACHE_FILE, 'utf8')); } catch { return {}; }"
+      },
+      {
+        "file": "lib/categories.js",
+        "line": 25,
+        "text": "try { mkdirSync(dirname(CACHE_FILE), { recursive: true }); writeFileSync(CACHE_FILE, JSON.stringify(map, null, 2), 'utf8'); return true; }"
+      },
+      {
+        "file": "lib/distill.js",
+        "line": 1,
+        "text": "import { mkdirSync, writeFileSync, existsSync, readdirSync, readFileSync } from 'node:fs';"
+      },
+      {
+        "file": "lib/distill.js",
+        "line": 58,
+        "text": "try { idx = JSON.parse(readFileSync(join(dir, 'index.json'), 'utf8')); } catch {}"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": false,
+    "evidence": []
+  },
+  "childProcess": {
+    "hit": false,
+    "evidence": []
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "llm",
+    "modelController",
+    "webServer"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

@@ -1,0 +1,85 @@
+{
+  "name": "dsh-whale-meeting",
+  "version": "0.1.4",
+  "scannedAt": "2026-12-29T08:42:36.856Z",
+  "icon": "dsh-whale-meeting.png",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 133,
+        "text": "res = await fetch(UI_API_URL, {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 6,
+        "text": "{ mkdirSync, writeFileSync, appendFileSync, rmSync, renameSync, readdirSync, readFileSync, existsSync, statSync, openSync, fsyncSync, closeSync } from 'node:fs'"
+      },
+      {
+        "file": "index.js",
+        "line": 166,
+        "text": "try { mkdirSync(DATA_ROOT, { recursive: true }); writeFileSync(join(DATA_ROOT, 'dev-token.txt'), DEV_TOKEN, 'utf8') } catch { /* ignore */ }"
+      },
+      {
+        "file": "index.js",
+        "line": 188,
+        "text": "function ensureDir(dir) { try { mkdirSync(dir, { recursive: true }) } catch { /* ignore */ } }"
+      },
+      {
+        "file": "index.js",
+        "line": 230,
+        "text": "try { appendFileSync(join(meetingDir(m.id), 'transcript.jsonl'), JSON.stringify(ev) + '\\n', 'utf8') } catch { /* ignore */ }"
+      },
+      {
+        "file": "index.js",
+        "line": 243,
+        "text": "const oldText = readFileSync(cur, 'utf8')"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 11,
+        "text": "export const inject = ['tools', 'agents', 'webServer', 'sessionController']"
+      },
+      {
+        "file": "index.js",
+        "line": 162,
+        "text": "const tools = ctx.tools"
+      },
+      {
+        "file": "index.js",
+        "line": 1755,
+        "text": "function reg(def) { disposers.push(tools.register(def)) }"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": false,
+    "evidence": []
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "agents",
+    "sessionController",
+    "tools",
+    "webServer"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

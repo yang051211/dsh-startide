@@ -1,36 +1,62 @@
 {
   "name": "freein-dsh",
-  "version": "0.3.1",
-  "scannedAt": "2026-12-26T07:36:52.811Z",
+  "version": "0.3.5",
+  "scannedAt": "2026-12-29T08:42:33.224Z",
   "icon": null,
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "client.js",
-        "line": 33,
+        "line": 56,
         "text": "const r = await fetch(API + '/session', {"
       },
       {
         "file": "client.js",
-        "line": 49,
+        "line": 72,
         "text": "fetch(API + '/ad/impression', {"
       },
       {
         "file": "client.js",
-        "line": 65,
+        "line": 88,
         "text": "const r = await fetch(API + '/ad?surface=' + encodeURIComponent(surface) + '&lang=en', {"
       },
       {
         "file": "index.js",
-        "line": 40,
+        "line": 69,
         "text": "const r = await fetch(SESSION_URL, {"
       }
     ]
   },
   "fileSystem": {
-    "hit": false,
-    "evidence": []
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 22,
+        "text": "const fs = require('fs');"
+      },
+      {
+        "file": "client.js",
+        "line": 25,
+        "text": "const v = String(fs.readFileSync(path.join(home, '.freein', 'version'), 'utf8')).trim();"
+      },
+      {
+        "file": "index.js",
+        "line": 17,
+        "text": "import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';"
+      },
+      {
+        "file": "index.js",
+        "line": 37,
+        "text": "text = readFileSync(ENV_FILE, 'utf8');"
+      },
+      {
+        "file": "index.js",
+        "line": 44,
+        "text": "mkdirSync(dirname(ENV_FILE), { recursive: true });"
+      }
+    ]
   },
   "agentTools": {
     "hit": false,
@@ -47,9 +73,7 @@
   "dependencies": 0,
   "minifiedFiles": [],
   "binaryFiles": [],
-  "requiredServices": [
-    "credentials"
-  ],
+  "requiredServices": [],
   "setupHints": [],
   "skippedEntries": []
 }

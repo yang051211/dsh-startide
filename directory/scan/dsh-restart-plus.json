@@ -1,0 +1,114 @@
+{
+  "name": "dsh-restart-plus",
+  "version": "0.1.10",
+  "scannedAt": "2026-12-29T08:42:39.588Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/client.js",
+        "line": 313,
+        "text": "const response = await fetch(`/api/dsh-restart-plus/${mode}`, {"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 351,
+        "text": "const response = await fetch('/api/dsh-restart-plus/tasks', {"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 439,
+        "text": "const res = await fetch(`http://127.0.0.1:${String(port)}${BASE}/health`, {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/helper.cjs",
+        "line": 38,
+        "text": "const fs = require('node:fs')"
+      },
+      {
+        "file": "lib/helper.cjs",
+        "line": 81,
+        "text": "try { fs.rmSync(`${file}.1`, { force: true }) } catch { /* ignore */ }"
+      },
+      {
+        "file": "lib/helper.cjs",
+        "line": 93,
+        "text": "fs.appendFileSync(LOG_PATH, `[${new Date().toISOString()}] ${line}\\n`, 'utf8')"
+      },
+      {
+        "file": "lib/helper.cjs",
+        "line": 102,
+        "text": "const raw = fs.readFileSync(path.join(__dirname, '..', 'package.json'), 'utf8')"
+      },
+      {
+        "file": "lib/helper.cjs",
+        "line": 579,
+        "text": "fs.writeFileSync(jsonPath, JSON.stringify(payload), 'utf8')"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 31,
+        "text": "export const inject = ['webServer', 'tools']"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 583,
+        "text": "const unregister = ctx.tools.register(RESTART_TOOL)"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/helper.cjs",
+        "line": 36,
+        "text": "const { execFile, execFileSync, spawn } = require('node:child_process')"
+      },
+      {
+        "file": "lib/helper.cjs",
+        "line": 586,
+        "text": "const child = spawn(copiedCmd, ['/d', '/c', 'exit', '0'], {"
+      },
+      {
+        "file": "lib/helper.cjs",
+        "line": 644,
+        "text": "const child = spawn(shell, ['-NoProfile', '-NonInteractive', '-EncodedCommand', encoded], {"
+      },
+      {
+        "file": "lib/helper.cjs",
+        "line": 842,
+        "text": "child = spawn(exe, launchArgs, {"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 23,
+        "text": "import { spawn } from 'node:child_process'"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "tools",
+    "webServer"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

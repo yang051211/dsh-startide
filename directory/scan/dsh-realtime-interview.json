@@ -1,7 +1,7 @@
 {
   "name": "dsh-realtime-interview",
-  "version": "0.9.0",
-  "scannedAt": "2026-12-22T02:01:38.025Z",
+  "version": "1.0.0",
+  "scannedAt": "2026-12-29T08:42:41.564Z",
   "icon": "dsh-realtime-interview.svg",
   "network": {
     "hit": true,
@@ -23,12 +23,12 @@
       },
       {
         "file": "client.js",
-        "line": 1005,
-        "text": "const response = await fetch(`${API}/${resource}${search}`, { credentials: 'same-origin' })"
+        "line": 1137,
+        "text": "const response = await fetch(`${API}/${resource}${search}`, {"
       },
       {
         "file": "client.js",
-        "line": 1013,
+        "line": 1148,
         "text": "const response = await fetch(`${API}/${resource}`, {"
       }
     ]
@@ -38,28 +38,28 @@
     "evidence": [
       {
         "file": "src/host/avatar.js",
-        "line": 27,
-        "text": "import { createReadStream, existsSync } from 'node:fs'"
+        "line": 3,
+        "text": "import { createReadStream } from 'node:fs'"
       },
       {
         "file": "src/host/avatar.js",
-        "line": 28,
-        "text": "import { readdir, readFile, stat } from 'node:fs/promises'"
+        "line": 4,
+        "text": "import { lstat, mkdir, mkdtemp, readdir, readFile, rm, stat, writeFile } from 'node:fs/promises'"
       },
       {
         "file": "src/host/avatar.js",
-        "line": 74,
-        "text": "const value = JSON.parse(await readFile(join(dir, 'avatar.json'), 'utf8'))"
+        "line": 79,
+        "text": "const manifest = parseManifest(await readFile(files[0], 'utf8'))"
       },
       {
-        "file": "src/host/camera-browser.js",
-        "line": 23,
-        "text": "import { existsSync } from 'node:fs'"
+        "file": "src/host/avatar.js",
+        "line": 401,
+        "text": "await mkdir(root, { recursive: true })"
       },
       {
-        "file": "src/host/camera-browser.js",
-        "line": 24,
-        "text": "import { mkdtemp, rm } from 'node:fs/promises'"
+        "file": "src/host/avatar.js",
+        "line": 407,
+        "text": "await mkdir(dirname(full), { recursive: true })"
       }
     ]
   },
@@ -73,8 +73,8 @@
       },
       {
         "file": "src/host/tools.js",
-        "line": 572,
-        "text": "const disposers = definitions.map(definition => ctx.tools.register(definition, { when }))"
+        "line": 649,
+        "text": "return ctx.tools.register(definition, { when })"
       },
       {
         "file": "tests/tools.test.js",
@@ -89,17 +89,17 @@
       {
         "file": "src/host/camera-browser.js",
         "line": 21,
-        "text": "import { spawn, spawnSync } from 'node:child_process'"
+        "text": "import { spawn } from 'node:child_process'"
       },
       {
         "file": "src/host/camera-browser.js",
-        "line": 212,
-        "text": "this.child = spawn(found.path, args, { stdio: 'ignore', windowsHide: true })"
+        "line": 134,
+        "text": "const killer = spawn('taskkill', ['/PID', String(child.pid), '/T', '/F'], { stdio: 'ignore', windowsHide: true })"
       },
       {
         "file": "src/host/camera-browser.js",
-        "line": 246,
-        "text": "try { spawnSync('taskkill', ['/PID', String(child.pid), '/T', '/F'], { stdio: 'ignore' }) } catch { /* 进程已退出 */ }"
+        "line": 291,
+        "text": "const child = spawn(path, args, { stdio: 'ignore', windowsHide: true })"
       },
       {
         "file": "src/host/camera.js",
@@ -108,7 +108,7 @@
       },
       {
         "file": "src/host/camera.js",
-        "line": 309,
+        "line": 312,
         "text": "child = spawn(command, args, { windowsHide: true })"
       }
     ]

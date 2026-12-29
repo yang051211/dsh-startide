@@ -1,0 +1,136 @@
+{
+  "name": "dsh-thesis-editor",
+  "version": "0.2.8",
+  "scannedAt": "2026-12-29T08:42:41.976Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 14,
+        "text": "{if(sl(n,document.baseURI)){let t=await fetch(n);if(!t.ok)throw new Error(t.statusText);switch(e){case\"arraybuffer\":return t.arrayBuffer();case\"blob\":return t.b"
+      },
+      {
+        "file": "client.js",
+        "line": 15,
+        "text": "his.baseUrl=e,this.isCompressed=t}async fetch({name:e}){if(!this.baseUrl)throw new Error(\"Ensure that the `cMapUrl` and `cMapPacked` API parameters are provided"
+      },
+      {
+        "file": "client.js",
+        "line": 310,
+        "text": "ndGroup(),n.gullet.beginGroup();var t=n.fetch().text;if(t===\"&\"||t===\"\\\\\\\\\")n.consume();else if(t===\"\\\\end\"){e[e.length-1].length===0&&e.pop();break}else throw "
+      },
+      {
+        "file": "client.js",
+        "line": 314,
+        "text": "}expect(e,t){if(t===void 0&&(t=!0),this.fetch().text!==e)throw new J(\"Expected '\"+e+\"', got '\"+this.fetch().text+\"'\",this.fetch());t&&this.consume()}consume(){t"
+      },
+      {
+        "file": "client.js",
+        "line": 321,
+        "text": "ON.stringify({action:n,args:e}),r=await fetch(Vl(\"api/dsh-thesis\"),{method:\"POST\",credentials:\"same-origin\",headers:{\"Content-Type\":\"application/json\"},body:i,k"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 15,
+        "text": "n){let t=await process.getBuiltinModule(\"fs\").promises.readFile(n);return new Uint8Array(t)}var am=class extends ou{},om=class extends ru{_createCanvas(e,t){ret"
+      },
+      {
+        "file": "compiler.js",
+        "line": 2,
+        "text": "import { promises as fs } from 'node:fs';"
+      },
+      {
+        "file": "compiler.js",
+        "line": 54,
+        "text": "if (target) await fs.mkdir(path.join(target, name), { recursive: true });"
+      },
+      {
+        "file": "compiler.js",
+        "line": 59,
+        "text": "const content = await fs.readFile(source);"
+      },
+      {
+        "file": "compiler.js",
+        "line": 62,
+        "text": "await fs.mkdir(path.dirname(path.join(target, name)), { recursive: true });"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 12,
+        "text": "export const inject = ['tools', 'connection'];"
+      },
+      {
+        "file": "index.js",
+        "line": 59,
+        "text": "const unrestrict = agent.ctx.tools.restrict({ allow: ['thesis_project'] });"
+      },
+      {
+        "file": "index.js",
+        "line": 60,
+        "text": "const unguard = agent.ctx.tools.guard(execution => execution.name === 'thesis_project' ? undefined : 'Folio writing sessions only use the thesis_project tool');"
+      },
+      {
+        "file": "index.js",
+        "line": 242,
+        "text": "ctx.tools.register(defineTool({"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "compiler.js",
+        "line": 1,
+        "text": "import { spawn } from 'node:child_process';"
+      },
+      {
+        "file": "compiler.js",
+        "line": 86,
+        "text": "const child = spawn(command, args, { cwd, env, detached: process.platform !== 'win32', stdio: ['ignore', 'pipe', 'pipe'] });"
+      },
+      {
+        "file": "compiler.js",
+        "line": 94,
+        "text": "const kill = spawn(path.join(env.SystemRoot, 'System32', 'taskkill.exe'), ['/PID', String(child.pid), '/T', '/F'], { windowsHide: true, stdio: 'ignore' });"
+      },
+      {
+        "file": "synctex.js",
+        "line": 1,
+        "text": "import { spawn } from 'node:child_process';"
+      },
+      {
+        "file": "synctex.js",
+        "line": 9,
+        "text": "const child = spawn('synctex', args, { cwd, env: { PATH: searchPath || process.env.PATH || '/usr/bin:/bin', HOME: cwd }, stdio: ['ignore', 'pipe', 'pipe'] });"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 3,
+  "minifiedFiles": [
+    "client.js"
+  ],
+  "binaryFiles": [],
+  "requiredServices": [
+    "connection",
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

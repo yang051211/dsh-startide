@@ -1,0 +1,136 @@
+{
+  "name": "dsh-hardening-kit",
+  "version": "0.2.1",
+  "scannedAt": "2026-12-29T08:42:43.170Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/canary.js",
+        "line": 8,
+        "text": "import { createServer } from 'node:http';"
+      },
+      {
+        "file": "lib/download.js",
+        "line": 4,
+        "text": "* It exists because Full access runs commands unconfined, so nothing else stops `curl -o` there."
+      },
+      {
+        "file": "lib/download.js",
+        "line": 8,
+        "text": "* is judged by the tool it runs, and what the text only mentions (`grep \"git clone\" README.md`, `echo curl -o`, a"
+      },
+      {
+        "file": "lib/download.js",
+        "line": 101,
+        "text": "* `release download -h`, `curl --help all`). An option, a URL, a path or anything else beside it is not: `-o --help` writes a"
+      },
+      {
+        "file": "lib/download.js",
+        "line": 259,
+        "text": "const CURL_CONFIG = '`curl --config` takes its options (which can name a file to write) from a file this rule cannot read';"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/bin/dsh-guarded.js",
+        "line": 32,
+        "text": "import { existsSync, mkdtempSync, realpathSync, rmSync, writeFileSync } from 'node:fs';"
+      },
+      {
+        "file": "lib/bin/dsh-guarded.js",
+        "line": 129,
+        "text": "writeFileSync(homePatch, '[]\\n', { mode: 0o600, flag: 'wx' });"
+      },
+      {
+        "file": "lib/bin/dsh-guarded.js",
+        "line": 142,
+        "text": "process.on('exit', () => rmSync(settingsDir, { recursive: true, force: true }));"
+      },
+      {
+        "file": "lib/bin/dsh-guarded.js",
+        "line": 144,
+        "text": "writeFileSync(file, JSON.stringify(settings, null, 2) + '\\n', { mode: 0o600 });"
+      },
+      {
+        "file": "lib/bin/harden-check.js",
+        "line": 13,
+        "text": "import { existsSync, readFileSync } from 'node:fs';"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": false,
+    "evidence": []
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/bin/dsh-guarded.js",
+        "line": 31,
+        "text": "import { spawn, spawnSync } from 'node:child_process';"
+      },
+      {
+        "file": "lib/bin/dsh-guarded.js",
+        "line": 84,
+        "text": "const dump = spawnSync(dsh, ['--profile', profile, '--dump-config'], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, timeout: 120_000 });"
+      },
+      {
+        "file": "lib/bin/dsh-guarded.js",
+        "line": 120,
+        "text": "const version = spawnSync(srt, ['--version'], { encoding: 'utf8', timeout: 30_000 });"
+      },
+      {
+        "file": "lib/bin/dsh-guarded.js",
+        "line": 154,
+        "text": "const child = spawn(command, commandArgs, { stdio: ['inherit', 'pipe', 'pipe'], env });"
+      },
+      {
+        "file": "lib/bin/harden-check.js",
+        "line": 12,
+        "text": "import { spawnSync } from 'node:child_process';"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [],
+  "setupHints": [
+    {
+      "file": "README.md",
+      "line": 34,
+      "text": "npm install -g dsh-hardening-kit"
+    },
+    {
+      "file": "README.md",
+      "line": 170,
+      "text": "npm install -g @anthropic-ai/sandbox-runtime     # or pass --srt /path/to/srt"
+    },
+    {
+      "file": "README.md",
+      "line": 301,
+      "text": "(`pip install -r requirements.txt`, `npm ci`, `make fetch`), a `curl` whose `~/.curlrc` names a file to write, and a"
+    },
+    {
+      "file": "README.md",
+      "line": 306,
+      "text": "registry on another host (`pip install --index-url https://other.example/simple name`), and a command typed into a"
+    },
+    {
+      "file": "README.md",
+      "line": 440,
+      "text": "- `pip download` and `pip wheel`, `pip install` (also `python -m pip`, `python -Im pip`, `python -mpip` and `uv pip`, with"
+    }
+  ],
+  "skippedEntries": []
+}

@@ -1,7 +1,7 @@
 {
   "name": "dsh-repo-push",
-  "version": "0.2.1",
-  "scannedAt": "2026-11-04T20:39:32.199Z",
+  "version": "0.5.10",
+  "scannedAt": "2026-12-29T08:42:44.033Z",
   "icon": null,
   "network": {
     "hit": false,
@@ -16,9 +16,24 @@
         "text": "import fs from 'node:fs'"
       },
       {
+        "file": "lib/git.js",
+        "line": 12,
+        "text": "import fs from 'node:fs'"
+      },
+      {
         "file": "lib/index.js",
         "line": 8,
         "text": "import fs from 'node:fs'"
+      },
+      {
+        "file": "lib/transport.js",
+        "line": 7,
+        "text": "import fs from 'node:fs'"
+      },
+      {
+        "file": "lib/transport.js",
+        "line": 113,
+        "text": "try { fs.rmSync(hooksDir, { recursive: true, force: true }) } catch { /* ignore */ }"
       }
     ]
   },
@@ -27,13 +42,18 @@
     "evidence": [
       {
         "file": "lib/index.js",
-        "line": 21,
+        "line": 25,
         "text": "export const inject = ['tools']"
       },
       {
         "file": "lib/index.js",
-        "line": 302,
+        "line": 498,
         "text": "ctx.tools.register({"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 524,
+        "text": "const off = ctx.tools.register(createSyncTool(config, errors, jobs))"
       }
     ]
   },
@@ -47,8 +67,13 @@
       },
       {
         "file": "lib/git.js",
-        "line": 25,
-        "text": "child = spawn(file, args, { cwd, env, windowsHide: true, stdio: ['pipe', 'pipe', 'pipe'] })"
+        "line": 318,
+        "text": "handle = runtime.spawn({"
+      },
+      {
+        "file": "test/run.mjs",
+        "line": 114,
+        "text": "spawn(spec) {"
       }
     ]
   },

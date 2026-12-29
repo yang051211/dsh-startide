@@ -1,0 +1,99 @@
+{
+  "name": "@sidady/dsh-llmwiki",
+  "version": "0.2.1",
+  "scannedAt": "2026-12-29T08:42:43.672Z",
+  "icon": "sidady__dsh-llmwiki.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 79,
+        "text": "const res = await fetch(ROUTE, {"
+      },
+      {
+        "file": "lib/bridge.js",
+        "line": 13,
+        "text": "const res = await fetch(`${BASE}/api/v1/status`, { signal: controller.signal });"
+      },
+      {
+        "file": "lib/bridge.js",
+        "line": 26,
+        "text": "const res = await fetch(`${BASE}/api/v1${endpoint}`, {"
+      },
+      {
+        "file": "lib/llm.js",
+        "line": 31,
+        "text": "        res = await fetch(url, { method: 'POST', headers, signal: controller.signal, body: JSON.stringify({ model: cfg.model, messages: [{ role: 'system', conte"
+      },
+      {
+        "file": "lib/workbench.js",
+        "line": 121,
+        "text": "return fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(Object.assign({action:action},payload||{}))})"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/engine.js",
+        "line": 9,
+        "text": "import fs from 'node:fs';"
+      },
+      {
+        "file": "lib/engine.js",
+        "line": 22,
+        "text": "const read = (p) => (fs.existsSync(p) ? fs.readFileSync(p, 'utf8') : '');"
+      },
+      {
+        "file": "lib/engine.js",
+        "line": 23,
+        "text": "const write = (p, data) => { fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, data, 'utf8'); };"
+      },
+      {
+        "file": "lib/engine.js",
+        "line": 93,
+        "text": "for (const k of KINDS) fs.mkdirSync(path.join(dir, 'wiki', k), { recursive: true });"
+      },
+      {
+        "file": "lib/engine.js",
+        "line": 94,
+        "text": "for (const k of ['sources', 'assets']) fs.mkdirSync(path.join(dir, 'raw', k), { recursive: true });"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 18,
+        "text": "export const inject = ['tools', 'webServer', 'systemPrompt'];"
+      },
+      {
+        "file": "index.js",
+        "line": 129,
+        "text": "ctx.tools.register({"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": false,
+    "evidence": []
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "systemPrompt",
+    "tools",
+    "webServer"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}
