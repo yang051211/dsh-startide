@@ -1,0 +1,82 @@
+{
+  "name": "dsh-council-room",
+  "version": "0.4.1",
+  "scannedAt": "2026-12-30T08:09:57.498Z",
+  "icon": "dsh-council-room.png",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "public/app.js",
+        "line": 326,
+        "text": "const res = await fetch(path, {"
+      },
+      {
+        "file": "server.mjs",
+        "line": 3,
+        "text": "import http from 'node:http';"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "server.mjs",
+        "line": 4,
+        "text": "import { readFile, stat } from 'node:fs/promises';"
+      },
+      {
+        "file": "server.mjs",
+        "line": 83,
+        "text": "const body = await readFile(filePath);"
+      },
+      {
+        "file": "server.mjs",
+        "line": 407,
+        "text": "const html = await readFile(join(publicDir, 'index.html'));"
+      },
+      {
+        "file": "server.mjs",
+        "line": 449,
+        "text": "const html = await readFile(join(publicDir, 'index.html'));"
+      },
+      {
+        "file": "src/dsh-runner.mjs",
+        "line": 12,
+        "text": "import { mkdtemp, rm, access, readFile, writeFile } from 'node:fs/promises';"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": false,
+    "evidence": []
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "src/dsh-runner.mjs",
+        "line": 11,
+        "text": "import { spawn } from 'node:child_process';"
+      },
+      {
+        "file": "src/dsh-runner.mjs",
+        "line": 260,
+        "text": "child = spawn("
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "webServer"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

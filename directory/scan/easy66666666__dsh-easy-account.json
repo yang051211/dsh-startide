@@ -1,0 +1,105 @@
+{
+  "name": "@easy66666666/dsh-easy-account",
+  "version": "0.1.6",
+  "scannedAt": "2026-12-30T08:09:57.820Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/client-src/admin-lock.js",
+        "line": 49,
+        "text": "var r = await fetch(`/easy-admin-lock/api/state`, { credentials: `same-origin` })"
+      },
+      {
+        "file": "lib/client-src/admin-lock.js",
+        "line": 227,
+        "text": "fetch(`/dsh-easy-account/api/me`, { credentials: `same-origin` })"
+      },
+      {
+        "file": "lib/client-src/always-allow.js",
+        "line": 35,
+        "text": "var r = await fetch(`/easy-always-allow/api/` + path, Object.assign({"
+      },
+      {
+        "file": "lib/client-src/rbac.js",
+        "line": 34,
+        "text": "var r = await fetch(`/dsh-easy-account/api/` + path, Object.assign({"
+      },
+      {
+        "file": "lib/client-src/remote-machines.js",
+        "line": 47,
+        "text": "var r = await fetch(path, { credentials: `same-origin` })"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/features/always-allow/index.js",
+        "line": 26,
+        "text": "import fs from 'node:fs'"
+      },
+      {
+        "file": "lib/features/always-allow/index.js",
+        "line": 52,
+        "text": "try { fs.appendFileSync(dbgFile, `[${new Date().toISOString()}] ${message}\\n`) } catch { /* 探针不影响主链 */ }"
+      },
+      {
+        "file": "lib/features/always-allow/index.js",
+        "line": 73,
+        "text": "const data = JSON.parse(fs.readFileSync(ownersFile, 'utf8'))"
+      },
+      {
+        "file": "lib/features/always-allow/index.js",
+        "line": 89,
+        "text": "fs.mkdirSync(path.dirname(ownersFile), { recursive: true })"
+      },
+      {
+        "file": "lib/features/always-allow/index.js",
+        "line": 92,
+        "text": "fs.writeFileSync(tmp, JSON.stringify({ owners: rows }, null, 2))"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/features/rbac/index.js",
+        "line": 96,
+        "text": "// 挂在宿主 webserver/request 瀑布事件上（官方插件同用法，见 dsh-mcp-client）："
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/features/workspace/index.js",
+        "line": 19,
+        "text": "import { spawn } from 'node:child_process'"
+      },
+      {
+        "file": "lib/features/workspace/index.js",
+        "line": 234,
+        "text": "const p = spawn('du', ['-sk', '--', dir])"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 1,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "typertGateway",
+    "webServer",
+    "workspaceRegistry"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

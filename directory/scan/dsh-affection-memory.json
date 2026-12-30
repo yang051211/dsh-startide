@@ -1,0 +1,71 @@
+{
+  "name": "dsh-affection-memory",
+  "version": "0.1.2",
+  "scannedAt": "2026-12-30T08:10:05.995Z",
+  "icon": null,
+  "network": {
+    "hit": false,
+    "evidence": []
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 8,
+        "text": "import { mkdirSync, existsSync, readFileSync, appendFileSync, writeFileSync } from 'node:fs';"
+      },
+      {
+        "file": "index.js",
+        "line": 23,
+        "text": "try { mkdirSync(DIR, { recursive: true }); } catch { /* ignore */ }"
+      },
+      {
+        "file": "index.js",
+        "line": 31,
+        "text": "const lines = readFileSync(TIMELINE, 'utf8').split('\\n').filter(Boolean);"
+      },
+      {
+        "file": "index.js",
+        "line": 38,
+        "text": "if (existsSync(BONDS)) BOND = { ...BOND, ...JSON.parse(readFileSync(BONDS, 'utf8')) };"
+      },
+      {
+        "file": "index.js",
+        "line": 45,
+        "text": "writeFileSync(BONDS, JSON.stringify(BOND, null, 2), 'utf8');"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 11,
+        "text": "export const inject = ['tools'];"
+      },
+      {
+        "file": "index.js",
+        "line": 261,
+        "text": "const ds = tools.map((t) => ctx.tools.register(t));"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": false,
+    "evidence": []
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 1,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

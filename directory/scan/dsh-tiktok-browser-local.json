@@ -1,14 +1,19 @@
 {
   "name": "dsh-tiktok-browser-local",
-  "version": "0.2.9",
-  "scannedAt": "2026-12-23T07:36:58.851Z",
+  "version": "0.3.2",
+  "scannedAt": "2026-12-30T08:09:58.465Z",
   "icon": "dsh-tiktok-browser-local.svg",
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "browser-host.mjs",
-        "line": 216,
+        "line": 350,
+        "text": "const response = await fetch(`${endpoint}/json/version`, { signal: AbortSignal.timeout(2000) });"
+      },
+      {
+        "file": "browser-host.mjs",
+        "line": 568,
         "text": "const response = await fetch(`${endpoint}/json/version`, { signal: AbortSignal.timeout(2000) });"
       },
       {
@@ -17,19 +22,14 @@
         "text": "const res = await fetch(target, {"
       },
       {
-        "file": "proxy-check.mjs",
-        "line": 3,
-        "text": "import http from 'node:http';"
+        "file": "collect/archive.mjs",
+        "line": 339,
+        "text": "const res = await globalThis.fetch(url, {"
       },
       {
-        "file": "proxy-check.mjs",
-        "line": 159,
-        "text": "const request = http.request({"
-      },
-      {
-        "file": "services/aix-adapter.mjs",
-        "line": 229,
-        "text": "const response = await fetch(`https://api-h2.tiktokv.com/aweme/v1/feed/${query}`, {"
+        "file": "core.mjs",
+        "line": 653,
+        "text": "const res = await globalThis.fetch('https://socialpeta.com/en', {"
       }
     ]
   },
@@ -43,22 +43,22 @@
       },
       {
         "file": "browser-host.mjs",
-        "line": 42,
+        "line": 137,
         "text": "const parsed = JSON.parse(readFileSync(file, 'utf8'));"
       },
       {
         "file": "browser-host.mjs",
-        "line": 52,
+        "line": 147,
         "text": "rmSync(file, { force: true });"
       },
       {
         "file": "browser-host.mjs",
-        "line": 59,
+        "line": 154,
         "text": "mkdirSync(controlDir, { recursive: true });"
       },
       {
         "file": "browser-host.mjs",
-        "line": 62,
+        "line": 157,
         "text": "writeFileSync(tmp, JSON.stringify(state, null, 2), 'utf8');"
       }
     ]
@@ -84,27 +84,27 @@
       {
         "file": "browser-host.mjs",
         "line": 4,
-        "text": "import { spawn } from 'node:child_process';"
+        "text": "import { execFileSync, spawn } from 'node:child_process';"
       },
       {
         "file": "browser-host.mjs",
-        "line": 167,
+        "line": 512,
         "text": "const child = spawn(installation.path, args, { detached: false, stdio: 'ignore', windowsHide: false });"
       },
       {
         "file": "collect/frames.mjs",
-        "line": 4,
-        "text": "import { execFileSync } from 'node:child_process';"
+        "line": 5,
+        "text": "import { execFile, execFileSync } from 'node:child_process';"
       },
       {
-        "file": "collect/pipeline.mjs",
-        "line": 14,
+        "file": "collect/frames.mjs",
+        "line": 275,
+        "text": "const child = execFile("
+      },
+      {
+        "file": "collect/mp4-probe.mjs",
+        "line": 6,
         "text": "import { spawnSync } from 'node:child_process';"
-      },
-      {
-        "file": "collect/pipeline.mjs",
-        "line": 58,
-        "text": "const result = spawnSync("
       }
     ]
   },
@@ -112,7 +112,7 @@
     "hit": false,
     "evidence": []
   },
-  "dependencies": 1,
+  "dependencies": 2,
   "minifiedFiles": [],
   "binaryFiles": [],
   "requiredServices": [],

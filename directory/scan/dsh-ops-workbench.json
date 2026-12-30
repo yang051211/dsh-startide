@@ -1,0 +1,70 @@
+{
+  "name": "dsh-ops-workbench",
+  "version": "1.8.1",
+  "scannedAt": "2026-12-30T08:10:04.422Z",
+  "icon": "dsh-ops-workbench.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 1439,
+        "text": "response = await fetch(url, init)"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/files.js",
+        "line": 144,
+        "text": "export async function readFile(pool, profile, secret, { path: input } = {}) {"
+      },
+      {
+        "file": "lib/files.js",
+        "line": 171,
+        "text": "export async function writeFile(pool, profile, secret, { path: input, content, mtime, encoding = 'utf8' } = {}) {"
+      },
+      {
+        "file": "lib/service.js",
+        "line": 1,
+        "text": "import { mkdir } from 'node:fs/promises'"
+      },
+      {
+        "file": "lib/service.js",
+        "line": 51,
+        "text": "this.ready = this.store.init().then(() => mkdir(this.workspaceDir, { recursive: true }))"
+      },
+      {
+        "file": "lib/service.js",
+        "line": 219,
+        "text": "const data = await readFile(this.pool, profile, secret, options)"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 31,
+        "text": "() => toolCtx.tools.register(createTool(service, ctx)),"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": false,
+    "evidence": []
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 1,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [],
+  "setupHints": [],
+  "skippedEntries": []
+}

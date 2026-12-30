@@ -1,0 +1,112 @@
+{
+  "name": "@huantian/dsh-ht-better-hyperv",
+  "version": "0.1.1",
+  "scannedAt": "2026-12-30T08:10:04.559Z",
+  "icon": "huantian__dsh-ht-better-hyperv.svg",
+  "network": {
+    "hit": false,
+    "evidence": []
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "src/executor.js",
+        "line": 14,
+        "text": "import { mkdtemp, writeFile, readFile, rm } from 'node:fs/promises'"
+      },
+      {
+        "file": "src/executor.js",
+        "line": 176,
+        "text": "await writeFile(scriptPath, '\\uFEFF' + wrapScript(body, resultPath), 'utf8')"
+      },
+      {
+        "file": "src/executor.js",
+        "line": 219,
+        "text": "const text = stripBom(await readFile(resultPath, 'utf8'))"
+      },
+      {
+        "file": "src/executor.js",
+        "line": 238,
+        "text": "await rm(dir, { recursive: true, force: true }).catch(() => {})"
+      },
+      {
+        "file": "src/local-config.js",
+        "line": 28,
+        "text": "import { mkdir, readFile, rename, writeFile } from 'node:fs/promises'"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 27,
+        "text": "export const inject = ['tools']"
+      },
+      {
+        "file": "src/tools/credential.js",
+        "line": 20,
+        "text": "ctx.tools.register({"
+      },
+      {
+        "file": "src/tools/credential.js",
+        "line": 69,
+        "text": "ctx.tools.register({"
+      },
+      {
+        "file": "src/tools/exec.js",
+        "line": 70,
+        "text": "ctx.tools.register({"
+      },
+      {
+        "file": "src/tools/host-exec.js",
+        "line": 233,
+        "text": "ctx.tools.register({"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "src/executor.js",
+        "line": 13,
+        "text": "import { spawn } from 'node:child_process'"
+      },
+      {
+        "file": "src/executor.js",
+        "line": 26,
+        "text": "* @param {import('node:child_process').ChildProcess} child"
+      },
+      {
+        "file": "src/executor.js",
+        "line": 32,
+        "text": "const killer = spawn('taskkill.exe', ['/PID', String(pid), '/T', '/F'], {"
+      },
+      {
+        "file": "src/executor.js",
+        "line": 62,
+        "text": "/** @type {import('node:child_process').ChildProcessWithoutNullStreams} */"
+      },
+      {
+        "file": "src/executor.js",
+        "line": 65,
+        "text": "child = spawn(exe, args, { windowsHide, stdio: ['ignore', 'pipe', 'pipe'] })"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

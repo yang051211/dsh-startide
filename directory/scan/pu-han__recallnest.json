@@ -1,0 +1,123 @@
+{
+  "name": "@pu-han/recallnest",
+  "version": "0.0.4",
+  "scannedAt": "2026-12-30T08:10:02.629Z",
+  "icon": "pu-han__recallnest.png",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/client.js",
+        "line": 761,
+        "text": "const res = await fetch(`${API}/${method}`, {"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 4047,
+        "text": "const res = await fetch(`${API}/audit/export?${queryParams('')}&format=${format}`);"
+      },
+      {
+        "file": "lib/panel.js",
+        "line": 75,
+        "text": "const res = await fetch(`https://registry.npmjs.org/${encodeURIComponent(UPDATE_NPM_PACKAGE)}/latest`, {"
+      },
+      {
+        "file": "lib/panel.js",
+        "line": 94,
+        "text": "const res = await fetch(`https://api.github.com/repos/${UPDATE_REPO}/releases/latest`, {"
+      },
+      {
+        "file": "lib/provider/embed-server.js",
+        "line": 62,
+        "text": "const res = await fetch(url, { signal: AbortSignal.timeout(timeoutMs) });"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/inject/session-state-store.js",
+        "line": 2,
+        "text": "import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';"
+      },
+      {
+        "file": "lib/inject/session-state-store.js",
+        "line": 111,
+        "text": "const text = readFileSync(this.file, 'utf8');"
+      },
+      {
+        "file": "lib/inject/session-state-store.js",
+        "line": 213,
+        "text": "appendFileSync(this.file, text, 'utf8');"
+      },
+      {
+        "file": "lib/inject/session-state-store.js",
+        "line": 234,
+        "text": "rmSync(this.file, { force: true });"
+      },
+      {
+        "file": "lib/inject/session-state-store.js",
+        "line": 235,
+        "text": "rmSync(`${this.file}.tmp`, { force: true });"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/tools/apply.js",
+        "line": 6,
+        "text": "export const inject = ['tools', 'memory'];"
+      },
+      {
+        "file": "lib/tools/apply.js",
+        "line": 103,
+        "text": "ctx.tools.register(defineTool({"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/provider/embed-install.js",
+        "line": 2,
+        "text": "import { spawn, spawnSync } from 'node:child_process';"
+      },
+      {
+        "file": "lib/provider/embed-install.js",
+        "line": 89,
+        "text": "const result = spawnSync(command, ['-p'], { encoding: 'utf8', timeout: 3000 });"
+      },
+      {
+        "file": "lib/provider/embed-install.js",
+        "line": 1001,
+        "text": "child = spawn(command.file, command.args, {"
+      },
+      {
+        "file": "lib/provider/embed-server.js",
+        "line": 2,
+        "text": "import { spawn as nodeSpawn, spawnSync,                                      } from 'node:child_process';"
+      },
+      {
+        "file": "lib/provider/embed-server.js",
+        "line": 93,
+        "text": "const result = spawnSync(command, args, { timeout: timeoutMs, windowsHide: true, encoding: 'utf8' });"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [
+    "lib/client.js"
+  ],
+  "binaryFiles": [],
+  "requiredServices": [],
+  "setupHints": [],
+  "skippedEntries": []
+}

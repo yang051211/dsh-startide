@@ -1,0 +1,82 @@
+{
+  "name": "dsh-form-pilot",
+  "version": "0.0.3",
+  "scannedAt": "2026-12-30T08:10:04.813Z",
+  "icon": "dsh-form-pilot.svg",
+  "network": {
+    "hit": false,
+    "evidence": []
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 18,
+        "text": "import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'"
+      },
+      {
+        "file": "index.js",
+        "line": 50,
+        "text": "mkdirSync(dir, { recursive: true })"
+      },
+      {
+        "file": "index.js",
+        "line": 57,
+        "text": "try { return { ...DEFAULTS, ...JSON.parse(readFileSync(settingsPath(), 'utf8')) } }"
+      },
+      {
+        "file": "index.js",
+        "line": 71,
+        "text": "writeFileSync(settingsPath(), JSON.stringify(next, null, 2), 'utf8')"
+      },
+      {
+        "file": "lib/backend.mjs",
+        "line": 9,
+        "text": "import { existsSync, readFileSync, writeFileSync, mkdirSync, rmSync } from 'node:fs'"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 33,
+        "text": "export const inject = ['tools']"
+      },
+      {
+        "file": "index.js",
+        "line": 346,
+        "text": "ctx.effect(() => ctx.tools.register(tool), `form-pilot: ${tool.name}`)"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/backend.mjs",
+        "line": 10,
+        "text": "import { spawn } from 'node:child_process'"
+      },
+      {
+        "file": "lib/backend.mjs",
+        "line": 109,
+        "text": "const child = spawn(exe, args, { stdio: 'ignore', windowsHide: false })"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

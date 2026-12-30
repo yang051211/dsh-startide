@@ -1,0 +1,110 @@
+{
+  "name": "dsh-draw-meme",
+  "version": "1.0.6",
+  "scannedAt": "2026-12-30T08:10:02.979Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 77,
+        "text": "fetch('/dsh-draw-meme-api')"
+      },
+      {
+        "file": "client.js",
+        "line": 128,
+        "text": "const r = await fetch('/dsh-draw-meme-api', {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/host.js",
+        "line": 27,
+        "text": "import { existsSync, mkdirSync, readFileSync, writeFileSync, copyFileSync, readdirSync } from 'node:fs'"
+      },
+      {
+        "file": "lib/host.js",
+        "line": 47,
+        "text": "return JSON.parse(readFileSync(配置文件, 'utf8'))"
+      },
+      {
+        "file": "lib/host.js",
+        "line": 97,
+        "text": "const j = JSON.parse(readFileSync(档, 'utf8'))"
+      },
+      {
+        "file": "lib/host.js",
+        "line": 196,
+        "text": "try { mkdirSync(临时, { recursive: true }) } catch { /* 建不了就靠下面兜底 */ }"
+      },
+      {
+        "file": "lib/host.js",
+        "line": 253,
+        "text": "try { mkdirSync(临时, { recursive: true }) } catch { /* 建不了就靠兜底 */ }"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/host.js",
+        "line": 42,
+        "text": "export const inject = ['tools', 'webServer']"
+      },
+      {
+        "file": "lib/host.js",
+        "line": 385,
+        "text": "等工具就绪(ctx, 'draw_meme', () => ctx.tools.register(defineTool({"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/host.js",
+        "line": 26,
+        "text": "import { spawn } from 'node:child_process'"
+      },
+      {
+        "file": "lib/host.js",
+        "line": 149,
+        "text": "子 = spawn(命令, ['-c', 'import sys;print(sys.executable)'], { windowsHide: true })"
+      },
+      {
+        "file": "lib/host.js",
+        "line": 211,
+        "text": "子 = spawn(python, [Python脚本, ...参数], { cwd: 插件根, env, windowsHide: true })"
+      },
+      {
+        "file": "lib/host.js",
+        "line": 261,
+        "text": "const 子 = spawn(python, [Worker脚本], { cwd: 插件根, env, windowsHide: true })"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "tools",
+    "webServer"
+  ],
+  "setupHints": [
+    {
+      "file": "README.md",
+      "line": 51,
+      "text": "1. `pip install` 缺的依赖（torch / diffusers / peft / Pillow / numpy / safetensors）"
+    }
+  ],
+  "skippedEntries": []
+}
