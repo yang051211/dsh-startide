@@ -1,34 +1,34 @@
 {
   "name": "dsh-tm-guard",
-  "version": "0.2.10",
-  "scannedAt": "2026-10-30T23:38:28.574Z",
+  "version": "0.4.0",
+  "scannedAt": "2026-12-30T21:03:16.940Z",
   "icon": null,
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "lib/classifier.js",
-        "line": 748,
+        "line": 750,
         "text": "// curl -o/--output SEPARATE values (`-o /tmp/x`): the download lands on a"
       },
       {
         "file": "lib/classifier.js",
-        "line": 749,
+        "line": 751,
         "text": "// local path, so it must be extracted or legitimate `curl -o /tmp/x`"
       },
       {
         "file": "lib/classifier.js",
-        "line": 1650,
+        "line": 1652,
         "text": "// net/tls/dns/worker_threads) are deliberately NOT here — require('http')"
       },
       {
         "file": "lib/classifier.js",
-        "line": 1718,
+        "line": 1720,
         "text": "// Y3: root-name closure (const g=globalThis; const h=g; h.fetch(URL)) —"
       },
       {
         "file": "lib/classifier.js",
-        "line": 1858,
+        "line": 1860,
         "text": "// K2: root-variable member calls (const g=globalThis; g.fetch(URL)) —"
       }
     ]
@@ -37,29 +37,29 @@
     "hit": true,
     "evidence": [
       {
+        "file": "lib/allowlist.js",
+        "line": 17,
+        "text": "import { lstatSync, readFileSync, realpathSync, statSync } from 'node:fs'"
+      },
+      {
+        "file": "lib/allowlist.js",
+        "line": 598,
+        "text": "const m = /gitdir:\\s*(.+)/.exec(readFileSync(dot, 'utf8'))"
+      },
+      {
+        "file": "lib/allowlist.js",
+        "line": 610,
+        "text": "const p = readFileSync(join(dir, 'commondir'), 'utf8').trim()"
+      },
+      {
+        "file": "lib/allowlist.js",
+        "line": 666,
+        "text": "text = readFileSync(file, 'utf8')"
+      },
+      {
         "file": "lib/audit.js",
         "line": 24,
         "text": "} from 'node:fs'"
-      },
-      {
-        "file": "lib/audit.js",
-        "line": 176,
-        "text": "mkdirSync(this.dir, { recursive: true })"
-      },
-      {
-        "file": "lib/audit.js",
-        "line": 187,
-        "text": "if (!existsSync(this.dir)) mkdirSync(this.dir, { recursive: true })"
-      },
-      {
-        "file": "lib/audit.js",
-        "line": 221,
-        "text": "appendFileSync(this.logPath, line, 'utf8')"
-      },
-      {
-        "file": "lib/audit.js",
-        "line": 298,
-        "text": "content = readFileSync(this.logPath, 'utf8')"
       }
     ]
   },
@@ -78,17 +78,17 @@
       },
       {
         "file": "lib/index.js",
-        "line": 1763,
+        "line": 1798,
         "text": "ctx.tools.register("
       },
       {
         "file": "lib/index.js",
-        "line": 1801,
+        "line": 1836,
         "text": "ctx.tools.register("
       },
       {
         "file": "lib/index.js",
-        "line": 1823,
+        "line": 1858,
         "text": "ctx.tools.register("
       }
     ]
@@ -98,27 +98,27 @@
     "evidence": [
       {
         "file": "lib/classifier.js",
-        "line": 1248,
+        "line": 1250,
         "text": "* `node --input-type=module -e \"import('child_process')…\"` took `-e` as the"
       },
       {
         "file": "lib/classifier.js",
-        "line": 1395,
+        "line": 1397,
         "text": "// node spawn/execFile with separate args array: spawn('rm',['-rf','/tmp/x'])"
       },
       {
         "file": "lib/classifier.js",
-        "line": 1427,
+        "line": 1429,
         "text": "// node: child_process.execSync('cmd') / exec('cmd') string forms"
       },
       {
         "file": "lib/classifier.js",
-        "line": 1595,
+        "line": 1597,
         "text": "// (import('child_process').then(m=>m.execSync(...))); read-only imports"
       },
       {
         "file": "lib/classifier.js",
-        "line": 1653,
+        "line": 1655,
         "text": "// import('http')/import('child_process') trip the dynamic-import net."
       }
     ]
@@ -139,6 +139,12 @@
   "requiredServices": [
     "tools"
   ],
-  "setupHints": [],
+  "setupHints": [
+    {
+      "file": "README.md",
+      "line": 364,
+      "text": "per or quoting (`env/nohup/command bash setup.sh`, `bash '…'`, `bash read.txt`, `python3 tool`), and `-c` after the operand is treated as a script argument, not"
+    }
+  ],
   "skippedEntries": []
 }

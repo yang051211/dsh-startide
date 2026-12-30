@@ -1,0 +1,74 @@
+{
+  "name": "@yfwu2020/dsh-gpt-web",
+  "version": "0.2.1",
+  "scannedAt": "2026-12-30T21:03:20.486Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/client.js",
+        "line": 795,
+        "text": "\"    fetch(src).then(function (response) {\","
+      },
+      {
+        "file": "src/client/index.js",
+        "line": 802,
+        "text": "//   ① guest 侧：在图上按下/开始拖时 `fetch(blobUrl)` → `FileReader` → dataURL 存进"
+      },
+      {
+        "file": "src/client/index.js",
+        "line": 936,
+        "text": "'    fetch(src).then(function (response) {',"
+      },
+      {
+        "file": "tests/smoke.mjs",
+        "line": 465,
+        "text": "check('guest 脚本必须 fetch blob', guestImage.includes('fetch(src)'))"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "scripts/build.mjs",
+        "line": 3,
+        "text": "import { rmSync } from 'node:fs'"
+      },
+      {
+        "file": "scripts/build.mjs",
+        "line": 9,
+        "text": "rmSync(join(ROOT, 'lib'), { recursive: true, force: true })"
+      },
+      {
+        "file": "tests/smoke.mjs",
+        "line": 6,
+        "text": "import fs from 'node:fs'"
+      },
+      {
+        "file": "tests/smoke.mjs",
+        "line": 12,
+        "text": "const source = fs.readFileSync(join(ROOT, 'lib/client.js'), 'utf8')"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": false,
+    "evidence": []
+  },
+  "childProcess": {
+    "hit": false,
+    "evidence": []
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [],
+  "setupHints": [],
+  "skippedEntries": []
+}

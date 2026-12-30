@@ -1,7 +1,7 @@
 {
   "name": "dsh-voice-engine",
-  "version": "0.9.9",
-  "scannedAt": "2026-12-29T00:03:28.857Z",
+  "version": "0.12.0",
+  "scannedAt": "2026-12-30T21:03:15.440Z",
   "icon": null,
   "network": {
     "hit": true,
@@ -28,7 +28,7 @@
       },
       {
         "file": "lib/client.js",
-        "line": 600,
+        "line": 1732,
         "text": "    const res = await fetch(API, { method: \"POST\", credentials: \"same-origin\", headers: { \"content-type\": \"application/octet-stream\", \"x-voice-upload-name\": enc"
       }
     ]
@@ -73,22 +73,22 @@
       },
       {
         "file": "lib/index.js",
-        "line": 27,
+        "line": 32,
         "text": "export const inject = ['tools']"
       },
       {
         "file": "lib/index.js",
-        "line": 147,
+        "line": 162,
         "text": "if (typeof ctx.tools?.guard === 'function') {"
       },
       {
         "file": "lib/index.js",
-        "line": 148,
-        "text": "ctx.tools.guard(voiceGuard)"
+        "line": 163,
+        "text": "ctx.tools.guard(exec => settingsCached().strictGuard ? voiceGuard(exec) : undefined)"
       },
       {
         "file": "lib/tools.js",
-        "line": 820,
+        "line": 872,
         "text": "return defs.map((def) => ctx.tools.register(def))"
       }
     ]
@@ -96,6 +96,11 @@
   "childProcess": {
     "hit": true,
     "evidence": [
+      {
+        "file": "lib/asr/live.js",
+        "line": 1,
+        "text": "import { fork } from 'node:child_process'"
+      },
       {
         "file": "lib/asr/local.js",
         "line": 9,
@@ -108,18 +113,13 @@
       },
       {
         "file": "lib/asr/worker.js",
-        "line": 74,
-        "text": "  const ff = spawn(opt.ffmpeg, ['-hide_banner', '-nostdin', '-i', opt.file, '-vn', '-ac', '1', '-ar', String(RATE), '-f', 'f32le', 'pipe:1'], { stdio: ['ignore'"
+        "line": 39,
+        "text": "  const ff = spawn(opt.ffmpeg, ['-hide_banner', '-nostdin', '-protocol_whitelist', 'file,pipe', '-i', opt.file, '-vn', '-ac', '1', '-ar', String(RATE), '-f', 'f"
       },
       {
         "file": "lib/checks.js",
         "line": 12,
         "text": "import { spawn } from 'node:child_process'"
-      },
-      {
-        "file": "lib/checks.js",
-        "line": 29,
-        "text": "const child = spawn(bin, ['-loglevel', 'error', '-i', file, '-f', 'wav', '-ac', '1', '-ar', '16000', '-'], { stdio: ['ignore', 'pipe', 'ignore'] })"
       }
     ]
   },

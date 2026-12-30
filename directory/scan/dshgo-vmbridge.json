@@ -1,39 +1,65 @@
 {
   "name": "dshgo-vmbridge",
-  "version": "1.0.0",
-  "scannedAt": "2026-12-23T00:39:22.213Z",
+  "version": "2.0.8",
+  "scannedAt": "2026-12-30T21:03:12.034Z",
   "icon": null,
   "network": {
-    "hit": false,
-    "evidence": []
+    "hit": true,
+    "evidence": [
+      {
+        "file": "install.sh",
+        "line": 3,
+        "text": "# Usage: curl -fsSL https://raw.githubusercontent.com/xqe-bkflda/dshgo-vmbridge/main/install.sh | sh"
+      },
+      {
+        "file": "install.sh",
+        "line": 32,
+        "text": "curl -fsSL \"$URL\" -o \"$TMP/repo.tar.gz\" || die \"download failed\""
+      },
+      {
+        "file": "install.sh",
+        "line": 34,
+        "text": "wget -qO \"$TMP/repo.tar.gz\" \"$URL\" || die \"download failed\""
+      },
+      {
+        "file": "lib/dl_worker.mjs",
+        "line": 8,
+        "text": "import http from 'node:http'"
+      },
+      {
+        "file": "lib/dl_worker.mjs",
+        "line": 43,
+        "text": "const r = await fetch(url, { method: 'HEAD', redirect: 'follow' })"
+      }
+    ]
   },
   "fileSystem": {
     "hit": true,
     "evidence": [
       {
-        "file": "lib/index.js",
-        "line": 13,
+        "file": "lib/android_install.js",
+        "line": 2,
         "text": "import fs from 'node:fs'"
       },
       {
-        "file": "lib/index.js",
-        "line": 29,
-        "text": "try { return JSON.parse(fs.readFileSync(STATE, 'utf8')) } catch { return {} }"
+        "file": "lib/android_install.js",
+        "line": 24,
+        "text": "try { fs.mkdirSync(JOBS, { recursive: true }) } catch {}"
       },
       {
-        "file": "lib/index.js",
-        "line": 32,
-        "text": "try { fs.writeFileSync(STATE, JSON.stringify(s, null, 2)) } catch {}"
+        "file": "lib/android_install.js",
+        "line": 28,
+        "text": "try { return JSON.parse(fs.readFileSync(path.join(JOBS, f), 'utf8')) } catch { return null }"
       },
       {
-        "file": "lib/index.js",
-        "line": 117,
-        "text": "try { fs.mkdirSync(path.join(os.tmpdir(), 'vmbridge'), { recursive: true }) } catch {}"
+        "file": "lib/android_install.js",
+        "line": 55,
+        "text": "const cur = JSON.parse(fs.readFileSync(file, 'utf8'))"
       },
       {
-        "file": "lib/index.js",
-        "line": 382,
-        "text": "try { fs.appendFileSync(dbgFile, line) } catch {}"
+        "file": "lib/android_install.js",
+        "line": 59,
+        "text": "fs.writeFileSync(file, JSON.stringify(cur, null, 2))"
       }
     ]
   },
@@ -41,19 +67,29 @@
     "hit": true,
     "evidence": [
       {
-        "file": "lib/index.js",
-        "line": 21,
+        "file": "lib/android_install.js",
+        "line": 107,
+        "text": "ctx.tools.register(defineTool({"
+      },
+      {
+        "file": "lib/android.js",
+        "line": 23,
         "text": "// cordis 靠这个数组把服务注入进 apply 的 ctx；不写就拿不到 ctx.tools"
       },
       {
-        "file": "lib/index.js",
-        "line": 22,
+        "file": "lib/android.js",
+        "line": 24,
         "text": "export const inject = ['tools']"
       },
       {
-        "file": "lib/index.js",
-        "line": 386,
+        "file": "lib/android.js",
+        "line": 485,
         "text": "const reg = (t) => { ctx.tools.register(t) }"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 13,
+        "text": "export const inject = ['tools']"
       }
     ]
   },
@@ -61,14 +97,29 @@
     "hit": true,
     "evidence": [
       {
-        "file": "lib/index.js",
-        "line": 17,
-        "text": "import { execFile, execFileSync } from 'node:child_process'"
+        "file": "lib/android_install.js",
+        "line": 5,
+        "text": "import { spawn } from 'node:child_process'"
       },
       {
-        "file": "lib/index.js",
-        "line": 67,
-        "text": "execFile(ADB, args, {"
+        "file": "lib/android_install.js",
+        "line": 84,
+        "text": "const p = spawn(process.execPath, [WORKER, file, path.join(JOBS, `${id}.log`)], { detached: true, stdio: ['ignore', log, log] })"
+      },
+      {
+        "file": "lib/android_worker.mjs",
+        "line": 6,
+        "text": "import { spawn } from 'node:child_process'"
+      },
+      {
+        "file": "lib/android_worker.mjs",
+        "line": 34,
+        "text": "const p = spawn('curl', args)"
+      },
+      {
+        "file": "lib/android_worker.mjs",
+        "line": 60,
+        "text": "const p = spawn('curl', ['-sS', '-L', '-r', '0-0', '-D', '-', '-o', '/dev/null', '--max-time', '25', url])"
       }
     ]
   },
@@ -78,26 +129,14 @@
   },
   "dependencies": 0,
   "minifiedFiles": [],
-  "binaryFiles": [],
+  "binaryFiles": [
+    "assets/7zip/7z2606-arm64.exe",
+    "assets/pntview.exe",
+    "assets/pntwatch.exe"
+  ],
   "requiredServices": [
     "tools"
   ],
-  "setupHints": [
-    {
-      "file": "README.md",
-      "line": 69,
-      "text": "cp -r dshgo-vmbridge \"$DSH_HOME/dsh-go/plugins/local-vmbridge\""
-    },
-    {
-      "file": "README.md",
-      "line": 72,
-      "text": "dsh plugin --profile web add \"$DSH_HOME/dsh-go/plugins/local-vmbridge\""
-    },
-    {
-      "file": "README.md",
-      "line": 77,
-      "text": "也可以直接把本目录软链到 `$DSH_HOME/dsh-go/plugins/local-vmbridge` 再执行第 2 步。"
-    }
-  ],
+  "setupHints": [],
   "skippedEntries": []
 }

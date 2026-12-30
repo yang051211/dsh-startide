@@ -1,0 +1,119 @@
+{
+  "name": "dsh-storyboard-forge",
+  "version": "0.1.0",
+  "scannedAt": "2026-12-30T21:03:19.884Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/client.js",
+        "line": 334,
+        "text": "const response = await fetch(API + path, {"
+      },
+      {
+        "file": "lib/client/api.js",
+        "line": 91,
+        "text": "const response = await fetch(API + path, {"
+      },
+      {
+        "file": "lib/core/comfy/client.js",
+        "line": 41,
+        "text": "const res = await fetch(this.url + path, { ...init, signal: AbortSignal.timeout(timeoutMs) });"
+      },
+      {
+        "file": "lib/core/comfy/client.js",
+        "line": 106,
+        "text": "const res = await fetch(this.url + '/upload/image', { method: 'POST', body: form, signal: AbortSignal.timeout(120000) });"
+      },
+      {
+        "file": "lib/core/comfy/client.js",
+        "line": 197,
+        "text": "const res = await fetch(this.url + '/view?' + query.toString(), { signal: AbortSignal.timeout(timeoutMs) });"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/core/cache.js",
+        "line": 10,
+        "text": "import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';"
+      },
+      {
+        "file": "lib/core/cache.js",
+        "line": 56,
+        "text": "const entry = JSON.parse(readFileSync(manifest, 'utf8'));"
+      },
+      {
+        "file": "lib/core/cache.js",
+        "line": 73,
+        "text": "mkdirSync(dir, { recursive: true });"
+      },
+      {
+        "file": "lib/core/cache.js",
+        "line": 104,
+        "text": "writeFileSync(this.manifestPath(fingerprint), JSON.stringify(entry, null, 2), 'utf8');"
+      },
+      {
+        "file": "lib/core/cache.js",
+        "line": 168,
+        "text": "const parsed = JSON.parse(readFileSync(path, 'utf8'));"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 15,
+        "text": "export const inject = ['tools', 'webServer'];"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 174,
+        "text": "ctx.effect(() => ctx.tools.register(defineTool({"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 201,
+        "text": "ctx.effect(() => ctx.tools.register(defineTool({"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 274,
+        "text": "ctx.effect(() => ctx.tools.register(defineTool({"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/core/providers/mock.js",
+        "line": 11,
+        "text": "import { spawnSync } from 'node:child_process';"
+      },
+      {
+        "file": "lib/core/providers/mock.js",
+        "line": 53,
+        "text": "const run = spawnSync(ffmpeg, args, { encoding: 'utf8', timeout: 120000 });"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "tools",
+    "webServer"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

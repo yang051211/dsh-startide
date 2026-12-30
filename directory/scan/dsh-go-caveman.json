@@ -1,0 +1,78 @@
+{
+  "name": "dsh-go-caveman",
+  "version": "0.1.1",
+  "scannedAt": "2026-12-30T21:03:20.340Z",
+  "icon": null,
+  "network": {
+    "hit": false,
+    "evidence": []
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/store.js",
+        "line": 8,
+        "text": "import { mkdir, readFile, writeFile } from 'node:fs/promises'"
+      },
+      {
+        "file": "lib/store.js",
+        "line": 27,
+        "text": "await mkdir(CACHE_DIR, { recursive: true })"
+      },
+      {
+        "file": "lib/store.js",
+        "line": 30,
+        "text": "await writeFile(file, body, 'utf8')"
+      },
+      {
+        "file": "lib/store.js",
+        "line": 37,
+        "text": "return await readFile(path.join(CACHE_DIR, `${id}.txt`), 'utf8')"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 16,
+        "text": "export const inject = ['tools', 'systemPrompt']"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 110,
+        "text": "ctx.tools.register({"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": false,
+    "evidence": []
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "systemPrompt",
+    "tools"
+  ],
+  "setupHints": [
+    {
+      "file": "README.md",
+      "line": 29,
+      "text": "cp -r dsh-go-caveman \"$DSH_HOME/dsh-go/plugins/dsh-go-caveman\""
+    },
+    {
+      "file": "README.md",
+      "line": 30,
+      "text": "dsh plugin --profile web add \"$DSH_HOME/dsh-go/plugins/dsh-go-caveman\""
+    }
+  ],
+  "skippedEntries": []
+}

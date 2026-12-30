@@ -1,0 +1,120 @@
+{
+  "name": "workbuddy-to-dsh",
+  "version": "1.31.3",
+  "scannedAt": "2026-12-30T21:03:10.498Z",
+  "icon": "workbuddy-to-dsh.png",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "bridge/workbuddy-bridge.mjs",
+        "line": 28,
+        "text": "import { createServer, request as httpRequest } from 'node:http';"
+      },
+      {
+        "file": "bridge/workbuddy-bridge.mjs",
+        "line": 29,
+        "text": "import { request as httpsRequest } from 'node:https';"
+      },
+      {
+        "file": "bridge/workbuddy-bridge.mjs",
+        "line": 30,
+        "text": "import { Agent as HttpAgent } from 'node:http';"
+      },
+      {
+        "file": "bridge/workbuddy-bridge.mjs",
+        "line": 31,
+        "text": "import { Agent as HttpsAgent } from 'node:https';"
+      },
+      {
+        "file": "bridge/workbuddy-bridge.mjs",
+        "line": 5879,
+        "text": "'X-Requested-With': 'XMLHttpRequest',"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "bridge/launch.mjs",
+        "line": 13,
+        "text": "import { readFileSync, statSync } from 'node:fs';"
+      },
+      {
+        "file": "bridge/launch.mjs",
+        "line": 46,
+        "text": "const hash = createHash('sha256').update(readFileSync(config.paths.bridgeScript)).digest('hex').slice(0, 16);"
+      },
+      {
+        "file": "bridge/miora-media-core.mjs",
+        "line": 18,
+        "text": "} from 'node:fs';"
+      },
+      {
+        "file": "bridge/miora-media-core.mjs",
+        "line": 19,
+        "text": "import { readFile, stat as statFile } from 'node:fs/promises';"
+      },
+      {
+        "file": "bridge/miora-media-core.mjs",
+        "line": 526,
+        "text": "* **先看大小再读内容**。原先直接 `readFile()` 拿到 Buffer 之后才比 maxBytes："
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "dsh-plugin/lib/index.js",
+        "line": 2480,
+        "text": "tools.register(definition);"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "bridge/launch.mjs",
+        "line": 11,
+        "text": "import { spawn } from 'node:child_process';"
+      },
+      {
+        "file": "bridge/launch.mjs",
+        "line": 61,
+        "text": "const spawned = spawn(process.execPath, [config.paths.bridgeScript], {"
+      },
+      {
+        "file": "bridge/turing-device.mjs",
+        "line": 25,
+        "text": "import { spawn as spawnChild, execFileSync } from 'node:child_process';"
+      },
+      {
+        "file": "bridge/workbuddy-bridge.mjs",
+        "line": 38,
+        "text": "import { spawn } from 'node:child_process';"
+      },
+      {
+        "file": "bridge/workbuddy-bridge.mjs",
+        "line": 2205,
+        "text": "*   stdio?: import('node:child_process').StdioOptions,"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [
+    "dsh-plugin/lib/client.js"
+  ],
+  "binaryFiles": [],
+  "requiredServices": [
+    "llm"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}
