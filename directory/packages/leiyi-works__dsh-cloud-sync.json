@@ -1,11 +1,11 @@
 {
   "name": "@leiyi-works/dsh-cloud-sync",
-  "latest": "0.16.17",
-  "published": 1798012228,
+  "latest": "0.16.18",
+  "published": 1798723952,
   "created": 1794651866,
-  "modified": "2026-12-23T07:50:29.158Z",
+  "modified": "2026-12-31T13:32:33.116Z",
   "displayName": null,
-  "description": "cloud-sync 0.16.17：修两个长期存在、平时不显眼但会咬人的同步缺陷。① 会话日志墓碑里的 id 原来只登记裸 uuid，而 pull 的 projcache / session 日志拦截键带 session- 前缀，两处比较永远不命中；新机 known 为空时会把已删会话残留的投影缓存当新文件拉回，出现「只有标题、没有正文」的幽灵。现在两种写法都登记，孤儿 projcache 不再落到新机。② mergeArchiveState 现在过滤超过 30 天的 unarchive 记录（与 pr",
+  "description": "cloud-sync 0.16.18：修 DSH 0.4.0-rc.2 工作区接口升级后的兼容问题（2026-12-31 实测：外星人笔电升级后，同步来的「ss健康方案」「力量方案」两个会话掉进「未分组」）。① DSH 0.4 的 workspace 实体不再有 path 字段，主目录改由 registry.environments.mainDirectory(defaultEnvironmentId) 提供；旧代码在 readRegistryLayout / captureLayoutState / a",
   "author": "leiyi-works",
   "keywords": [
     "dsh-plugin",
@@ -21,6 +21,11 @@
   "isBundle": true,
   "deprecated": false,
   "versions": [
+    {
+      "version": "0.16.18",
+      "publishTimestamp": 1798723952,
+      "enginesDsh": null
+    },
     {
       "version": "0.16.17",
       "publishTimestamp": 1798012228,
@@ -164,11 +169,6 @@
     {
       "version": "0.15.15",
       "publishTimestamp": 1795873162,
-      "enginesDsh": null
-    },
-    {
-      "version": "0.15.14",
-      "publishTimestamp": 1795872509,
       "enginesDsh": null
     }
   ]
