@@ -1,0 +1,74 @@
+{
+  "name": "dsh-ai-intel",
+  "version": "0.8.2",
+  "scannedAt": "2026-12-31T08:12:40.571Z",
+  "icon": "dsh-ai-intel.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "src/collectors/github.js",
+        "line": 250,
+        "text": "const response = await fetch(`${API}/search/repositories?${query}`, {"
+      },
+      {
+        "file": "src/collectors/http.js",
+        "line": 16,
+        "text": "const response = await fetch(url, {"
+      },
+      {
+        "file": "src/rpc.js",
+        "line": 24,
+        "text": "async fetch(request) {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 1,
+        "text": "import { mkdir } from 'node:fs/promises';"
+      },
+      {
+        "file": "index.js",
+        "line": 16,
+        "text": "await mkdir(dataDir, { recursive: true, mode: 0o700 });"
+      },
+      {
+        "file": "src/settings.js",
+        "line": 1,
+        "text": "import { readFile, writeFile, rename, rm } from 'node:fs/promises';"
+      },
+      {
+        "file": "src/settings.js",
+        "line": 147,
+        "text": "await writeFile(temp, `${JSON.stringify(value, null, 2)}\\n`, { encoding: 'utf8', mode: 0o600 });"
+      },
+      {
+        "file": "src/settings.js",
+        "line": 155,
+        "text": "parsed = JSON.parse(await readFile(path, 'utf8'));"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": false,
+    "evidence": []
+  },
+  "childProcess": {
+    "hit": false,
+    "evidence": []
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 3,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [],
+  "setupHints": [],
+  "skippedEntries": []
+}

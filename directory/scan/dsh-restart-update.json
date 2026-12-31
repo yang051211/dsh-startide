@@ -1,0 +1,105 @@
+{
+  "name": "dsh-restart-update",
+  "version": "0.2.0",
+  "scannedAt": "2026-12-31T08:12:40.740Z",
+  "icon": "dsh-restart-update.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 240,
+        "text": "statusStore.inflight = fetch(ROUTE, { cache: 'no-store', signal: AbortSignal.timeout(STATUS_TIMEOUT_MS) })"
+      },
+      {
+        "file": "client.js",
+        "line": 257,
+        "text": "const response = await fetch(ROUTE, {"
+      },
+      {
+        "file": "client.js",
+        "line": 276,
+        "text": "const response = await fetch(ROUTE, { cache: 'no-store' })"
+      },
+      {
+        "file": "index.js",
+        "line": 16,
+        "text": "import { get as httpsGet } from 'node:https'"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 15,
+        "text": "import { mkdirSync, readFileSync, realpathSync } from 'node:fs'"
+      },
+      {
+        "file": "index.js",
+        "line": 155,
+        "text": "const lines = readFileSync(path, 'utf8').trimEnd().split('\\n')"
+      },
+      {
+        "file": "index.js",
+        "line": 180,
+        "text": "return JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')).version"
+      },
+      {
+        "file": "index.js",
+        "line": 188,
+        "text": "return JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')).engines?.node"
+      },
+      {
+        "file": "index.js",
+        "line": 200,
+        "text": "text = readFileSync('/proc/self/cgroup', 'utf8')"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": false,
+    "evidence": []
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 14,
+        "text": "import { spawn } from 'node:child_process'"
+      },
+      {
+        "file": "index.js",
+        "line": 219,
+        "text": "const child = spawn('sh', ['-c', script, process.execPath, ...process.argv.slice(1)], {"
+      },
+      {
+        "file": "index.js",
+        "line": 244,
+        "text": "const child = spawn('systemd-run', ["
+      },
+      {
+        "file": "index.js",
+        "line": 269,
+        "text": "child = spawn(command, args, { env: process.env })"
+      },
+      {
+        "file": "index.js",
+        "line": 715,
+        "text": "const child = spawn('/bin/sh', ['-c', script, process.execPath, ...process.argv.slice(1)], {"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [],
+  "setupHints": [],
+  "skippedEntries": []
+}

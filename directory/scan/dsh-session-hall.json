@@ -1,0 +1,117 @@
+{
+  "name": "dsh-session-hall",
+  "version": "0.1.2",
+  "scannedAt": "2026-12-31T08:12:40.868Z",
+  "icon": "dsh-session-hall.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 85,
+        "text": "fetch(url, { cache: 'no-store' }).catch(() => {})"
+      },
+      {
+        "file": "client.js",
+        "line": 240,
+        "text": "return fetch(STATE_PATHS[index], { cache: 'no-store' }).then((response) => {"
+      },
+      {
+        "file": "client.js",
+        "line": 516,
+        "text": "fetch('/api/session-hall/restart', { method: 'POST', cache: 'no-store' })"
+      },
+      {
+        "file": "index.js",
+        "line": 15,
+        "text": "import { createServer } from 'node:http'"
+      },
+      {
+        "file": "index.js",
+        "line": 1456,
+        "text": "async fetch() {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 14,
+        "text": "import { appendFile, copyFile, mkdir, readFile, rename, stat, writeFile } from 'node:fs/promises'"
+      },
+      {
+        "file": "index.js",
+        "line": 168,
+        "text": "const payload = await readFile(join(dshHome(), 'storages', 'workspace.json'), 'utf8')"
+      },
+      {
+        "file": "index.js",
+        "line": 205,
+        "text": "await readFile(stateFile())"
+      },
+      {
+        "file": "index.js",
+        "line": 211,
+        "text": "await mkdir(dataDir, { recursive: true })"
+      },
+      {
+        "file": "index.js",
+        "line": 224,
+        "text": "await mkdir(dirname(file), { recursive: true })"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 20,
+        "text": "export const inject = ['agents', 'tools', 'workingDirectory', 'sessionQuery', 'webServer']"
+      },
+      {
+        "file": "index.js",
+        "line": 1276,
+        "text": "ctx.tools.register(toolDefinition("
+      },
+      {
+        "file": "index.js",
+        "line": 1303,
+        "text": "ctx.tools.register(toolDefinition("
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 13,
+        "text": "import { spawn } from 'node:child_process'"
+      },
+      {
+        "file": "index.js",
+        "line": 1376,
+        "text": "const child = spawn(file, args, { stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true })"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "agents",
+    "sessionQuery",
+    "tools",
+    "webServer",
+    "workingDirectory"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

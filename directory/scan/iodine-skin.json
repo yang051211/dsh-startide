@@ -1,0 +1,97 @@
+{
+  "name": "iodine-skin",
+  "version": "0.7.1",
+  "scannedAt": "2026-12-31T08:12:42.387Z",
+  "icon": "iodine-skin.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "plugin/client.js",
+        "line": 645,
+        "text": "const response = await fetch(meta.src, { method: 'HEAD', cache: 'no-store' })"
+      },
+      {
+        "file": "plugin/client.js",
+        "line": 648,
+        "text": "// No fetch (test DOM) or a transport failure: let the media element"
+      },
+      {
+        "file": "plugin/client.js",
+        "line": 1305,
+        "text": "const response = await fetch('/iodine-skin/packs/status', { cache: 'no-store' })"
+      },
+      {
+        "file": "plugin/client.js",
+        "line": 1323,
+        "text": "const response = await fetch(`/iodine-skin/packs/${pack.id}/loop.mp4`, {"
+      },
+      {
+        "file": "plugin/index.js",
+        "line": 188,
+        "text": "const response = await fetch(spec.url, { signal: AbortSignal.timeout(120_000) })"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "plugin/index.js",
+        "line": 12,
+        "text": "import { createReadStream } from 'node:fs'"
+      },
+      {
+        "file": "plugin/index.js",
+        "line": 13,
+        "text": "import { mkdir, rename, stat, unlink, writeFile } from 'node:fs/promises'"
+      },
+      {
+        "file": "plugin/index.js",
+        "line": 123,
+        "text": "try { await unlink(temporary) } catch { /* already gone */ }"
+      },
+      {
+        "file": "plugin/index.js",
+        "line": 185,
+        "text": "await mkdir(dirname(spec.target), { recursive: true })"
+      },
+      {
+        "file": "plugin/index.js",
+        "line": 192,
+        "text": "await writeFile(temporary, body)"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": false,
+    "evidence": []
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "plugin/index.js",
+        "line": 14,
+        "text": "import { spawn } from 'node:child_process'"
+      },
+      {
+        "file": "plugin/index.js",
+        "line": 72,
+        "text": "child = spawn(binary, args, { stdio: 'ignore', windowsHide: true })"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "webServer"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

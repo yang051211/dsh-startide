@@ -1,35 +1,35 @@
 {
   "name": "dsh-my-phone",
-  "version": "2.0.2",
-  "scannedAt": "2026-12-03T09:11:14.068Z",
-  "icon": "dsh-my-phone.svg",
+  "version": "2.1.1",
+  "scannedAt": "2026-12-31T08:12:40.341Z",
+  "icon": "dsh-my-phone.png",
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "src/diag.js",
-        "line": 148,
-        "text": "return fetch('/__myphone/diag/time', { cache: 'no-store' })"
+        "line": 157,
+        "text": "return fetch('/__myphone/diag/time', { cache: 'no-store', signal: ctrl ? ctrl.signal : undefined })"
       },
       {
         "file": "src/diag.js",
-        "line": 177,
+        "line": 215,
         "text": "return fetch(t.url, opt)"
       },
       {
         "file": "src/diag.js",
-        "line": 239,
+        "line": 280,
         "text": "fetch('/__myphone/diag/report', {"
       },
       {
         "file": "src/gate.js",
-        "line": 1,
+        "line": 3,
         "text": "import http from 'node:http'"
       },
       {
         "file": "src/gate.js",
-        "line": 1192,
-        "text": "const upstream = http.request("
+        "line": 4,
+        "text": "import https from 'node:https'"
       }
     ]
   },
@@ -38,28 +38,28 @@
     "evidence": [
       {
         "file": "src/gate.js",
-        "line": 4,
+        "line": 6,
         "text": "import fs from 'node:fs'"
       },
       {
         "file": "src/gate.js",
-        "line": 621,
+        "line": 491,
         "text": "fs.appendFileSync(file, chunks.join(''))"
       },
       {
         "file": "src/gate.js",
-        "line": 668,
+        "line": 538,
         "text": "fs.mkdirSync(dir, { recursive: true })"
       },
       {
         "file": "src/gate.js",
-        "line": 693,
+        "line": 563,
         "text": "fs.mkdirSync(dir, { recursive: true })"
       },
       {
         "file": "src/gate.js",
-        "line": 1441,
-        "text": "const bytes = fs.readFileSync(file)"
+        "line": 957,
+        "text": "const phoneVersion = JSON.parse(fs.readFileSync(new URL('../package.json', import.meta.url), 'utf8')).version"
       }
     ]
   },
@@ -72,18 +72,18 @@
     "evidence": [
       {
         "file": "src/tunnel.js",
-        "line": 4,
+        "line": 5,
         "text": "import { spawn, spawnSync } from 'node:child_process'"
       },
       {
         "file": "src/tunnel.js",
-        "line": 59,
+        "line": 60,
         "text": "const child = spawn("
       },
       {
         "file": "src/tunnel.js",
-        "line": 200,
-        "text": "const res = spawnSync('powershell.exe', ['-NoProfile', '-NonInteractive', '-Command', script], {"
+        "line": 180,
+        "text": "const res = spawnSync(shell, ['-NoProfile', '-NonInteractive', '-Command', script], {"
       }
     ]
   },

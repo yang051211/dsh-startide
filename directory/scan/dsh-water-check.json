@@ -1,0 +1,77 @@
+{
+  "name": "dsh-water-check",
+  "version": "0.4.8",
+  "scannedAt": "2026-12-31T08:12:42.073Z",
+  "icon": "dsh-water-check.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/client.js",
+        "line": 306,
+        "text": "const fetchImpl = options.fetchImpl ?? ((...args) => globalThis.fetch(...args));"
+      },
+      {
+        "file": "src/client.mjs",
+        "line": 276,
+        "text": "const fetchImpl = options.fetchImpl ?? ((...args) => globalThis.fetch(...args))"
+      },
+      {
+        "file": "src/standalone/transport.mjs",
+        "line": 532,
+        "text": "const response = await fetch(url, {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "bin/water-check-mcp.mjs",
+        "line": 10,
+        "text": "import { readFileSync } from 'node:fs'"
+      },
+      {
+        "file": "bin/water-check-mcp.mjs",
+        "line": 22,
+        "text": "const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'))"
+      },
+      {
+        "file": "bin/water-check.mjs",
+        "line": 9,
+        "text": "import { writeFile } from 'node:fs/promises'"
+      },
+      {
+        "file": "bin/water-check.mjs",
+        "line": 428,
+        "text": "await writeFile(args.json, JSON.stringify({ ok: true, job }, null, 2), 'utf8')"
+      },
+      {
+        "file": "scripts/build.mjs",
+        "line": 6,
+        "text": "import { readFile, writeFile } from 'node:fs/promises'"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": false,
+    "evidence": []
+  },
+  "childProcess": {
+    "hit": false,
+    "evidence": []
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "llm",
+    "webServer"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

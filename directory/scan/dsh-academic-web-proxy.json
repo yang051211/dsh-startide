@@ -1,14 +1,14 @@
 {
   "name": "dsh-academic-web-proxy",
-  "version": "0.2.2",
-  "scannedAt": "2026-12-04T22:15:45.157Z",
+  "version": "0.2.4",
+  "scannedAt": "2026-12-31T08:12:39.401Z",
   "icon": null,
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "client.js",
-        "line": 308,
+        "line": 314,
         "text": "const requestFetch = options.fetch || ((...args) => fetch(...args));"
       }
     ]
@@ -16,6 +16,16 @@
   "fileSystem": {
     "hit": true,
     "evidence": [
+      {
+        "file": "src/browser-dependency.js",
+        "line": 1,
+        "text": "import { lstat, open } from 'node:fs/promises';"
+      },
+      {
+        "file": "src/browser-dependency.js",
+        "line": 22,
+        "text": "const data = JSON.parse(await file.readFile('utf8'));"
+      },
       {
         "file": "src/desktop-bridge.js",
         "line": 1,
@@ -30,16 +40,6 @@
         "file": "src/download-monitor.js",
         "line": 2,
         "text": "import { lstat, readdir, realpath } from 'node:fs/promises';"
-      },
-      {
-        "file": "src/file-renamer.js",
-        "line": 1,
-        "text": "import { constants } from 'node:fs';"
-      },
-      {
-        "file": "src/file-renamer.js",
-        "line": 2,
-        "text": "import { lstat, open, realpath, link, unlink } from 'node:fs/promises';"
       }
     ]
   },
@@ -49,27 +49,27 @@
       {
         "file": "src/browser-tools.js",
         "line": 9,
-        "text": "if (typeof ctx.tools?.get !== 'function') return unavailable;"
+        "text": "const get = name => ctx.tools.get('dsh_browser_' + name, agent, toolSet);"
+      },
+      {
+        "file": "src/browser-tools.js",
+        "line": 10,
+        "text": "const registered = name => get(name) || (toolSet && ctx.tools.get('dsh_browser_' + name, agent))"
       },
       {
         "file": "src/browser-tools.js",
         "line": 11,
-        "text": "const available = OPERATIONS.filter(operation => ctx.tools.get(prefix + operation, agent));"
+        "text": "|| parents.some(scope => ctx.tools.get('dsh_browser_' + name, scope));"
       },
       {
         "file": "src/browser-tools.js",
-        "line": 12,
-        "text": "stered = available.length || [...scopeChainOf(agent).slice(1), undefined].some(scope => OPERATIONS.some(operation => ctx.tools.get(prefix + operation, scope)));"
+        "line": 23,
+        "text": "if (typeof ctx.tools?.get !== 'function') return unavailable;"
       },
       {
-        "file": "src/index.js",
-        "line": 13,
-        "text": "export const inject = ['tools', 'systemPrompt', 'profileContext'];"
-      },
-      {
-        "file": "src/save-notice.js",
-        "line": 74,
-        "text": "if (!ctx.tools.get('ask_user_question', exec.agent, exec.toolSet)) { hold.cardUnavailable = true; return view(exec); }"
+        "file": "src/browser-tools.js",
+        "line": 26,
+        "text": "const available = OPERATIONS.filter(operation => ctx.tools.get(prefix + operation, agent, toolSet));"
       }
     ]
   },
@@ -81,7 +81,7 @@
     "hit": false,
     "evidence": []
   },
-  "dependencies": 1,
+  "dependencies": 2,
   "minifiedFiles": [],
   "binaryFiles": [],
   "requiredServices": [

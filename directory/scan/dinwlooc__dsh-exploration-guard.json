@@ -1,0 +1,98 @@
+{
+  "name": "@dinwlooc/dsh-exploration-guard",
+  "version": "1.1.1",
+  "scannedAt": "2026-12-31T08:12:37.329Z",
+  "icon": "dinwlooc__dsh-exploration-guard.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 22,
+        "text": "fetch(API, { method: \"POST\", headers: { \"content-type\": \"application/json\", accept: \"application/json\" }, body: JSON.stringify(patch) })"
+      },
+      {
+        "file": "client.js",
+        "line": 61,
+        "text": "fetch(API, { headers: { accept: \"application/json\" } })"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 14,
+        "text": "import fs from 'node:fs';"
+      },
+      {
+        "file": "index.js",
+        "line": 55,
+        "text": "const parsed = JSON.parse(fs.readFileSync(configFile(), 'utf8'));"
+      },
+      {
+        "file": "index.js",
+        "line": 64,
+        "text": "fs.mkdirSync(path.dirname(file), { recursive: true });"
+      },
+      {
+        "file": "index.js",
+        "line": 65,
+        "text": "fs.writeFileSync(file, JSON.stringify(values, null, 2), 'utf8');"
+      },
+      {
+        "file": "settings.js",
+        "line": 6,
+        "text": "import fs from 'node:fs';"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 6,
+        "text": "// 否决走 ctx.tools.guard（同步、单调）；PTC 软阈值告警走 agent/request 的 developer/message"
+      },
+      {
+        "file": "index.js",
+        "line": 22,
+        "text": "export const inject = ['tools', 'webServer'];"
+      },
+      {
+        "file": "index.js",
+        "line": 223,
+        "text": "ctx.tools.guard((exec) => {"
+      },
+      {
+        "file": "index.js",
+        "line": 569,
+        "text": "const entries = ctx.tools.getAll(agent);"
+      },
+      {
+        "file": "index.js",
+        "line": 663,
+        "text": "const entries = ctx.tools.getAll(agent);"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": false,
+    "evidence": []
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "tools",
+    "webServer"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

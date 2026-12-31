@@ -1,0 +1,90 @@
+{
+  "name": "dsh-session-rollover",
+  "version": "1.2.3",
+  "scannedAt": "2026-12-31T08:12:39.361Z",
+  "icon": "dsh-session-rollover.png",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 328,
+        "text": "const response = await fetch(action ? API : `${API}?session=${encodeURIComponent(sessionId)}`, action ? {"
+      },
+      {
+        "file": "scripts/dsh-contracts.mjs",
+        "line": 11,
+        "text": "const response = await fetch(url, {signal: AbortSignal.timeout(30000)});"
+      },
+      {
+        "file": "scripts/dsh-contracts.mjs",
+        "line": 50,
+        "text": "const response = await fetch(metadata.dist.tarball, {signal: AbortSignal.timeout(30000)});"
+      },
+      {
+        "file": "src/client/rollover-ui.js",
+        "line": 22,
+        "text": "const response = await fetch(action ? API : `${API}?session=${encodeURIComponent(sessionId)}`, action ? {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "scripts/build-client.mjs",
+        "line": 2,
+        "text": "import {readFileSync, writeFileSync} from 'node:fs';"
+      },
+      {
+        "file": "scripts/build-client.mjs",
+        "line": 4,
+        "text": "const template = readFileSync(new URL('src/client/toast-client.js', root), 'utf8');"
+      },
+      {
+        "file": "scripts/build-client.mjs",
+        "line": 5,
+        "text": "const ui = readFileSync(new URL('src/client/rollover-ui.js', root), 'utf8').replace('export function createRolloverUI', 'function createRolloverUI');"
+      },
+      {
+        "file": "scripts/build-client.mjs",
+        "line": 6,
+        "text": "const {version} = JSON.parse(readFileSync(new URL('package.json', root), 'utf8'));"
+      },
+      {
+        "file": "scripts/build-client.mjs",
+        "line": 11,
+        "text": "if (readFileSync(path, 'utf8') !== output) throw new Error('client.js is stale; run npm run build');"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": false,
+    "evidence": []
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "scripts/check-package.mjs",
+        "line": 6,
+        "text": "import {execFile} from 'node:child_process';"
+      },
+      {
+        "file": "scripts/dsh-contracts.mjs",
+        "line": 4,
+        "text": "import {execFile} from 'node:child_process';"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [],
+  "setupHints": [],
+  "skippedEntries": []
+}
