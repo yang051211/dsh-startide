@@ -1,7 +1,7 @@
 {
   "name": "agent-lavatory",
-  "version": "0.4.1",
-  "scannedAt": "2026-12-27T23:47:40.098Z",
+  "version": "0.4.2",
+  "scannedAt": "2026-12-31T21:18:09.977Z",
   "icon": null,
   "network": {
     "hit": false,
@@ -26,14 +26,14 @@
         "text": "y { const fs = process.getBuiltinModule('node:fs'); const path = process.getBuiltinModule('node:path'); const launcher = process.getBuiltinModule('node:module')"
       },
       {
-        "file": "plugin/hooks/md-nudge.mjs",
-        "line": 2,
+        "file": "plugin/feature-settings.mjs",
+        "line": 1,
         "text": "import fs from 'node:fs';"
       },
       {
         "file": "plugin/hooks/md-nudge.mjs",
-        "line": 40,
-        "text": "const raw = fs.readFileSync(0, 'utf8').trim();"
+        "line": 2,
+        "text": "import fs from 'node:fs';"
       }
     ]
   },
@@ -51,24 +51,29 @@
     "hit": true,
     "evidence": [
       {
+        "file": "src/cli/setup.mjs",
+        "line": 1,
+        "text": "import { spawnSync } from 'node:child_process';"
+      },
+      {
+        "file": "src/cli/setup.mjs",
+        "line": 87,
+        "text": "const top = spawnSync('git', ['rev-parse', '--show-toplevel'], {"
+      },
+      {
+        "file": "src/cli/show-open.mjs",
+        "line": 2,
+        "text": "import { spawn } from 'node:child_process';"
+      },
+      {
         "file": "src/core/lav-engine.mjs",
         "line": 20,
         "text": "import { spawnSync } from 'node:child_process';"
       },
       {
         "file": "src/core/lav-engine.mjs",
-        "line": 1184,
+        "line": 1234,
         "text": "const res = spawnSync('git', args, {"
-      },
-      {
-        "file": "src/core/lav-engine.mjs",
-        "line": 4360,
-        "text": "const filesRes = spawnSync('git', ['log', '-n', '100', '--name-only', '--pretty=format:'], {"
-      },
-      {
-        "file": "src/core/lav-engine.mjs",
-        "line": 4384,
-        "text": "const fixesRes = spawnSync('git', ['log', '-n', '100', '--oneline', '--grep=fix\\\\|revert', '-i'], {"
       }
     ]
   },
@@ -83,13 +88,13 @@
   "setupHints": [
     {
       "file": "README.en.md",
-      "line": 37,
-      "text": "npm install -g agent-lavatory@0.4.1"
+      "line": 36,
+      "text": "npm install -g agent-lavatory@0.4.2"
     },
     {
       "file": "README.md",
-      "line": 37,
-      "text": "npm install -g agent-lavatory@0.4.1"
+      "line": 36,
+      "text": "npm install -g agent-lavatory@0.4.2"
     }
   ],
   "skippedEntries": []

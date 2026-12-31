@@ -1,35 +1,35 @@
 {
   "name": "dsh-ym-mindmap",
-  "version": "1.0.7",
-  "scannedAt": "2026-12-29T21:29:34.361Z",
+  "version": "1.1.0",
+  "scannedAt": "2026-12-31T21:18:07.309Z",
   "icon": "dsh-ym-mindmap.svg",
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "lib/client.js",
-        "line": 35,
-        "text": "const res = await fetch(`${BASE}/workspace?workspaceId=${encodeURIComponent(workspaceId)}`)"
+        "line": 130,
+        "text": "      const r = await fetch(`${BASE}/drawio/read?workspaceId=${encodeURIComponent(modal.workspaceId || '')}&path=${encodeURIComponent(modal.path || '')}`).then("
       },
       {
         "file": "lib/client.js",
-        "line": 39,
-        "text": "const res = await fetch(`${BASE}/new`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ workspaceId }) })"
+        "line": 200,
+        "text": "const res = await fetch(url, { signal }).then((x) => x.json())"
       },
       {
         "file": "lib/client.js",
-        "line": 44,
-        "text": "const res = await fetch(`${BASE}/save`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(payload) })"
+        "line": 283,
+        "text": "return fetch(`${BASE}/drawio/save`, {"
       },
       {
         "file": "lib/client.js",
-        "line": 48,
-        "text": "const res = await fetch(`${BASE}/docraw?workspaceId=${encodeURIComponent(workspaceId)}&path=${encodeURIComponent(path)}`)"
+        "line": 373,
+        "text": "const snap = await fetch(`${BASE}/drawio/webapp-status`, { method: started ? 'GET' : 'POST' }).then((x) => x.json())"
       },
       {
         "file": "lib/client.js",
-        "line": 52,
-        "text": "  const res = await fetch(`${BASE}/docraw/save`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ workspaceId, path, co"
+        "line": 394,
+        "text": "const r = await fetch(`${BASE}/drawio/read?${scopeQuery.toString()}`).then((x) => x.json())"
       }
     ]
   },
@@ -73,17 +73,17 @@
       },
       {
         "file": "src/host/index.js",
-        "line": 12,
+        "line": 13,
         "text": "export const inject = ['webServer', 'workspaceRegistry', 'tools']"
       },
       {
         "file": "src/host/index.js",
-        "line": 21,
+        "line": 24,
         "text": "if (ctx.tools && typeof ctx.tools.register === 'function') {"
       },
       {
         "file": "src/host/index.js",
-        "line": 23,
+        "line": 26,
         "text": "const maybe = ctx.tools.register(t)"
       },
       {
@@ -127,7 +127,7 @@
     "hit": false,
     "evidence": []
   },
-  "dependencies": 0,
+  "dependencies": 1,
   "minifiedFiles": [
     "lib/client.js"
   ],

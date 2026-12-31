@@ -1,7 +1,7 @@
 {
   "name": "@kangyishuai/dsh-session-delete",
-  "version": "0.6.7",
-  "scannedAt": "2026-12-27T14:59:42.303Z",
+  "version": "0.6.9",
+  "scannedAt": "2026-12-31T21:18:10.968Z",
   "icon": "kangyishuai__dsh-session-delete.svg",
   "network": {
     "hit": false,
@@ -11,29 +11,29 @@
     "hit": true,
     "evidence": [
       {
-        "file": "lib/audit.js",
-        "line": 4,
-        "text": "import { appendFile, mkdir, readFile, rename, rm, stat } from \"node:fs/promises\";"
+        "file": "lib/fs-atomic.js",
+        "line": 10,
+        "text": "import { chmodSync, mkdirSync, renameSync, rmSync, writeFileSync } from \"node:fs\";"
       },
       {
-        "file": "lib/audit.js",
-        "line": 59,
-        "text": "await mkdir(dirname(file), { recursive: true });"
+        "file": "lib/fs-atomic.js",
+        "line": 11,
+        "text": "import * as nodeFs from \"node:fs/promises\";"
       },
       {
-        "file": "lib/audit.js",
-        "line": 64,
-        "text": "await rm(rolled, { force: true }).catch(() => {});"
+        "file": "lib/fs-atomic.js",
+        "line": 81,
+        "text": "await io.mkdir(dirname(file), { recursive: true });"
       },
       {
-        "file": "lib/audit.js",
-        "line": 70,
-        "text": "await appendFile(file, `${line}\\n`, { encoding: \"utf8\", mode: 0o600 });"
+        "file": "lib/fs-atomic.js",
+        "line": 83,
+        "text": "await io.writeFile(temp, data);"
       },
       {
-        "file": "lib/audit.js",
-        "line": 92,
-        "text": "chunks.push(await readFile(target, \"utf8\"));"
+        "file": "lib/fs-atomic.js",
+        "line": 88,
+        "text": "await io.rm(temp, { force: true }).catch(() => {});"
       }
     ]
   },
@@ -42,12 +42,12 @@
     "evidence": [
       {
         "file": "lib/service.js",
-        "line": 187,
+        "line": 195,
         "text": "* 必须等 ctx.tools 就绪：插件构造时 tools 运行时可能还没挂载，"
       },
       {
         "file": "lib/service.js",
-        "line": 227,
+        "line": 235,
         "text": "tools.register("
       }
     ]

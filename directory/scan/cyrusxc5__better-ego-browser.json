@@ -1,11 +1,21 @@
 {
   "name": "@cyrusxc5/better-ego-browser",
-  "version": "0.5.0",
-  "scannedAt": "2026-12-20T06:39:56.282Z",
+  "version": "0.6.0",
+  "scannedAt": "2026-12-31T21:18:11.268Z",
   "icon": "cyrusxc5__better-ego-browser.png",
   "network": {
     "hit": true,
     "evidence": [
+      {
+        "file": "dsh/loopback/browser-action.mjs",
+        "line": 341,
+        "text": "const res = await page.fetch(url, omitUndefined({ saveAs: tempPath, credentials, timeout: 30000 }));"
+      },
+      {
+        "file": "dsh/loopback/browser-action.mjs",
+        "line": 401,
+        "text": "// Tier 2 = page.fetch (strictly obeys browser CORS; never runs host fetch or reads cookies)"
+      },
       {
         "file": "dsh/loopback/server.mjs",
         "line": 1,
@@ -13,7 +23,7 @@
       },
       {
         "file": "dsh/loopback/server.mjs",
-        "line": 114,
+        "line": 372,
         "text": "  const response = await fetch(bridge.endpoint, { method:'POST', headers:{ 'Content-Type':'application/json', Authorization:'Bearer '+bridge.token }, body:JSON."
       },
       {
@@ -27,29 +37,29 @@
     "hit": true,
     "evidence": [
       {
-        "file": "dsh/loopback/server.mjs",
-        "line": 2,
-        "text": "import { readFileSync } from 'node:fs';"
+        "file": "dsh/loopback/browser-action.mjs",
+        "line": 3,
+        "text": "import { mkdir, readFile, stat, unlink, writeFile } from 'node:fs/promises';"
       },
       {
-        "file": "dsh/loopback/server.mjs",
-        "line": 5,
-        "text": "import { mkdtemp, writeFile, rm, mkdir, readFile } from 'node:fs/promises';"
+        "file": "dsh/loopback/browser-action.mjs",
+        "line": 152,
+        "text": "await mkdir(path.dirname(artifactPath), { recursive: true });"
       },
       {
-        "file": "dsh/loopback/server.mjs",
-        "line": 11,
-        "text": "const pluginVersion = JSON.parse(readFileSync(new URL('../../package.json', import.meta.url), 'utf8')).version;"
+        "file": "dsh/loopback/browser-action.mjs",
+        "line": 153,
+        "text": "await writeFile(artifactPath, buf);"
       },
       {
-        "file": "dsh/loopback/server.mjs",
-        "line": 49,
-        "text": "await mkdir(artifactDir, { recursive: true });"
+        "file": "dsh/loopback/browser-action.mjs",
+        "line": 350,
+        "text": "return await readFile(tempPath);"
       },
       {
-        "file": "dsh/loopback/server.mjs",
-        "line": 55,
-        "text": "    await writeFile(script, 'const fs=await import(\"node:fs/promises\");\\nlet reply;try{const {dispatch}=await import('+JSON.stringify(moduleUrl)+');reply={ok:tr"
+        "file": "dsh/loopback/browser-action.mjs",
+        "line": 352,
+        "text": "await unlink(tempPath).catch(() => {});"
       }
     ]
   },
@@ -68,7 +78,7 @@
       },
       {
         "file": "dsh/plugin.mjs",
-        "line": 19,
+        "line": 60,
         "text": "ctx.effect(() => ctx.tools.register(tool));"
       }
     ]
@@ -83,7 +93,7 @@
       },
       {
         "file": "dsh/loopback/server.mjs",
-        "line": 58,
+        "line": 301,
         "text": " await new Promise((resolve, reject) => execFile(cli, ['nodejs','-e', entry], { windowsHide: true, encoding: 'utf8', env, timeout: 45000, maxBuffer: 4*1024*1024"
       }
     ]

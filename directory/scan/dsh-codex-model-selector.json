@@ -1,30 +1,35 @@
 {
   "name": "dsh-codex-model-selector",
-  "version": "1.2.1",
-  "scannedAt": "2026-12-17T14:49:25.001Z",
+  "version": "1.6.0",
+  "scannedAt": "2026-12-31T21:18:14.929Z",
   "icon": "dsh-codex-model-selector.png",
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "lib/index.js",
-        "line": 84,
+        "line": 88,
         "text": "async fetch(request) {"
       },
       {
+        "file": "test/adapter.integration.mjs",
+        "line": 120,
+        "text": "async fetch(_url, init) {"
+      },
+      {
         "file": "test/client.test.mjs",
-        "line": 2226,
+        "line": 2712,
         "text": "async fetch(url, init) {"
       },
       {
         "file": "test/client.test.mjs",
-        "line": 2305,
+        "line": 2791,
         "text": "async fetch(url, init) {"
       },
       {
-        "file": "test/host.test.mjs",
-        "line": 79,
-        "text": "const result = await endpoint.fetch(new Request(\"https://dsh.local\" + endpoint.path, {"
+        "file": "test/client.test.mjs",
+        "line": 3088,
+        "text": "c.bundle.window.__DSH_TRANSPORT__ = { async fetch(url, init) {"
       }
     ]
   },
@@ -43,24 +48,50 @@
       },
       {
         "file": "preview/make-preview.mjs",
-        "line": 717,
-        "text": "mkdirSync(dirname(OUT), { recursive: true });"
+        "line": 186,
+        "text": "const manifest = JSON.parse(readFileSync(join(ROOT, \"package.json\"), \"utf8\"));"
       },
       {
         "file": "preview/make-preview.mjs",
-        "line": 718,
-        "text": "writeFileSync(OUT, html, \"utf8\");"
+        "line": 234,
+        "text": "const inline = (file, type = 'webp') => \"data:image/\" + type + \";base64,\" + readFileSync(file).toString(\"base64\");"
       },
       {
-        "file": "test/client.test.mjs",
-        "line": 13,
-        "text": "import { readFileSync, existsSync } from \"node:fs\";"
+        "file": "preview/make-preview.mjs",
+        "line": 238,
+        "text": "const layout = readFileSync(studio(\"layout.html\"), \"utf8\")"
       }
     ]
   },
   "agentTools": {
-    "hit": false,
-    "evidence": []
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/sleep.js",
+        "line": 234,
+        "text": "if (typeof ctx.tools.include === \"function\") {"
+      },
+      {
+        "file": "lib/sleep.js",
+        "line": 235,
+        "text": "ctx.effect(() => ctx.tools.include({"
+      },
+      {
+        "file": "lib/sleep.js",
+        "line": 245,
+        "text": "ctx.effect(() => ctx.tools.register(tool, {"
+      },
+      {
+        "file": "test/host.test.mjs",
+        "line": 818,
+        "text": "f.ctx.tools.getRegistration = (name, agent) => f.source.get(name, agent);"
+      },
+      {
+        "file": "test/host.test.mjs",
+        "line": 825,
+        "text": "f.ctx.tools.getRegistration = name => pair.find(tool => tool.name === name);"
+      }
+    ]
   },
   "childProcess": {
     "hit": false,

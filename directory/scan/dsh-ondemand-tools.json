@@ -1,0 +1,98 @@
+{
+  "name": "dsh-ondemand-tools",
+  "version": "1.3.0",
+  "scannedAt": "2026-12-31T21:18:11.506Z",
+  "icon": "dsh-ondemand-tools.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client.js",
+        "line": 18,
+        "text": "return fetch(url, { headers: { accept: 'application/json' } }).then(async function (r) {"
+      },
+      {
+        "file": "client.js",
+        "line": 57,
+        "text": "begin('load', fetch('/api/dsh-ondemand-tools/state', { headers: { accept: 'application/json' } }).then(readJson))"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 4,
+        "text": "import fs from 'node:fs';"
+      },
+      {
+        "file": "index.js",
+        "line": 11,
+        "text": "try { return String(JSON.parse(fs.readFileSync(new URL('./package.json', import.meta.url), 'utf8')).version || '1.0.0'); } catch { return '1.0.0'; }"
+      },
+      {
+        "file": "toolgate.js",
+        "line": 7,
+        "text": "import { existsSync, readFileSync, writeFileSync, mkdirSync, renameSync, readdirSync, statSync, realpathSync } from 'node:fs'"
+      },
+      {
+        "file": "toolgate.js",
+        "line": 93,
+        "text": "const pj = JSON.parse(readFileSync(join(sub, 'package.json'), 'utf8'))"
+      },
+      {
+        "file": "toolgate.js",
+        "line": 114,
+        "text": "try { text = readFileSync(file, 'utf8') } catch { continue }"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 8,
+        "text": "export const inject = ['tools', 'systemPrompt'];"
+      },
+      {
+        "file": "toolgate.js",
+        "line": 154,
+        "text": "autoRun: true,           // true = 被藏的工具被调到时，先自动加载再用 ctx.tools.execute 本轮跑完；false = 只加载，交给 tool_call"
+      },
+      {
+        "file": "toolgate.js",
+        "line": 410,
+        "text": "const toolsSvc = () => { try { const t = typeof ctx.get === 'function' ? ctx.get('tools') : null; if (t) return t } catch {} return ctx.tools }"
+      },
+      {
+        "file": "toolgate.js",
+        "line": 789,
+        "text": "state.offs.push(agent.ctx.tools.register(buildSearchTool(state)))"
+      },
+      {
+        "file": "toolgate.js",
+        "line": 806,
+        "text": "//   1) 默认 autoRun：这里替模型用 ctx.tools.execute 同轮跑完，把输出放进拒绝原因（会显示成一次拒绝）；"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": false,
+    "evidence": []
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "systemPrompt",
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

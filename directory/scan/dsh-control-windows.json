@@ -1,0 +1,172 @@
+{
+  "name": "dsh-control-windows",
+  "version": "0.1.7",
+  "scannedAt": "2026-12-31T21:18:15.179Z",
+  "icon": "dsh-control-windows.png",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "extension-firefox/popup.js",
+        "line": 655,
+        "text": "const response = await fetch(chrome.runtime.getURL('manifest.json'), { cache: 'no-store' });"
+      },
+      {
+        "file": "extension/popup.js",
+        "line": 655,
+        "text": "const response = await fetch(chrome.runtime.getURL('manifest.json'), { cache: 'no-store' });"
+      },
+      {
+        "file": "mcp/browser.mjs",
+        "line": 11405,
+        "text": "const response = await fetch(new URL('/json/version', url), { signal: AbortSignal.timeout(3000) });"
+      },
+      {
+        "file": "mcp/client.js",
+        "line": 2658,
+        "text": "          const res=await fetch(HANDOFF_STREAM_ROUTE,{method:'GET',cache:'no-store',credentials:'same-origin',headers:{'x-dshcw-request':'1',accept:'text/event-"
+      },
+      {
+        "file": "mcp/client.js",
+        "line": 5403,
+        "text": "        const response=await fetch(url,{method,cache:'no-store',credentials:'same-origin',headers:{...(body===undefined?{}:{'content-type':'application/json'}),"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "extension-host/host.mjs",
+        "line": 13,
+        "text": "eSync, fstatSync, lstatSync, opendirSync, openSync, readFileSync, readSync, renameSync, rmSync, statSync, unlinkSync, writeFileSync, writeSync } from 'node:fs';"
+      },
+      {
+        "file": "extension-host/host.mjs",
+        "line": 118,
+        "text": "writeFileSync(tmp, text, { encoding: 'utf8', flag: 'wx' });"
+      },
+      {
+        "file": "extension-host/host.mjs",
+        "line": 134,
+        "text": "try { rmSync(tmp, { force: true }); } catch { }"
+      },
+      {
+        "file": "extension-host/host.mjs",
+        "line": 142,
+        "text": "writeFileSync(lockPath, String(process.pid), { encoding: 'utf8', flag: 'wx' });"
+      },
+      {
+        "file": "extension-host/host.mjs",
+        "line": 149,
+        "text": "rmSync(lockPath, { force: true });"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "cordis.patch.yml",
+        "line": 4,
+        "text": "# @deepseek-ai/dsh-mcp-client bridge. After DSH starts, the model sees tools"
+      },
+      {
+        "file": "mcp/diagnostics.mjs",
+        "line": 547,
+        "text": ".join(' / ')}` : ''}${facts.mcpClient ? `, dsh-mcp-client ${facts.mcpClient}` : ''}${facts.electron ? `, Electron ${facts.electron}` : ''}, Node ${facts.node}`,"
+      },
+      {
+        "file": "mcp/doctor.mjs",
+        "line": 1257,
+        "text": "g DSH Host ABI (BRIDGE_HOST_ABI_MISMATCH). Remove the stale profile copy of @deepseek-ai/dsh-mcp-client or reinstall the plugin so it uses the DSH Host bridge.'"
+      },
+      {
+        "file": "mcp/doctor.mjs",
+        "line": 1258,
+        "text": ": '当前 profile 解析到的 MCP 桥接与正在运行的 DSH 宿主版本不兼容（BRIDGE_HOST_ABI_MISMATCH）。请清理 profile 内残留的旧版 @deepseek-ai/dsh-mcp-client 或重新安装插件以对齐 DSH 宿主桥接。')"
+      },
+      {
+        "file": "mcp/dsh-plugin.mjs",
+        "line": 535,
+        "text": "export const inject = ['tools'];"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "harness/install-harness.mjs",
+        "line": 27,
+        "text": "import { execFileSync } from 'node:child_process';"
+      },
+      {
+        "file": "mcp/artifact-bridge.mjs",
+        "line": 8,
+        "text": "import { execFileSync } from 'node:child_process';"
+      },
+      {
+        "file": "mcp/background-desktop.mjs",
+        "line": 1,
+        "text": "import { spawn } from 'node:child_process';"
+      },
+      {
+        "file": "mcp/background-desktop.mjs",
+        "line": 19,
+        "text": "const child = spawn(DEFAULT_POWERSHELL, [...backgroundDesktopArgs(name), '-Own'], { cwd: WORK_DIR, windowsHide: true });"
+      },
+      {
+        "file": "mcp/browser-bidi.mjs",
+        "line": 5,
+        "text": "import { execFile, spawn } from 'node:child_process';"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [
+    "mcp/client.js",
+    "mcp/public-suffix-list.mjs"
+  ],
+  "binaryFiles": [
+    "scripts/native/dshcw-clipboard-netfx.dll",
+    "scripts/native/dshcw-native-netfx.dll",
+    "scripts/native/dshcw-ocr-netfx.dll",
+    "scripts/native/dshcw-takeover-netfx.dll"
+  ],
+  "requiredServices": [
+    "tools"
+  ],
+  "setupHints": [
+    {
+      "file": "README.en.md",
+      "line": 106,
+      "text": "npm install -g dsh-control-windows"
+    },
+    {
+      "file": "README.en.md",
+      "line": 117,
+      "text": "npm install -g dsh-control-windows@latest"
+    },
+    {
+      "file": "README.en.md",
+      "line": 297,
+      "text": "ght-click the tray icon → **Quit**, then reopen DSH Desktop. For standalone clients, run `npm install -g dsh-control-windows@latest` and restart your client(s)."
+    },
+    {
+      "file": "README.en.md",
+      "line": 448,
+      "text": "npm install -g dsh-control-windows"
+    },
+    {
+      "file": "README.en.md",
+      "line": 459,
+      "text": "npm install -g dsh-control-windows@latest"
+    }
+  ],
+  "skippedEntries": []
+}

@@ -1,35 +1,35 @@
 {
   "name": "@having5548/dsh-notify",
-  "version": "0.8.1",
-  "scannedAt": "2026-12-30T21:03:19.415Z",
+  "version": "0.9.1",
+  "scannedAt": "2026-12-31T21:18:13.688Z",
   "icon": null,
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "lib/client.js",
-        "line": 748,
+        "line": 895,
         "text": "return fetch('/dsh-notify/qq/bind', {"
       },
       {
         "file": "lib/client.js",
-        "line": 1352,
-        "text": "fetch('/dsh-notify/native', {"
+        "line": 971,
+        "text": "fetch('/dsh-notify/sounds').then(function (res) {"
       },
       {
         "file": "lib/client.js",
-        "line": 1363,
-        "text": "fetch('/dsh-notify/qq', {"
+        "line": 1031,
+        "text": "return fetch('/dsh-notify/sound/import', {"
       },
       {
-        "file": "lib/index.js",
-        "line": 215,
-        "text": "const res = await fetch(url, Object.assign({}, options, { signal: controller.signal }))"
+        "file": "lib/client.js",
+        "line": 1060,
+        "text": "fetch('/dsh-notify/sound/delete', {"
       },
       {
-        "file": "lib/index.js",
-        "line": 437,
-        "text": "const socket = new WebSocket(gateway)"
+        "file": "lib/client.js",
+        "line": 1751,
+        "text": "fetch('/dsh-notify/native', {"
       }
     ]
   },
@@ -38,23 +38,28 @@
     "evidence": [
       {
         "file": "lib/index.js",
-        "line": 22,
+        "line": 24,
         "text": "import fs from 'node:fs'"
       },
       {
         "file": "lib/index.js",
-        "line": 634,
-        "text": "const bytes = fs.readFileSync(AUDIO_FILE)"
+        "line": 670,
+        "text": "const legacy = fs.readFileSync(AUDIO_FILE)"
       },
       {
         "file": "lib/index.js",
-        "line": 676,
+        "line": 683,
+        "text": "const bytes = fs.readFileSync(snd.filePath)"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 826,
         "text": "const cleanup = () => { try { fs.unlinkSync(tmpFile) } catch (err) { /* ignore */ } }"
       },
       {
         "file": "lib/index.js",
-        "line": 678,
-        "text": "fs.writeFileSync(tmpFile, JSON.stringify({ title, body: text, tag, sound }), 'utf8')"
+        "line": 828,
+        "text": "fs.writeFileSync(tmpFile, JSON.stringify({ title, body: text, tag, sound, soundFile: soundFile || '' }), 'utf8')"
       }
     ]
   },
@@ -67,18 +72,28 @@
     "evidence": [
       {
         "file": "lib/index.js",
-        "line": 26,
+        "line": 28,
         "text": "import { spawn } from 'node:child_process'"
       },
       {
         "file": "lib/index.js",
-        "line": 679,
+        "line": 829,
         "text": "const ps = spawn('powershell.exe', ["
       },
       {
         "file": "lib/index.js",
-        "line": 698,
+        "line": 849,
+        "text": "const ap = spawn('afplay', [soundFile], { stdio: 'ignore' })"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 856,
         "text": "const ps = spawn('osascript', ['-e', script], { stdio: 'ignore' })"
+      },
+      {
+        "file": "lib/sounds.js",
+        "line": 16,
+        "text": "import { spawnSync } from 'node:child_process'"
       }
     ]
   },

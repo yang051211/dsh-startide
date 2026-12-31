@@ -1,0 +1,121 @@
+{
+  "name": "dsh-eda-gateway",
+  "version": "0.5.6",
+  "scannedAt": "2026-12-31T21:18:04.187Z",
+  "icon": "dsh-eda-gateway.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "assets/bridge.mjs",
+        "line": 28,
+        "text": "import http from 'node:http';"
+      },
+      {
+        "file": "assets/bridge.mjs",
+        "line": 1993,
+        "text": "const res = await fetch(`http://127.0.0.1:${endpoint.port}/v1/health`, { signal: AbortSignal.timeout(1200) });"
+      },
+      {
+        "file": "assets/bridge.mjs",
+        "line": 2076,
+        "text": "const res = await fetch(`${base}${pathname}`, {"
+      },
+      {
+        "file": "assets/bridge.mjs",
+        "line": 2341,
+        "text": "const res = await fetch(`${base}/v1/status`, {"
+      },
+      {
+        "file": "assets/bridge.mjs",
+        "line": 2360,
+        "text": "const send = () => fetch(`${base}/mcp`, {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "assets/bridge.mjs",
+        "line": 27,
+        "text": "import fs from 'node:fs';"
+      },
+      {
+        "file": "assets/bridge.mjs",
+        "line": 65,
+        "text": "fs.mkdirSync(dir, { recursive: true });"
+      },
+      {
+        "file": "assets/bridge.mjs",
+        "line": 91,
+        "text": "fs.writeFileSync(tmp, content);"
+      },
+      {
+        "file": "assets/bridge.mjs",
+        "line": 107,
+        "text": "return JSON.parse(fs.readFileSync(file, 'utf8'));"
+      },
+      {
+        "file": "assets/bridge.mjs",
+        "line": 846,
+        "text": "fs.writeFileSync(file, buffer);"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 14,
+        "text": "export const inject = ['mcpManager', 'skills', 'tools', 'webServer']"
+      },
+      {
+        "file": "src/plugin.js",
+        "line": 595,
+        "text": "toolDisposer = ctx.tools.register(createStatusToolDefinition(controller))"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "assets/bridge.mjs",
+        "line": 25,
+        "text": "import { spawn } from 'node:child_process';"
+      },
+      {
+        "file": "assets/bridge.mjs",
+        "line": 288,
+        "text": "const child = spawn('clip', [], { stdio: ['pipe', 'ignore', 'ignore'], shell: false });"
+      },
+      {
+        "file": "assets/bridge.mjs",
+        "line": 2023,
+        "text": "const child = spawn(process.execPath, [fileURLToPath(import.meta.url)], {"
+      },
+      {
+        "file": "src/gateway.js",
+        "line": 9,
+        "text": "import { spawn, spawnSync } from 'node:child_process'"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "mcpManager",
+    "skills",
+    "tools",
+    "webServer"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

@@ -1,15 +1,20 @@
 {
   "name": "dsh-ide-codeintel",
-  "version": "0.1.0-alpha",
-  "scannedAt": "2026-11-24T01:02:51.450Z",
+  "version": "0.2.0",
+  "scannedAt": "2026-12-31T21:18:14.689Z",
   "icon": "dsh-ide-codeintel.svg",
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "dist/client.js",
-        "line": 7007,
-        "text": "response = await fetch(httpUrl(`${API_PREFIX}${method}`).href, {"
+        "line": 63,
+        "text": " function _(n,e={},t){let i;try{i=await fetch(vc(`${yc}${n}`).href,{method:\"POST\",headers:{\"content-type\":\"application/json\"},body:JSON.stringify(e),signal:t})}"
+      },
+      {
+        "file": "src/host/toolchain-installer.js",
+        "line": 990,
+        "text": "const res = await this.#fetch(url, {"
       }
     ]
   },
@@ -18,18 +23,8 @@
     "evidence": [
       {
         "file": "dist/client.js",
-        "line": 7725,
-        "text": "const content2 = await store.readFile(absolute);"
-      },
-      {
-        "file": "dist/client.js",
-        "line": 9378,
-        "text": "async readFile(absolutePath) {"
-      },
-      {
-        "file": "dist/client.js",
-        "line": 9382,
-        "text": "const result = await host.readFile(absolutePath);"
+        "line": 64,
+        "text": "function\")return null;try{let s=await i.readFile(t);return typeof s==\"string\"?s:null}catch(s){return console.warn(\"[lsp] the file could not be read:\",t,s instan"
       },
       {
         "file": "src/host/java-runtime.js",
@@ -40,6 +35,16 @@
         "file": "src/host/java-runtime.js",
         "line": 131,
         "text": "return readFileSync(path, 'utf8')"
+      },
+      {
+        "file": "src/host/java-runtime.js",
+        "line": 136,
+        "text": "rmSync(path, { recursive: true, force: true })"
+      },
+      {
+        "file": "src/host/java-runtime.js",
+        "line": 141,
+        "text": "writeFileSync(path, text, 'utf8')"
       }
     ]
   },
@@ -52,22 +57,27 @@
     "evidence": [
       {
         "file": "src/host/lsp.js",
-        "line": 3907,
+        "line": 32,
+        "text": "import { execFile } from 'node:child_process'"
+      },
+      {
+        "file": "src/host/lsp.js",
+        "line": 4132,
         "text": "await this.#spawn(entry, session, resolution)"
       },
       {
         "file": "src/host/lsp.js",
-        "line": 4023,
+        "line": 4272,
         "text": "async #spawn(entry, session, resolution) {"
       },
       {
         "file": "src/host/lsp.js",
-        "line": 4109,
+        "line": 4377,
         "text": ": this.#ctx?.subprocess?.spawn(spec)"
       },
       {
         "file": "src/host/lsp.js",
-        "line": 5636,
+        "line": 5944,
         "text": "await this.#spawn(entry, session, session.resolution)"
       }
     ]
@@ -77,7 +87,9 @@
     "evidence": []
   },
   "dependencies": 5,
-  "minifiedFiles": [],
+  "minifiedFiles": [
+    "dist/client.js"
+  ],
   "binaryFiles": [],
   "requiredServices": [
     "connection",

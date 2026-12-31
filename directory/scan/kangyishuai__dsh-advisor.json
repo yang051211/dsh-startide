@@ -1,7 +1,7 @@
 {
   "name": "@kangyishuai/dsh-advisor",
-  "version": "0.6.10",
-  "scannedAt": "2026-12-27T14:59:42.745Z",
+  "version": "0.6.11",
+  "scannedAt": "2026-12-31T21:18:12.994Z",
   "icon": "kangyishuai__dsh-advisor.svg",
   "network": {
     "hit": false,
@@ -10,16 +10,6 @@
   "fileSystem": {
     "hit": true,
     "evidence": [
-      {
-        "file": "lib/budget.js",
-        "line": 9,
-        "text": "import { readFile } from \"node:fs/promises\";"
-      },
-      {
-        "file": "lib/budget.js",
-        "line": 83,
-        "text": "const text = await readFile(path, \"utf8\");"
-      },
       {
         "file": "lib/fs-atomic.js",
         "line": 10,
@@ -34,6 +24,16 @@
         "file": "lib/fs-atomic.js",
         "line": 81,
         "text": "await io.mkdir(dirname(file), { recursive: true });"
+      },
+      {
+        "file": "lib/fs-atomic.js",
+        "line": 83,
+        "text": "await io.writeFile(temp, data);"
+      },
+      {
+        "file": "lib/fs-atomic.js",
+        "line": 88,
+        "text": "await io.rm(temp, { force: true }).catch(() => {});"
       }
     ]
   },
@@ -42,7 +42,7 @@
     "evidence": [
       {
         "file": "lib/service.js",
-        "line": 485,
+        "line": 489,
         "text": "const dispose = scope.tools.register(definition);"
       }
     ]

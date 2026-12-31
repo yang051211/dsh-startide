@@ -1,7 +1,7 @@
 {
   "name": "dsh-wsl-workspace",
-  "version": "0.7.14",
-  "scannedAt": "2026-12-11T00:31:33.093Z",
+  "version": "0.7.15",
+  "scannedAt": "2026-12-31T21:18:11.989Z",
   "icon": null,
   "network": {
     "hit": true,
@@ -18,28 +18,28 @@
     "evidence": [
       {
         "file": "lib/fs.js",
-        "line": 7,
-        "text": "import { link, lstat, readdir, rename } from \"node:fs/promises\";"
+        "line": 10,
+        "text": "import { link, lstat, rename } from \"node:fs/promises\";"
+      },
+      {
+        "file": "lib/fs.js",
+        "line": 363,
+        "text": "* Host bridges call `ctx.get('fs')?.processPathFromHostPath(hostPath)` (llm `fileReadPath`,"
       },
       {
         "file": "lib/index.js",
         "line": 9,
-        "text": "import { closeSync, cpSync, existsSync, openSync, readFileSync, readSync, readdirSync, renameSync, rmSync, statSync, writeFileSync } from \"node:fs\";"
+        "text": "ync, existsSync, lstatSync, mkdirSync, mkdtempSync, openSync, readFileSync, readSync, readdirSync, renameSync, rmSync, statSync, writeFileSync } from \"node:fs\";"
       },
       {
         "file": "lib/index.js",
-        "line": 13,
+        "line": 14,
         "text": "import { readFile, readdir, stat } from \"node:fs/promises\";"
       },
       {
         "file": "lib/index.js",
-        "line": 680,
-        "text": "const manifest = JSON.parse(readFileSync(manifestPath, \"utf8\"));"
-      },
-      {
-        "file": "lib/index.js",
-        "line": 1567,
-        "text": "readFile: async (path, options) => readFile(path, options),"
+        "line": 1306,
+        "text": "const bytes = readFileSync(path);"
       }
     ]
   },
@@ -47,28 +47,28 @@
     "hit": true,
     "evidence": [
       {
-        "file": "lib/wsl-bash-tool-BvLmVgO0.js",
-        "line": 2050,
+        "file": "lib/wsl-bash-tool-3trymPg-.js",
+        "line": 2189,
         "text": "const dispose = tools.register(tool);"
       },
       {
         "file": "lib/wsl-jobs.js",
-        "line": 17,
+        "line": 20,
         "text": "const inject = [\"tools\"];"
       },
       {
         "file": "lib/wsl-jobs.js",
-        "line": 199,
+        "line": 204,
         "text": "tools.register(tool);"
       },
       {
         "file": "lib/wsl-search.js",
-        "line": 176,
+        "line": 177,
         "text": "const inject = [\"tools\"];"
       },
       {
         "file": "lib/wsl-search.js",
-        "line": 897,
+        "line": 903,
         "text": "tools.register(tool);"
       }
     ]
@@ -78,27 +78,27 @@
     "evidence": [
       {
         "file": "lib/shell.js",
-        "line": 312,
+        "line": 292,
         "text": "running = this.ctx.subprocess.spawn(this.spawnSpec(plan, spec, spec.stdoutMaxBytes, armed?.signal ?? spec.signal));"
       },
       {
-        "file": "lib/wsl-bash-tool-BvLmVgO0.js",
-        "line": 812,
-        "text": "await this.spawn();"
+        "file": "lib/wsl-bash-tool-3trymPg-.js",
+        "line": 843,
+        "text": "this.spawn();"
       },
       {
-        "file": "lib/wsl-bash-tool-BvLmVgO0.js",
-        "line": 868,
-        "text": "async spawn() {"
+        "file": "lib/wsl-bash-tool-3trymPg-.js",
+        "line": 928,
+        "text": "spawn() {"
       },
       {
-        "file": "lib/wsl-bash-tool-BvLmVgO0.js",
-        "line": 881,
+        "file": "lib/wsl-bash-tool-3trymPg-.js",
+        "line": 942,
         "text": "const handle = this.ctx.subprocess.spawn({"
       },
       {
-        "file": "lib/wsl-bash-tool-BvLmVgO0.js",
-        "line": 1251,
+        "file": "lib/wsl-bash-tool-3trymPg-.js",
+        "line": 1319,
         "text": "const handle = this.ctx.subprocess.spawn({"
       }
     ]
@@ -109,7 +109,10 @@
   },
   "dependencies": 1,
   "minifiedFiles": [],
-  "binaryFiles": [],
+  "binaryFiles": [
+    "vendor/landlock/linux-arm64",
+    "vendor/landlock/linux-x64"
+  ],
   "requiredServices": [],
   "setupHints": [],
   "skippedEntries": []

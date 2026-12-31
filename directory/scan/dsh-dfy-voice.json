@@ -1,0 +1,98 @@
+{
+  "name": "dsh-dfy-voice",
+  "version": "0.1.2",
+  "scannedAt": "2026-12-31T21:18:12.209Z",
+  "icon": null,
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 95,
+        "text": "const res = await fetch(url, { ...init, signal: ctrl.signal })"
+      },
+      {
+        "file": "index.js",
+        "line": 229,
+        "text": "res = await fetch(`${base}/api/v1/jobs/${encodeURIComponent(job.id)}/audio`, { signal: ctrl.signal })"
+      },
+      {
+        "file": "index.js",
+        "line": 282,
+        "text": "const res = await fetch(url, { method: 'POST', headers, body: JSON.stringify(payload) })"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 13,
+        "text": "import fs from 'node:fs'"
+      },
+      {
+        "file": "index.js",
+        "line": 14,
+        "text": "import fsp from 'node:fs/promises'"
+      },
+      {
+        "file": "index.js",
+        "line": 82,
+        "text": "fs.mkdirSync(cfg.outDir, { recursive: true })"
+      },
+      {
+        "file": "index.js",
+        "line": 83,
+        "text": "fs.appendFileSync(logFile, `${new Date().toISOString()} ${line}\\n`, 'utf8')"
+      },
+      {
+        "file": "index.js",
+        "line": 185,
+        "text": "const bytes = await fsp.readFile(input)"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 20,
+        "text": "export const inject = ['tools']"
+      },
+      {
+        "file": "index.js",
+        "line": 294,
+        "text": "const dispose = ctx.tools.register(tool)"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "index.js",
+        "line": 16,
+        "text": "import { spawn } from 'node:child_process'"
+      },
+      {
+        "file": "index.js",
+        "line": 130,
+        "text": "const child = spawn(python, [entry, '--no-browser', '--port', String(port)], {"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

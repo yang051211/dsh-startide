@@ -1,7 +1,7 @@
 {
   "name": "dsh-hxm-bdmx",
-  "version": "0.1.14",
-  "scannedAt": "2026-12-24T20:19:01.378Z",
+  "version": "0.1.16",
+  "scannedAt": "2026-12-31T21:18:10.265Z",
   "icon": null,
   "network": {
     "hit": true,
@@ -9,11 +9,11 @@
       {
         "file": "dist/client.js",
         "line": 2,
-        "text": "?`?${new URLSearchParams(l)}`:\"\";return fetch(Se+e+t).then(Ce)}function y(e,l){return fetch(Se+e,{method:\"POST\",headers:{\"content-type\":\"application/json\"},body"
+        "text": "?`?${new URLSearchParams(l)}`:\"\";return fetch(Be+e+t).then($e)}function N(e,l){return fetch(Be+e,{method:\"POST\",headers:{\"content-type\":\"application/json\"},body"
       },
       {
         "file": "src/download.js",
-        "line": 100,
+        "line": 98,
         "text": "const res = await fetch(url, { headers: offset ? { range: `bytes=${offset}-` } : {}, redirect: 'follow', signal: both })"
       },
       {
@@ -25,11 +25,6 @@
         "file": "src/split.js",
         "line": 74,
         "text": "const res = await fetch(source.url, { headers: { range: `bytes=${offset + from}-${offset + len - 1}` }, redirect: 'follow', signal: either })"
-      },
-      {
-        "file": "src/split.js",
-        "line": 181,
-        "text": "const res = await fetch(source.url, { method: 'HEAD', redirect: 'manual', signal: AbortSignal.any([signal, AbortSignal.timeout(10_000)]) }).catch(() => null)"
       }
     ]
   },
@@ -71,6 +66,16 @@
     "hit": true,
     "evidence": [
       {
+        "file": "src/choose.js",
+        "line": 6,
+        "text": "import { spawn } from 'node:child_process'"
+      },
+      {
+        "file": "src/choose.js",
+        "line": 119,
+        "text": "child = spawn(cmd, args, { env: { ...process.env, ...env }, signal, windowsHide: true, stdio: ['ignore', 'pipe', 'ignore'] })"
+      },
+      {
         "file": "src/memory.js",
         "line": 3,
         "text": "import { execFile } from 'node:child_process'"
@@ -83,16 +88,6 @@
       {
         "file": "src/paths.js",
         "line": 3,
-        "text": "import { spawn } from 'node:child_process'"
-      },
-      {
-        "file": "src/paths.js",
-        "line": 68,
-        "text": "child = spawn(cmd, args, { cwd: opts.cwd, windowsHide: true })"
-      },
-      {
-        "file": "src/routes.js",
-        "line": 2,
         "text": "import { spawn } from 'node:child_process'"
       }
     ]
