@@ -1,25 +1,35 @@
 {
   "name": "cognitex",
-  "version": "0.7.2",
-  "scannedAt": "2026-12-29T21:29:37.979Z",
+  "version": "0.7.10",
+  "scannedAt": "2027-01-01T21:25:20.193Z",
   "icon": "cognitex.svg",
   "network": {
     "hit": true,
     "evidence": [
       {
-        "file": "client.js",
-        "line": 154,
+        "file": "lib/client.js",
+        "line": 562,
+        "text": "function createRestart(fetchFn = (...a) => fetch(...a), sleep = (ms) => new Promise((r) => setTimeout(r, ms))) {"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 851,
+        "text": "const poll = () => fetch(\"/cognitex/window?session=\" + encodeURIComponent(sessionId), { signal: AbortSignal.timeout(5e3) }).then((r) => r.json()).then((d) => {"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 1003,
+        "text": "var loadEffective = (attempt) => fetch(\"/cognitex/window\", { signal: AbortSignal.timeout(5e3) }).then((r) => r.json()).then((d) => {"
+      },
+      {
+        "file": "src/client/index.js",
+        "line": 142,
         "text": "const poll = () => fetch('/cognitex/window?session=' + encodeURIComponent(sessionId), { signal: AbortSignal.timeout(5000) })"
       },
       {
-        "file": "client.js",
-        "line": 246,
+        "file": "src/client/index.js",
+        "line": 271,
         "text": "// delay: a failed first fetch (server not ready at bundle load) would"
-      },
-      {
-        "file": "client.js",
-        "line": 249,
-        "text": "const loadEffective = attempt => fetch('/cognitex/window', { signal: AbortSignal.timeout(5000) })"
       }
     ]
   },
@@ -27,29 +37,29 @@
     "hit": true,
     "evidence": [
       {
-        "file": "adaptive.js",
-        "line": 21,
+        "file": "src/anchor/anchor-file-io.js",
+        "line": 1,
         "text": "import { readFileSync } from 'node:fs'"
       },
       {
-        "file": "adaptive.js",
-        "line": 129,
-        "text": "data = JSON.parse(readFileSync(path, 'utf8'))"
-      },
-      {
-        "file": "anchor.js",
-        "line": 28,
-        "text": "import { readFileSync } from 'node:fs'"
-      },
-      {
-        "file": "anchor.js",
-        "line": 439,
+        "file": "src/anchor/anchor-file-io.js",
+        "line": 26,
         "text": "return readFileSync(path, 'utf8')"
       },
       {
-        "file": "index.js",
-        "line": 18,
-        "text": "import { existsSync, readdirSync, realpathSync, rmSync, rmdirSync, statSync, unlinkSync, writeFileSync, readFileSync } from 'node:fs'"
+        "file": "src/anchor/anchor-reaper.js",
+        "line": 1,
+        "text": "import { readdirSync, statSync, unlinkSync } from 'node:fs'"
+      },
+      {
+        "file": "src/anchor/anchor-reaper.js",
+        "line": 40,
+        "text": "unlinkSync(path)"
+      },
+      {
+        "file": "src/anchor/anchor-tick.js",
+        "line": 1,
+        "text": "import { existsSync } from 'node:fs'"
       }
     ]
   },
@@ -62,23 +72,23 @@
         "text": "* dsh plugin: registers a `compact_now` tool on `ctx.tools` so the model can"
       },
       {
-        "file": "index.js",
-        "line": 57,
+        "file": "src/plugin/mount-plugin.js",
+        "line": 64,
+        "text": "live = ctx.plugin({ name: 'cognitex-live', inject: ['tools'], apply: child => registerPluginBody(child, values) })"
+      },
+      {
+        "file": "src/plugin/plugin-identity.js",
+        "line": 8,
         "text": "export const inject = ['tools']"
       },
       {
-        "file": "index.js",
-        "line": 595,
-        "text": "live = ctx.plugin({ name: 'cognitex-live', inject: ['tools'], apply: child => body(child, values) })"
+        "file": "src/tools/anchor-update-tool.js",
+        "line": 41,
+        "text": "runtime.ctx.tools.register(defineTool({"
       },
       {
-        "file": "index.js",
-        "line": 850,
-        "text": "ctx.tools.register(defineTool({"
-      },
-      {
-        "file": "index.js",
-        "line": 894,
+        "file": "src/tools/compact-now-tool.js",
+        "line": 19,
         "text": "ctx.tools.register(defineTool({"
       }
     ]
@@ -91,12 +101,10 @@
     "hit": false,
     "evidence": []
   },
-  "dependencies": 0,
+  "dependencies": 1,
   "minifiedFiles": [],
   "binaryFiles": [],
-  "requiredServices": [
-    "tools"
-  ],
+  "requiredServices": [],
   "setupHints": [],
   "skippedEntries": []
 }

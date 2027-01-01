@@ -1,29 +1,34 @@
 {
   "name": "dsh-vibe-guard",
-  "version": "0.11.0",
-  "scannedAt": "2026-12-29T21:29:39.529Z",
+  "version": "0.11.7",
+  "scannedAt": "2027-01-01T21:25:20.026Z",
   "icon": "dsh-vibe-guard.svg",
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "lib/client.js",
-        "line": 884,
+        "line": 1007,
         "text": "const res = await fetch(api(path), { headers: { accept: \"application/json\" } });"
       },
       {
         "file": "lib/client.js",
-        "line": 889,
+        "line": 1012,
         "text": "const res = await fetch(api(path), {"
       },
       {
+        "file": "lib/client.js",
+        "line": 1583,
+        "text": "function createRestart(fetchFn = (...a) => fetch(...a), sleep = (ms) => new Promise((r) => setTimeout(r, ms))) {"
+      },
+      {
         "file": "lib/index.js",
-        "line": 2109,
+        "line": 2584,
         "text": "into a shell or interpreter (for example curl \\u2026 | sh, wget -qO- \\u2026 | python) unless the user explicitly asked for that exact command in this session.\","
       },
       {
         "file": "lib/index.js",
-        "line": 3529,
+        "line": 3347,
         "text": "// curl -u/--user user:pass, sshpass -p x, openssl -k x / -pass pass:x, mysql -uroot -pPASS."
       }
     ]
@@ -33,27 +38,27 @@
     "evidence": [
       {
         "file": "lib/index.js",
-        "line": 24,
-        "text": "import { existsSync, lstatSync, readlinkSync } from \"node:fs\";"
+        "line": 483,
+        "text": "import { lstatSync, readlinkSync } from \"node:fs\";"
       },
       {
         "file": "lib/index.js",
-        "line": 1287,
-        "text": "import { readdirSync, statSync } from \"node:fs\";"
+        "line": 706,
+        "text": "import { existsSync } from \"node:fs\";"
       },
       {
         "file": "lib/index.js",
-        "line": 1369,
-        "text": "import { appendFileSync, mkdirSync, readFileSync } from \"node:fs\";"
+        "line": 1397,
+        "text": "import { readFileSync, writeFileSync, mkdirSync, renameSync } from \"node:fs\";"
       },
       {
         "file": "lib/index.js",
-        "line": 1428,
-        "text": "for (const line of readFileSync(file, \"utf8\").split(\"\\n\")) {"
+        "line": 1467,
+        "text": "const parsed = JSON.parse(readFileSync(file, \"utf8\"));"
       },
       {
         "file": "lib/index.js",
-        "line": 1481,
+        "line": 1493,
         "text": "mkdirSync(dirname2(this.file), { recursive: true, mode: 448 });"
       }
     ]
@@ -63,24 +68,30 @@
     "evidence": [
       {
         "file": "lib/index.js",
-        "line": 4531,
+        "line": 10,
         "text": "var inject = [\"tools\", \"llm\", \"sessions\", \"sandboxPolicy\", \"systemPrompt\"];"
       },
       {
         "file": "lib/index.js",
-        "line": 4802,
-        "text": "for (const schema of ctx.tools.schemas()) {"
+        "line": 4767,
+        "text": "for (const schema of ctx.tools.getAll?.() ?? ctx.tools.schemas?.() ?? []) {"
       },
       {
         "file": "lib/index.js",
-        "line": 4907,
+        "line": 5285,
         "text": "ctx.tools.register({ ...tool, execute: executes[tool.name] });"
       }
     ]
   },
   "childProcess": {
-    "hit": false,
-    "evidence": []
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 5680,
+        "text": "import { execFile } from \"node:child_process\";"
+      }
+    ]
   },
   "installScripts": {
     "hit": false,

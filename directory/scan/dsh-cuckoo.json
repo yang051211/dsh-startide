@@ -1,35 +1,35 @@
 {
   "name": "dsh-cuckoo",
-  "version": "0.0.22",
-  "scannedAt": "2026-12-31T08:12:33.707Z",
+  "version": "0.0.23",
+  "scannedAt": "2027-01-01T21:25:22.124Z",
   "icon": "dsh-cuckoo.png",
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "client/client.js",
-        "line": 103319,
+        "line": 103425,
+        "text": "const res = await fetch(\"/cuckoo/magpie/ai-session\", {"
+      },
+      {
+        "file": "client/client.js",
+        "line": 104011,
         "text": "const res = await fetch(ENDPOINT);"
       },
       {
         "file": "client/client.js",
-        "line": 103517,
+        "line": 104164,
         "text": "const res = await fetch(path, init);"
       },
       {
         "file": "client/client.js",
-        "line": 106568,
+        "line": 107324,
         "text": "const res = await fetch(path, init);"
       },
       {
         "file": "client/client.js",
-        "line": 107497,
+        "line": 108265,
         "text": "const r = await fetch(\"/cuckoo/magpie/session-account?session=\" + encodeURIComponent(sessionId));"
-      },
-      {
-        "file": "lib/capy/login.js",
-        "line": 71,
-        "text": "const res = await fetch(\"http://127.0.0.1:\" + port + \"/json/list\", { signal: AbortSignal.timeout(3000) });"
       }
     ]
   },
@@ -64,8 +64,24 @@
     ]
   },
   "agentTools": {
-    "hit": false,
-    "evidence": []
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/magpie/assistant.js",
+        "line": 808,
+        "text": "* 自己的 agent 作用域（agent.ctx.tools.register），会话销毁（agent/disposed）或插件卸载时释放。"
+      },
+      {
+        "file": "lib/magpie/assistant.js",
+        "line": 989,
+        "text": "if (!agent.ctx || !agent.ctx.tools || typeof agent.ctx.tools.register !== \"function\") {"
+      },
+      {
+        "file": "lib/magpie/assistant.js",
+        "line": 996,
+        "text": "const dispose = agent.ctx.tools.register(definition);"
+      }
+    ]
   },
   "childProcess": {
     "hit": true,
@@ -92,7 +108,7 @@
       },
       {
         "file": "lib/magpie/install.js",
-        "line": 18,
+        "line": 26,
         "text": "import { spawn } from \"node:child_process\";"
       }
     ]

@@ -1,0 +1,71 @@
+{
+  "name": "dsh-familiar-thinking",
+  "version": "0.2.0",
+  "scannedAt": "2027-01-01T21:25:28.389Z",
+  "icon": "dsh-familiar-thinking.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 459,
+        "text": "const response = await fetch(url, { headers, signal, redirect: 'error' })"
+      },
+      {
+        "file": "test/sweep.test.mjs",
+        "line": 3,
+        "text": "import http from 'node:http'"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/index.js",
+        "line": 17,
+        "text": "import { readFileSync, writeFileSync } from 'node:fs'"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 419,
+        "text": "previous = JSON.parse(readFileSync(file, 'utf8'))"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 423,
+        "text": "writeFileSync(file, `${JSON.stringify({ ...previous, ...patch, statusFile: file, updatedAt: new Date().toISOString() }, null, 2)}\\n`, 'utf8')"
+      },
+      {
+        "file": "test/sweep.test.mjs",
+        "line": 7,
+        "text": "import { mkdtempSync, readFileSync, rmSync } from 'node:fs'"
+      },
+      {
+        "file": "test/sweep.test.mjs",
+        "line": 292,
+        "text": "get status() { return JSON.parse(readFileSync(statusFile, 'utf8')) },"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": false,
+    "evidence": []
+  },
+  "childProcess": {
+    "hit": false,
+    "evidence": []
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "configEditor"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

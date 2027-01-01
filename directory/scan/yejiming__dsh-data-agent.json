@@ -1,34 +1,34 @@
 {
   "name": "@yejiming/dsh-data-agent",
-  "version": "0.2.2",
-  "scannedAt": "2026-10-26T10:15:15.110Z",
+  "version": "0.2.5",
+  "scannedAt": "2027-01-01T21:25:21.391Z",
   "icon": null,
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "lib/client.js",
-        "line": 1484,
+        "line": 1486,
         "text": "const response = await fetch(url, init);"
       },
       {
         "file": "lib/client.js",
-        "line": 3459,
+        "line": 3461,
         "text": "return parseJsonResponse(await fetch(\"/plugins/data-agent/connect\", {"
       },
       {
         "file": "lib/client.js",
-        "line": 3584,
+        "line": 3586,
         "text": "\t\t\t\tfetch(`/plugins/data-agent/status?sessionId=${encodeURIComponent(sessionId)}`, { signal: controller.signal }).then((response) => parseJsonResponse(response)"
       },
       {
         "file": "lib/client.js",
-        "line": 3645,
+        "line": 3647,
         "text": "const result = await parseJsonResponse(await fetch(`/plugins/data-agent/schemas?sessionId=${encodeURIComponent(sessionId)}`));"
       },
       {
         "file": "lib/client.js",
-        "line": 3707,
+        "line": 3709,
         "text": "await parseJsonResponse(await fetch(\"/plugins/data-agent/disconnect\", {"
       }
     ]
@@ -53,12 +53,12 @@
       },
       {
         "file": "lib/index.js",
-        "line": 544,
+        "line": 545,
         "text": "if (isLegacyManagedPreset(await readFile(composition, \"utf8\"))) {"
       },
       {
         "file": "lib/index.js",
-        "line": 545,
+        "line": 546,
         "text": "const replacement = await readFile(join(sourceDir, \"agent.cordis.yml\"), \"utf8\");"
       }
     ]
@@ -68,18 +68,18 @@
     "evidence": [
       {
         "file": "lib/command.js",
-        "line": 1372,
-        "text": "const inheritedToolNames = ctx.tools.schemas().map((schema) => schema.name).filter((toolName) => !DATA_AGENT_OWN_TOOL_NAMES.has(toolName));"
+        "line": 1378,
+        "text": "const inheritedToolNames = visibleToolNames(ctx.tools).filter((toolName) => !DATA_AGENT_OWN_TOOL_NAMES.has(toolName));"
       },
       {
         "file": "lib/command.js",
-        "line": 1373,
+        "line": 1379,
         "text": "ctx.tools.restrict({ deny: inheritedToolNames });"
       },
       {
         "file": "lib/command.js",
-        "line": 1400,
-        "text": "const tools = ctx.tools.schemas(invocation.agent).map((schema) => schema.name).sort();"
+        "line": 1406,
+        "text": "const tools = visibleToolNames(ctx.tools, invocation.agent).sort();"
       },
       {
         "file": "lib/tool.js",

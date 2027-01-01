@@ -1,19 +1,19 @@
 {
   "name": "dsh-lingyu-bot",
-  "version": "0.4.3",
-  "scannedAt": "2026-12-29T08:42:33.866Z",
+  "version": "0.4.4",
+  "scannedAt": "2027-01-01T21:25:19.733Z",
   "icon": "dsh-lingyu-bot.svg",
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "lib/host/napcat-login.js",
-        "line": 36,
+        "line": 41,
         "text": "response = await fetch(url, {"
       },
       {
         "file": "lib/host/settings-remote.js",
-        "line": 670,
+        "line": 681,
         "text": "const response = await fetch(url, { headers: { accept: 'application/json' }, signal: AbortSignal.timeout(6000) });"
       },
       {
@@ -25,6 +25,11 @@
         "file": "lib/onebot/connection.js",
         "line": 363,
         "text": "socket = new WebSocket(this.config.url, { headers, handshakeTimeout: 10_000, maxPayload: MAX_FRAME_BYTES });"
+      },
+      {
+        "file": "lib/social/bili/api.js",
+        "line": 39,
+        "text": "const res = await fetch(url, { headers: headersOf(cred), signal: AbortSignal.timeout(TIMEOUT_MS) });"
       }
     ]
   },
@@ -70,6 +75,16 @@
         "file": "lib/actions/tools.js",
         "line": 35,
         "text": "disposers.push(agentCtx.tools.register(gated));"
+      },
+      {
+        "file": "lib/social/bili/tools.js",
+        "line": 59,
+        "text": "disposers.push(ctx.tools.register(tool));"
+      },
+      {
+        "file": "lib/social/tieba/tools.js",
+        "line": 138,
+        "text": "disposers.push(ctx.tools.register(defineTool(wrapped)));"
       }
     ]
   },
@@ -88,26 +103,32 @@
       },
       {
         "file": "lib/host/settings-remote.js",
-        "line": 438,
+        "line": 440,
         "text": "const probe = spawnSync('tasklist', ['/FI', 'IMAGENAME eq QQ.exe', '/NH'], { windowsHide: true, encoding: 'utf8' });"
       },
       {
         "file": "lib/host/settings-remote.js",
-        "line": 452,
+        "line": 454,
         "text": "const child = spawn(command, args, { detached: true, stdio: 'ignore', windowsHide: true });"
       },
       {
         "file": "lib/host/settings-remote.js",
-        "line": 480,
+        "line": 482,
         "text": "const child = spawn('su', ['-c', 'am start -S -n ' + pkg + '/.MainActivity'], { detached: true, stdio: 'ignore' });"
       }
     ]
   },
   "installScripts": {
-    "hit": false,
-    "evidence": []
+    "hit": true,
+    "evidence": [
+      {
+        "file": "package.json",
+        "line": 0,
+        "text": "scripts.postinstall: node scripts/patch-tieba.mjs"
+      }
+    ]
   },
-  "dependencies": 5,
+  "dependencies": 6,
   "minifiedFiles": [],
   "binaryFiles": [],
   "requiredServices": [

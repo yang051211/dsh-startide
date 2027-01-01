@@ -1,0 +1,112 @@
+{
+  "name": "dsh-magpie-gui",
+  "version": "1.0.7",
+  "scannedAt": "2027-01-01T21:25:21.952Z",
+  "icon": "dsh-magpie-gui.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "client/client.backend-api.js",
+        "line": 29,
+        "text": "const r = await fetch(`${constants.API_BASE}${path}`, { headers: { accept: 'application/json' } })"
+      },
+      {
+        "file": "client/client.backend-api.js",
+        "line": 33,
+        "text": "const r = await fetch(`${constants.API_BASE}${path}`, {"
+      },
+      {
+        "file": "client/client.workbench-panels.js",
+        "line": 37,
+        "text": "return fetch(constants.GUI_API, { headers: { accept: 'application/json' } })"
+      },
+      {
+        "file": "engine/browser-bridge-script.js",
+        "line": 79,
+        "text": "try { const XO = XMLHttpRequest.prototype.open; XMLHttpRequest.prototype.open = function(m, u, ...r) { return XO.call(this, m, rewrite(u), ...r); }; } catch {}"
+      },
+      {
+        "file": "engine/engine-readiness.js",
+        "line": 15,
+        "text": "const res = await fetch(`${s.webBase}/api/settings`, {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "engine/binary-download.js",
+        "line": 2,
+        "text": "import { existsSync } from 'node:fs'"
+      },
+      {
+        "file": "engine/binary-download.js",
+        "line": 3,
+        "text": "import { promises as fsp } from 'node:fs'"
+      },
+      {
+        "file": "engine/binary-download.js",
+        "line": 155,
+        "text": "await fsp.mkdir(binDir, { recursive: true })"
+      },
+      {
+        "file": "engine/binary-download.js",
+        "line": 171,
+        "text": "await fsp.rm(tmp, { force: true }).catch(() => {})"
+      },
+      {
+        "file": "engine/binary-version-file.js",
+        "line": 1,
+        "text": "import { readFileSync } from 'node:fs'"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": false,
+    "evidence": []
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "engine/data-directory-lock.js",
+        "line": 4,
+        "text": "import { spawnSync } from 'node:child_process'"
+      },
+      {
+        "file": "engine/data-directory-lock.js",
+        "line": 18,
+        "text": "spawnSync(path.join(systemRoot, 'System32', 'taskkill.exe'), ['/PID', String(pid), '/T', '/F'], {"
+      },
+      {
+        "file": "engine/engine-child-process.js",
+        "line": 1,
+        "text": "import { execFile, spawn } from 'node:child_process'"
+      },
+      {
+        "file": "engine/engine-child-process.js",
+        "line": 43,
+        "text": "execFile(taskkill, ['/PID', String(pid), '/T', '/F'],"
+      },
+      {
+        "file": "engine/engine-child-process.js",
+        "line": 129,
+        "text": "s.child = spawn(managed.file, ['web', '--addr', `127.0.0.1:${s.webPort}`, '--no-open'], {"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [
+    "client/client.ui-constants.js"
+  ],
+  "binaryFiles": [],
+  "requiredServices": [],
+  "setupHints": [],
+  "skippedEntries": []
+}

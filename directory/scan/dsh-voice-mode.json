@@ -1,34 +1,34 @@
 {
   "name": "dsh-voice-mode",
-  "version": "0.7.69",
-  "scannedAt": "2026-12-31T08:12:27.251Z",
+  "version": "0.7.70",
+  "scannedAt": "2027-01-01T21:25:14.921Z",
   "icon": "dsh-voice-mode.svg",
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "lib/client.js",
-        "line": 991,
+        "line": 1005,
         "text": "let res = await fetch(asrUrl(false, from2, epoch), {"
       },
       {
         "file": "lib/client.js",
-        "line": 1007,
+        "line": 1021,
         "text": "const r2 = await fetch(asrUrl(false, from2, epoch), {"
       },
       {
         "file": "lib/client.js",
-        "line": 1039,
+        "line": 1053,
         "text": "res = await fetch(asrUrl(false, 0, epoch), {"
       },
       {
         "file": "lib/client.js",
-        "line": 1115,
+        "line": 1142,
         "text": "const res = await fetch(asrUrl(false, detectSent, epoch) + \"&vadOnly=1\", {"
       },
       {
         "file": "lib/client.js",
-        "line": 1163,
+        "line": 1190,
         "text": "await fetch(`${asrUrl(false, void 0, epoch)}&reset=1${scope}`, { method: \"POST\", signal: AbortSignal.timeout(5e3) });"
       }
     ]
@@ -37,29 +37,29 @@
     "hit": true,
     "evidence": [
       {
-        "file": "lib/index.js",
-        "line": 7,
-        "text": "import { rm } from \"node:fs/promises\";"
+        "file": "lib/asr-child.mjs",
+        "line": 2,
+        "text": "import { readFileSync, realpathSync, writeFileSync } from \"node:fs\";"
       },
       {
-        "file": "lib/index.js",
-        "line": 10,
-        "text": "import { statSync as statSync2 } from \"node:fs\";"
+        "file": "lib/asr-child.mjs",
+        "line": 6,
+        "text": "import { lstat, readFile, realpath } from \"node:fs/promises\";"
       },
       {
-        "file": "lib/index.js",
-        "line": 1328,
-        "text": "import { statSync } from \"node:fs\";"
+        "file": "lib/asr-child.mjs",
+        "line": 395,
+        "text": "buf = await readFile(filePath);"
       },
       {
-        "file": "lib/index.js",
-        "line": 1334,
-        "text": "const { createReadStream } = await import(\"node:fs\");"
+        "file": "lib/asr-child.mjs",
+        "line": 504,
+        "text": "if (realpathSync(group) !== group || !/^[1-9]\\d*$/.test(readFileSync(`${group}/memory.max`, \"utf8\").trim())) process.exit(1);"
       },
       {
-        "file": "lib/index.js",
-        "line": 1397,
-        "text": "import { createWriteStream } from \"node:fs\";"
+        "file": "lib/asr-child.mjs",
+        "line": 505,
+        "text": "const membership = (pid) => readFileSync(`/proc/${pid}/cgroup`, \"utf8\").match(/^0::(\\/.*)$/m)?.[1];"
       }
     ]
   },
@@ -72,28 +72,28 @@
     "evidence": [
       {
         "file": "lib/index.js",
-        "line": 3138,
+        "line": 1324,
         "text": "import { fork } from \"node:child_process\";"
       },
       {
         "file": "lib/index.js",
-        "line": 3141,
+        "line": 4349,
+        "text": "import { fork as fork2 } from \"node:child_process\";"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 4352,
         "text": "import { spawnSync } from \"node:child_process\";"
       },
       {
         "file": "lib/index.js",
-        "line": 3144,
+        "line": 4355,
         "text": "const r = spawnSync("
       },
       {
         "file": "scripts/verify.mjs",
         "line": 7,
         "text": "import { spawnSync } from 'node:child_process'"
-      },
-      {
-        "file": "scripts/verify.mjs",
-        "line": 25,
-        "text": "const r = spawnSync(cmd[0], cmd.slice(1), { cwd: root, encoding: 'utf8' })"
       }
     ]
   },

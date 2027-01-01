@@ -1,15 +1,20 @@
 {
   "name": "dsh-vitals",
-  "version": "0.1.22",
-  "scannedAt": "2026-12-29T21:29:45.830Z",
+  "version": "0.1.29",
+  "scannedAt": "2027-01-01T21:25:23.992Z",
   "icon": "dsh-vitals.svg",
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "lib/client.js",
-        "line": 103,
+        "line": 499,
         "text": "const res = await fetch(DATA_URL, { headers: { accept: \"application/json\" } });"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 1147,
+        "text": "function createRestart(fetchFn = (...a) => fetch(...a), sleep = (ms) => new Promise((r) => setTimeout(r, ms))) {"
       }
     ]
   },
@@ -19,27 +24,27 @@
       {
         "file": "lib/index.js",
         "line": 2,
-        "text": "import { readlinkSync, readdirSync, readFileSync } from \"node:fs\";"
+        "text": "import { readFileSync as readFileSync2 } from \"node:fs\";"
       },
       {
         "file": "lib/index.js",
-        "line": 126,
+        "line": 5,
+        "text": "import { readFileSync } from \"node:fs\";"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 11,
         "text": "const m = readFileSync(\"/proc/cpuinfo\", \"utf8\").match(/model name\\s*:\\s*(.+)/);"
       },
       {
         "file": "lib/index.js",
-        "line": 149,
-        "text": "const now = parseStat(readFileSync(\"/proc/stat\", \"utf8\"));"
+        "line": 85,
+        "text": "import { readdirSync, readFileSync as readFileSync3, readlinkSync } from \"node:fs\";"
       },
       {
         "file": "lib/index.js",
-        "line": 171,
-        "text": "for (const line of readFileSync(\"/proc/meminfo\", \"utf8\").split(\"\\n\")) {"
-      },
-      {
-        "file": "lib/index.js",
-        "line": 195,
-        "text": "const type = readFileSync(`/sys/class/thermal/${z}/type`, \"utf8\").trim();"
+        "line": 326,
+        "text": "import { readFileSync as readFileSync4 } from \"node:fs\";"
       }
     ]
   },
@@ -52,13 +57,18 @@
     "evidence": [
       {
         "file": "lib/index.js",
-        "line": 6,
+        "line": 134,
         "text": "import { execFile } from \"node:child_process\";"
       },
       {
         "file": "lib/index.js",
-        "line": 9,
+        "line": 137,
         "text": "execFile(cmd, args, { timeout, windowsHide: true }, (err, stdout) => {"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 564,
+        "text": "import { execFile as execFile2 } from \"node:child_process\";"
       }
     ]
   },

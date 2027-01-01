@@ -1,7 +1,7 @@
 {
   "name": "@muyangplus/algohone",
-  "version": "0.8.0",
-  "scannedAt": "2026-12-26T07:36:45.838Z",
+  "version": "0.11.0",
+  "scannedAt": "2027-01-01T21:25:15.262Z",
   "icon": null,
   "network": {
     "hit": true,
@@ -17,19 +17,19 @@
         "text": "import { request as httpsRequest } from 'node:https';"
       },
       {
-        "file": "lib/api/service.js",
-        "line": 1373,
-        "text": "const response = await fetch(url, {"
-      },
-      {
         "file": "lib/api/update-source.js",
         "line": 17,
         "text": "import { createServer } from 'node:http';"
       },
       {
         "file": "lib/client.js",
-        "line": 635,
+        "line": 738,
         "text": "const response = await fetch(API_PREFIX + path, {"
+      },
+      {
+        "file": "lib/panel.js",
+        "line": 49,
+        "text": "imeout(()=>r.abort(),n);try{let n=await fetch(ge+e,{cache:`no-store`,headers:{accept:`application/json`},...t,...r===void 0?{}:{signal:r.signal}}),i=await n.tex"
       }
     ]
   },
@@ -37,29 +37,29 @@
     "hit": true,
     "evidence": [
       {
-        "file": "lib/api/batch.js",
-        "line": 8,
-        "text": "import { mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';"
+        "file": "lib/api/access.js",
+        "line": 10,
+        "text": "import { appendFileSync, mkdirSync, readFileSync, realpathSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';"
       },
       {
-        "file": "lib/api/batch.js",
-        "line": 144,
-        "text": "const value = JSON.parse(readFileSync(join(homeDir, 'panel.json'), 'utf8'));"
+        "file": "lib/api/access.js",
+        "line": 58,
+        "text": "text = readFileSync(this.file, 'utf8');"
       },
       {
-        "file": "lib/api/batch.js",
-        "line": 154,
-        "text": "mkdirSync(homeDir, { recursive: true });"
+        "file": "lib/api/access.js",
+        "line": 77,
+        "text": "mkdirSync(this.homeDir, { recursive: true });"
       },
       {
-        "file": "lib/api/batch.js",
-        "line": 157,
-        "text": "writeFileSync(temporary, `${JSON.stringify(next, null, 2)}\\n`);"
+        "file": "lib/api/access.js",
+        "line": 80,
+        "text": "writeFileSync(temporary, `${JSON.stringify({ format: 1, tokens }, null, 2)}\\n`, { mode: 0o600 });"
       },
       {
-        "file": "lib/api/command.js",
-        "line": 7,
-        "text": "import { closeSync, openSync } from 'node:fs';"
+        "file": "lib/api/access.js",
+        "line": 84,
+        "text": "rmSync(temporary, { force: true });"
       }
     ]
   },
@@ -68,17 +68,22 @@
     "evidence": [
       {
         "file": "lib/index.js",
-        "line": 12,
+        "line": 13,
         "text": "export const inject = ['webServer', 'tools', 'skills'];"
       },
       {
         "file": "lib/index.js",
-        "line": 69,
+        "line": 71,
         "text": "ctx.effect(() => ctx.tools.register(defineTool({"
       },
       {
         "file": "lib/index.js",
-        "line": 95,
+        "line": 97,
+        "text": "ctx.effect(() => ctx.tools.register(defineTool({"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 114,
         "text": "ctx.effect(() => ctx.tools.register(defineTool({"
       }
     ]

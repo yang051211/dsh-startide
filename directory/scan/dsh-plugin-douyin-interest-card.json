@@ -1,0 +1,87 @@
+{
+  "name": "dsh-plugin-douyin-interest-card",
+  "version": "0.2.0",
+  "scannedAt": "2027-01-01T21:25:23.861Z",
+  "icon": null,
+  "network": {
+    "hit": false,
+    "evidence": []
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "scripts/install-to-dsh.mjs",
+        "line": 10,
+        "text": "import { copyFileSync, existsSync, lstatSync, mkdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from \"node:fs\";"
+      },
+      {
+        "file": "scripts/install-to-dsh.mjs",
+        "line": 79,
+        "text": "const currentPatch = existsSync(patchPath) ? readFileSync(patchPath, \"utf8\") : \"\";"
+      },
+      {
+        "file": "scripts/install-to-dsh.mjs",
+        "line": 92,
+        "text": "writeFileSync(patchPath, nextPatch, \"utf8\");"
+      },
+      {
+        "file": "scripts/install-to-dsh.mjs",
+        "line": 96,
+        "text": "rmSync(linkPath, { recursive: true, force: true });"
+      },
+      {
+        "file": "scripts/install-to-dsh.mjs",
+        "line": 124,
+        "text": "mkdirSync(nodeModulesDir, { recursive: true });"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "src/index.js",
+        "line": 19,
+        "text": "export const inject = [\"tools\"];"
+      },
+      {
+        "file": "src/index.js",
+        "line": 46,
+        "text": "ctx.tools.register(tool);"
+      }
+    ]
+  },
+  "childProcess": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "src/cli-runner.js",
+        "line": 1,
+        "text": "import { spawn, spawnSync } from \"node:child_process\";"
+      },
+      {
+        "file": "src/cli-runner.js",
+        "line": 97,
+        "text": "const probe = spawnSync(isWin ? \"where.exe\" : \"which\", [\"interest-card-cli\"], {"
+      },
+      {
+        "file": "src/cli-runner.js",
+        "line": 264,
+        "text": "child = spawn(resolved.command, fullArgs, {"
+      }
+    ]
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "tools"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}

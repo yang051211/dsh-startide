@@ -1,0 +1,84 @@
+{
+  "name": "dsh-opendesign-connect",
+  "version": "0.1.2",
+  "scannedAt": "2027-01-01T21:25:28.436Z",
+  "icon": "dsh-opendesign-connect.svg",
+  "network": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/client.js",
+        "line": 389,
+        "text": "\t\t\treturn fetch(url, { cache: \"no-store\", ...init }).then((res) => res.json().catch(() => null).then((json) => ({ res, json }))).catch((error) => ({ res: { ok: "
+      },
+      {
+        "file": "lib/client.js",
+        "line": 559,
+        "text": "const res = await fetch(API.usage + \"?region=\" + region + (force ? \"&force=1\" : \"\"), { cache: \"no-store\" });"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 580,
+        "text": "const cardsRes = await fetch(API.resetCards + \"?region=\" + region, { cache: \"no-store\" });"
+      },
+      {
+        "file": "lib/host-helpers.js",
+        "line": 299,
+        "text": "res = await fetch(url, {"
+      }
+    ]
+  },
+  "fileSystem": {
+    "hit": true,
+    "evidence": [
+      {
+        "file": "lib/host-helpers.js",
+        "line": 8,
+        "text": "import { readFileSync } from \"node:fs\";"
+      },
+      {
+        "file": "lib/host-helpers.js",
+        "line": 132,
+        "text": "try { bytes = readFileSync(bundleUrl); } catch { return false; }"
+      },
+      {
+        "file": "lib/host-helpers.js",
+        "line": 138,
+        "text": "try { latest = readFileSync(bundleUrl); } catch { /* use startup bytes */ }"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 13,
+        "text": "import { readFileSync, writeFileSync } from \"node:fs\";"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 1615,
+        "text": "const text = stripPluginPatchRows(readFileSync(patchPath, \"utf8\"));"
+      }
+    ]
+  },
+  "agentTools": {
+    "hit": false,
+    "evidence": []
+  },
+  "childProcess": {
+    "hit": false,
+    "evidence": []
+  },
+  "installScripts": {
+    "hit": false,
+    "evidence": []
+  },
+  "dependencies": 0,
+  "minifiedFiles": [],
+  "binaryFiles": [],
+  "requiredServices": [
+    "commands",
+    "llm",
+    "settings",
+    "webServer"
+  ],
+  "setupHints": [],
+  "skippedEntries": []
+}
