@@ -1,19 +1,19 @@
 {
   "name": "dsh-qqbot-ultra",
-  "version": "0.51.0",
-  "scannedAt": "2026-12-31T21:18:03.957Z",
+  "version": "0.52.0",
+  "scannedAt": "2027-01-01T08:35:28.641Z",
   "icon": "dsh-qqbot-ultra.svg",
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "lib/extras/asr/index.js",
-        "line": 75,
+        "line": 76,
         "text": "const resp = await fetch(url, { signal: AbortSignal.timeout(timeoutMs) });"
       },
       {
         "file": "lib/extras/asr/index.js",
-        "line": 159,
+        "line": 164,
         "text": "const resp = await fetch(`${cfg.baseUrl}/audio/transcriptions`, {"
       },
       {
@@ -37,6 +37,11 @@
     "hit": true,
     "evidence": [
       {
+        "file": ".github/workflows/ci.yml",
+        "line": 50,
+        "text": "uire('./package.json');const fs=require('fs');const v=fs.readFileSync('lib/shared/plugin-version.js','utf8');const c=fs.readFileSync('lib/client.js','utf8');con"
+      },
+      {
         "file": "lib/extras/asr/index.js",
         "line": 18,
         "text": "import { existsSync, mkdirSync, rm, statSync } from 'node:fs';"
@@ -48,18 +53,13 @@
       },
       {
         "file": "lib/extras/asr/index.js",
-        "line": 70,
+        "line": 71,
         "text": "async function ensureDir(dir) { mkdirSync(dir, { recursive: true }); }"
       },
       {
         "file": "lib/extras/asr/index.js",
-        "line": 81,
+        "line": 82,
         "text": "await writeFile(dest, buf);"
-      },
-      {
-        "file": "lib/extras/asr/index.js",
-        "line": 109,
-        "text": "const bytes = await readFile(src);"
       }
     ]
   },
@@ -73,7 +73,7 @@
       },
       {
         "file": "lib/extras/asr/index.js",
-        "line": 25,
+        "line": 26,
         "text": "export const inject = ['tools'];"
       },
       {
@@ -102,6 +102,16 @@
         "text": "import { execFile } from 'node:child_process';"
       },
       {
+        "file": "lib/extras/decoder/index.js",
+        "line": 23,
+        "text": "import { spawn } from 'node:child_process';"
+      },
+      {
+        "file": "lib/extras/decoder/index.js",
+        "line": 330,
+        "text": "const child = spawn(cmd, args, { windowsHide: true });"
+      },
+      {
         "file": "lib/extras/imagegen/index.js",
         "line": 25,
         "text": "import { execFile } from 'node:child_process';"
@@ -110,16 +120,6 @@
         "file": "lib/extras/knowledge/cloud.js",
         "line": 10,
         "text": "import { spawn, spawnSync } from 'node:child_process';"
-      },
-      {
-        "file": "lib/extras/knowledge/cloud.js",
-        "line": 129,
-        "text": "const res = spawnSync('rclone', ['version'], { encoding: 'utf8', timeout: 5000, windowsHide: true });"
-      },
-      {
-        "file": "lib/extras/knowledge/cloud.js",
-        "line": 291,
-        "text": "const res = spawnSync('rclone', args, { encoding: 'utf8', timeout, windowsHide: true, maxBuffer: 32 * 1024 * 1024 });"
       }
     ]
   },
@@ -127,11 +127,15 @@
     "hit": false,
     "evidence": []
   },
-  "dependencies": 7,
+  "dependencies": 30,
   "minifiedFiles": [
+    "lib/extras/decoder/vendor/silk-wasm/lib/index.cjs",
+    "lib/extras/decoder/vendor/silk-wasm/lib/index.mjs",
     "lib/extras/knowledge/quarkcloud/scripts/quark-drive.cjs"
   ],
-  "binaryFiles": [],
+  "binaryFiles": [
+    "lib/extras/decoder/vendor/silk-wasm/lib/silk.wasm"
+  ],
   "requiredServices": [
     "agents"
   ],

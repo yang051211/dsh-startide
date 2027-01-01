@@ -1,7 +1,7 @@
 {
   "name": "etere-cli",
-  "version": "3.0.12",
-  "scannedAt": "2026-12-31T21:18:06.862Z",
+  "version": "3.0.14",
+  "scannedAt": "2027-01-01T08:35:28.152Z",
   "icon": "etere-cli.png",
   "network": {
     "hit": true,
@@ -17,9 +17,14 @@
         "text": "const request = http.request({ socketPath: socketPath(), path: target, headers: { 'X-Etere': '1' }, timeout }, (response) => {"
       },
       {
+        "file": "src/market.js",
+        "line": 13,
+        "text": "  try { answer = await fetch(address, { signal: AbortSignal.timeout(30_000), ...options }); } catch (error) { return { fault: refuse('unreachable', `${new URL(a"
+      },
+      {
         "file": "src/workshop.js",
-        "line": 83,
-        "text": "    answer = await fetch(`${compiler()}/api/build`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ board: key, files "
+        "line": 104,
+        "text": "    answer = await fetch(`${server()}/api/build`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ board: key, files })"
       }
     ]
   },
@@ -83,7 +88,7 @@
       },
       {
         "file": "src/workshop.js",
-        "line": 121,
+        "line": 142,
         "text": "return spawn(program, simulated(words), { stdio: 'inherit' }).on('error', failed).on('close', (code) => done(code ?? 1));"
       }
     ]

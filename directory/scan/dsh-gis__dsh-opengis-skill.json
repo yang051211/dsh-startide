@@ -1,15 +1,20 @@
 {
   "name": "@dsh-gis/dsh-opengis-skill",
-  "version": "0.9.0",
-  "scannedAt": "2026-12-31T21:18:11.663Z",
+  "version": "1.0.0",
+  "scannedAt": "2027-01-01T08:35:31.861Z",
   "icon": "dsh-gis__dsh-opengis-skill.svg",
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "client.js",
-        "line": 370,
+        "line": 508,
         "text": "return fetch(BASE + path, init);"
+      },
+      {
+        "file": "lib/policy.js",
+        "line": 362,
+        "text": "/** Report whether curl/wget arguments write, upload or send data instead of a plain GET. */"
       },
       {
         "file": "lib/recipes.js",
@@ -43,12 +48,12 @@
       },
       {
         "file": "lib/adaptations.js",
-        "line": 370,
+        "line": 373,
         "text": "text = readFileSync(file, \"utf8\");"
       },
       {
         "file": "lib/adaptations.js",
-        "line": 396,
+        "line": 399,
         "text": "text = await readFile(file, { encoding: \"utf8\", signal });"
       }
     ]
@@ -58,18 +63,8 @@
     "evidence": [
       {
         "file": "lib/index.js",
-        "line": 281,
-        "text": "} else if (ctx.tools !== undefined && typeof ctx.tools.register === \"function\") {"
-      },
-      {
-        "file": "lib/index.js",
-        "line": 341,
-        "text": "if (ctx?.tools === undefined || typeof ctx.tools.register !== \"function\") return undefined;"
-      },
-      {
-        "file": "lib/index.js",
-        "line": 350,
-        "text": "disposers.push(ctx.tools.register(tool));"
+        "line": 440,
+        "text": "const dispose = tools.register(tool);"
       },
       {
         "file": "lib/tool.js",
@@ -88,13 +83,13 @@
       },
       {
         "file": "lib/probe.js",
-        "line": 583,
-        "text": "return spawnSync(process.env.ComSpec ?? \"cmd.exe\", [\"/d\", \"/s\", \"/c\", line], { ...base, windowsVerbatimArguments: true });"
+        "line": 607,
+        "text": "result = spawnSync(process.env.ComSpec ?? \"cmd.exe\", [\"/d\", \"/s\", \"/c\", line], { ...base, windowsVerbatimArguments: true });"
       },
       {
         "file": "lib/probe.js",
-        "line": 585,
-        "text": "return spawnSync(executable, args, base);"
+        "line": 609,
+        "text": "result = spawnSync(executable, args, base);"
       }
     ]
   },

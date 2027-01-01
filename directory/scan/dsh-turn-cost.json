@@ -1,15 +1,15 @@
 {
   "name": "dsh-turn-cost",
-  "version": "0.6.2",
-  "scannedAt": "2026-10-26T10:07:15.114Z",
+  "version": "0.9.1",
+  "scannedAt": "2027-01-01T08:35:32.963Z",
   "icon": null,
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "lib/index.js",
-        "line": 88,
-        "text": "const response = await fetch(url, { method, headers, body, signal: abort.signal });"
+        "line": 207,
+        "text": "const response = await fetch(url, { method, headers, body, redirect: \"error\", signal: AbortSignal.timeout(timeoutMs) });"
       }
     ]
   },
@@ -23,23 +23,23 @@
       },
       {
         "file": "lib/fold.js",
-        "line": 690,
-        "text": "const buffer = await readFile(found.file);"
+        "line": 842,
+        "text": "return foldRecords(logEvents(await readFile(found.file)));"
       },
       {
         "file": "lib/fold.js",
-        "line": 713,
-        "text": "const buffer = await readFile(entry.file);"
+        "line": 850,
+        "text": "const fold = foldRecords(logEvents(await readFile(entry.file)));"
       },
       {
         "file": "lib/index.js",
         "line": 22,
-        "text": "import { existsSync, readFileSync } from \"node:fs\";"
+        "text": "import { existsSync, readFileSync, realpathSync, renameSync, statSync, unlinkSync, unwatchFile, watchFile, writeFileSync } from \"node:fs\";"
       },
       {
         "file": "lib/index.js",
-        "line": 64,
-        "text": "parsed = JSON.parse(readFileSync(ratesPath, \"utf8\"));"
+        "line": 143,
+        "text": "raw = readFileSync(file, \"utf8\");"
       }
     ]
   },
@@ -52,13 +52,13 @@
     "evidence": [
       {
         "file": "lib/index.js",
-        "line": 23,
+        "line": 24,
         "text": "import { execFile, spawn } from \"node:child_process\";"
       },
       {
         "file": "lib/index.js",
-        "line": 552,
-        "text": "const child = spawn("
+        "line": 701,
+        "text": "const child = spawn(...toolInvocation(kimiCli, [\"web\", \"--no-open\", \"--port\", \"58627\"], { stdio: \"ignore\" }));"
       }
     ]
   },

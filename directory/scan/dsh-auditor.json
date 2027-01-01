@@ -1,29 +1,29 @@
 {
   "name": "dsh-auditor",
-  "version": "0.1.12",
-  "scannedAt": "2026-12-17T14:49:39.320Z",
+  "version": "0.2.1",
+  "scannedAt": "2027-01-01T08:35:32.282Z",
   "icon": "dsh-auditor.svg",
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "client.js",
-        "line": 813,
+        "line": 893,
         "text": "const get = (path, params) => fetch(`${API}${path}${qs({ ...params, sid: getSessionId() })}`, {"
       },
       {
         "file": "client.js",
-        "line": 820,
+        "line": 900,
         "text": "return fetch(`${API}${path}`, {"
       },
       {
         "file": "client.js",
-        "line": 827,
+        "line": 907,
         "text": "return fetch(`${API}/upload${qs({"
       },
       {
         "file": "src/env.js",
-        "line": 525,
+        "line": 854,
         "text": "const response = await fetch(url)"
       },
       {
@@ -37,29 +37,29 @@
     "hit": true,
     "evidence": [
       {
-        "file": "src/cli.js",
-        "line": 2,
-        "text": "import { existsSync } from 'node:fs'"
+        "file": "src/assets.js",
+        "line": 4,
+        "text": "} from 'node:fs'"
       },
       {
-        "file": "src/env.js",
-        "line": 2,
-        "text": "import { cpSync, existsSync, mkdirSync, renameSync, writeFileSync, rmSync } from 'node:fs'"
+        "file": "src/assets.js",
+        "line": 53,
+        "text": "return JSON.parse(readFileSync(path, 'utf8'))"
       },
       {
-        "file": "src/env.js",
-        "line": 517,
-        "text": "mkdirSync(root, { recursive: true })"
+        "file": "src/assets.js",
+        "line": 60,
+        "text": "mkdirSync(dirname(path), { recursive: true })"
       },
       {
-        "file": "src/env.js",
-        "line": 535,
-        "text": "writeFileSync(installer, buffer)"
+        "file": "src/assets.js",
+        "line": 62,
+        "text": "writeFileSync(tmp, JSON.stringify(value, null, 2), 'utf8')"
       },
       {
-        "file": "src/env.js",
-        "line": 545,
-        "text": "try { rmSync(installer, { force: true }) } catch { /* 删不掉也不影响 */ }"
+        "file": "src/assets.js",
+        "line": 268,
+        "text": "mkdirSync(join(dir, 'references'), { recursive: true })"
       }
     ]
   },
@@ -68,28 +68,28 @@
     "evidence": [
       {
         "file": "index.js",
-        "line": 27,
+        "line": 29,
         "text": "export const inject = ['tools']"
       },
       {
         "file": "index.js",
-        "line": 55,
+        "line": 60,
         "text": "const disposeLoader = ctx.tools.register(toolset.loader)"
       },
       {
-        "file": "src/tools.js",
-        "line": 302,
-        "text": "* - 调用后把该分组的工具注册到 exec.agent.ctx.tools（agent-local scope），"
-      },
-      {
-        "file": "src/tools.js",
-        "line": 354,
+        "file": "src/custom_mode.js",
+        "line": 196,
         "text": "if (!agent?.ctx?.tools || typeof agent.ctx.tools.register !== 'function') {"
       },
       {
-        "file": "src/tools.js",
-        "line": 372,
-        "text": "const dispose = agent.ctx.tools.register(byName.get(name))"
+        "file": "src/custom_mode.js",
+        "line": 205,
+        "text": "if (typeof agent.ctx.tools.restrict === 'function') {"
+      },
+      {
+        "file": "src/custom_mode.js",
+        "line": 207,
+        "text": "const lift = agent.ctx.tools.restrict({ deny: ['journal_load'] })"
       }
     ]
   },
@@ -118,7 +118,7 @@
       },
       {
         "file": "src/env.js",
-        "line": 274,
+        "line": 591,
         "text": "child = spawn(python, ['-c', PROBE], { cwd, windowsHide: true })"
       }
     ]
