@@ -1,15 +1,20 @@
 {
   "name": "agent-discord-presence",
-  "version": "0.0.3",
-  "scannedAt": "2026-10-26T10:09:40.720Z",
+  "version": "0.0.5",
+  "scannedAt": "2027-01-02T08:07:31.890Z",
   "icon": null,
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "dist/generation.js",
-        "line": 167,
+        "line": 174,
         "text": "const result = await fetch(settings.baseUrl.replace(/\\/$/, '') + '/chat/completions', {"
+      },
+      {
+        "file": "dist/github-plugin.js",
+        "line": 9,
+        "text": "    const response = await fetch(url, { signal, redirect: 'error', headers: { 'User-Agent': 'agent-discord-presence', Accept: 'application/vnd.github+json' } })"
       }
     ]
   },
@@ -17,29 +22,29 @@
     "hit": true,
     "evidence": [
       {
-        "file": "dist/background.js",
+        "file": "dist/agent-plugins.js",
+        "line": 1,
+        "text": "import { readFileSync, existsSync, realpathSync, lstatSync, readdirSync } from 'node:fs';"
+      },
+      {
+        "file": "dist/agent-plugins.js",
         "line": 2,
-        "text": "import { mkdir, open } from 'node:fs/promises';"
+        "text": "import { mkdir, writeFile, rename, cp, rm } from 'node:fs/promises';"
       },
       {
-        "file": "dist/background.js",
-        "line": 10,
-        "text": "await mkdir(directory, { recursive: true, mode: 0o700 });"
+        "file": "dist/agent-plugins.js",
+        "line": 23,
+        "text": "const text = readFileSync(path, 'utf8');"
       },
       {
-        "file": "dist/daemon.js",
-        "line": 2,
-        "text": "import { mkdir, chmod, lstat, unlink } from 'node:fs/promises';"
+        "file": "dist/agent-plugins.js",
+        "line": 42,
+        "text": "await mkdir(dirname(path), { recursive: true });"
       },
       {
-        "file": "dist/daemon.js",
-        "line": 21,
-        "text": "await mkdir(dirname(path), { recursive: true, mode: 0o700 });"
-      },
-      {
-        "file": "dist/daemon.js",
-        "line": 35,
-        "text": "await unlink(path);"
+        "file": "dist/agent-plugins.js",
+        "line": 45,
+        "text": "await writeFile(temp, JSON.stringify(data, null, 2) + '\\n');"
       }
     ]
   },
@@ -58,7 +63,7 @@
       {
         "file": "dist/background.js",
         "line": 14,
-        "text": "const child = spawn(process.execPath, [cli, 'start', ...args], {"
+        "text": "const child = spawn(executable, [cli, 'start', ...args], {"
       },
       {
         "file": "dist/generation.js",
@@ -67,13 +72,13 @@
       },
       {
         "file": "dist/generation.js",
-        "line": 31,
+        "line": 33,
         "text": "const child = spawn(process.env.ADP_CODEX_COMMAND ?? 'codex', args, {"
       },
       {
         "file": "dist/generation.js",
-        "line": 231,
-        "text": "const child = spawn(command, args, { cwd: directory, env, signal, killSignal: 'SIGKILL', stdio: ['pipe', 'pipe', 'ignore'] });"
+        "line": 241,
+        "text": "const child = spawn(command, args, { cwd: directory, env, signal, killSignal: 'SIGKILL', windowsHide: true, stdio: ['pipe', 'pipe', 'ignore'] });"
       }
     ]
   },

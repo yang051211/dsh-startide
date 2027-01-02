@@ -1,15 +1,20 @@
 {
   "name": "dsh-connectors",
-  "version": "0.1.5",
-  "scannedAt": "2026-12-11T00:31:34.960Z",
+  "version": "0.1.12",
+  "scannedAt": "2027-01-02T08:07:34.075Z",
   "icon": "dsh-connectors.svg",
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "lib/client.js",
-        "line": 36,
+        "line": 44,
         "text": "  const res = await fetch(ROUTE, body === void 0 ? { headers: { accept: \"application/json\" } } : { method: \"POST\", headers: { accept: \"application/json\", \"conte"
+      },
+      {
+        "file": "lib/client.js",
+        "line": 1135,
+        "text": "function createRestart(fetchFn = (...a) => fetch(...a), sleep = (ms) => new Promise((r) => setTimeout(r, ms))) {"
       },
       {
         "file": "lib/index.js",
@@ -23,22 +28,22 @@
     "evidence": [
       {
         "file": "lib/index.js",
-        "line": 597,
+        "line": 299,
         "text": "import { mkdir, readFile, rename, writeFile } from \"node:fs/promises\";"
       },
       {
         "file": "lib/index.js",
-        "line": 660,
+        "line": 366,
         "text": "raw = await readFile(this.file, \"utf8\");"
       },
       {
         "file": "lib/index.js",
-        "line": 680,
+        "line": 386,
         "text": "await mkdir(dirname(this.file), { recursive: true });"
       },
       {
         "file": "lib/index.js",
-        "line": 682,
+        "line": 388,
         "text": "await writeFile(tmp, JSON.stringify({ version: 1, servers: next }, null, 2) + \"\\n\", { mode: 384 });"
       }
     ]
@@ -48,18 +53,18 @@
     "evidence": [
       {
         "file": "lib/index.js",
-        "line": 503,
-        "text": "this.disposers.set(tool.name, this.deps.tools.register(this.definition(tool)));"
+        "line": 729,
+        "text": "this.disposers.set(tool.name, this.deps.tools.register(buildToolDefinition(this.owner, tool)));"
       },
       {
         "file": "lib/index.js",
-        "line": 724,
-        "text": "var inject = [\"tools\", \"connection\", \"credentials\", \"webServer\"];"
-      },
-      {
-        "file": "lib/index.js",
-        "line": 748,
+        "line": 1070,
         "text": "tools: ctx.tools,"
+      },
+      {
+        "file": "lib/index.js",
+        "line": 1083,
+        "text": "var inject = [\"tools\", \"connection\", \"credentials\", \"webServer\"];"
       }
     ]
   },
@@ -71,7 +76,7 @@
     "hit": false,
     "evidence": []
   },
-  "dependencies": 1,
+  "dependencies": 2,
   "minifiedFiles": [],
   "binaryFiles": [],
   "requiredServices": [],

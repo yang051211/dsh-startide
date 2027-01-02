@@ -1,11 +1,17 @@
 {
   "name": "dsh-agentic-env-presets",
-  "version": "1.4.0",
-  "scannedAt": "2026-12-24T07:45:25.581Z",
+  "version": "1.5.1",
+  "scannedAt": "2027-01-02T08:07:34.503Z",
   "icon": "dsh-agentic-env-presets.svg",
   "network": {
-    "hit": false,
-    "evidence": []
+    "hit": true,
+    "evidence": [
+      {
+        "file": "scripts/check-upstream-drift.mjs",
+        "line": 227,
+        "text": "const res = await fetch(url, { ...options, headers, signal: AbortSignal.timeout(45000) });"
+      }
+    ]
   },
   "fileSystem": {
     "hit": true,
@@ -17,22 +23,22 @@
       },
       {
         "file": "gen-presets.mjs",
-        "line": 42,
+        "line": 19,
+        "text": "const pkg = JSON.parse(fs.readFileSync(path.join(dshDir, 'package.json'), 'utf8'));"
+      },
+      {
+        "file": "gen-presets.mjs",
+        "line": 90,
         "text": "let text = fs.readFileSync(path.join(presetsDir, s.src), 'utf8');"
       },
       {
         "file": "gen-presets.mjs",
-        "line": 65,
+        "line": 129,
         "text": "fs.writeFileSync(path.resolve(import.meta.dirname ?? '.', s.out), text);"
       },
       {
         "file": "probe-restrict.mjs",
         "line": 12,
-        "text": "import fs from 'node:fs';"
-      },
-      {
-        "file": "probe-robust.mjs",
-        "line": 13,
         "text": "import fs from 'node:fs';"
       }
     ]
@@ -52,17 +58,17 @@
       },
       {
         "file": "probe-restrict.mjs",
-        "line": 60,
+        "line": 80,
         "text": "inject: ['tools'],"
       },
       {
         "file": "probe-restrict.mjs",
-        "line": 62,
+        "line": 82,
         "text": "ctx.tools.register(tool('plugin_manager', 'Manage DSH plugins; unmet DSH version requirements block it.'));"
       },
       {
         "file": "probe-restrict.mjs",
-        "line": 63,
+        "line": 83,
         "text": "ctx.tools.register(tool('read', 'Read a file.'));"
       }
     ]
@@ -71,19 +77,29 @@
     "hit": true,
     "evidence": [
       {
+        "file": "gen-presets.mjs",
+        "line": 42,
+        "text": "const bin = selfRequire('child_process').execFileSync('which', ['dsh'], { encoding: 'utf8' }).trim();"
+      },
+      {
         "file": "probe-restrict.mjs",
-        "line": 24,
+        "line": 28,
         "text": "const bin = require('child_process').execFileSync('which', ['dsh'], { encoding: 'utf8' }).trim();"
       },
       {
         "file": "probe-robust.mjs",
-        "line": 25,
+        "line": 29,
         "text": "const bin = require('child_process').execFileSync('which', ['dsh'], { encoding: 'utf8' }).trim();"
       },
       {
-        "file": "verify.mjs",
-        "line": 46,
-        "text": "const bin = require('child_process').execFileSync('which', ['dsh'], { encoding: 'utf8' }).trim();"
+        "file": "scripts/check-upstream-drift.mjs",
+        "line": 37,
+        "text": "import { spawnSync } from 'node:child_process';"
+      },
+      {
+        "file": "scripts/check-upstream-drift.mjs",
+        "line": 253,
+        "text": "const r = spawnSync(nodeBin, [scriptPath, ...args], { cwd, encoding: 'utf8', timeout: timeoutMs, maxBuffer: 32 * 1024 * 1024 });"
       }
     ]
   },

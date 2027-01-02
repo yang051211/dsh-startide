@@ -1,19 +1,19 @@
 {
   "name": "dsh-index-dedupe",
-  "version": "1.1.13",
-  "scannedAt": "2026-12-31T21:18:02.222Z",
+  "version": "1.1.22",
+  "scannedAt": "2027-01-02T08:07:28.222Z",
   "icon": "dsh-index-dedupe.svg",
   "network": {
     "hit": true,
     "evidence": [
       {
         "file": "client.js",
-        "line": 27,
+        "line": 29,
         "text": "const response = await fetch(url, { signal: controller.signal, cache: 'no-store' });"
       },
       {
         "file": "client.js",
-        "line": 41,
+        "line": 43,
         "text": "const response = await fetch(url, { method: 'POST', signal: controller.signal, cache: 'no-store' });"
       },
       {
@@ -52,14 +52,14 @@
         "text": "try { fs.appendFileSync(path.join(__dirname, 'debug-raw.log'), `${new Date().toISOString()} ${line}\\n`); } catch {}"
       },
       {
-        "file": "worker.js",
-        "line": 2,
-        "text": "import fs from 'node:fs';"
+        "file": "index.js",
+        "line": 180,
+        "text": "const saved = JSON.parse(fs.readFileSync(DYNAMIC_FILE, 'utf8'));"
       },
       {
-        "file": "worker.js",
-        "line": 22,
-        "text": "const saved = JSON.parse(fs.readFileSync(sourceCachePath(url), 'utf8'));"
+        "file": "index.js",
+        "line": 184,
+        "text": "try { fs.writeFileSync(DYNAMIC_FILE, JSON.stringify(dynamicPlugins)); } catch {}"
       }
     ]
   },
